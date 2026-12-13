@@ -45,3 +45,17 @@ Thermal expansion α₁₁, α₃₃ and elastic c₁₁, c₁₂, c₁₃ for B
 
 ## 5. Novelty check still to do
 Search 2020–26 for "thermal stress / temperature" + "Love wave" + "piezoelectric–piezomagnetic" + "irregular interface". Nothing found so far that combines all three; this must be confirmed before we write the novelty statement.
+
+## 6. Can we use a thermoelastic material with LS, DPL or MGT heat conduction? (author's question, 13 Dec 2026)
+
+**General fact (holds for every real material):** temperature θ always enters the normal stresses through β₁₁, β₂₂ (thermal expansion is never zero), so θ is tied to the in-plane (P-SV) motion u₁, u₂. If θ also enters the SH equations, SH and P-SV motions become coupled and the wave is no longer a pure Love (SH) wave. A pure SH wave and a dynamic temperature field cannot both be kept. Papers that put θ into the anti-plane stress of a 6mm material poled along x₃ and still solve a pure SH problem are making an error we must not repeat.
+
+So LS / DPL / MGT can enter honestly only if we accept coupled waves:
+
+| Option | How heat couples | Liu 2008 as exact limit? | Effort | What we can claim |
+| --- | --- | --- | --- | --- |
+| A. SH + thermal initial stress (section 2) | static ΔT gives σ⁰₁₁; no dynamic temperature | Yes (ΔT = 0, H₀ = 0) | Low | ΔT shifts dispersion; LS/DPL/MGT **cannot** be claimed |
+| B. Inclined poling (6mm axis rotated by angle γ about the propagation direction x₁) in a thermo-MEE layer and/or half-space, with LS, DPL or MGT heat conduction | γ ≠ 0 gives β₂₃ = (β₃₃ − β₁₁) sin γ cos γ and in-plane pyro/pyromagnetic components, so θ enters the quasi-SH equations; SH and P-SV couple | Yes: γ = 0 decouples the problem and the SH part is exactly Liu (with ΔT = 0, H₀ = 0) | High (6 fields per medium: u₁, u₂, u₃, φ, ψ, θ) | Real thermal effect on quasi-Love waves, including **attenuation** from LS/DPL/MGT relaxation (complex roots, like AMM 2026 eq. 54); expect a small effect because thermoelastic coupling in ceramics is weak, and we must report its true size |
+| C. Change wave type to Rayleigh-type (P-SV) waves in the PE/PM layered structure with LS/DPL/MGT | θ couples directly via β₁₁, β₃₃, p₃, m₃ | No (Liu 2008 is SH only); another benchmark needed | Medium | Genuine thermal effect, but the paper no longer extends Liu |
+
+**Recommendation:** option B. It is the only one that keeps Liu 2008 as an exact limit (γ = 0) and lets LS, DPL or MGT act on the wave for real. The parabolic irregularity and the Fourier-transform plus perturbation method carry over. Two things to check before committing: (1) novelty of "inclined poling + thermo-MEE + Love waves"; (2) reliable thermal data (α₁₁, α₃₃, k, c_E, pyroelectric p₃, pyromagnetic m₃, relaxation times) for the chosen materials.

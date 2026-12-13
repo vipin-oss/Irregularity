@@ -25,3 +25,4 @@
 - 2026-12-13: Liu 2008 reproduced (Figs. 2, 4, 5) with Table 1 constants and B₂ = D₂ = 0 at the surface. Paper's Table 1 c̄44 for CoFe2O4 is inconsistent with its own inputs; Fig. 5 uses 48.33 GPa.
 - 2026-12-13: Author: extend the reproduced Liu 2008 model, keep it rich, heat effect is a must, and claim nothing we cannot back. Found that heat conduction alone decouples from anti-plane SH waves in 6mm PE/PM; proposed thermal initial stress (uniform ΔT) as the main route. Outline in 08.
 - 2026-12-13: Author: target is to extend Liu 2008; Liu must be recovered as a limiting case to show the work is validated.
+- 2026-12-13: Author asked for a thermoelastic material with LS/DPL/MGT. A dynamic temperature cannot couple to a pure SH wave (θ always ties to in-plane strain). Options A/B/C in 08 section 6; recommended B (inclined poling, γ = 0 gives Liu exactly).
