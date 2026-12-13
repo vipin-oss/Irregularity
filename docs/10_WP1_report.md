@@ -307,7 +307,17 @@ What this changes:
 
 ## 14. Branch, commits and files
 
-Branch `wp1-solver-validation`. Commits are listed in section 15 after the push. New files (all under
+Branch `wp1-solver-validation`, based on `main` 0ac54fb. Commits:
+
+- bd136ff solver v2, baseline manifest, independent checks A–D
+- 7815a55 MAC mode tracker; error floor, decay rule, attenuation and FD refinement checks
+- affe266 γ = 45° avoided-crossing study and dispersion maps
+- eaa44bf reruns of scan_gamma, compare_laws, scan_dT, scan_irregular
+- ab433d2 this report, wp1 README, decision log and pointers
+- (the commit that adds this list)
+
+`git diff --stat 0ac54fb..wp1-solver-validation` shows only added files plus the one-line pointers in
+the three README/log files named below. New files (all under
 `code/thermo_inclined/wp1/` unless stated):
 
 - programs: `solver_v2.py`, `collocation.py`, `common.py`, `tracking.py`, `check_independent.py`,
