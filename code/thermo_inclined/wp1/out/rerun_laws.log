@@ -1,0 +1,17 @@
+Rerun of compare_laws: gamma 45, k~ 1, BOTH adiabatic branches next to the avoided crossing.
+Old file used only c/cL = 0.98815 (adiabatic root 2) and reported Im c/Re c (temporal).
+ root 1: heat-off c/cL = 0.9426930341, integrated SH 0.650, interface SH 0.725
+  h=1e-03 | fourier: dRe/c +1.498e-05 wI/w -8.751e-10 kI/k +1.012e-09 | LS: dRe/c +1.498e-05 wI/w -8.751e-10 kI/k +1.012e-09 | DPL: dRe/c +1.498e-05 wI/w -8.751e-10 kI/k +1.012e-09 | MGT: dRe/c +1.510e-05 wI/w -4.012e-07 kI/k +4.637e-07
+  h=1e-06 | fourier: dRe/c +1.496e-05 wI/w -6.435e-08 kI/k +7.438e-08 | LS: dRe/c +1.496e-05 wI/w -6.457e-08 kI/k +7.463e-08 | DPL: dRe/c +1.496e-05 wI/w -6.446e-08 kI/k +7.451e-08 | MGT: dRe/c +1.523e-05 wI/w -1.557e-07 kI/k +1.799e-07
+  h=1e-07 | fourier: dRe/c +1.487e-05 wI/w -4.396e-07 kI/k +5.082e-07 | LS: dRe/c +1.493e-05 wI/w -4.451e-07 kI/k +5.145e-07 | DPL: dRe/c +1.490e-05 wI/w -4.423e-07 kI/k +5.112e-07 | MGT: dRe/c +1.518e-05 wI/w -4.782e-07 kI/k +5.527e-07
+  h=1e-08 | fourier: dRe/c +1.373e-05 wI/w -3.025e-06 kI/k +3.496e-06 | LS: dRe/c +1.620e-05 wI/w -1.826e-06 kI/k +2.110e-06 | DPL: dRe/c +1.486e-05 wI/w -2.505e-06 kI/k +2.895e-06 | MGT: dRe/c +1.633e-05 wI/w -1.760e-06 kI/k +2.035e-06
+  h=1e-09 | fourier: dRe/c +3.606e-06 wI/w -5.838e-06 kI/k +6.749e-06 | LS: dRe/c +1.779e-05 wI/w -8.935e-07 kI/k +1.033e-06 | DPL: dRe/c +7.658e-06 wI/w -7.030e-06 kI/k +8.126e-06 | MGT: dRe/c +1.782e-05 wI/w -8.372e-07 kI/k +9.677e-07
+ root 2: heat-off c/cL = 0.9881502491, integrated SH 0.565, interface SH 0.140
+  h=1e-03 | fourier: dRe/c +7.082e-06 wI/w -1.043e-09 kI/k +1.234e-09 | LS: dRe/c +7.082e-06 wI/w -1.043e-09 kI/k +1.234e-09 | DPL: dRe/c +7.082e-06 wI/w -1.043e-09 kI/k +1.234e-09 | MGT: dRe/c +7.376e-06 wI/w -2.654e-07 kI/k +3.139e-07
+  h=1e-06 | fourier: dRe/c +7.050e-06 wI/w -5.293e-08 kI/k +6.261e-08 | LS: dRe/c +7.051e-06 wI/w -5.320e-08 kI/k +6.292e-08 | DPL: dRe/c +7.050e-06 wI/w -5.307e-08 kI/k +6.276e-08 | MGT: dRe/c +7.204e-06 wI/w -1.472e-07 kI/k +1.741e-07
+  h=1e-07 | fourier: dRe/c +6.961e-06 wI/w -2.947e-07 kI/k +3.485e-07 | LS: dRe/c +6.999e-06 wI/w -3.021e-07 kI/k +3.573e-07 | DPL: dRe/c +6.980e-06 wI/w -2.983e-07 kI/k +3.528e-07 | MGT: dRe/c +7.146e-06 wI/w -3.385e-07 kI/k +4.004e-07
+  h=1e-08 | fourier: dRe/c +6.157e-06 wI/w -1.757e-06 kI/k +2.078e-06 | LS: dRe/c +7.680e-06 wI/w -1.157e-06 kI/k +1.368e-06 | DPL: dRe/c +6.847e-06 wI/w -1.505e-06 kI/k +1.780e-06 | MGT: dRe/c +7.751e-06 wI/w -1.126e-06 kI/k +1.332e-06
+  h=1e-09 | fourier: dRe/c +1.063e-06 wI/w -2.297e-06 kI/k +2.716e-06 | LS: dRe/c +8.630e-06 wI/w -1.200e-06 kI/k +1.420e-06 | DPL: dRe/c +2.633e-06 wI/w -3.251e-06 kI/k +3.845e-06 | MGT: dRe/c +8.673e-06 wI/w -1.217e-06 kI/k +1.439e-06
+  h=1e-07 | fourier: dRe/c +6.961e-06 wI/w -2.947e-07 kI/k +3.485e-07 | LS: dRe/c +6.999e-06 wI/w -3.021e-07 kI/k +3.573e-07 | DPL: dRe/c +6.980e-06 wI/w -2.983e-07 kI/k +3.528e-07 | MGT: dRe/c +7.146e-06 wI/w -3.385e-07 kI/k +4.004e-07
+  h=1e-08 | fourier: dRe/c +6.157e-06 wI/w -1.757e-06 kI/k +2.078e-06 | LS: dRe/c +7.680e-06 wI/w -1.157e-06 kI/k +1.368e-06 | DPL: dRe/c +6.847e-06 wI/w -1.505e-06 kI/k +1.780e-06 | MGT: dRe/c +7.751e-06 wI/w -1.126e-06 kI/k +1.332e-06
+  h=1e-09 | fourier: dRe/c +1.063e-06 wI/w -2.297e-06 kI/k +2.716e-06 | LS: dRe/c +8.630e-06 wI/w -1.200e-06 kI/k +1.420e-06 | DPL: dRe/c +2.633e-06 wI/w -3.251e-06 kI/k +3.845e-06 | MGT: dRe/c +8.673e-06 wI/w -1.217e-06 kI/k +1.439e-06

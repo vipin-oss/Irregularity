@@ -1,0 +1,63 @@
+Rerun of scan_gamma (Liu mode 1 vs gamma, Fourier).  'old' = value in ../scan_gamma.txt.
+k~=0.3: gamma tracking min MAC 0.999
+  k~=0.3 h=1e-03 gamma= 0: off 1.0702651125 on 1.0702651125 (old 1.0702651125, diff -3.1e-11) dRe/c +2.92e-12 wI/w +2.02e-13 kI/k +2.14e-13 SHint 1.000 SHiface 1.000 ok True
+  k~=0.3 h=1e-03 gamma= 5: off 1.0693530565 on 1.0693531408 (old 1.0693531408, diff -2.9e-11) dRe/c +7.89e-08 wI/w -1.43e-12 kI/k +1.52e-12 SHint 0.999 SHiface 0.999 ok True
+  k~=0.3 h=1e-03 gamma=10: off 1.0666449611 on 1.0666452949 (old 1.0666452949, diff -1.5e-11) dRe/c +3.13e-07 wI/w -5.77e-12 kI/k +6.12e-12 SHint 0.995 SHiface 0.995 ok True
+  k~=0.3 h=1e-03 gamma=15: off 1.0622246796 on 1.0622254196 (old 1.0622254196, diff -2.0e-11) dRe/c +6.97e-07 wI/w -2.56e-11 kI/k +2.72e-11 SHint 0.988 SHiface 0.988 ok True
+  k~=0.3 h=1e-03 gamma=20: off 1.0562296144 on 1.0562309104 (old 1.0562309103, diff +6.0e-11) dRe/c +1.23e-06 wI/w -5.46e-11 kI/k +5.82e-11 SHint 0.978 SHiface 0.978 ok True
+  k~=0.3 h=1e-03 gamma=25: off 1.0488445530 on 1.0488465564 (old 1.0488465563, diff +1.3e-10) dRe/c +1.91e-06 wI/w -9.20e-11 kI/k +9.83e-11 SHint 0.966 SHiface 0.964 ok True
+  k~=0.3 h=1e-03 gamma=30: off 1.0402910074 on 1.0402938860 (old 1.0402938859, diff +9.9e-11) dRe/c +2.77e-06 wI/w -2.08e-10 kI/k +2.23e-10 SHint 0.951 SHiface 0.944 ok True
+  k~=0.3 h=1e-03 gamma=35: off 1.0308138542 on 1.0308178116 (old 1.0308178116, diff -1.1e-11) dRe/c +3.84e-06 wI/w -3.13e-10 kI/k +3.36e-10 SHint 0.931 SHiface 0.918 ok True
+  k~=0.3 h=1e-03 gamma=40: off 1.0206681768 on 1.0206734743 (old 1.0206734743, diff -4.8e-11) dRe/c +5.19e-06 wI/w -4.92e-10 kI/k +5.30e-10 SHint 0.907 SHiface 0.885 ok True
+  k~=0.3 h=1e-03 gamma=45: off 1.0101085674 on 1.0101155479 (old 1.0101155479, diff -6.1e-12) dRe/c +6.91e-06 wI/w -7.11e-10 kI/k +7.69e-10 SHint 0.876 SHiface 0.844 ok True
+  k~=0.3 h=1e-06 gamma= 0: off 1.0702651125 on 1.0702651125 (old 1.0702651125, diff -3.4e-11) dRe/c +0.00e+00 wI/w -5.60e-18 kI/k +5.09e-19 SHint 1.000 SHiface 1.000 ok True
+  k~=0.3 h=1e-06 gamma= 5: off 1.0693530565 on 1.0693531407 (old 1.0693531407, diff +1.6e-11) dRe/c +7.88e-08 wI/w -1.35e-10 kI/k +1.43e-10 SHint 0.999 SHiface 0.999 ok True
+  k~=0.3 h=1e-06 gamma=10: off 1.0666449611 on 1.0666452946 (old 1.0666452946, diff +1.1e-11) dRe/c +3.13e-07 wI/w -5.70e-10 kI/k +6.04e-10 SHint 0.995 SHiface 0.995 ok True
+  k~=0.3 h=1e-06 gamma=15: off 1.0622246796 on 1.0622254189 (old 1.0622254189, diff -4.2e-11) dRe/c +6.96e-07 wI/w -1.41e-09 kI/k +1.50e-09 SHint 0.988 SHiface 0.988 ok True
+  k~=0.3 h=1e-06 gamma=20: off 1.0562296144 on 1.0562309087 (old 1.0562309087, diff -1.9e-11) dRe/c +1.23e-06 wI/w -2.83e-09 kI/k +3.01e-09 SHint 0.978 SHiface 0.978 ok True
+  k~=0.3 h=1e-06 gamma=25: off 1.0488445530 on 1.0488465530 (old 1.0488465530, diff +3.3e-11) dRe/c +1.91e-06 wI/w -5.08e-09 kI/k +5.42e-09 SHint 0.966 SHiface 0.964 ok True
+  k~=0.3 h=1e-06 gamma=30: off 1.0402910074 on 1.0402938800 (old 1.0402938800, diff +4.6e-11) dRe/c +2.76e-06 wI/w -8.45e-09 kI/k +9.05e-09 SHint 0.951 SHiface 0.944 ok True
+  k~=0.3 h=1e-06 gamma=35: off 1.0308138542 on 1.0308178018 (old 1.0308178018, diff +4.3e-11) dRe/c +3.83e-06 wI/w -1.33e-08 kI/k +1.42e-08 SHint 0.931 SHiface 0.918 ok True
+  k~=0.3 h=1e-06 gamma=40: off 1.0206681768 on 1.0206734593 (old 1.0206734593, diff -1.2e-11) dRe/c +5.18e-06 wI/w -1.98e-08 kI/k +2.13e-08 SHint 0.907 SHiface 0.885 ok True
+  k~=0.3 h=1e-06 gamma=45: off 1.0101085674 on 1.0101155260 (old 1.0101155260, diff +4.7e-11) dRe/c +6.89e-06 wI/w -2.82e-08 kI/k +3.05e-08 SHint 0.876 SHiface 0.844 ok True
+  k~=0.3 h=1e-08 gamma= 0: off 1.0702651125 on 1.0702651125 (old 1.0702651125, diff -3.4e-11) dRe/c -2.45e-15 wI/w -6.69e-18 kI/k -2.72e-17 SHint 1.000 SHiface 1.000 ok True
+  k~=0.3 h=1e-08 gamma= 5: off 1.0693530565 on 1.0693531388 (old 1.0693531388, diff -3.9e-11) dRe/c +7.70e-08 wI/w -7.63e-09 kI/k +8.08e-09 SHint 0.999 SHiface 0.999 ok True
+  k~=0.3 h=1e-08 gamma=10: off 1.0666449611 on 1.0666452865 (old 1.0666452865, diff +1.4e-11) dRe/c +3.05e-07 wI/w -3.04e-08 kI/k +3.23e-08 SHint 0.995 SHiface 0.995 ok True
+  k~=0.3 h=1e-08 gamma=15: off 1.0622246796 on 1.0622253995 (old 1.0622253995, diff +2.8e-11) dRe/c +6.78e-07 wI/w -6.84e-08 kI/k +7.27e-08 SHint 0.988 SHiface 0.988 ok True
+  k~=0.3 h=1e-08 gamma=20: off 1.0562296144 on 1.0562308714 (old 1.0562308714, diff -4.4e-12) dRe/c +1.19e-06 wI/w -1.22e-07 kI/k +1.30e-07 SHint 0.978 SHiface 0.978 ok True
+  k~=0.3 h=1e-08 gamma=25: off 1.0488445530 on 1.0488464888 (old 1.0488464888, diff -3.0e-11) dRe/c +1.85e-06 wI/w -1.92e-07 kI/k +2.06e-07 SHint 0.966 SHiface 0.964 ok True
+  k~=0.3 h=1e-08 gamma=30: off 1.0402910074 on 1.0402937771 (old 1.0402937771, diff -3.5e-12) dRe/c +2.66e-06 wI/w -2.83e-07 kI/k +3.03e-07 SHint 0.951 SHiface 0.944 ok True
+  k~=0.3 h=1e-08 gamma=35: off 1.0308138542 on 1.0308176458 (old 1.0308176458, diff +2.0e-11) dRe/c +3.68e-06 wI/w -3.97e-07 kI/k +4.26e-07 SHint 0.931 SHiface 0.918 ok True
+  k~=0.3 h=1e-08 gamma=40: off 1.0206681768 on 1.0206732333 (old 1.0206732333, diff +3.6e-11) dRe/c +4.95e-06 wI/w -5.40e-07 kI/k +5.82e-07 SHint 0.907 SHiface 0.885 ok True
+  k~=0.3 h=1e-08 gamma=45: off 1.0101085674 on 1.0101152109 (old 1.0101152109, diff -2.8e-11) dRe/c +6.58e-06 wI/w -7.19e-07 kI/k +7.77e-07 SHint 0.876 SHiface 0.844 ok True
+k~=1.0: gamma tracking min MAC 0.993
+  k~=1.0 h=1e-03 gamma= 0: off 1.0169827868 on 1.0169827868 (old 1.0169827868, diff +1.4e-12) dRe/c +6.89e-15 wI/w -2.29e-15 kI/k +6.06e-15 SHint 1.000 SHiface 1.000 ok True
+  k~=1.0 h=1e-03 gamma= 5: off 1.0166906226 on 1.0166908947 (old 1.0166908946, diff +5.1e-11) dRe/c +2.68e-07 wI/w -5.07e-11 kI/k +5.21e-11 SHint 0.974 SHiface 0.933 ok True
+  k~=1.0 h=1e-03 gamma=10: off 1.0157882007 on 1.0157892081 (old 1.0157892081, diff -2.3e-11) dRe/c +9.92e-07 wI/w -1.92e-10 kI/k +2.00e-10 SHint 0.905 SHiface 0.760 ok True
+  k~=1.0 h=1e-03 gamma=15: off 1.0142114982 on 1.0142135217 (old 1.0142135217, diff +3.3e-12) dRe/c +2.00e-06 wI/w -3.75e-10 kI/k +3.96e-10 SHint 0.813 SHiface 0.539 ok True
+  k~=1.0 h=1e-03 gamma=20: off 1.0118867919 on 1.0118899332 (old 1.0118899332, diff +4.0e-11) dRe/c +3.10e-06 wI/w -5.70e-10 kI/k +6.14e-10 SHint 0.718 SHiface 0.322 ok True
+  k~=1.0 h=1e-03 gamma=25: off 1.0087541796 on 1.0087584143 (old 1.0087584143, diff +3.5e-11) dRe/c +4.20e-06 wI/w -7.54e-10 kI/k +8.27e-10 SHint 0.637 SHiface 0.147 ok True
+  k~=1.0 h=1e-03 gamma=30: off 1.0047817612 on 1.0047869854 (old 1.0047869854, diff -1.6e-11) dRe/c +5.20e-06 wI/w -8.82e-10 kI/k +9.87e-10 SHint 0.579 SHiface 0.036 ok True
+  k~=1.0 h=1e-03 gamma=35: off 0.9999761399 on 0.9999821917 (old 0.9999821917, diff +4.0e-11) dRe/c +6.05e-06 wI/w -9.85e-10 kI/k +1.12e-09 SHint 0.547 SHiface 0.000 ok True
+  k~=1.0 h=1e-03 gamma=40: off 0.9943934959 on 0.9944001587 (old 0.9944001587, diff +3.6e-12) dRe/c +6.70e-06 wI/w -1.04e-09 kI/k +1.20e-09 SHint 0.544 SHiface 0.039 ok True
+  k~=1.0 h=1e-03 gamma=45: off 0.9881502491 on 0.9881572471 (old 0.9881572471, diff -3.9e-11) dRe/c +7.08e-06 wI/w -1.04e-09 kI/k +1.23e-09 SHint 0.565 SHiface 0.140 ok True
+  k~=1.0 h=1e-06 gamma= 0: off 1.0169827868 on 1.0169827868 (old 1.0169827868, diff +1.4e-12) dRe/c +0.00e+00 wI/w -2.94e-18 kI/k +3.13e-18 SHint 1.000 SHiface 1.000 ok True
+  k~=1.0 h=1e-06 gamma= 5: off 1.0166906226 on 1.0166908930 (old 1.0166908930, diff +1.5e-11) dRe/c +2.66e-07 wI/w -2.33e-09 kI/k +2.40e-09 SHint 0.974 SHiface 0.933 ok True
+  k~=1.0 h=1e-06 gamma=10: off 1.0157882007 on 1.0157892021 (old 1.0157892021, diff +7.2e-12) dRe/c +9.86e-07 wI/w -8.56e-09 kI/k +8.91e-09 SHint 0.905 SHiface 0.760 ok True
+  k~=1.0 h=1e-06 gamma=15: off 1.0142114982 on 1.0142135100 (old 1.0142135100, diff -3.9e-11) dRe/c +1.98e-06 wI/w -1.70e-08 kI/k +1.80e-08 SHint 0.813 SHiface 0.539 ok True
+  k~=1.0 h=1e-06 gamma=20: off 1.0118867919 on 1.0118899155 (old 1.0118899155, diff +1.8e-11) dRe/c +3.09e-06 wI/w -2.60e-08 kI/k +2.80e-08 SHint 0.718 SHiface 0.322 ok True
+  k~=1.0 h=1e-06 gamma=25: off 1.0087541796 on 1.0087583913 (old 1.0087583913, diff -2.9e-11) dRe/c +4.18e-06 wI/w -3.45e-08 kI/k +3.78e-08 SHint 0.637 SHiface 0.147 ok True
+  k~=1.0 h=1e-06 gamma=30: off 1.0047817612 on 1.0047869581 (old 1.0047869581, diff +7.7e-12) dRe/c +5.17e-06 wI/w -4.18e-08 kI/k +4.67e-08 SHint 0.579 SHiface 0.036 ok True
+  k~=1.0 h=1e-06 gamma=35: off 0.9999761399 on 0.9999821616 (old 0.9999821616, diff +1.0e-12) dRe/c +6.02e-06 wI/w -4.74e-08 kI/k +5.40e-08 SHint 0.547 SHiface 0.000 ok True
+  k~=1.0 h=1e-06 gamma=40: off 0.9943934959 on 0.9944001271 (old 0.9944001271, diff +4.8e-11) dRe/c +6.67e-06 wI/w -5.12e-08 kI/k +5.95e-08 SHint 0.544 SHiface 0.039 ok True
+  k~=1.0 h=1e-06 gamma=45: off 0.9881502491 on 0.9881572155 (old 0.9881572155, diff +1.3e-11) dRe/c +7.05e-06 wI/w -5.29e-08 kI/k +6.26e-08 SHint 0.565 SHiface 0.140 ok True
+  k~=1.0 h=1e-08 gamma= 0: off 1.0169827868 on 1.0169827868 (old 1.0169827868, diff +1.4e-12) dRe/c +0.00e+00 wI/w +4.43e-18 kI/k +2.05e-18 SHint 1.000 SHiface 1.000 ok True
+  k~=1.0 h=1e-08 gamma= 5: off 1.0166906226 on 1.0166908572 (old 1.0166908572, diff +4.0e-11) dRe/c +2.31e-07 wI/w -6.45e-08 kI/k +6.63e-08 SHint 0.974 SHiface 0.933 ok True
+  k~=1.0 h=1e-08 gamma=10: off 1.0157882007 on 1.0157890702 (old 1.0157890702, diff -2.2e-11) dRe/c +8.56e-07 wI/w -2.39e-07 kI/k +2.49e-07 SHint 0.905 SHiface 0.760 ok True
+  k~=1.0 h=1e-08 gamma=15: off 1.0142114982 on 1.0142132465 (old 1.0142132465, diff -4.3e-12) dRe/c +1.72e-06 wI/w -4.81e-07 kI/k +5.09e-07 SHint 0.813 SHiface 0.539 ok True
+  k~=1.0 h=1e-08 gamma=20: off 1.0118867919 on 1.0118895093 (old 1.0118895093, diff -2.2e-11) dRe/c +2.69e-06 wI/w -7.50e-07 kI/k +8.08e-07 SHint 0.718 SHiface 0.322 ok True
+  k~=1.0 h=1e-08 gamma=25: off 1.0087541796 on 1.0087578475 (old 1.0087578475, diff -4.2e-11) dRe/c +3.64e-06 wI/w -1.02e-06 kI/k +1.12e-06 SHint 0.637 SHiface 0.147 ok True
+  k~=1.0 h=1e-08 gamma=30: off 1.0047817612 on 1.0047862917 (old 1.0047862917, diff +3.0e-11) dRe/c +4.51e-06 wI/w -1.27e-06 kI/k +1.42e-06 SHint 0.579 SHiface 0.036 ok True
+  k~=1.0 h=1e-08 gamma=35: off 0.9999761399 on 0.9999813942 (old 0.9999813942, diff -1.8e-11) dRe/c +5.25e-06 wI/w -1.48e-06 kI/k +1.69e-06 SHint 0.547 SHiface 0.000 ok True
+  k~=1.0 h=1e-08 gamma=40: off 0.9943934959 on 0.9943992859 (old 0.9943992859, diff +6.3e-12) dRe/c +5.82e-06 wI/w -1.65e-06 kI/k +1.92e-06 SHint 0.544 SHiface 0.039 ok True
+  k~=1.0 h=1e-08 gamma=45: off 0.9881502491 on 0.9881563336 (old 0.9881563336, diff -6.1e-12) dRe/c +6.16e-06 wI/w -1.76e-06 kI/k +2.08e-06 SHint 0.565 SHiface 0.140 ok True

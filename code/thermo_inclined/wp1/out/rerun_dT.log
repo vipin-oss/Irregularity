@@ -1,0 +1,52 @@
+Rerun of scan_dT (LS tau0 1 ps, h = 1 um), branch tracked in gamma by MAC from Liu mode 1 at each dT.
+dT=  0 k~=0.10 gamma= 0.0: c/cL 1.12729522 (old 1.12729522, SAME) wI/w +3.36e-16 kI/k +3.62e-16 SHint 1.000 SHiface 1.000 (old 1.000) sorted root 1 of 2, min MAC 0.996 ok True
+dT=  0 k~=0.10 gamma=30.0: c/cL 1.14028179 (old 1.14028179, SAME) wI/w -1.40e-07 kI/k +1.49e-07 SHint 0.879 SHiface 0.872 (old 0.872) sorted root 1 of 2, min MAC 0.996 ok True
+dT=  0 k~=0.10 gamma=45.0: c/cL 1.14170163 (old 1.14170163, SAME) wI/w -9.91e-08 kI/k +1.09e-07 SHint 0.903 SHiface 0.911 (old 0.910) sorted root 1 of 2, min MAC 0.996 ok True
+dT=  0 k~=0.20 gamma= 0.0: c/cL 1.09455315 (old 1.09455315, SAME) wI/w -2.03e-17 kI/k +6.50e-18 SHint 1.000 SHiface 1.000 (old 1.000) sorted root 1 of 2, min MAC 1.000 ok True
+dT=  0 k~=0.20 gamma=30.0: c/cL 1.07388408 (old 1.07388408, SAME) wI/w -5.20e-09 kI/k +5.72e-09 SHint 0.992 SHiface 1.000 (old 1.000) sorted root 1 of 2, min MAC 1.000 ok True
+dT=  0 k~=0.20 gamma=45.0: c/cL 1.05018772 (old 1.05018772, SAME) wI/w -5.03e-09 kI/k +5.72e-09 SHint 0.987 SHiface 0.995 (old 0.995) sorted root 1 of 2, min MAC 1.000 ok True
+dT=  0 k~=0.30 gamma= 0.0: c/cL 1.07026511 (old 1.07026511, SAME) wI/w +1.85e-18 kI/k +2.31e-17 SHint 1.000 SHiface 1.000 (old 1.000) sorted root 1 of 2, min MAC 0.999 ok True
+dT=  0 k~=0.30 gamma=30.0: c/cL 1.04029388 (old 1.04029388, SAME) wI/w -8.47e-09 kI/k +9.07e-09 SHint 0.951 SHiface 0.944 (old 0.944) sorted root 1 of 2, min MAC 0.999 ok True
+dT=  0 k~=0.30 gamma=45.0: c/cL 1.01011553 (old 1.01011553, SAME) wI/w -2.83e-08 kI/k +3.06e-08 SHint 0.876 SHiface 0.844 (old 0.844) sorted root 1 of 2, min MAC 0.999 ok True
+dT=  0 k~=0.50 gamma= 0.0: c/cL 1.04217540 (old 1.04217540, SAME) wI/w +3.54e-15 kI/k +3.73e-15 SHint 1.000 SHiface 1.000 (old 1.000) sorted root 1 of 2, min MAC 0.999 ok True
+dT=  0 k~=0.50 gamma=30.0: c/cL 1.01135215 (old 1.01135215, SAME) wI/w -5.44e-09 kI/k +5.70e-09 SHint 0.923 SHiface 0.921 (old 0.921) sorted root 1 of 2, min MAC 0.999 ok True
+dT=  0 k~=0.50 gamma=45.0: c/cL 0.97938585 (old 0.97938585, SAME) wI/w -1.31e-08 kI/k +1.38e-08 SHint 0.822 SHiface 0.815 (old 0.815) sorted root 1 of 2, min MAC 0.999 ok True
+dT=  0 k~=0.75 gamma= 0.0: c/cL 1.02545788 (old 1.02545788, SAME) wI/w +1.31e-18 kI/k -4.42e-18 SHint 1.000 SHiface 1.000 (old 1.000) sorted root 1 of 3, min MAC 0.999 ok True
+dT=  0 k~=0.75 gamma=30.0: c/cL 0.99465932 (old 0.99465932, SAME) wI/w -2.03e-08 kI/k +2.12e-08 SHint 0.905 SHiface 0.987 (old 0.987) sorted root 1 of 3, min MAC 0.999 ok True
+dT=  0 k~=0.75 gamma=45.0: c/cL 0.96274495 (old 0.96274495, SAME) wI/w -2.79e-08 kI/k +2.91e-08 SHint 0.794 SHiface 0.967 (old 0.967) sorted root 1 of 4, min MAC 0.999 ok True
+dT=  0 k~=1.00 gamma= 0.0: c/cL 1.01698279 (old 1.01698279, SAME) wI/w -9.35e-19 kI/k -5.03e-18 SHint 1.000 SHiface 1.000 (old 1.000) sorted root 2 of 4, min MAC 0.993 ok True
+dT=  0 k~=1.00 gamma=30.0: c/cL 1.00478696 (old 1.00478696, SAME) wI/w -4.20e-08 kI/k +4.69e-08 SHint 0.579 SHiface 0.036 (old 0.036) sorted root 2 of 4, min MAC 0.993 ok True
+dT=  0 k~=1.00 gamma=45.0: c/cL 0.98815722 (old 0.98815722, SAME) wI/w -5.32e-08 kI/k +6.29e-08 SHint 0.565 SHiface 0.140 (old 0.140) sorted root 2 of 4, min MAC 0.993 ok True
+dT=  0 k~=1.50 gamma= 0.0: c/cL 1.00908183 (old 1.00908183, SAME) wI/w +2.79e-19 kI/k +1.59e-18 SHint 1.000 SHiface 1.000 (old 1.000) sorted root 2 of 5, min MAC 0.997 ok True
+dT=  0 k~=1.50 gamma=30.0: c/cL 0.98951251 (old 0.98951251, SAME) wI/w -1.61e-08 kI/k +1.66e-08 SHint 0.829 SHiface 0.119 (old 0.119) sorted root 2 of 5, min MAC 0.997 ok True
+dT=  0 k~=1.50 gamma=45.0: c/cL 0.96314350 (old 0.96314350, SAME) wI/w -3.74e-08 kI/k +3.90e-08 SHint 0.738 SHiface 0.162 (old 0.162) sorted root 2 of 7, min MAC 0.997 ok True
+dT=  0 k~=2.00 gamma= 0.0: c/cL 1.00563881 (old 1.00563881, SAME) wI/w +2.91e-19 kI/k -1.24e-18 SHint 1.000 SHiface 1.000 (old 1.000) sorted root 3 of 7, min MAC 0.996 ok True
+dT=  0 k~=2.00 gamma=30.0: c/cL 0.98909789 (old 0.98909789, SAME) wI/w -1.85e-08 kI/k +1.88e-08 SHint 0.820 SHiface 0.831 (old 0.831) sorted root 3 of 7, min MAC 0.996 ok True
+dT=  0 k~=2.00 gamma=45.0: c/cL 0.96660085 (old 0.96660085, SAME) wI/w -4.06e-08 kI/k +4.24e-08 SHint 0.705 SHiface 0.622 (old 0.622) sorted root 3 of 8, min MAC 0.996 ok True
+dT=100 k~=0.10 gamma= 0.0: c/cL 1.12751166 (old 1.12751166, SAME) wI/w +2.74e-16 kI/k +2.83e-16 SHint 1.000 SHiface 1.000 (old 1.000) sorted root 1 of 2, min MAC 0.996 ok True
+dT=100 k~=0.10 gamma=30.0: c/cL 1.14052885 (old 1.14052885, SAME) wI/w -1.40e-07 kI/k +1.49e-07 SHint 0.879 SHiface 0.872 (old 0.871) sorted root 1 of 2, min MAC 0.996 ok True
+dT=100 k~=0.10 gamma=45.0: c/cL 1.14198563 (old 1.14198563, SAME) wI/w -9.91e-08 kI/k +1.09e-07 SHint 0.902 SHiface 0.910 (old 0.910) sorted root 1 of 2, min MAC 0.996 ok True
+dT=100 k~=0.20 gamma= 0.0: c/cL 1.09502506 (old 1.09502506, SAME) wI/w -1.70e-17 kI/k -1.05e-17 SHint 1.000 SHiface 1.000 (old 1.000) sorted root 1 of 2, min MAC 1.000 ok True
+dT=100 k~=0.20 gamma=30.0: c/cL 1.07441199 (old 1.07441199, SAME) wI/w -5.27e-09 kI/k +5.79e-09 SHint 0.992 SHiface 1.000 (old 1.000) sorted root 1 of 2, min MAC 1.000 ok True
+dT=100 k~=0.20 gamma=45.0: c/cL 1.05075129 (old 1.05075129, SAME) wI/w -5.01e-09 kI/k +5.69e-09 SHint 0.987 SHiface 0.995 (old 0.995) sorted root 1 of 2, min MAC 1.000 ok True
+dT=100 k~=0.30 gamma= 0.0: c/cL 1.07088733 (old 1.07088733, SAME) wI/w -1.46e-17 kI/k -1.79e-17 SHint 1.000 SHiface 1.000 (old 1.000) sorted root 1 of 2, min MAC 0.999 ok True
+dT=100 k~=0.30 gamma=30.0: c/cL 1.04094384 (old 1.04094384, SAME) wI/w -8.36e-09 kI/k +8.95e-09 SHint 0.951 SHiface 0.944 (old 0.944) sorted root 1 of 2, min MAC 0.999 ok True
+dT=100 k~=0.30 gamma=45.0: c/cL 1.01077862 (old 1.01077862, SAME) wI/w -2.80e-08 kI/k +3.03e-08 SHint 0.876 SHiface 0.844 (old 0.844) sorted root 1 of 2, min MAC 0.999 ok True
+dT=100 k~=0.50 gamma= 0.0: c/cL 1.04293721 (old 1.04293721, SAME) wI/w +3.45e-15 kI/k +3.63e-15 SHint 1.000 SHiface 1.000 (old 1.000) sorted root 1 of 2, min MAC 0.999 ok True
+dT=100 k~=0.50 gamma=30.0: c/cL 1.01211797 (old 1.01211797, SAME) wI/w -5.43e-09 kI/k +5.68e-09 SHint 0.923 SHiface 0.922 (old 0.922) sorted root 1 of 2, min MAC 0.999 ok True
+dT=100 k~=0.50 gamma=45.0: c/cL 0.98015465 (old 0.98015465, SAME) wI/w -1.31e-08 kI/k +1.37e-08 SHint 0.822 SHiface 0.816 (old 0.816) sorted root 1 of 2, min MAC 0.999 ok True
+dT=100 k~=0.75 gamma= 0.0: c/cL 1.02628576 (old 1.02628576, SAME) wI/w +1.14e-17 kI/k +1.26e-17 SHint 1.000 SHiface 1.000 (old 1.000) sorted root 1 of 3, min MAC 0.999 ok True
+dT=100 k~=0.75 gamma=30.0: c/cL 0.99547777 (old 0.99547777, SAME) wI/w -2.03e-08 kI/k +2.12e-08 SHint 0.905 SHiface 0.987 (old 0.987) sorted root 1 of 3, min MAC 0.999 ok True
+dT=100 k~=0.75 gamma=45.0: c/cL 0.96355833 (old 0.96355833, SAME) wI/w -2.78e-08 kI/k +2.91e-08 SHint 0.794 SHiface 0.967 (old 0.967) sorted root 1 of 4, min MAC 0.999 ok True
+dT=100 k~=1.00 gamma= 0.0: c/cL 1.01783867 (old 1.01783867, SAME) wI/w -1.36e-18 kI/k -4.00e-18 SHint 1.000 SHiface 1.000 (old 1.000) sorted root 2 of 4, min MAC 0.993 ok True
+dT=100 k~=1.00 gamma=30.0: c/cL 1.00559474 (old 1.00559474, SAME) wI/w -4.18e-08 kI/k +4.68e-08 SHint 0.579 SHiface 0.036 (old 0.036) sorted root 2 of 4, min MAC 0.993 ok True
+dT=100 k~=1.00 gamma=45.0: c/cL 0.98893779 (old 0.98893779, SAME) wI/w -5.31e-08 kI/k +6.27e-08 SHint 0.565 SHiface 0.139 (old 0.139) sorted root 2 of 4, min MAC 0.993 ok True
+dT=100 k~=1.50 gamma= 0.0: c/cL 1.00995970 (old 1.00995970, SAME) wI/w +5.84e-18 kI/k -8.89e-18 SHint 1.000 SHiface 1.000 (old 1.000) sorted root 2 of 5, min MAC 0.997 ok True
+dT=100 k~=1.50 gamma=30.0: c/cL 0.99035758 (old 0.99035758, SAME) wI/w -1.61e-08 kI/k +1.66e-08 SHint 0.829 SHiface 0.119 (old 0.119) sorted root 2 of 5, min MAC 0.997 ok True
+dT=100 k~=1.50 gamma=45.0: c/cL 0.96396896 (old 0.96396896, SAME) wI/w -3.73e-08 kI/k +3.89e-08 SHint 0.738 SHiface 0.162 (old 0.162) sorted root 2 of 7, min MAC 0.997 ok True
+dT=100 k~=2.00 gamma= 0.0: c/cL 1.00652466 (old 1.00652466, SAME) wI/w +2.17e-18 kI/k -1.49e-18 SHint 1.000 SHiface 1.000 (old 1.000) sorted root 3 of 7, min MAC 0.996 ok True
+dT=100 k~=2.00 gamma=30.0: c/cL 0.98994619 (old 0.98994619, SAME) wI/w -1.85e-08 kI/k +1.88e-08 SHint 0.821 SHiface 0.831 (old 0.831) sorted root 3 of 7, min MAC 0.996 ok True
+dT=100 k~=2.00 gamma=45.0: c/cL 0.96742429 (old 0.96742429, SAME) wI/w -4.06e-08 kI/k +4.23e-08 SHint 0.705 SHiface 0.622 (old 0.622) sorted root 3 of 8, min MAC 0.996 ok True
+dT=100 k~=2.00 gamma= 0.0: c/cL 1.00652466 (old 1.00652466, SAME) wI/w +2.17e-18 kI/k -1.49e-18 SHint 1.000 SHiface 1.000 (old 1.000) sorted root 3 of 7, min MAC 0.996 ok True
+dT=100 k~=2.00 gamma=30.0: c/cL 0.98994619 (old 0.98994619, SAME) wI/w -1.85e-08 kI/k +1.88e-08 SHint 0.821 SHiface 0.831 (old 0.831) sorted root 3 of 7, min MAC 0.996 ok True
+dT=100 k~=2.00 gamma=45.0: c/cL 0.96742429 (old 0.96742429, SAME) wI/w -4.06e-08 kI/k +4.23e-08 SHint 0.705 SHiface 0.622 (old 0.622) sorted root 3 of 8, min MAC 0.996 ok True
