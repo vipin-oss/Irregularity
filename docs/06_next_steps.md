@@ -26,3 +26,4 @@
 - 2026-12-13: Author: extend the reproduced Liu 2008 model, keep it rich, heat effect is a must, and claim nothing we cannot back. Found that heat conduction alone decouples from anti-plane SH waves in 6mm PE/PM; proposed thermal initial stress (uniform ΔT) as the main route. Outline in 08.
 - 2026-12-13: Author: target is to extend Liu 2008; Liu must be recovered as a limiting case to show the work is validated.
 - 2026-12-13: Author asked for a thermoelastic material with LS/DPL/MGT. A dynamic temperature cannot couple to a pure SH wave (θ always ties to in-plane strain). Options A/B/C in 08 section 6; recommended B (inclined poling, γ = 0 gives Liu exactly).
+- 2026-12-13: Author left the route to us. No sound in-field thermal paper found to reproduce; chose route B (inclined poling + LS/DPL/MGT) with the validation ladder in 08 section 6.1.

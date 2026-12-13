@@ -59,3 +59,14 @@ So LS / DPL / MGT can enter honestly only if we accept coupled waves:
 | C. Change wave type to Rayleigh-type (P-SV) waves in the PE/PM layered structure with LS/DPL/MGT | θ couples directly via β₁₁, β₃₃, p₃, m₃ | No (Liu 2008 is SH only); another benchmark needed | Medium | Genuine thermal effect, but the paper no longer extends Liu |
 
 **Recommendation:** option B. It is the only one that keeps Liu 2008 as an exact limit (γ = 0) and lets LS, DPL or MGT act on the wave for real. The parabolic irregularity and the Fourier-transform plus perturbation method carry over. Two things to check before committing: (1) novelty of "inclined poling + thermo-MEE + Love waves"; (2) reliable thermal data (α₁₁, α₃₃, k, c_E, pyroelectric p₃, pyromagnetic m₃, relaxation times) for the chosen materials.
+
+### 6.1 Decision (13 Dec 2026)
+
+The author left the route to us, or suggested reproducing a published thermal paper first. Searches (Love/SH waves, PE/PM or MEE layered structures, thermal stress, LS/DPL/MGT, inclined poling) found no sound, data-rich thermal paper in this field to reproduce. The closest thermal Love-wave paper with data is Xu, Wang, Hou, Liu 2012, Sensors 12:7337, doi:10.3390/s120607337 (temperature-dependent constants, SiO2/SU-8 on quartz, sensor field), which is outside the author's field. No paper combining inclined poling, LS/DPL/MGT heat conduction and Love waves in PE/PM layers was found in these searches; this is not yet a full novelty check.
+
+Chosen route: **B (inclined poling + LS, DPL or MGT)**. Validation without a thermal reference paper:
+1. γ = 0, ΔT = 0, H₀ = 0: Liu 2008 (already reproduced).
+2. Thermal coupling switched off (β, p, m = 0) at γ ≠ 0: the coupled quasi-SH/P-SV MEE problem, checked against the known rotated-crystal behaviour and by a mesh-free energy/symmetry check.
+3. Single thermoelastic half-space limit: LS/DPL/MGT bulk-wave dispersion and attenuation against the classical closed-form roots.
+4. Initial-stress term: Nie, Liu, Li 2015 CMC 48(3) 133-145.
+
