@@ -2,7 +2,7 @@
 
 spectrum(): seeds from the independent collocation solver, every root refined and checked with the
 partial-wave solver (convergence flag, scaled smallest singular value, decay count); duplicates
-removed; integrated SH energy fraction, layer energy fraction and interface SH fraction attached.
+removed; depth-integrated SH kinetic-energy fraction, layer kinetic-energy fraction and interface SH fraction attached.
 
 track(): branches linked between neighbouring k by the mass-weighted overlap (MAC) of the
 reconstructed displacement profiles (Hungarian assignment).  A step is accepted only if every link
@@ -54,6 +54,9 @@ def link(prev, new):
     ok = minmac >= MAC_OK and runner <= MAC_AMBIG
     return pairs, ok, minmac, runner, M
 
+class UnresolvedLink(RuntimeError):
+    """Raised when a MAC link is still ambiguous at the minimum step; such a link is never accepted."""
+
 def track(kts, tL, tS, clim, h=H, model=FOURIER, min_step=1e-4, log=None):
     """Adaptive multimode tracking over the k~ list.  Returns list of branches; each branch is a list
     of Root, plus a list of step records."""
@@ -67,10 +70,12 @@ def track(kts, tL, tS, clim, h=H, model=FOURIER, min_step=1e-4, log=None):
             sp = spectrum(kn, tL, tS, clim, h, model)
             pairs, ok, mn, ru, _ = link(pts[-1], sp)
             dk = kn - ks[-1]
-            if ok or dk <= min_step:
+            if not ok and dk <= min_step:
+                msg = f"unresolved MAC link at minimum step, k~ {ks[-1]:.6f}->{kn:.6f}: min MAC {mn:.3f}, runner-up {ru:.3f}"
+                if log: log("    " + msg)
+                raise UnresolvedLink(msg)
+            if ok:
                 steps.append(dict(k0=ks[-1], k1=kn, minmac=mn, runner=ru, ok=ok, n0=len(pts[-1]), n1=len(sp), pairs=pairs))
-                if log and not ok:
-                    log(f"    unresolved step k~ {ks[-1]:.5f}->{kn:.5f}: min MAC {mn:.3f}, runner-up {ru:.3f}")
                 pts.append(sp); ks.append(kn); pending.pop()
             else:
                 pending.append(ks[-1] + dk / 2)
@@ -88,7 +93,7 @@ def track(kts, tL, tS, clim, h=H, model=FOURIER, min_step=1e-4, log=None):
         cur = nxt
     return branches, steps, ks
 
-def track_gamma(kt, c_start, gammas, clim, dT=0.0, h=H, max_step=2.5):
+def track_gamma(kt, c_start, gammas, clim, dT=0.0, h=H, max_step=2.5, min_step=0.02):
     """Follow one root in gamma (heat off, optional dT prestress) by MAC, adaptive step.
     Returns {gamma: Root} for the requested gammas, and the minimum MAC met on the way."""
     sp = spectrum(kt, *media(0.0, False, dT), clim, h)
@@ -100,8 +105,11 @@ def track_gamma(kt, c_start, gammas, clim, dT=0.0, h=H, max_step=2.5):
         nxt = min([t for t in targets if t > g + 1e-9] + [g + dg])
         spn = spectrum(kt, *media(nxt, False, dT), clim, h)
         pairs, ok, mn, ru, M = link(sp, spn)
-        if not ok and nxt - g > 0.02:
-            dg = (nxt - g) / 2; continue
+        if not ok:
+            if nxt - g > min_step:
+                dg = (nxt - g) / 2; continue
+            raise UnresolvedLink(f"unresolved MAC link in gamma at k~ {kt}: {g:.4f}->{nxt:.4f} deg, "
+                                 f"min MAC {mn:.3f}, runner-up {ru:.3f}")
         j = dict(pairs)[j]; minmac = min(minmac, M[:, j].max() if M is not None else 1.0)
         g, sp = nxt, spn; dg = max_step
         if any(abs(g - t) < 1e-9 for t in targets): out[g] = sp[j]

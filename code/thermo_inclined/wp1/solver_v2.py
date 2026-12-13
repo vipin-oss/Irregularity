@@ -174,8 +174,11 @@ def diagnose(S, st):
                 decay_margin=S.decay_margin, reject_max=S.reject_max, **S.diag, system=S)
 
 def accept(info, smin_tol=1e-9):
-    return info["converged"] and info["smin"] < smin_tol and info["n_decay"] >= 6 \
-        and info["decay_margin"] > 0
+    """A root is accepted only if Muller converged, the scaled boundary matrix is singular
+    (smallest normalized singular value < smin_tol), EXACTLY six substrate partial waves decay
+    (Im(kp) > 0), the chosen six have a positive margin and the six rejected ones a negative one."""
+    return bool(info["converged"] and info["smin"] < smin_tol and info["n_decay"] == 6
+                and info["decay_margin"] > 0 and info["reject_max"] < 0)
 
 # ------------------------------------------------------------------ mode shapes
 def _phi1(z):
@@ -222,6 +225,9 @@ class Mode:
         return tot
 
     def sh_fraction(self):
+        """Depth-integrated KINETIC-ENERGY SH fraction: int rho|u3|^2 dx2 / int rho(|u1|^2+|u2|^2+|u3|^2) dx2
+        over layer and substrate (time-averaged kinetic energy at fixed omega). It contains no
+        electric, magnetic, thermal or strain energy and is a labelling measure, not a flux."""
         return (self.inner(self, (2,)) / self.inner(self)).real
 
     def layer_fraction(self):

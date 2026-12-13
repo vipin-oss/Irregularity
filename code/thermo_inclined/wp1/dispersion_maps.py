@@ -1,5 +1,5 @@
 """WP1: full trapped-mode dispersion maps for gamma = 0, 15, 30, 45 deg (heat off, dT = 0, h = 1 um),
-k~ = 0.05 ... 2.0, adaptive multimode tracking, coloured by the integrated SH energy fraction.
+k~ = 0.05 ... 2.0, adaptive multimode tracking, coloured by the SH kinetic-energy fraction (depth-integrated).
 Usage: python3 dispersion_maps.py GAMMA  -> out/map_gGAMMA.csv, out/map_gGAMMA.txt
        python3 dispersion_maps.py plot   -> fig_dispersion_maps.png"""
 import sys
@@ -17,7 +17,7 @@ if sys.argv[1] == "plot":
         a.set_title(f"γ = {g}°", fontsize=10)
     for a in axs[1]: a.set_xlabel("k~ = kh/2π")
     for a in axs[:, 0]: a.set_ylabel("c / c_sh(PZT-4)")
-    fig.colorbar(sc, ax=axs, label="integrated SH energy fraction (1 = pure SH)", shrink=0.8)
+    fig.colorbar(sc, ax=axs, label="SH kinetic-energy fraction, depth-integrated (1 = pure SH)", shrink=0.8)
     fig.suptitle("Trapped modes, PZT-4 on CoFe2O4, heat off, ΔT = 0 (dashed: substrate limiting speed)", fontsize=10)
     fig.savefig(os.path.join(HERE, "fig_dispersion_maps.png"), dpi=150)
     sys.exit()

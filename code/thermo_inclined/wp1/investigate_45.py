@@ -75,8 +75,8 @@ for b, br in enumerate(branches):
     ax[1].plot(kk, sh, "-", lw=1.2, label=f"branch {b}")
 ax[0].axvline(0.75, ls=":", c="k"); ax[0].axvline(1.0, ls=":", c="k")
 ax[0].set_xlabel("k~ = kh/2π"); ax[0].set_ylabel("c / c_sh(PZT-4)"); ax[0].set_title("γ = 45°, heat off: adiabatic branches", fontsize=9)
-plt.colorbar(sc, ax=ax[0], label="integrated SH energy fraction")
-ax[1].set_xlabel("k~"); ax[1].set_ylabel("integrated SH energy fraction"); ax[1].legend(fontsize=7)
+plt.colorbar(sc, ax=ax[0], label="SH kinetic-energy fraction (depth-integrated)")
+ax[1].set_xlabel("k~"); ax[1].set_ylabel("SH kinetic-energy fraction (depth-integrated)"); ax[1].legend(fontsize=7)
 fig.tight_layout(); fig.savefig(os.path.join(HERE, "fig_45_branches.png"), dpi=150)
 # profiles
 fig, axs = plt.subplots(2, 3, figsize=(11, 6), sharey=True)

@@ -347,3 +347,50 @@ To reproduce (from `code/thermo_inclined/wp1/`): `python3 check_independent.py`,
    colour, and the "Liu mode continued in γ" used only at fixed k~?
 3. Is the agreement k_I/(−ω_I/v_g) = 1 ± 3e-5 sufficient evidence, or should spatial attenuation be
    computed at all points directly (it is now)?
+
+## 16. Post-review cleanup (added after the review; sections 0–15 are unchanged)
+
+The review approved WP1 with conditions and asked for five cleanups before WP2. Here is what was done.
+
+1. **Root acceptance** (`solver_v2.accept`). A root is accepted only if Muller converged, the scaled
+   smallest singular value is below 1e−9, **exactly six** substrate partial waves decay (Im(kp) > 0), the
+   chosen six have a positive margin, **and** the largest Im(kp) h of the six rejected waves is negative.
+   Before, the rule was "at least six decaying" and the rejected margin was not tested.
+2. **Unresolved MAC links** (`tracking.py`). In both k~ tracking (`track`) and γ tracking
+   (`track_gamma`, new argument `min_step = 0.02`), a link that is still unresolved at the minimum step
+   now raises `UnresolvedLink` and stops the run. Before, such a link was logged and accepted. In all the
+   runs of sections 5, 6 and 11 no link had been unresolved, so no result depended on the old behaviour.
+3. **SH fraction.** The depth-integrated SH fraction is ∫ρ|u3|² / ∫ρ|u|² over the layer and substrate.
+   It is a **kinetic-energy** measure, with no electric, magnetic, thermal or strain energy, and it is
+   used only to label modes. It is not a flux. The docstrings and the colour-bar labels of
+   `fig_dispersion_maps.png` and `fig_45_branches.png` now say "SH kinetic-energy fraction
+   (depth-integrated)".
+4. **Scope of the error estimates.** The spreads, error floors and FD convergence rates of sections 7–8
+   were measured only for the cases listed there (γ 0 and 45°, the two roots at k~ = 1, h = 1 mm to
+   10 nm, the listed laws). They are evidence for those cases, not a proven bound for all parameters.
+   Likewise, finding **all** trapped modes in a window is numerical, not mathematically guaranteed. It
+   rests on the seeds of the independent collocation solver (heat off, 30 and 70 points), their
+   refinement by the partial-wave solver, and MAC tracking. These agree in the tested windows (section 7 C).
+   A mode that the collocation misses at both resolutions cannot be excluded.
+5. **Warning kept.** The γ = 45°, k~ ≈ 1 irregularity results (section 11, `rerun_irregular_g45_*`) are
+   **not reliable** under the single-mode local (WKB) approximation, because the two adiabatic branches
+   approach to 0.045 cL at k~ = 1.02. Near the avoided crossing, the dip can transfer energy between the
+   branches, and the local-mode method ignores this. Those numbers must not be used as results until the
+   coupled-mode treatment (WP3/WP4) is done.
+
+**Reruns after the cleanup** (same scripts, same inputs). The outputs were compared with the committed
+WP1 versions using `git diff`:
+
+| rerun | outputs compared | result |
+|---|---|---|
+| `dispersion_maps.py 0, 15, 30, 45` | `map_g*.csv`, `map_g*.txt`, `map_*.log` | byte-identical |
+| `investigate_45.py` | `investigate_45.txt`, `investigate_45_tracks.csv`, `.log` | byte-identical |
+| `rerun_scans.py dT, gamma, laws` | `rerun_scan_dT.txt`, `rerun_scan_gamma.txt`, `rerun_compare_laws.txt`, logs | byte-identical |
+| `rerun_irregular.py (45,0), (45,100), (0,0)` | `rerun_irregular_*.txt`, logs | byte-identical |
+| `check_independent.py`, `check_numerics.py`, `check_fd_refine.py` | their `.txt` and `.log` | byte-identical |
+
+All 32 committed files in `wp1/out/` were regenerated, and `git diff` shows no change in any of them.
+No run raised `UnresolvedLink`, and no root that was accepted before is rejected by the stricter
+`accept()`. **No previously reported number changed.** The only changed outputs are the two PNGs above,
+and only their colour-bar labels changed (item 3). The baseline manifest still passes
+(`sha256sum -c`, all OK).
