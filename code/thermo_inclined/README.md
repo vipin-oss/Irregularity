@@ -62,3 +62,9 @@ The files above are kept unchanged as the baseline. WP1 (`wp1/`, report docs/10_
 gamma = 45 deg curves in `fig_dT.png` and `fig_irregular.png` join points of different adiabatic branches, that
 "Im c/c" in these files is temporal attenuation, and that the dip's own loss is <Im k> - Im k_flat. Use the
 WP1 outputs for any claim.
+
+## WP2 update
+
+`wp2/` (report docs/11_WP2_report.md) checks every material constant against a source. It also checks the heat laws for
+passivity, bulk stability, limits and a closed-form benchmark, and runs sensitivity tests. `materials.py` is
+unchanged. Open author decisions on the data are listed in section 7 of the report.

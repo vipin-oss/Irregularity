@@ -1,0 +1,52 @@
+A1. Provenance of every constant used (value in ../materials.py | source checked | status)
+  PZT-4 rho                    | 7500.0 | 7.5e3 [L08], 7.5e3 [N91 Tab III] | verified
+  PZT-4 c44                    | 25600000000.0 | 25.6e9 [L08]; 1/s44E = 1/39.0e-12 = 25.64e9 [N91] | verified
+  PZT-4 e15                    | 12.7 | 12.7 [L08]; d15*c44 = 496e-12*25.64e9 = 12.72 [N91] | verified
+  PZT-4 eps11                  | 6.46e-09 | 6.46e-9 [L08] = 729.6 eps0; eps11S = 730 eps0 [N91] | verified
+  PZT-4 eps33                  | 5.622409263795001e-09 | 635 eps0 = eps33S [N91] | verified
+  PZT-4 c11,c12,c13,c33,c66    | (135000000000.0, 67900000000.0, 68100000000.0, 113000000000.0, 33400000000.0) | comment says TP-226; inverting the s^E of [N91] gives different values (see A2) | NOT CONFIRMED
+  PZT-4 e31,e33                | (-5.2, 15.1) | d.c^E from [N91]: -5.20, 15.08 | verified
+  PZT-4 mu11=mu33              | 5e-06 | 5e-6 [L08] (Liu assumes BaTiO3 value) | as in Liu (assumption of Liu)
+  PZT-4 alpha1, alpha3         | (3.8e-06, 1.7e-06) | [N91 Tab VI] 'subsequent heating' +3.8, +1.7 e-6/C (table text garbled in the copy read) | probable, recheck
+  PZT-4 K                      | 1.25 | [N91 Tab VI]: generic PZT ~1.8 W/(m C) | MISMATCH: code 1.25
+  PZT-4 C                      | 420.0 | [N91 Tab VI]: generic PZT ~420 J/(kg C) | verified (generic PZT)
+  PZT-4 p3                     | 0.0 | [N91 Tab VI]: -0.025 to -0.028 e-6 C/(cm^2 C) = -2.5e-4 to -2.8e-4 C/(m^2 K), constant stress | code uses 0 (known nonzero)
+  CoFe2O4 rho                  | 5300.0 | 5.3e3 [L08], [G07] | verified
+  CoFe2O4 c44, h15, eps11, mu11 | (45300000000.0, 550.0, 8e-11, 0.000157) | 45.3e9, 550, 0.08e-9, 157e-6 [L08] | verified
+  CoFe2O4 c11,c12,c13,c33,c66  | (286000000000.0, 173000000000.0, 170500000000.0, 269500000000.0, 56500000000.0) | 286, 173, 170.5, 269.5, 56.5 GPa [TM21]; same set (axes relabelled) in [G07] via Aboudi 2001 | verified (secondary)
+  CoFe2O4 h31, h33             | (580.3, 699.7) | 580.3, 699.7 [TM21] | verified (secondary)
+  CoFe2O4 eps33                | 9.3e-11 | 0.093e-9 [TM21] | verified (secondary)
+  CoFe2O4 mu33                 | 0.000157 | 157e-6 [TM21] chi33 = 157e-6; chi11 there = -590e-6 (not used, negative) | verified (secondary)
+  CoFe2O4 alpha1, alpha3       | (1e-05, 1e-05) | 10e-6, 10e-6 [G07] (from Ootao & Tanigawa 2005); [TM21] alpha1 = 10e-6 | verified (secondary)
+  CoFe2O4 K                    | 3.2 | 3.2 W/(m K) [G07] (from Ootao & Tanigawa 2005) | verified (secondary)
+  CoFe2O4 C                    | 640.0 | no source found | ASSUMED
+  CoFe2O4 m3                   | 0.0 | [TM21] lambda33 = -36.2e-5 Wb/(m^2 K), no primary source | code uses 0
+
+A2. PZT-4 stiffness from the compliances of [N91] Table III (s^E in 1e-12 m^2/N: s11 12.3, s12 -4.05, s13 -5.31, s33 15.5, s44 39.0)
+  c11: from [N91]  139.00 GPa   code  135.00 GPa   diff  -2.88 %
+  c12: from [N91]   77.84 GPa   code   67.90 GPa   diff -12.77 %
+  c13: from [N91]   74.28 GPa   code   68.10 GPa   diff  -8.32 %
+  c33: from [N91]  115.41 GPa   code  113.00 GPa   diff  -2.09 %
+  c44: from [N91]   25.64 GPa   code   25.60 GPa   diff  -0.16 %
+  c66: from [N91]   30.58 GPa   code   33.40 GPa   diff  +9.22 %
+  e = d c^E: e31 -5.203, e33 15.080, e15 12.718 C/m^2 (code -5.2, 15.1, 12.7)
+  eps^S = eps^T - d c d^T: eps11 762.6 eps0, eps33 663.2 eps0 (table prints 730, 635; the table itself is consistent to 4-5 %)
+
+A3. Transverse isotropy (6mm / infinity-mm) requires c66 = (c11 - c12)/2
+  PZT-4: c66 33.400, (c11-c12)/2 33.550 GPa, mismatch -0.45 %
+  CoFe2O4: c66 56.500, (c11-c12)/2 56.500 GPa, mismatch +0.00 %
+
+A4. Positive definiteness (internal energy convex <=> C^E, eps^S, mu^S positive definite with no ME coupling;
+    thermal: rho C > 0, K positive definite).  Smallest eigenvalue / largest, global frame, gamma = 0 and 45 deg.
+  PZT-4 gamma  0: C min/max 1.938e-01 (min 51.20 GPa); eps min 5.622e-09; mu min 5.000e-06; K min 1.250; rho C 3.150e+06
+  PZT-4 gamma 45: C min/max 1.938e-01 (min 51.20 GPa); eps min 5.622e-09; mu min 5.000e-06; K min 1.250; rho C 3.150e+06
+  CoFe2O4 gamma  0: C min/max 1.454e-01 (min 90.60 GPa); eps min 8.000e-11; mu min 1.570e-04; K min 3.200; rho C 3.392e+06
+  CoFe2O4 gamma 45: C min/max 1.454e-01 (min 90.60 GPa); eps min 8.000e-11; mu min 1.570e-04; K min 3.200; rho C 3.392e+06
+  PZT-4 with [N91] stiffness: C min eigenvalue 49.47 GPa (positive definite: True)
+
+A5. Pyroelectric coefficient of PZT-4 in the strain form used by the code (D = e S + eps E + p theta):
+    p^S = p^sigma - e_3kl alpha_kl = p^sigma - (2 e31 alpha1 + e33 alpha3)
+  p^sigma -2.50e-04 -> e:alpha -1.385e-05 -> p^S -2.361e-04 C/(m^2 K)
+  p^sigma -2.80e-04 -> e:alpha -1.385e-05 -> p^S -2.661e-04 C/(m^2 K)
+  Sign: [N91] gives a negative coefficient relative to the poling direction; whether the code's p3 enters with the same
+  sign convention has to be fixed before use. Used below only as a sensitivity (|p3| up to 4e-4).

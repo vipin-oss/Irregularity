@@ -1,0 +1,56 @@
+WP2 part C: sensitivity of the guided roots to the material inputs that WP2 could not verify.
+Nothing in ../materials.py is changed: each variant is a copy (variant()).  Writes out/sensitivity.txt.
+
+C0. gamma = 0 (Liu limit), heat off, h = 1 um, k~ = 1: does the PZT-4 in-plane stiffness set matter?
+  branch at c/cL 1.0169827868 (SH kinetic-energy fraction 1.000): with [N91] set 1.0169827868, rel. change 1.3e-17, MAC to base 1.0000
+  branch at c/cL 0.9925869369 (SH kinetic-energy fraction 0.000): with [N91] set 0.9566802842, rel. change 3.6e-02, MAC to base 0.9964
+  -> the SH (Liu) branch at gamma = 0 does not depend on c11, c12, c13, c33, c66; only the in-plane branches do.
+
+h = 1e-06 m
+  root 0.9427: base c/cL = 0.9427071338, Im c/Re c = -6.457e-08, accepted True, SH kinetic-energy fraction 0.650
+    variant                          dRe c / c  Im c / Re c  d(Im c/Re c) MAC/base minstep  heat-off dc/c
+    PZT p3 = -2.6e-4 C/m2K          -4.897e-06   -7.059e-08    -6.019e-09  1.0000  1.0000     +1.672e-15
+    PZT p3 = +2.6e-4 C/m2K          +1.007e-05   -7.870e-08    -1.413e-08  1.0000  1.0000     +1.672e-15
+    PZT p3 = -4.0e-4 C/m2K          -5.394e-06   -8.215e-08    -1.758e-08  1.0000  1.0000     +1.672e-15
+    CFO m3 = -36.2e-5 Wb/m2K        +8.459e-10   -6.460e-08    -2.899e-11  1.0000  1.0000     +1.672e-15
+    CFO m3 = +36.2e-5 Wb/m2K        -8.455e-10   -6.454e-08    +2.897e-11  1.0000  1.0000     +1.672e-15
+    CFO C = 500 J/kgK               +1.223e-06   -1.069e-07    -4.236e-08  1.0000  1.0000     +1.115e-15
+    CFO C = 750 J/kgK               -6.503e-07   -4.818e-08    +1.639e-08  1.0000  1.0000     +1.115e-15
+    PZT K = 1.8 W/mK                -3.259e-09   -7.713e-08    -1.256e-08  1.0000  1.0000     -5.573e-16
+    PZT in-plane set from [N91]     -2.245e-02   -8.765e-08    -2.308e-08  0.9293  0.9988     -2.245e-02
+  root 0.9882: base c/cL = 0.9881572161, Im c/Re c = -5.320e-08, accepted True, SH kinetic-energy fraction 0.565
+    variant                          dRe c / c  Im c / Re c  d(Im c/Re c) MAC/base minstep  heat-off dc/c
+    PZT p3 = -2.6e-4 C/m2K          +1.060e-06   -3.561e-08    +1.759e-08  1.0000  1.0000     +1.772e-16
+    PZT p3 = +2.6e-4 C/m2K          +3.516e-06   -8.441e-08    -3.120e-08  1.0000  1.0000     +1.772e-16
+    PZT p3 = -4.0e-4 C/m2K          +3.526e-06   -3.176e-08    +2.144e-08  1.0000  1.0000     +1.772e-16
+    CFO m3 = -36.2e-5 Wb/m2K        +5.634e-09   -5.328e-08    -7.443e-11  1.0000  1.0000     +1.772e-16
+    CFO m3 = +36.2e-5 Wb/m2K        -5.630e-09   -5.313e-08    +7.436e-11  1.0000  1.0000     +1.772e-16
+    CFO C = 500 J/kgK               +1.265e-06   -9.597e-08    -4.277e-08  1.0000  1.0000     +1.772e-16
+    CFO C = 750 J/kgK               -6.715e-07   -3.595e-08    +1.725e-08  1.0000  1.0000     +1.772e-16
+    PZT K = 1.8 W/mK                -3.798e-09   -5.977e-08    -6.564e-09  1.0000  1.0000     +1.772e-16
+    PZT in-plane set from [N91]     -1.917e-02   -3.452e-08    +1.869e-08  0.9284  0.9988     -1.917e-02
+
+h = 1e-08 m
+  root 0.9427: base c/cL = 0.9427083094, Im c/Re c = -1.826e-06, accepted True, SH kinetic-energy fraction 0.650
+    variant                          dRe c / c  Im c / Re c  d(Im c/Re c) MAC/base minstep  heat-off dc/c
+    PZT p3 = -2.6e-4 C/m2K          -5.517e-06   -1.389e-06    +4.361e-07  1.0000  1.0000     +0.000e+00
+    PZT p3 = +2.6e-4 C/m2K          +1.112e-05   -2.886e-06    -1.060e-06  1.0000  1.0000     +0.000e+00
+    PZT p3 = -4.0e-4 C/m2K          -6.169e-06   -1.412e-06    +4.134e-07  1.0000  1.0000     +0.000e+00
+    CFO m3 = -36.2e-5 Wb/m2K        +7.650e-10   -1.826e-06    -3.940e-10  1.0000  1.0000     +0.000e+00
+    CFO m3 = +36.2e-5 Wb/m2K        -7.646e-10   -1.825e-06    +3.938e-10  1.0000  1.0000     +0.000e+00
+    CFO C = 500 J/kgK               +1.222e-06   -2.468e-06    -6.424e-07  1.0000  1.0000     +1.858e-16
+    CFO C = 750 J/kgK               -6.875e-07   -1.551e-06    +2.747e-07  1.0000  1.0000     +3.716e-16
+    PZT K = 1.8 W/mK                +2.747e-07   -2.305e-06    -4.799e-07  1.0000  1.0000     +0.000e+00
+    PZT in-plane set from [N91]     -2.245e-02   -2.417e-06    -5.910e-07  0.9293  0.9988     -2.245e-02
+  root 0.9882: base c/cL = 0.9881578382, Im c/Re c = -1.157e-06, accepted True, SH kinetic-energy fraction 0.565
+    variant                          dRe c / c  Im c / Re c  d(Im c/Re c) MAC/base minstep  heat-off dc/c
+    PZT p3 = -2.6e-4 C/m2K          +1.119e-06   -9.465e-07    +2.103e-07  1.0000  1.0000     +0.000e+00
+    PZT p3 = +2.6e-4 C/m2K          +3.729e-06   -1.680e-06    -5.232e-07  1.0000  1.0000     +0.000e+00
+    PZT p3 = -4.0e-4 C/m2K          +3.730e-06   -9.627e-07    +1.941e-07  1.0000  1.0000     +0.000e+00
+    CFO m3 = -36.2e-5 Wb/m2K        +5.937e-09   -1.158e-06    -1.112e-09  1.0000  1.0000     +0.000e+00
+    CFO m3 = +36.2e-5 Wb/m2K        -5.933e-09   -1.156e-06    +1.111e-09  1.0000  1.0000     +0.000e+00
+    CFO C = 500 J/kgK               +1.298e-06   -1.794e-06    -6.373e-07  1.0000  1.0000     +0.000e+00
+    CFO C = 750 J/kgK               -7.168e-07   -8.823e-07    +2.745e-07  1.0000  1.0000     +0.000e+00
+    PZT K = 1.8 W/mK                +7.135e-08   -1.328e-06    -1.707e-07  1.0000  1.0000     -1.772e-16
+    PZT in-plane set from [N91]     -1.917e-02   -1.011e-06    +1.456e-07  0.9284  0.9988     -1.917e-02
+

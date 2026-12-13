@@ -36,3 +36,8 @@
   At gamma = 45 deg the plotted k~-curves join different adiabatic branches (avoided crossing near k~ = 1.02); use per-branch
   maps with integrated SH fraction. Spatial attenuation is -omega_I/v_g; dip loss is the excess over the flat guide.
   Not merged into main; waiting for independent review and the author's approval before WP2.
+- 2026-12-13: WP1 approved with conditions. Cleanup done (exactly-6 decay rule, unresolved links stop the run, kinetic-energy SH label,
+  scope of error estimates, 45 deg WKB warning); all 32 WP1 outputs rerun byte-identical (docs/10 section 16).
+- 2026-12-13: WP2 done (docs/11_WP2_report.md). materials.py unchanged. Open author decisions: PZT-4 in-plane stiffness (code set vs
+  NASA CR-4350, about 2 % on gamma != 0 speeds, Liu limit unaffected), PZT-4 K and p3, CoFe2O4 C. MGT admissible only for tau K*/K <= 1;
+  present MGT dimensionlessly. Waiting for review.
