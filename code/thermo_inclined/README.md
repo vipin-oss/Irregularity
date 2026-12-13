@@ -55,3 +55,10 @@ lowers c_eff by 0.4 to 2.1%. Details: docs/08 section 6.6.
 - Irregularity (local-mode method): valid only for long, gentle dips (s >> wavelength); reflection and mode
   conversion are not included. The gamma = 45 deg point at k~ = 1.0 may be on a neighbouring branch (coarse grid).
 - The link to the AMM 2026 perturbation result is an interpretation, not yet checked numerically.
+
+## WP1 update (branch wp1-solver-validation)
+
+The files above are kept unchanged as the baseline. WP1 (`wp1/`, report docs/10_WP1_report.md) found that the
+gamma = 45 deg curves in `fig_dT.png` and `fig_irregular.png` join points of different adiabatic branches, that
+"Im c/c" in these files is temporal attenuation, and that the dip's own loss is <Im k> - Im k_flat. Use the
+WP1 outputs for any claim.

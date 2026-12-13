@@ -32,3 +32,7 @@
 - 2026-12-13: Parabolic irregularity added with the local-mode method (author left the method to us).
   Liu exact at H0 = 0; checked against Liu at H/h = 1.1, 1.3. Next: finer k~ grid with mode tracking at
   gamma = 45 deg; reflection/mode conversion by coupled-mode theory; numerical comparison with AMM 2026.
+- 2026-12-13: WP1 done on branch wp1-solver-validation (docs/10_WP1_report.md). Old results reproduce exactly; no wrong root found.
+  At gamma = 45 deg the plotted k~-curves join different adiabatic branches (avoided crossing near k~ = 1.02); use per-branch
+  maps with integrated SH fraction. Spatial attenuation is -omega_I/v_g; dip loss is the excess over the flat guide.
+  Not merged into main; waiting for independent review and the author's approval before WP2.

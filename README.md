@@ -34,3 +34,4 @@ Start with [AGENTS.md](AGENTS.md). It explains the reading order, conventions an
 Copyrighted PDFs are **not** stored here; papers are referenced by DOI only.
 
 - docs/09_open_doubts_prompt.md: prompt listing all open doubts, to ask a second AI (13 Dec 2026)
+- docs/10_WP1_report.md (branch `wp1-solver-validation`): WP1 solver check, mode tracking and reruns; waiting for review and the author's approval
