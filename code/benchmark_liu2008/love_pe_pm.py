@@ -36,13 +36,14 @@ def bulk_speed(m):
     return np.sqrt(stiff(m) / m["rho"])
 
 
-def dispersion_matrix(c, kh, L, S, elec="open", mag="short"):
+def dispersion_matrix(c, kh, L, S, elec="open", mag="short", sigma0_L=0.0):
+    """sigma0_L: initial normal stress sigma0_11 in the layer (Pa); 0 gives Liu 2008."""
     cL, cS = bulk_speed(L), bulk_speed(S)
     cbL, cbS = stiff(L), stiff(S)
     eL, hL, epL, muL = L["e15"], L["h15"], L["eps11"], L["mu11"]
     eS, hS, epS, muS = S["e15"], S["h15"], S["eps11"], S["mu11"]
     reL, rmL, reS, rmS = eL / epL, hL / muL, eS / epS, hS / muS
-    q2 = 1.0 - (c / cL) ** 2               # layer: w_,yy = k^2 q2 w
+    q2 = 1.0 + sigma0_L / cbL - (c / cL) ** 2   # layer: w_,yy = k^2 q2 w
     qm = np.sqrt(1.0 - (c / cS) ** 2)      # half-space decay; needs c < cS
     if q2 >= 0:
         q = np.sqrt(q2); a = kh * q

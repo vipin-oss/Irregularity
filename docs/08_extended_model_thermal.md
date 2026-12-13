@@ -78,3 +78,9 @@ True size of the heat effect (PZT-4 on CoFe2O4, mode 1): phase speed up by at mo
 
 Consequence for the plan: on its own, route B gives a real but very small effect at device scales. Combining it with a uniform temperature change (thermal initial stress, route A, and optionally temperature-dependent constants) keeps Liu as the limit and adds an effect of order 0.1 to 1 percent for a 100 K change. Waiting for the author's decision.
 
+### 6.3 Uniform temperature change added (13 Dec 2026)
+
+Author's answer: add whatever is best for an SCI-level paper. Added a uniform dT as thermal initial stress in the layer (thin layer on a thick, stress-free substrate; only sigma0_11 enters the anti-plane equations because d/dx3 = 0 and sigma0_2k = 0). Check: at gamma = 0 the 18x18 solver equals an independent 9x9 Liu-type solver with layer initial stress to 1e-14 (`check_prestress.txt`). Size: dT = 100 K gives about +91 MPa in PZT-4 and raises mode 1 by 0.06 to 0.09 percent. The poling angle changes speed by several percent and mixes SH with in-plane motion; a full mode map (several modes, avoided crossings) is needed before figures are final.
+
+Next: parabolic irregularity on top of this solver, following the AMM 2026 method.
+

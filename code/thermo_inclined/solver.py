@@ -43,7 +43,7 @@ def field_matrix(t, pval, c, k, F, G):
     gh = np.einsum("aib,a,b->i", h, n, n)
     bn = t["beta"] @ n
     pn, mn = t["p"] @ n, t["m"] @ n
-    M[:3, :3] = Gam - t["rho"] * c**2 * np.eye(3)
+    M[:3, :3] = Gam + (t.get("s0", 0.0) - t["rho"] * c**2) * np.eye(3)   # s0 = initial sigma0_11
     M[:3, 3] = ge; M[:3, 4] = gh; M[:3, 5] = 1j * bn
     M[3, :3] = ge; M[3, 3] = -(n @ t["eps"] @ n); M[3, 5] = -1j * pn
     M[4, :3] = gh; M[4, 4] = -(n @ t["mu"] @ n); M[4, 5] = -1j * mn
@@ -131,3 +131,29 @@ def find_root(c0, kh, h, tL, tS, model, rel=1e-6, **kw):
     _ROWS = None
     f = lambda c: secular(c, kh, h, tL, tS, model, **kw)[0]
     return muller(f, c0 * (1 - rel), c0 * (1 + rel), c0 * (1 + 0.5j * rel))
+
+def sh_fraction(c, kh, h, tL, tS, model, **kw):
+    """|u3|^2 / |u|^2 at the interface for the null vector: 1 = pure SH (Love), 0 = pure in-plane."""
+    global _ROWS
+    _ROWS = None
+    k = kh / h; omega = k * c
+    F, G = heat_factors(model, omega)
+    pS, VS = modes(tS, c, k, F, G)
+    idx = np.argsort(-pS.imag)[:6]
+    secular(c, kh, h, tL, tS, model, **kw)       # sets row scaling
+    # rebuild A (same as in secular) to get the null vector
+    pL, VL = modes(tL, c, k, F, G)
+    cols = []
+    for r in range(12):
+        W = boundary_vec(tL, pL[r], VL[:, r], F, G); W = W / np.linalg.norm(W)
+        if (kh * pL[r]).imag > 5.0: a_s, a_i = 1.0, np.exp(1j * kh * pL[r])
+        else: a_s, a_i = np.exp(-1j * kh * pL[r]), 1.0
+        cols.append(np.concatenate([W[6:] * a_s, W * a_i]))
+    WS = []
+    for s_ in idx:
+        W = boundary_vec(tS, pS[s_], VS[:, s_], F, G); W = W / np.linalg.norm(W)
+        cols.append(np.concatenate([np.zeros(6), -W])); WS.append(W)
+    A = np.array(cols).T * _ROWS[1][:, None]
+    v = np.linalg.svd(A)[2][-1].conj()
+    u = np.array(WS).T[:3] @ v[12:]
+    return abs(u[2])**2 / np.sum(abs(u)**2)

@@ -14,6 +14,8 @@ depend on how the eigenvectors are scaled or phased, and Muller's method.
 | `solver.py` | Partial waves, boundary vectors, secular function, root finder |
 | `check_gamma0.py` / `.txt` | gamma = 0 with heat ON gives Liu's root to about 1e-13, all four heat laws |
 | `scan_gamma.py` / `.txt` | mode 1 vs gamma (0 to 45 deg), heat off vs on, h = 1 mm, 1 um, 10 nm |
+| `check_prestress.py` / `.txt` | gamma = 0, uniform dT: 18x18 solver vs independent 9x9 Liu-type solver with layer initial stress, agree to 1e-14 |
+| `scan_dT.py` / `.txt`, `fig_dT.png` | mode 1 vs k~ for gamma = 0, 30, 45 deg and dT = 0, 100 K (LS, h = 1 um), with the SH fraction at the interface |
 | `compare_laws.py` / `.txt` | Fourier, LS, DPL, MGT at gamma = 45 deg, k~ = 1, h = 1 mm to 1 nm |
 
 ## Results so far (honest sizes)
@@ -24,6 +26,14 @@ depend on how the eigenvectors are scaled or phased, and Muller's method.
   (Im c / c about -1e-9 at h = 1 mm, -5e-8 at 1 um, -2e-6 at 10 nm).
 - LS, DPL and MGT differ from Fourier only when h is about 100 nm or less (frequency about 10 GHz and up),
   with relaxation times of 1 ps. MGT also depends on K*, which is unknown for these ceramics.
+
+- Uniform dT (thin-layer thermal mismatch, substrate stress-free): dT = 100 K gives a layer stress of
+  about +91 MPa and raises mode 1 by about 0.06 to 0.09 percent (k~ = 0.1 to 2). This is about 100 times
+  the LS/DPL/MGT effect, but still small. (An earlier rough estimate of 0.1 to 1 percent was too high.)
+- Inclined poling itself changes the speed by several percent (for example k~ = 0.5: 1.042 at 0 deg,
+  0.979 at 45 deg) and mixes SH with in-plane motion (SH fraction at the interface down to 0.04 near
+  k~ = 1, gamma = 30 deg), which points to avoided crossings with a Rayleigh-type mode. This needs a
+  full mode map before any figure is used in a paper.
 
 ## Not yet usable for claims
 

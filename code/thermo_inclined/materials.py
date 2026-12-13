@@ -66,4 +66,22 @@ def tensors(m, gamma=0.0, thermal=True):
     h = np.einsum("ka,ib,jc,abc->kij", R,R,R, h)
     eps = R@eps@R.T; mu = R@mu@R.T; beta = R@beta@R.T; K = R@K@R.T
     return dict(C=C, e=e, h=h, eps=eps, mu=mu, beta=beta, p=R@p, m=R@mm, K=K,
-                rho=m["rho"], Cv=m["C"])
+                rho=m["rho"], Cv=m["C"], alpha=R@a@R.T, s0=0.0)
+
+def thermal_prestress(tL, tS, dT):
+    """Initial stress in a thin layer bonded to a thick, stress-free substrate after a uniform
+    temperature change dT (perfect bond, E = H = 0 in the static state).
+    In-plane strains (11, 33, 13) of the layer follow the substrate's free thermal strain;
+    the layer's sigma_22 = sigma_12 = sigma_23 = 0 (free surface).  Returns the 3x3 stress."""
+    C, aL, aS = tL["C"], tL["alpha"], tS["alpha"]
+    fixed = {(0,0): aS[0,0]*dT, (2,2): aS[2,2]*dT, (0,2): aS[0,2]*dT}
+    free = [(1,1), (0,1), (1,2)]
+    def stress(x):
+        eps = np.zeros((3,3))
+        for (i,j),v in fixed.items(): eps[i,j] = eps[j,i] = v
+        for (i,j),v in zip(free, x): eps[i,j] = eps[j,i] = v
+        return np.einsum("ijkl,kl->ij", C, eps - aL*dT)
+    s0 = np.array([stress(np.zeros(3))[i,j] for i,j in free])
+    J = np.array([[ (stress(np.eye(3)[q])[i,j] - stress(np.zeros(3))[i,j]) for q in range(3)] for i,j in free])
+    x = np.linalg.solve(J, -s0)
+    return stress(x)

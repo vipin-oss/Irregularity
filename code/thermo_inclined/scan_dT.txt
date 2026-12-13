@@ -1,0 +1,48 @@
+dT=  0 k~=0.10 gamma= 0.0  c/c_sh=1.12729522  Im c/c=-1.10e-13  SH fraction=1.000
+dT=  0 k~=0.10 gamma=30.0  c/c_sh=1.14028179  Im c/c=-1.40e-07  SH fraction=0.872
+dT=  0 k~=0.10 gamma=45.0  c/c_sh=1.14170163  Im c/c=-9.91e-08  SH fraction=0.910
+dT=  0 k~=0.20 gamma= 0.0  c/c_sh=1.09455315  Im c/c=-4.48e-14  SH fraction=1.000
+dT=  0 k~=0.20 gamma=30.0  c/c_sh=1.07388408  Im c/c=-5.20e-09  SH fraction=1.000
+dT=  0 k~=0.20 gamma=45.0  c/c_sh=1.05018772  Im c/c=-5.03e-09  SH fraction=0.995
+dT=  0 k~=0.30 gamma= 0.0  c/c_sh=1.07026511  Im c/c=-9.62e-13  SH fraction=1.000
+dT=  0 k~=0.30 gamma=30.0  c/c_sh=1.04029388  Im c/c=-8.47e-09  SH fraction=0.944
+dT=  0 k~=0.30 gamma=45.0  c/c_sh=1.01011553  Im c/c=-2.83e-08  SH fraction=0.844
+dT=  0 k~=0.50 gamma= 0.0  c/c_sh=1.04217540  Im c/c=-1.20e-14  SH fraction=1.000
+dT=  0 k~=0.50 gamma=30.0  c/c_sh=1.01135215  Im c/c=-5.44e-09  SH fraction=0.921
+dT=  0 k~=0.50 gamma=45.0  c/c_sh=0.97938585  Im c/c=-1.31e-08  SH fraction=0.815
+dT=  0 k~=0.75 gamma= 0.0  c/c_sh=1.02545788  Im c/c=-1.47e-15  SH fraction=1.000
+dT=  0 k~=0.75 gamma=30.0  c/c_sh=0.99465932  Im c/c=-2.03e-08  SH fraction=0.987
+dT=  0 k~=0.75 gamma=45.0  c/c_sh=0.96274495  Im c/c=-2.79e-08  SH fraction=0.967
+dT=  0 k~=1.00 gamma= 0.0  c/c_sh=1.01698279  Im c/c=+2.67e-14  SH fraction=1.000
+dT=  0 k~=1.00 gamma=30.0  c/c_sh=1.00478696  Im c/c=-4.20e-08  SH fraction=0.036
+dT=  0 k~=1.00 gamma=45.0  c/c_sh=0.98815722  Im c/c=-5.32e-08  SH fraction=0.140
+dT=  0 k~=1.50 gamma= 0.0  c/c_sh=1.00908183  Im c/c=-1.56e-14  SH fraction=1.000
+dT=  0 k~=1.50 gamma=30.0  c/c_sh=0.98951251  Im c/c=-1.61e-08  SH fraction=0.119
+dT=  0 k~=1.50 gamma=45.0  c/c_sh=0.96314350  Im c/c=-3.74e-08  SH fraction=0.162
+dT=  0 k~=2.00 gamma= 0.0  c/c_sh=1.00563881  Im c/c=+1.92e-15  SH fraction=1.000
+dT=  0 k~=2.00 gamma=30.0  c/c_sh=0.98909789  Im c/c=-1.85e-08  SH fraction=0.831
+dT=  0 k~=2.00 gamma=45.0  c/c_sh=0.96660085  Im c/c=-4.06e-08  SH fraction=0.622
+dT=100 k~=0.10 gamma= 0.0  c/c_sh=1.12751166  Im c/c=+3.69e-13  SH fraction=1.000
+dT=100 k~=0.10 gamma=30.0  c/c_sh=1.14052885  Im c/c=-1.40e-07  SH fraction=0.871
+dT=100 k~=0.10 gamma=45.0  c/c_sh=1.14198563  Im c/c=-9.91e-08  SH fraction=0.910
+dT=100 k~=0.20 gamma= 0.0  c/c_sh=1.09502506  Im c/c=+1.52e-13  SH fraction=1.000
+dT=100 k~=0.20 gamma=30.0  c/c_sh=1.07441199  Im c/c=-5.27e-09  SH fraction=1.000
+dT=100 k~=0.20 gamma=45.0  c/c_sh=1.05075129  Im c/c=-5.01e-09  SH fraction=0.995
+dT=100 k~=0.30 gamma= 0.0  c/c_sh=1.07088733  Im c/c=-4.27e-13  SH fraction=1.000
+dT=100 k~=0.30 gamma=30.0  c/c_sh=1.04094384  Im c/c=-8.36e-09  SH fraction=0.944
+dT=100 k~=0.30 gamma=45.0  c/c_sh=1.01077862  Im c/c=-2.80e-08  SH fraction=0.844
+dT=100 k~=0.50 gamma= 0.0  c/c_sh=1.04293721  Im c/c=-2.71e-13  SH fraction=1.000
+dT=100 k~=0.50 gamma=30.0  c/c_sh=1.01211797  Im c/c=-5.43e-09  SH fraction=0.922
+dT=100 k~=0.50 gamma=45.0  c/c_sh=0.98015465  Im c/c=-1.31e-08  SH fraction=0.816
+dT=100 k~=0.75 gamma= 0.0  c/c_sh=1.02628576  Im c/c=-9.26e-14  SH fraction=1.000
+dT=100 k~=0.75 gamma=30.0  c/c_sh=0.99547777  Im c/c=-2.03e-08  SH fraction=0.987
+dT=100 k~=0.75 gamma=45.0  c/c_sh=0.96355833  Im c/c=-2.78e-08  SH fraction=0.967
+dT=100 k~=1.00 gamma= 0.0  c/c_sh=1.01783867  Im c/c=+2.75e-14  SH fraction=1.000
+dT=100 k~=1.00 gamma=30.0  c/c_sh=1.00559474  Im c/c=-4.18e-08  SH fraction=0.036
+dT=100 k~=1.00 gamma=45.0  c/c_sh=0.98893779  Im c/c=-5.31e-08  SH fraction=0.139
+dT=100 k~=1.50 gamma= 0.0  c/c_sh=1.00995970  Im c/c=+3.03e-14  SH fraction=1.000
+dT=100 k~=1.50 gamma=30.0  c/c_sh=0.99035758  Im c/c=-1.61e-08  SH fraction=0.119
+dT=100 k~=1.50 gamma=45.0  c/c_sh=0.96396896  Im c/c=-3.73e-08  SH fraction=0.162
+dT=100 k~=2.00 gamma= 0.0  c/c_sh=1.00652466  Im c/c=-2.67e-15  SH fraction=1.000
+dT=100 k~=2.00 gamma=30.0  c/c_sh=0.98994619  Im c/c=-1.85e-08  SH fraction=0.831
+dT=100 k~=2.00 gamma=45.0  c/c_sh=0.96742429  Im c/c=-4.06e-08  SH fraction=0.622
