@@ -1,0 +1,82 @@
+check A  H/h=1.1: local c = 1.0375368505, Liu 9x9 at kH = 1.0375368505, rel diff 3.2e-14
+check A  H/h=1.3: local c = 1.0302587542, Liu 9x9 at kH = 1.0302587542, rel diff 1.7e-16
+gamma= 0 dT=  0 k~=0.20 H0/h=0.0  c_eff/c_sh=1.09455315  <Im k> h=+2.47e-14
+gamma= 0 dT=  0 k~=0.20 H0/h=0.1  c_eff/c_sh=1.09057443  <Im k> h=+8.77e-14
+gamma= 0 dT=  0 k~=0.20 H0/h=0.2  c_eff/c_sh=1.08680310  <Im k> h=-1.28e-13
+gamma= 0 dT=  0 k~=0.20 H0/h=0.3  c_eff/c_sh=1.08324052  <Im k> h=-1.08e-13
+gamma= 0 dT=  0 k~=0.30 H0/h=0.0  c_eff/c_sh=1.07026511  <Im k> h=-2.08e-13
+gamma= 0 dT=  0 k~=0.30 H0/h=0.1  c_eff/c_sh=1.06622666  <Im k> h=+2.83e-13
+gamma= 0 dT=  0 k~=0.30 H0/h=0.2  c_eff/c_sh=1.06254525  <Im k> h=-5.15e-13
+gamma= 0 dT=  0 k~=0.30 H0/h=0.3  c_eff/c_sh=1.05918665  <Im k> h=-3.84e-14
+gamma= 0 dT=  0 k~=0.50 H0/h=0.0  c_eff/c_sh=1.04217540  <Im k> h=-2.30e-13
+gamma= 0 dT=  0 k~=0.50 H0/h=0.1  c_eff/c_sh=1.03902893  <Im k> h=-4.67e-14
+gamma= 0 dT=  0 k~=0.50 H0/h=0.2  c_eff/c_sh=1.03627078  <Im k> h=+8.63e-14
+gamma= 0 dT=  0 k~=0.50 H0/h=0.3  c_eff/c_sh=1.03383853  <Im k> h=-9.90e-14
+gamma= 0 dT=  0 k~=0.75 H0/h=0.0  c_eff/c_sh=1.02545788  <Im k> h=-6.16e-14
+gamma= 0 dT=  0 k~=0.75 H0/h=0.1  c_eff/c_sh=1.02327906  <Im k> h=+8.26e-15
+gamma= 0 dT=  0 k~=0.75 H0/h=0.2  c_eff/c_sh=1.02141239  <Im k> h=-1.22e-13
+gamma= 0 dT=  0 k~=0.75 H0/h=0.3  c_eff/c_sh=1.01979831  <Im k> h=+5.15e-14
+gamma= 0 dT=  0 k~=1.00 H0/h=0.0  c_eff/c_sh=1.01698279  <Im k> h=+2.76e-14
+gamma= 0 dT=  0 k~=1.00 H0/h=0.1  c_eff/c_sh=1.01542011  <Im k> h=-3.19e-16
+gamma= 0 dT=  0 k~=1.00 H0/h=0.2  c_eff/c_sh=1.01409826  <Im k> h=+5.94e-15
+gamma= 0 dT=  0 k~=1.00 H0/h=0.3  c_eff/c_sh=1.01296770  <Im k> h=+1.99e-14
+gamma= 0 dT=100 k~=0.20 H0/h=0.0  c_eff/c_sh=1.09502506  <Im k> h=+2.01e-14
+gamma= 0 dT=100 k~=0.20 H0/h=0.1  c_eff/c_sh=1.09107456  <Im k> h=+3.45e-14
+gamma= 0 dT=100 k~=0.20 H0/h=0.2  c_eff/c_sh=1.08732912  <Im k> h=+1.27e-13
+gamma= 0 dT=100 k~=0.20 H0/h=0.3  c_eff/c_sh=1.08379023  <Im k> h=+1.37e-14
+gamma= 0 dT=100 k~=0.30 H0/h=0.0  c_eff/c_sh=1.07088733  <Im k> h=-9.37e-14
+gamma= 0 dT=100 k~=0.30 H0/h=0.1  c_eff/c_sh=1.06687249  <Im k> h=+2.38e-13
+gamma= 0 dT=100 k~=0.30 H0/h=0.2  c_eff/c_sh=1.06321179  <Im k> h=-2.84e-14
+gamma= 0 dT=100 k~=0.30 H0/h=0.3  c_eff/c_sh=1.05987140  <Im k> h=-5.88e-14
+gamma= 0 dT=100 k~=0.50 H0/h=0.0  c_eff/c_sh=1.04293721  <Im k> h=+1.94e-13
+gamma= 0 dT=100 k~=0.50 H0/h=0.1  c_eff/c_sh=1.03980487  <Im k> h=+2.29e-13
+gamma= 0 dT=100 k~=0.50 H0/h=0.2  c_eff/c_sh=1.03705858  <Im k> h=-1.61e-13
+gamma= 0 dT=100 k~=0.50 H0/h=0.3  c_eff/c_sh=1.03463639  <Im k> h=+4.72e-15
+gamma= 0 dT=100 k~=0.75 H0/h=0.0  c_eff/c_sh=1.02628576  <Im k> h=+8.73e-15
+gamma= 0 dT=100 k~=0.75 H0/h=0.1  c_eff/c_sh=1.02411480  <Im k> h=+1.55e-14
+gamma= 0 dT=100 k~=0.75 H0/h=0.2  c_eff/c_sh=1.02225457  <Im k> h=-2.91e-14
+gamma= 0 dT=100 k~=0.75 H0/h=0.3  c_eff/c_sh=1.02064585  <Im k> h=-9.24e-14
+gamma= 0 dT=100 k~=1.00 H0/h=0.0  c_eff/c_sh=1.01783867  <Im k> h=+2.39e-14
+gamma= 0 dT=100 k~=1.00 H0/h=0.1  c_eff/c_sh=1.01628080  <Im k> h=-4.43e-15
+gamma= 0 dT=100 k~=1.00 H0/h=0.2  c_eff/c_sh=1.01496287  <Im k> h=-4.26e-14
+gamma= 0 dT=100 k~=1.00 H0/h=0.3  c_eff/c_sh=1.01383551  <Im k> h=+1.05e-13
+gamma=45 dT=  0 k~=0.20 H0/h=0.0  c_eff/c_sh=1.05018772  <Im k> h=+7.19e-09
+gamma=45 dT=  0 k~=0.20 H0/h=0.1  c_eff/c_sh=1.04148488  <Im k> h=+1.14e-08
+gamma=45 dT=  0 k~=0.20 H0/h=0.2  c_eff/c_sh=1.03424883  <Im k> h=+1.83e-08
+gamma=45 dT=  0 k~=0.20 H0/h=0.3  c_eff/c_sh=1.02816587  <Im k> h=+2.38e-08
+gamma=45 dT=  0 k~=0.30 H0/h=0.0  c_eff/c_sh=1.01011553  <Im k> h=+5.77e-08
+gamma=45 dT=  0 k~=0.30 H0/h=0.1  c_eff/c_sh=1.00506849  <Im k> h=+5.28e-08
+gamma=45 dT=  0 k~=0.30 H0/h=0.2  c_eff/c_sh=1.00074352  <Im k> h=+4.62e-08
+gamma=45 dT=  0 k~=0.30 H0/h=0.3  c_eff/c_sh=0.99697289  <Im k> h=+3.99e-08
+gamma=45 dT=  0 k~=0.50 H0/h=0.0  c_eff/c_sh=0.97938585  <Im k> h=+4.33e-08
+gamma=45 dT=  0 k~=0.50 H0/h=0.1  c_eff/c_sh=0.97633196  <Im k> h=+4.22e-08
+gamma=45 dT=  0 k~=0.50 H0/h=0.2  c_eff/c_sh=0.97368349  <Im k> h=+4.36e-08
+gamma=45 dT=  0 k~=0.50 H0/h=0.3  c_eff/c_sh=0.97133402  <Im k> h=+4.66e-08
+gamma=45 dT=  0 k~=0.75 H0/h=0.0  c_eff/c_sh=0.96274495  <Im k> h=+1.37e-07
+gamma=45 dT=  0 k~=0.75 H0/h=0.1  c_eff/c_sh=0.95977043  <Im k> h=+1.60e-07
+gamma=45 dT=  0 k~=0.75 H0/h=0.2  c_eff/c_sh=0.95616563  <Im k> h=+1.91e-07
+gamma=45 dT=  0 k~=0.75 H0/h=0.3  c_eff/c_sh=0.95117031  <Im k> h=+2.31e-07
+gamma=45 dT=  0 k~=1.00 H0/h=0.0  c_eff/c_sh=0.98815722  <Im k> h=+3.95e-07
+gamma=45 dT=  0 k~=1.00 H0/h=0.1  c_eff/c_sh=0.97947864  <Im k> h=+2.42e-07
+gamma=45 dT=  0 k~=1.00 H0/h=0.2  c_eff/c_sh=0.97480772  <Im k> h=+1.90e-07
+gamma=45 dT=  0 k~=1.00 H0/h=0.3  c_eff/c_sh=0.97182092  <Im k> h=+1.73e-07
+gamma=45 dT=100 k~=0.20 H0/h=0.0  c_eff/c_sh=1.05075129  <Im k> h=+7.15e-09
+gamma=45 dT=100 k~=0.20 H0/h=0.1  c_eff/c_sh=1.04207126  <Im k> h=+1.12e-08
+gamma=45 dT=100 k~=0.20 H0/h=0.2  c_eff/c_sh=1.03485381  <Im k> h=+1.80e-08
+gamma=45 dT=100 k~=0.20 H0/h=0.3  c_eff/c_sh=1.02878709  <Im k> h=+2.34e-08
+gamma=45 dT=100 k~=0.30 H0/h=0.0  c_eff/c_sh=1.01077862  <Im k> h=+5.71e-08
+gamma=45 dT=100 k~=0.30 H0/h=0.1  c_eff/c_sh=1.00574935  <Im k> h=+5.23e-08
+gamma=45 dT=100 k~=0.30 H0/h=0.2  c_eff/c_sh=1.00144030  <Im k> h=+4.58e-08
+gamma=45 dT=100 k~=0.30 H0/h=0.3  c_eff/c_sh=0.99768382  <Im k> h=+3.96e-08
+gamma=45 dT=100 k~=0.50 H0/h=0.0  c_eff/c_sh=0.98015465  <Im k> h=+4.32e-08
+gamma=45 dT=100 k~=0.50 H0/h=0.1  c_eff/c_sh=0.97711121  <Im k> h=+4.20e-08
+gamma=45 dT=100 k~=0.50 H0/h=0.2  c_eff/c_sh=0.97447119  <Im k> h=+4.35e-08
+gamma=45 dT=100 k~=0.50 H0/h=0.3  c_eff/c_sh=0.97212862  <Im k> h=+4.65e-08
+gamma=45 dT=100 k~=0.75 H0/h=0.0  c_eff/c_sh=0.96355833  <Im k> h=+1.37e-07
+gamma=45 dT=100 k~=0.75 H0/h=0.1  c_eff/c_sh=0.96058825  <Im k> h=+1.59e-07
+gamma=45 dT=100 k~=0.75 H0/h=0.2  c_eff/c_sh=0.95698712  <Im k> h=+1.91e-07
+gamma=45 dT=100 k~=0.75 H0/h=0.3  c_eff/c_sh=0.95199609  <Im k> h=+2.30e-07
+gamma=45 dT=100 k~=1.00 H0/h=0.0  c_eff/c_sh=0.98893779  <Im k> h=+3.94e-07
+gamma=45 dT=100 k~=1.00 H0/h=0.1  c_eff/c_sh=0.98028035  <Im k> h=+2.41e-07
+gamma=45 dT=100 k~=1.00 H0/h=0.2  c_eff/c_sh=0.97561881  <Im k> h=+1.90e-07
+gamma=45 dT=100 k~=1.00 H0/h=0.3  c_eff/c_sh=0.97263711  <Im k> h=+1.73e-07

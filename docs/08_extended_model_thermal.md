@@ -88,7 +88,7 @@ Next: parabolic irregularity on top of this solver, following the AMM 2026 metho
 
 `fig_mode_map.png`: at gamma = 0 the Liu (SH) modes and the in-plane (Rayleigh/Sezawa-type) modes are separate. At gamma = 30 and 45 deg every mode is a hybrid of SH and in-plane motion, with avoided crossings. So for gamma > 0 the paper must speak of quasi-Love (hybrid) modes, not Love waves. Point detection on the map is coarse (some points missed); a finer map is needed for final figures.
 
-### 6.5 How to add the parabolic irregularity: decision needed (13 Dec 2026)
+### 6.5 How to add the parabolic irregularity (13 Dec 2026; decided in 6.6)
 
 AMM 2026 (eqs. 37-56) expands the interface conditions at x = eps h(y) to first order, Fourier-transforms in y, and uses the large-s asymptotics of the parabola's transform (Bessel J_3/2) to reach E0(k1)[1 - 4 H0 Upsilon(k1) / (3 pi (Delta1 + Delta2))] = 0. In that relation Upsilon and Delta1, Delta2 contain the point-source terms exp(-m d_s), so the frequency relation depends on the source depth d_s. For the coupled 6-field system this needs a new vector derivation, and the source-depth dependence would have to be stated as a property of the method.
 
@@ -98,3 +98,58 @@ Two ways for the new paper:
 
 Recommendation: 2, because each step can be checked with the solver already validated. Waiting for the author.
 
+
+### 6.6 Parabolic irregularity: local-mode method and first results (13 Dec 2026)
+
+Decision: the author left the method to us; we use the slowly varying (local-mode) method.
+
+Method (code/thermo_inclined/irregular.py, scan_irregular.py).
+- Interface dip of the AMM 2026 shape: local layer thickness H(x) = h + H0 (1 - 4x^2/s^2) for |x| <= s/2.
+- At fixed real frequency omega, the local wavenumber k(x) solves the validated flat secular equation
+  (18x18, inclined poling, LS/DPL/MGT, uniform dT) with thickness H(x). Gauss-Legendre nodes over the dip,
+  continued from the edges inward.
+- Effective phase speed across the dip: c_eff = omega / <Re k>, with <.> the average over |x| <= s/2.
+  Extra amplitude decay over the dip: exp(-<Im k> s). Fields go as exp(i k (x1 - c t)), so Im k > 0 is decay.
+- c_eff and <Im k> h do not depend on s in this method; s enters only through the decay exp(-<Im k> s)
+  and the validity condition.
+
+Validity (must be stated in the paper).
+- Valid when the dip is long compared with the wavelength (s >> 2 pi / k) and the slope is small (H0/s << 1).
+- Reflection at the dip and conversion into other modes are NOT included. These need coupled-mode theory
+  and are left as later work.
+
+Checks.
+- H0 = 0 gives the flat root exactly (it is the same equation), so Liu 2008 is the exact limit at
+  H0 = 0, gamma = 0, dT = 0.
+- Check A: gamma = 0, heat off, dT = 0: the local root at H/h = 1.1 and 1.3 equals Liu's 9x9 SH root at kH
+  to 3e-14 and 2e-16 (scan_irregular.txt).
+
+Results (PZT-4 on CoFe2O4, LS law, tau0 = 1 ps illustrative, h = 1 um).
+
+| gamma, dT | k~ | H0/h = 0 | 0.1 | 0.2 | 0.3 |
+|---|---|---|---|---|---|
+| 0, 0 K | 0.2 | 1.09455 | 1.09057 | 1.08680 | 1.08324 |
+| 0, 0 K | 1.0 | 1.01698 | 1.01542 | 1.01410 | 1.01297 |
+| 0, 100 K | 1.0 | 1.01784 | 1.01628 | 1.01496 | 1.01384 |
+| 45 deg, 0 K | 0.2 | 1.05019 | 1.04148 | 1.03425 | 1.02817 |
+| 45 deg, 0 K | 0.75 | 0.96274 | 0.95977 | 0.95617 | 0.95117 |
+
+(values are c_eff / c_sh of PZT-4; full table in code/thermo_inclined/scan_irregular.txt, plot in fig_irregular.png)
+
+- A deeper dip lowers the effective speed at every point computed: by 0.4 to 1.1% at H0/h = 0.3 for
+  gamma = 0, and by up to 2.1% at gamma = 45 deg, k~ = 0.2. This is the expected thick-layer effect.
+- The dip effect is larger at small k~ (long waves) and at gamma = 45 deg.
+- dT = 100 K adds about +0.06 to +0.09% at every dip depth, so the two effects add almost independently.
+- Heat-conduction decay: <Im k> h is about 1e-8 to 4e-7 at gamma = 45 deg and numerically zero (1e-13)
+  at gamma = 0. Over a dip of s = 100 h this is at most a 4e-5 drop in amplitude. Too small to claim as a
+  practical effect at h = 1 um.
+
+Open points before any claim.
+- At gamma = 45 deg the curve turns up between k~ = 0.75 and 1.0. With the coarse k~ grid and the avoided
+  crossings in the mode map (6.4), this point may lie on a neighbouring branch. A finer k~ grid with mode
+  tracking is needed before plotting it in the paper.
+- How this relates to the AMM 2026 method (Fourier transform plus first-order perturbation, their eq. 54):
+  their dispersion relation contains source-depth terms, so the two are not the same quantity. Our method
+  gives the travelling-wave speed of the guided mode across a long, gentle dip. Our reading, NOT checked,
+  is that for long dips the leading-order effect in both is a thickness change averaged over the dip;
+  a direct numerical comparison is needed before the paper says so.

@@ -36,9 +36,22 @@ depend on how the eigenvectors are scaled or phased, and Muller's method.
   k~ = 1, gamma = 30 deg), which points to avoided crossings with a Rayleigh-type mode. This needs a
   full mode map before any figure is used in a paper.
 
+## Parabolic irregularity (local-mode method)
+
+| File | What it does |
+|---|---|
+| irregular.py | local k(x) across the dip H(x) = h + H0 (1 - 4x^2/s^2), averaged over the dip |
+| scan_irregular.py | c_eff vs k~ for H0/h = 0 to 0.3, gamma 0 and 45 deg, dT 0 and 100 K; check against Liu |
+| scan_irregular.txt, fig_irregular.png | results |
+
+H0 = 0 gives Liu exactly. Check A: local root equals Liu's SH root at kH to 3e-14. A dip with H0/h = 0.3
+lowers c_eff by 0.4 to 2.1%. Details: docs/08 section 6.6.
+
 ## Not yet usable for claims
 
 - Relaxation times and K* are illustrative, not measured.
 - Unverified inputs: PZT-4 pyroelectric p3 (set 0), CoFe2O4 pyromagnetic m3 (set 0), CoFe2O4 specific
   heat (640 J/(kg K), assumed), PZT-4 K and C are generic PZT values.
-- The parabolic irregularity is not in this solver yet.
+- Irregularity (local-mode method): valid only for long, gentle dips (s >> wavelength); reflection and mode
+  conversion are not included. The gamma = 45 deg point at k~ = 1.0 may be on a neighbouring branch (coarse grid).
+- The link to the AMM 2026 perturbation result is an interpretation, not yet checked numerically.
