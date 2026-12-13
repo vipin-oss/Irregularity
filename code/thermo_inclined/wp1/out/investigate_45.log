@@ -1,0 +1,22 @@
+gamma = 45 deg, heat off, h = 1 um, limiting speed c_lim/cL = 1.149611
+(a) k~ 0.50 -> 1.25: 152 k~ points after adaptive refinement (start step 0.005); 0 steps unresolved at the minimum step; min accepted MAC 0.9171, max runner-up 0.0005
+    links that change the sorted index (would mean a true crossing): 0
+  branch 0: k~ 0.500-1.250; k~=0.50: c/cL=0.827308 SHint=0.177 SHiface=0.084; k~=0.75: c/cL=0.792717 SHint=0.200 SHiface=0.141; k~=1.00: c/cL=0.783230 SHint=0.218 SHiface=0.215; k~=1.25: c/cL=0.780322 SHint=0.229 SHiface=0.279
+  branch 1: k~ 0.500-1.250; k~=0.50: c/cL=0.979377 SHint=0.822 SHiface=0.815; k~=0.75: c/cL=0.962734 SHint=0.794 SHiface=0.967; k~=1.00: c/cL=0.942693 SHint=0.650 SHiface=0.725; k~=1.25: c/cL=0.906412 SHint=0.495 SHiface=0.486
+  branch 2: k~ 0.530-1.250; k~=0.75: c/cL=1.058573 SHint=0.380 SHiface=0.281; k~=1.00: c/cL=0.988150 SHint=0.565 SHiface=0.140; k~=1.25: c/cL=0.969686 SHint=0.718 SHiface=0.034
+  branch 3: k~ 0.690-1.250; k~=0.75: c/cL=1.141837 SHint=0.606 SHiface=0.654; k~=1.00: c/cL=1.098346 SHint=0.591 SHiface=0.674; k~=1.25: c/cL=1.060166 SHint=0.576 SHiface=0.977
+  branch 4: k~ 1.010-1.250; k~=1.25: c/cL=1.081333 SHint=0.319 SHiface=0.000
+  branches 0,1: smallest separation 0.12609 cL at k~ = 1.2500 (SH 0.229 / 0.495)
+  branches 1,2: smallest separation 0.04522 cL at k~ = 1.0200 (SH 0.630 / 0.585)
+  branches 2,3: smallest separation 0.06608 cL at k~ = 0.6900 (SH 0.329 / 0.538)
+  branches 3,4: smallest separation 0.02117 cL at k~ = 1.2500 (SH 0.576 / 0.319)
+(b) tracking in gamma from Liu's fundamental Love mode (gamma = 0) at fixed k~ (heat off)
+  k~=0.75: Liu mode 1 c/cL = 1.0254578835 = sorted root 1 of 3 at gamma 0 (SH 1.000)
+    path: 0.00deg c/cL=1.025458 (root None, SH 1.000); 5.00deg c/cL=1.024527 (root None, SH 0.997); 10.00deg c/cL=1.021763 (root None, SH 0.988); 15.00deg c/cL=1.017247 (root None, SH 0.975); 20.00deg c/cL=1.011106 (root None, SH 0.956); 25.00deg c/cL=1.003509 (root None, SH 0.933); 30.00deg c/cL=0.994652 (root None, SH 0.905); 35.00deg c/cL=0.984753 (root None, SH 0.873); 38.75deg c/cL=0.976781 (root None, SH 0.846); 43.75deg c/cL=0.965603 (root None, SH 0.805)
+    ends at gamma 45: c/cL = 0.9627335006 = sorted root 1 (same sorted index as at gamma 0: True); integrated SH 0.794, interface SH 0.967
+  k~=1.0: Liu mode 1 c/cL = 1.0169827868 = sorted root 2 of 4 at gamma 0 (SH 1.000)
+    path: 0.00deg c/cL=1.016983 (root None, SH 1.000); 5.00deg c/cL=1.016691 (root None, SH 0.974); 10.00deg c/cL=1.015788 (root None, SH 0.905); 15.00deg c/cL=1.014211 (root None, SH 0.813); 20.00deg c/cL=1.011887 (root None, SH 0.718); 25.00deg c/cL=1.008754 (root None, SH 0.637); 30.00deg c/cL=1.004782 (root None, SH 0.579); 35.00deg c/cL=0.999976 (root None, SH 0.547); 40.00deg c/cL=0.994393 (root None, SH 0.544); 45.00deg c/cL=0.988150 (root None, SH 0.565)
+    ends at gamma 45: c/cL = 0.9881502491 = sorted root 2 (same sorted index as at gamma 0: True); integrated SH 0.565, interface SH 0.140
+  k~=1.0: Liu mode 1 c/cL = 1.0169827868 = sorted root 2 of 4 at gamma 0 (SH 1.000)
+    path: 0.00deg c/cL=1.016983 (root None, SH 1.000); 5.00deg c/cL=1.016691 (root None, SH 0.974); 10.00deg c/cL=1.015788 (root None, SH 0.905); 15.00deg c/cL=1.014211 (root None, SH 0.813); 20.00deg c/cL=1.011887 (root None, SH 0.718); 25.00deg c/cL=1.008754 (root None, SH 0.637); 30.00deg c/cL=1.004782 (root None, SH 0.579); 35.00deg c/cL=0.999976 (root None, SH 0.547); 40.00deg c/cL=0.994393 (root None, SH 0.544); 45.00deg c/cL=0.988150 (root None, SH 0.565)
+    ends at gamma 45: c/cL = 0.9881502491 = sorted root 2 (same sorted index as at gamma 0: True); integrated SH 0.565, interface SH 0.140

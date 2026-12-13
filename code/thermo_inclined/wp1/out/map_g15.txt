@@ -1,0 +1,9 @@
+gamma=15: 81 k~ points (start step 0.025, adaptive), 7 branches, 0 unresolved steps, min accepted MAC 0.9012, max runner-up 0.0781, max smin 1.7e-13
+  links that change sorted index (true crossings): 0
+  branch 0: k~ 0.050-2.000, c/cL 1.1125->0.7608, SH 0.23->0.03 (min 0.00, max 0.23)
+  branch 1: k~ 0.075-2.000, c/cL 1.1448->0.8542, SH 0.87->0.06 (min 0.06, max 1.00)
+  branch 2: k~ 0.600-2.000, c/cL 1.1402->0.9461, SH 0.03->0.06 (min 0.02, max 0.95)
+  branch 3: k~ 0.875-2.000, c/cL 1.1479->1.0018, SH 0.94->0.95 (min 0.08, max 0.97)
+  branch 4: k~ 1.075-2.000, c/cL 1.1494->1.0455, SH 0.15->0.94 (min 0.03, max 0.94)
+  branch 5: k~ 1.575-2.000, c/cL 1.1486->1.0578, SH 0.14->0.05 (min 0.03, max 0.14)
+  branch 6: k~ 1.725-2.000, c/cL 1.1489->1.1233, SH 0.95->0.95 (min 0.95, max 0.95)
