@@ -316,7 +316,7 @@ Branch `wp1-solver-validation`, based on `main` 0ac54fb. Commits:
 - ab433d2 this report, wp1 README, decision log and pointers
 - (the commit that adds this list)
 
-`git diff --stat 0ac54fb..wp1-solver-validation` shows only added files plus the one-line pointers in
+`git diff --stat 0ac54fb..wp1-solver-validation` shows only added files plus short pointers (12 added lines) in
 the three README/log files named below. New files (all under
 `code/thermo_inclined/wp1/` unless stated):
 
@@ -330,8 +330,8 @@ the three README/log files named below. New files (all under
   `out/rerun_irregular_g0_dT0.txt`, `out/rerun_irregular_g45_dT0.txt`,
   `out/rerun_irregular_g45_dT100.txt`, raw console logs `out/*.log`
 - figures: `fig_dispersion_maps.png`, `fig_45_branches.png`, `fig_45_profiles.png`
-- docs: this file; one line added to `README.md`, `docs/06_next_steps.md` (decision log) and
-  `code/thermo_inclined/README.md` (pointer to WP1). No old program, output or historical document was
+- docs: this file; short notes added to `README.md` (1 line), `docs/06_next_steps.md` (decision log, 4 lines) and
+  `code/thermo_inclined/README.md` (WP1 pointer, 7 lines). No old program, output or historical document was
   edited otherwise.
 
 To reproduce (from `code/thermo_inclined/wp1/`): `python3 check_independent.py`,
