@@ -1,6 +1,7 @@
 # Next steps and decision log
 
 ## Next steps
+- [ ] Get PDFs of Liu et al. 2008 JSV and Nie et al. 2013 Acta Mech; reproduce Liu 2008 first, then Nie 2013 (see 07).
 - [ ] Fix the extra boundary conditions for the 4th-order layer equation (double stress at x = −H; interface condition on u_{z,x}).
 - [ ] Derive governing ODEs after Fourier transform; write β₁, β₂ (layer) and m₁, m₂ (substrate) explicitly.
 - [ ] Write the O(1) and O(ε) linear systems (shorted case first, then open).
@@ -17,3 +18,4 @@
 - 2026-12-13: Author wants a problem that validates the old model and looks new, for an SCI Q1 journal. Chosen: imperfect bond + strain gradient/micro-inertia (ideas 1 + 2).
 - 2026-12-13: Noted that AMM 2026 already has substrate strain gradient and a group-velocity plot; novelty reworded accordingly.
 - 2026-12-13: Work moved to this repository as the single working place.
+- 2026-12-13: Author asked to first reproduce a data-rich Chinese paper in the same field. Chinese irregular-interface SH papers are rare, so the benchmark is a flat-interface paper (Liu et al. 2008 JSV recommended, Nie et al. 2013 for imperfect bond). See 07.

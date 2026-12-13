@@ -15,6 +15,7 @@ Research workspace of Dr. Vipin Gupta (Department of Mathematics, Gurugram Unive
 | Gap map | Done | [docs/03_gap_map.md](docs/03_gap_map.md) |
 | Candidate problems (4) | Done | [docs/04_problem_ideas.md](docs/04_problem_ideas.md) |
 | Chosen problem + formulation outline + validation chain | Done (outline) | [docs/05_formulation_outline.md](docs/05_formulation_outline.md) |
+| Reproduction benchmark (Chinese paper) shortlisted | Done (waiting for PDFs) | [docs/07_reproduction_benchmark.md](docs/07_reproduction_benchmark.md) |
 | Full derivation, numerics, figures, manuscript | Not started | [docs/06_next_steps.md](docs/06_next_steps.md) |
 | BibTeX of all papers cited here | Done | [references.bib](references.bib) |
 
