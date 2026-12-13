@@ -36,7 +36,7 @@ Overlay plots: `cmp_fig2.png`, `cmp_fig4.png`, `cmp_fig5.png`. Numbers: `compare
 ### Inconsistencies found in the paper (worth knowing when citing it)
 1. **CoFe2O4 in Table 1:** c44 = 45.3 GPa, h15 = 550 N/(A·m), μ11 = 157×10⁻⁶ give c̄44 = 47.23 GPa and c_sh = 2.985 km/s, but the table prints 48.33 GPa and 3.02 km/s. Fig. 5 was plotted with 48.33 (it starts at 3.02/2.596 = 1.163). With Table 1's own inputs our Fig. 5 starts at 1.150 and the higher modes appear about 0.04–0.1 later in k̃ (`compare_report.txt`).
 2. **Start value of Fig. 2:** the text says c̃ starts at c_sh(BaTiO3)/c_sh(Terfenol-D) = 2.589, but Table 1 gives 3.167/1.189 = 2.663. Our lowest mode starts at 2.579, the Bleustein–Gulyaev speed of BaTiO3 under a conducting layer (Terfenol-D's κ11 = 15.04×10⁷ ×10⁻⁹ C²/(N·m²) is conductor-like), not at the bulk speed. The higher modes start at the bulk speed.
-3. **Surface conditions:** the text calls the surface "magnetically closed" but Eqs. (16)–(17) set B₂ = 0, which is the magnetically open condition. We follow the equations. Also, Eq. (16) says "when the layer is PE" for both cases (typo: the first is the PM layer).
+3. **Surface conditions:** the text calls the surface "magnetically closed" and Eqs. (16)–(17) set B₂ = 0. Papers use "open" and "closed" differently, so we follow the equations (B₂ = 0, D₂ = 0), not the word. Also, Eq. (16) says "when the layer is PE" for both cases (typo: the first is the PM layer).
 
 ### Earlier run (before the PDF)
 `run_liu2008.py` and `fig_a_*.png`, `fig_b_*.png`, `liu2008_curves.*` used constants quoted by Sun et al. (2011) and other surface conditions. They are kept as an exploration; the benchmark is `compare_liu2008.py`.
