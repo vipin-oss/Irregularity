@@ -32,3 +32,5 @@ Validation: K_T, K_M → ∞, shorted interface, l₁ = η₁ = η₂ = 0 gives 
 Start with [AGENTS.md](AGENTS.md). It explains the reading order, conventions and what must not be changed without the author's say.
 
 Copyrighted PDFs are **not** stored here; papers are referenced by DOI only.
+
+- docs/09_open_doubts_prompt.md: prompt listing all open doubts, to ask a second AI (13 Dec 2026)
