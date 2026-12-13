@@ -1,0 +1,16 @@
+DATASET: layer = PZT4_CLEVITE (PZT-4 (Clevite)), substrate = CoFe2O4 (materials.py); gamma 45 deg, heat off, dT = 0
+PML / truncation study: case x34 (Omega 7.592830), H0 = 0.3, s/lambda = 5; incident = branch b3
+  base (Ls 3, Lp 2, nP 4, beta 3)       28440 dof   28 s | T b4 0.59691, b3 0.07783, b2 0.04499, b1 0.11366, b0 0.00033 | R max 6.6e-06 | radiated 0.16627 | phase +1.75058
+  beta 0.75                             28440 dof   24 s | T b4 0.59691, b3 0.07783, b2 0.04499, b1 0.11366, b0 0.00033 | R max 6.6e-06 | radiated 0.16627 | phase +1.75058
+  beta 1.5                              28440 dof   22 s | T b4 0.59691, b3 0.07783, b2 0.04499, b1 0.11366, b0 0.00033 | R max 6.6e-06 | radiated 0.16627 | phase +1.75058
+  beta 6                                28440 dof   22 s | T b4 0.59691, b3 0.07783, b2 0.04499, b1 0.11366, b0 0.00033 | R max 6.6e-06 | radiated 0.16627 | phase +1.75058
+  beta 12                               28440 dof   24 s | T b4 0.59691, b3 0.07783, b2 0.04499, b1 0.11366, b0 0.00033 | R max 6.6e-06 | radiated 0.16627 | phase +1.75058
+  beta 6, nP 8                          37920 dof   34 s | T b4 0.59691, b3 0.07783, b2 0.04499, b1 0.11366, b0 0.00033 | R max 6.6e-06 | radiated 0.16627 | phase +1.75058
+  beta 12, nP 8                         37920 dof   39 s | T b4 0.59691, b3 0.07783, b2 0.04499, b1 0.11366, b0 0.00033 | R max 6.6e-06 | radiated 0.16627 | phase +1.75058
+  beta 12, nP 16                        56880 dof   94 s | T b4 0.59691, b3 0.07783, b2 0.04499, b1 0.11366, b0 0.00033 | R max 6.6e-06 | radiated 0.16627 | phase +1.75058
+  beta 3, nP 8                          37920 dof   43 s | T b4 0.59691, b3 0.07783, b2 0.04499, b1 0.11366, b0 0.00033 | R max 6.6e-06 | radiated 0.16627 | phase +1.75058
+  Lp 4, nP 8, beta 3                    37920 dof   41 s | T b4 0.59691, b3 0.07783, b2 0.04499, b1 0.11366, b0 0.00033 | R max 6.6e-06 | radiated 0.16627 | phase +1.75058
+  Lp 4, nP 8, beta 1.5                  37920 dof   42 s | T b4 0.59691, b3 0.07783, b2 0.04499, b1 0.11366, b0 0.00033 | R max 6.6e-06 | radiated 0.16627 | phase +1.75058
+  Lp 4, nP 16, beta 6                   56880 dof  107 s | T b4 0.59691, b3 0.07783, b2 0.04499, b1 0.11366, b0 0.00033 | R max 6.6e-06 | radiated 0.16627 | phase +1.75058
+  Ls 6, nS 12, beta 3                   42660 dof   63 s | T b4 0.59691, b3 0.07783, b2 0.04499, b1 0.11366, b0 0.00033 | R max 6.6e-06 | radiated 0.16627 | phase +1.75058
+  Ls 6, nS 12, Lp 4, nP 16, beta 6      71100 dof  153 s | T b4 0.59691, b3 0.07783, b2 0.04499, b1 0.11366, b0 0.00033 | R max 6.6e-06 | radiated 0.16627 | phase +1.75058

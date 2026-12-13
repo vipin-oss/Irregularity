@@ -45,3 +45,8 @@
   TP-226 not located. Consistent PZT-4 set (Clevite 1965 via NASA CR-4350 = Yang 2006) gives identical Liu limit, moves 45 deg roots
   by 0.6-3.6 % and the 45 deg avoided crossing from k~ 1.020 to 0.925. Recommended for gamma != 0; historical set kept for reproduction.
   Thermal constants and MGT K* assumed. materials.py unchanged. Waiting for the author's decision before WP3.
+- 2026-12-13: WP3 done (docs/13_WP3_report.md), data set PZT4_CLEVITE added (historical PZT4 unchanged). Liu's mode: k~ 0.75 -> root 1,
+  k~ 1.0 -> root 2 at 45 deg. Crossings 1-2 at k~ 0.927 (gap 0.0429 cL), 3-4 at 1.133 (0.0198). New 2D multimode dip solver
+  (energy 1e-12, reciprocity 1e-12, refinement 3e-5). Near crossings the dip converts up to 92 % of a mode into its partner and
+  single-mode WKB fails; away from them WKB holds. A mode-direction bug near cut-off was found and fixed; runs repeated.
+  Thermal results are trends only. Waiting for independent review.

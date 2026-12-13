@@ -68,3 +68,10 @@ WP1 outputs for any claim.
 `wp2/` (report docs/11_WP2_report.md) checks every material constant against a source. It also checks the heat laws for
 passivity, bulk stability, limits and a closed-form benchmark, and runs sensitivity tests. `materials.py` is
 unchanged. Open author decisions on the data are listed in section 7 of the report.
+
+## WP3 update
+
+`materials.py` now also holds `PZT4_CLEVITE` (consistent PZT-4, approved by the author for WP3 onward, docs/12); the
+historical dict `PZT4` is unchanged. `wp3/` (report docs/13_WP3_report.md) uses PZT4_CLEVITE throughout: gamma
+continuation of Liu's mode, the 45 deg avoided crossings, a 2D multimode scattering solver for the parabolic dip with
+its verification, and thermal damping trends with assumed thermal constants.

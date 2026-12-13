@@ -1,0 +1,18 @@
+DATASET: layer = PZT4_CLEVITE (PZT-4 (Clevite)), substrate = CoFe2O4 (materials.py); gamma 45 deg, heat off
+convergence: case x12 (Omega 5.449107), H0 = 0.3, s/lambda = 5; trapped-mode power fractions and transmitted phases
+  base                    :  32760 dof,   30 s, trapped k~ 0.7649423, 0.8778157, 0.9275001, 1.1520500; max |change| vs base: power fractions 0.0e+00, phases 0.0e+00 rad; radiated (b-order) 0.10083, 0.01860, 0.01692, 0.00013
+  p 8                     :  58080 dof,  103 s, trapped k~ 0.7649423, 0.8778157, 0.9275001, 1.1520501; max |change| vs base: power fractions 1.0e-05, phases 2.9e-05 rad; radiated (b-order) 0.10084, 0.01860, 0.01692, 0.00013
+  3 el/unit               :  50040 dof,   57 s, trapped k~ 0.7649423, 0.8778157, 0.9275001, 1.1520500; max |change| vs base: power fractions 6.8e-07, phases 5.2e-06 rad; radiated (b-order) 0.10083, 0.01860, 0.01692, 0.00013
+  substrate Ls 4.5, nS 9  :  40950 dof,   36 s, trapped k~ 0.7649242, 0.8778157, 0.9275001, 1.1520500; max |change| vs base: power fractions 2.9e-03, phases 3.1e-03 rad; radiated (b-order) 0.10375, 0.01860, 0.01691, 0.00013
+  PML Lp 3, nP 6          :  38220 dof,   34 s, trapped k~ 0.7649240, 0.8778157, 0.9275001, 1.1520500; max |change| vs base: power fractions 4.8e-03, phases 2.8e-03 rad; radiated (b-order) 0.10559, 0.01860, 0.01691, 0.00013
+  PML beta 6              :  32760 dof,   30 s, trapped k~ 0.7649035, 0.8778157, 0.9275001, 1.1520500; max |change| vs base: power fractions 1.1e-02, phases 6.4e-03 rad; radiated (b-order) 0.11220, 0.01859, 0.01691, 0.00013
+  PML beta 1.5            :  32760 dof,   29 s, trapped k~ 0.7649188, 0.8778157, 0.9275001, 1.1520500; max |change| vs base: power fractions 2.0e-03, phases 4.3e-03 rad; radiated (b-order) 0.09886, 0.01859, 0.01690, 0.00013
+  margin 2                :  41400 dof,   54 s, trapped k~ 0.7649423, 0.8778157, 0.9275001, 1.1520500; max |change| vs base: power fractions 1.4e-04, phases 2.1e-06 rad; radiated (b-order) 0.10097, 0.01860, 0.01692, 0.00013
+  layer nL 3              :  35490 dof,   32 s, trapped k~ 0.7649423, 0.8778157, 0.9275001, 1.1520501; max |change| vs base: power fractions 2.1e-06, phases 2.3e-05 rad; radiated (b-order) 0.10083, 0.01860, 0.01692, 0.00013
+closed guide (PML replaced by substrate, clamped/grounded at x2 = Ls + Lp): energy balance over all propagating modes
+  x12, H0 0.1, s/lambda 5: 23 propagating modes (trapped + box modes); max |sum of outgoing power - 1| = 2.3e-13; reciprocity error 7.5e-13
+  x12, H0 0.3, s/lambda 5: 23 propagating modes (trapped + box modes); max |sum of outgoing power - 1| = 1.1e-12; reciprocity error 1.1e-12
+  liu10, H0 0.1, s/lambda 5: 26 propagating modes (trapped + box modes); max |sum of outgoing power - 1| = 1.2e-13; reciprocity error 6.5e-13
+  liu10, H0 0.3, s/lambda 5: 26 propagating modes (trapped + box modes); max |sum of outgoing power - 1| = 3.0e-13; reciprocity error 7.1e-13
+  x34, H0 0.1, s/lambda 5: 32 propagating modes (trapped + box modes); max |sum of outgoing power - 1| = 1.3e-13; reciprocity error 5.0e-13
+  x34, H0 0.3, s/lambda 5: 32 propagating modes (trapped + box modes); max |sum of outgoing power - 1| = 2.2e-13; reciprocity error 4.8e-13

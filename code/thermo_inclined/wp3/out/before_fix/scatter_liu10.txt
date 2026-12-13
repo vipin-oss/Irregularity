@@ -1,0 +1,24 @@
+DATASET: layer = PZT4_CLEVITE (PZT-4 (Clevite)), substrate = CoFe2O4 (materials.py); gamma 45 deg, heat off, dT = 0; lengths in units of h
+case liu10: frequency fixed by branch b2 at k~ = 1.0 (c/cL = 0.969214); Omega = omega h / cL = 6.08975116
+mesh: {'p': 6, 'nL': 2, 'nS': 6, 'nP': 4, 'Ls': 3.0, 'Lp': 2.0, 'beta': 3.0, 'epu': 2.0, 'margin': 1.0}
+trapped modes of the flat guide at this frequency: b2: k~ 1.000000, c/cL 0.969214; b1: k~ 1.067373, c/cL 0.908036; b0: k~ 1.289550, c/cL 0.751591
+incident mode for the WKB comparison: b2 (k~ 1.000000); all trapped modes are also sent in
+flat-guide check (H0 = 0, length 7.000): largest spurious trapped amplitude 5.1e-06, largest phase error 2.6e-05 rad
+H0 = 0.1: local k~ of b2 from edge to centre: 1.00017 ... 1.00624 (min tracking MAC 1.000); WKB phase per unit s = 0.028333 (16 s)
+  H0 0.1, s/lambda 5 (s = 5.0000): direct (30600 dof), 27 s; reciprocity error 8.9e-14; BC residuals: interface 1.1e-03 (dip-edge kinks 5.4e-02), surface 4.6e-03
+    incident b2: T b2 0.92603, b1 0.07191, b0 0.00003 | R b2 6.88e-11, b1 3.03e-10, b0 2.78e-11 | radiated 0.00203 | phase(T_same / flat) +0.15914 rad | WKB phase +0.14166 rad (unwrapped 0.1417), WKB |T|^2 = 1
+    incident b1: T b2 0.07191, b1 0.92593, b0 0.00119 | R b2 3.03e-10, b1 4.98e-09, b0 9.82e-10 | radiated 0.00097 | phase(T_same / flat) +0.64356 rad
+    incident b0: T b2 0.00003, b1 0.00119, b0 0.99877 | R b2 2.78e-11, b1 9.82e-10, b0 1.04e-10 | radiated 0.00001 | phase(T_same / flat) +0.02588 rad
+  H0 0.1, s/lambda 20 (s = 20.0000): Schur cascade (6 sub-domains), 91 s; reciprocity error 5.1e-14
+    incident b2: T b2 0.97345, b1 0.02651, b0 0.00000 | R b2 1.52e-10, b1 3.66e-10, b0 2.98e-11 | radiated 0.00003 | phase(T_same / flat) +0.55917 rad | WKB phase +0.56665 rad (unwrapped 0.5667), WKB |T|^2 = 1
+    incident b1: T b2 0.02651, b1 0.97332, b0 0.00007 | R b2 3.66e-10, b1 1.22e-11, b0 2.97e-13 | radiated 0.00009 | phase(T_same / flat) +2.63186 rad
+    incident b0: T b2 0.00000, b1 0.00007, b0 0.99992 | R b2 2.98e-11, b1 2.97e-13, b0 4.37e-11 | radiated 0.00000 | phase(T_same / flat) +0.09990 rad
+H0 = 0.3: local k~ of b2 from edge to centre: 1.00051 ... 1.01159 (min tracking MAC 1.000); WKB phase per unit s = 0.055702 (30 s)
+  H0 0.3, s/lambda 5 (s = 5.0000): direct (30600 dof), 24 s; reciprocity error 6.3e-14; BC residuals: interface 2.4e-03 (dip-edge kinks 1.4e-01), surface 5.8e-03
+    incident b2: T b2 0.67617, b1 0.29096, b0 0.00097 | R b2 1.45e-08, b1 1.60e-08, b0 1.32e-09 | radiated 0.03190 | phase(T_same / flat) +0.24325 rad | WKB phase +0.27851 rad (unwrapped 0.2785), WKB |T|^2 = 1
+    incident b1: T b2 0.29096, b1 0.65179, b0 0.01134 | R b2 1.60e-08, b1 1.31e-07, b0 1.37e-08 | radiated 0.04591 | phase(T_same / flat) +1.80156 rad
+    incident b0: T b2 0.00097, b1 0.01134, b0 0.98730 | R b2 1.32e-09, b1 1.37e-08, b0 6.05e-10 | radiated 0.00039 | phase(T_same / flat) +0.05813 rad
+  H0 0.3, s/lambda 20 (s = 20.0000): Schur cascade (6 sub-domains), 102 s; reciprocity error 1.1e-13
+    incident b2: T b2 0.99694, b1 0.00147, b0 0.00001 | R b2 4.38e-11, b1 2.22e-10, b0 3.43e-10 | radiated 0.00157 | phase(T_same / flat) +1.08931 rad | WKB phase +1.11404 rad (unwrapped 1.1140), WKB |T|^2 = 1
+    incident b1: T b2 0.00147, b1 0.99761, b0 0.00005 | R b2 2.22e-10, b1 1.10e-09, b0 3.74e-10 | radiated 0.00086 | phase(T_same / flat) +0.60520 rad
+    incident b0: T b2 0.00001, b1 0.00005, b0 0.99993 | R b2 3.43e-10, b1 3.74e-10, b0 1.44e-11 | radiated 0.00000 | phase(T_same / flat) +0.21454 rad

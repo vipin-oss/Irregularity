@@ -1,0 +1,6 @@
+DATASET: layer = PZT4_CLEVITE (PZT-4 (Clevite)), substrate = CoFe2O4 (materials.py); gamma 45 deg, heat off, dT = 0
+refinement check: case liu10 (Omega 6.089751), H0 = 0.3, s/lambda = 5; max change of power fractions / phases vs base, per incident mode
+  base p 6, 2 el/unit     30600 dof   31 s | inc b3: dP 0.0e+00, dphase 0.0e+00; inc b2: dP 0.0e+00, dphase 0.0e+00; inc b1: dP 0.0e+00, dphase 0.0e+00; inc b0: dP 0.0e+00, dphase 0.0e+00
+  p 8                     54240 dof  101 s | inc b3: dP 5.9e-07, dphase 9.0e-07; inc b2: dP 1.8e-06, dphase 1.7e-06; inc b1: dP 5.2e-06, dphase 2.5e-05; inc b0: dP 2.7e-06, dphase 8.6e-05
+  3 el/unit               45720 dof   53 s | inc b3: dP 5.3e-08, dphase 1.6e-07; inc b2: dP 5.1e-07, dphase 8.2e-07; inc b1: dP 6.2e-07, dphase 9.9e-06; inc b0: dP 6.2e-08, dphase 2.0e-05
+  p 8, 3 el/unit          81120 dof  179 s | inc b3: dP 6.4e-07, dphase 9.0e-07; inc b2: dP 1.9e-06, dphase 1.7e-06; inc b1: dP 5.3e-06, dphase 2.6e-05; inc b0: dP 2.7e-06, dphase 8.6e-05

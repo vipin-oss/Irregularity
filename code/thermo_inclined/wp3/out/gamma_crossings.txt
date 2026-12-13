@@ -1,0 +1,46 @@
+DATASET: layer = PZT4_CLEVITE (PZT-4 (Clevite)), substrate = CoFe2O4 (materials.py); heat off, h = 1 um, dT = 0
+c_lim/cL at gamma 45 = 1.149611
+A1. gamma continuation of Liu's fundamental Love mode
+  k~=0.75: Liu (closed form, Table 1 data) c/cL = 1.0254578835; PZT4_CLEVITE root 1 of 3 at gamma 0: 1.0254578835 (rel. diff 0.0e+00, SH 1.000)
+    18 gamma steps, 0 halvings, min MAC on the followed mode 0.9979, max runner-up 0.0014
+      gamma  0.00: c/cL 1.02545788, sorted root 1, SH 1.000, layer 0.948
+      gamma  5.00: c/cL 1.02424607, sorted root 1, SH 0.992, layer 0.948
+      gamma 10.00: c/cL 1.02071527, sorted root 1, SH 0.972, layer 0.950
+      gamma 15.00: c/cL 1.01511068, sorted root 1, SH 0.949, layer 0.952
+      gamma 20.00: c/cL 1.00771288, sorted root 1, SH 0.926, layer 0.957
+      gamma 25.00: c/cL 0.99879757, sorted root 1, SH 0.900, layer 0.962
+      gamma 30.00: c/cL 0.98863780, sorted root 1, SH 0.871, layer 0.967
+      gamma 35.00: c/cL 0.97751028, sorted root 1, SH 0.837, layer 0.972
+      gamma 40.00: c/cL 0.96569407, sorted root 1, SH 0.796, layer 0.977
+      gamma 45.00: c/cL 0.95346421, sorted root 1, SH 0.747, layer 0.981
+    -> at 45 deg Liu's mode is sorted root 1 (sorted root 1 at 0 deg): c/cL = 0.9534642097, SH 0.747, interface SH 0.970
+  k~=1.0: Liu (closed form, Table 1 data) c/cL = 1.0169827868; PZT4_CLEVITE root 2 of 5 at gamma 0: 1.0169827868 (rel. diff 1.7e-16, SH 1.000)
+    18 gamma steps, 0 halvings, min MAC on the followed mode 0.9957, max runner-up 0.0018
+      gamma  0.00: c/cL 1.01698279, sorted root 2, SH 1.000, layer 0.972
+      gamma  5.00: c/cL 1.01631294, sorted root 2, SH 0.991, layer 0.972
+      gamma 10.00: c/cL 1.01431553, sorted root 2, SH 0.964, layer 0.974
+      gamma 15.00: c/cL 1.01102630, sorted root 2, SH 0.923, layer 0.976
+      gamma 20.00: c/cL 1.00650362, sorted root 2, SH 0.870, layer 0.978
+      gamma 25.00: c/cL 1.00082821, sorted root 2, SH 0.812, layer 0.981
+      gamma 30.00: c/cL 0.99410560, sorted root 2, SH 0.755, layer 0.982
+      gamma 35.00: c/cL 0.98647181, sorted root 2, SH 0.706, layer 0.983
+      gamma 40.00: c/cL 0.97810122, sorted root 2, SH 0.670, layer 0.983
+      gamma 45.00: c/cL 0.96921359, sorted root 2, SH 0.651, layer 0.983
+    -> at 45 deg Liu's mode is sorted root 2 (sorted root 2 at 0 deg): c/cL = 0.9692135861, SH 0.651, interface SH 0.048
+A2. avoided crossings at gamma 45
+  window k~ 0.85-1.0 (start step 0.0025): 61 points, 5 branches, min accepted MAC 0.9732, max runner-up 0.0001
+  branches 1,2: min separation on grid 0.042910 cL at k~ = 0.92750; parabolic estimate 0.042909 cL at k~ = 0.92658
+    character exchange across the window: MAC(lower@0.85, upper@1.0) = 0.223, MAC(upper@0.85, lower@1.0) = 0.218; same-branch MAC lower 0.768, upper 0.767
+    k~=0.8500: lower c/cL 0.945532 SH 0.692 layer 0.978 | upper c/cL 0.995230 SH 0.487 layer 0.936
+    k~=0.9075: lower c/cL 0.938216 SH 0.630 layer 0.974 | upper c/cL 0.981531 SH 0.553 layer 0.959
+    k~=0.9275: lower c/cL 0.935043 SH 0.606 layer 0.972 | upper c/cL 0.977953 SH 0.577 layer 0.966
+    k~=0.9475: lower c/cL 0.931579 SH 0.583 layer 0.971 | upper c/cL 0.974939 SH 0.601 layer 0.972
+    k~=1.0000: lower c/cL 0.921538 SH 0.532 layer 0.970 | upper c/cL 0.969214 SH 0.651 layer 0.983
+  window k~ 1.05-1.22 (start step 0.0025): 69 points, 5 branches, min accepted MAC 0.9998, max runner-up 0.0002
+  branches 3,4: min separation on grid 0.019804 cL at k~ = 1.13250; parabolic estimate 0.019803 cL at k~ = 1.13338
+    character exchange across the window: MAC(lower@1.05, upper@1.22) = 0.504, MAC(upper@1.05, lower@1.22) = 0.485; same-branch MAC lower 0.478, upper 0.450
+    k~=1.0500: lower c/cL 1.083195 SH 0.608 layer 0.856 | upper c/cL 1.109734 SH 0.220 layer 0.758
+    k~=1.1125: lower c/cL 1.071393 SH 0.588 layer 0.895 | upper c/cL 1.091674 SH 0.268 layer 0.792
+    k~=1.1325: lower c/cL 1.067052 SH 0.569 layer 0.903 | upper c/cL 1.086856 SH 0.296 layer 0.804
+    k~=1.1525: lower c/cL 1.062376 SH 0.545 layer 0.908 | upper c/cL 1.082574 SH 0.328 layer 0.817
+    k~=1.2200: lower c/cL 1.044859 SH 0.473 layer 0.919 | upper c/cL 1.071377 SH 0.424 layer 0.860
