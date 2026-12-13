@@ -1,0 +1,36 @@
+# Literature (checked 13 Dec 2026)
+
+## A. Recent papers, 2025–26 (DOIs checked)
+
+| # | Authors (year) | Title | Journal | DOI | What it does |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Meghana A.R., Marin M., Sur A., Gupta V. et al. (2026) | Dynamic response of a loosely bonded viscoelastic/porous piezoelectric bilayer microplate to a frictional moving load over a parabolic discontinuity | Applied Mathematical Modelling | 10.1016/j.apm.2026.116904 | Moving-load stresses; nonlocal viscoelastic layer imperfectly bonded to porous piezoelectric layer; parabolic surface irregularity; perturbation. |
+| 2 | Meghana A.R., Das S., Dutta R., Gupta V. et al. (2026) | Frictional moving load-induced dynamic response of a porous piezoelectric micro/nano plate with superficial parabolic discontinuity | Scientific Reports 16, 4259 | 10.1038/s41598-025-34351-2 | Nonlocal porous piezoelectric plate; nonlocality raises stresses, higher load speed lowers them. |
+| 3 | Ghosh S. (2026) | Propagation of elastic waves in a flexomagnetic solid | European Journal of Mechanics A/Solids | 10.1016/j.euromechsol.2026.106203 | Strain-gradient flexomagnetic bulk waves; abnormal dispersion, attenuation bands, zero and negative group velocity, "wave freezing". |
+| 4 | Meghana A.R., Dutta R., Gupta V., Das S., Singhal A., Sur A., Almohsen B. (2025) | Shear waves induced vibration in a size-dependent loosely-bonded viscoelastic–flexoelectric material structure subjected to fractional derivative | European Journal of Mechanics A/Solids 112, 105666 | 10.1016/j.euromechsol.2025.105666 | SH waves; fractional nonlocal viscoelastic layer imperfectly bonded to nonlocal flexoelectric layer; velocity bounds. |
+| 5 | Alneamy A., Hemalatha K., Tharwan M. (2025) | Influence of flexoelectric coupling and interfacial imperfection on shear horizontal wave propagation in a piezoflexoelectric layer over an elastic substrate | Mathematics 13(18), 2915 | 10.3390/math13182915 | SH waves; spring-type imperfect interface; flexoelectricity; electrically open vs short. Flat interface. |
+| 6 | Meghana A.R., Dutta R., Gupta V., Singhal A., Craciun E.-M., Das S. (2025) | Size-dependent analysis of surface wave in irregular fractured porous seabed subjected to fractional-order derivative | Mechanics of Advanced Materials and Structures | 10.1080/15376494.2024.2440131 | Nonlocal double-porosity seabed with surface irregularity between viscous liquid and fractional viscoelastic sandy base. |
+| 7 | Akshaya A., Kumar S., Hemalatha K. (2025) | Propagation of shear horizontal wave at magneto-electro-elastic structure subjected to mechanically imperfect interface | Mechanics of Advanced Composite Structures 12(1), 97–114 | 10.22075/macs.2024.32653.1596 | FG MEE layer on FG piezoelectric substrate; imperfect interface; WKB. Flat interface. |
+
+How each was checked: 1 and 4 from the PDFs in the author's Google Drive; 2 PMC full text; 3 arXiv 2602.20485 record carrying the journal DOI; 5 MDPI page; 6 Amrita publication record; 7 DOAJ record.
+
+## B. Very close but NOT checked (publisher pages unreachable)
+
+Do not cite until the DOI is confirmed on the publisher page. Both use a flat interface.
+- "Analytical study of Love-type wave propagation in a viscous fluid–loaded flexoelectric–flexomagnetic layered structure", Iranian Journal of Science and Technology, Trans. Mechanical Engineering (2026). Springer URL slug: s40997-026-01014-0.
+- "Closed-form analysis of SH wave propagation in viscous loaded flexomagnetic–piezomagnetic plate with microstructural substrate effects", European Physical Journal Plus (2026). Springer URL slug: s13360-026-07581-0.
+- Also seen, not checked: Palestine Journal of Mathematics 15(1) (2026) 425–444, Kumar, Sharma, Goyal, "Mathematical analysis of shear wave propagation in a fluid-saturated porous layer with interface irregularity" (triangular irregularity; no DOI listed).
+
+## C. Older key papers (from the AMM 2026 reference list)
+
+| Authors (year) | Topic | Journal | DOI |
+| --- | --- | --- | --- |
+| Saini & Kumar (2024) | Love waves, parabolic irregularity, porous layer | J. Vib. Eng. Technol. | 10.1007/s42417-024-01298-z |
+| Gupta S., Dutta R., Das S. (2023) | Flexoelectric effect, SH waves, FG fractured porous rocks, interfacial irregularity | J. Vib. Eng. Technol. | 10.1007/s42417-023-00894-9 |
+| Gupta, Das, Dutta (2021) | Nonlocal irregular FGFPM structure | Soil Dyn. Earthq. Eng. | 10.1016/j.soildyn.2021.106744 |
+| Hrytsyna et al. (2023) | Love waves with flexomagneticity and micro-inertia | Mech. Adv. Mater. Struct. | 10.1080/15376494.2022.2109782 |
+| Chattopadhyay et al. (2008) | SH waves in an irregular crustal layer | Arch. Appl. Mech. | 10.1007/s00419-008-0209-6 |
+| Dutta, Das, Ahmad, Meghana, Gupta (2024) | Double vs single porosity, SH waves, periodic porous lattices | Soil Dyn. Earthq. Eng. | 10.1016/j.soildyn.2024.108919 |
+
+## D. Citations of AMM 2026
+None found on 13 Dec 2026. Google Scholar "cited by" could not be read by the AI; check manually.

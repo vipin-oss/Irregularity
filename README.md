@@ -1,0 +1,32 @@
+# Irregularity: SH waves in flexomagnetic layered structures with interfacial irregularity
+
+Research workspace of Dr. Vipin Gupta (Department of Mathematics, Gurugram University) for a follow-up to:
+
+> V. Gupta, S. Das, M. Marin, B. Almohsen, R. Dutta, "Modeling SH-wave dynamics in a size-dependent poroelastic-flexomagnetic layered waveguide structure with parabolic interfacial discontinuity", *Applied Mathematical Modelling* 150 (2026) 116393. DOI: [10.1016/j.apm.2025.116393](https://doi.org/10.1016/j.apm.2025.116393)
+
+**Goal:** a new problem for an SCI Q1 journal that (a) is clearly new and (b) recovers the AMM 2026 model as a limiting case, so the old model serves as validation.
+
+## Current status (13 Dec 2026)
+
+| Step | Status | File |
+| --- | --- | --- |
+| Base paper summarised (model, equations, BCs, method, validation) | Done | [docs/01_base_paper.md](docs/01_base_paper.md) |
+| 2025–26 literature, DOIs checked | Done | [docs/02_literature.md](docs/02_literature.md) |
+| Gap map | Done | [docs/03_gap_map.md](docs/03_gap_map.md) |
+| Candidate problems (4) | Done | [docs/04_problem_ideas.md](docs/04_problem_ideas.md) |
+| Chosen problem + formulation outline + validation chain | Done (outline) | [docs/05_formulation_outline.md](docs/05_formulation_outline.md) |
+| Full derivation, numerics, figures, manuscript | Not started | [docs/06_next_steps.md](docs/06_next_steps.md) |
+| BibTeX of all papers cited here | Done | [references.bib](references.bib) |
+
+## Chosen problem (working title)
+
+*SH waves in a nonlocal strain-gradient fissured porous layer imperfectly bonded to a flexomagnetic substrate across a parabolic interface.*
+
+New ingredients over AMM 2026: strain gradient + micro-inertia in the porous layer, micro-inertia in the substrate, imperfect mechanical (K_T) and magnetic (K_M) bonding, magnetically open vs shorted interface, zero-group-velocity / cut-off analysis.
+Validation: K_T, K_M → ∞, shorted interface, l₁ = η₁ = η₂ = 0 gives AMM 2026 eq. (54) exactly.
+
+## For any AI or collaborator picking this up
+
+Start with [AGENTS.md](AGENTS.md). It explains the reading order, conventions and what must not be changed without the author's say.
+
+Copyrighted PDFs are **not** stored here; papers are referenced by DOI only.

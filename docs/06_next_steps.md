@@ -1,0 +1,19 @@
+# Next steps and decision log
+
+## Next steps
+- [ ] Fix the extra boundary conditions for the 4th-order layer equation (double stress at x = −H; interface condition on u_{z,x}).
+- [ ] Derive governing ODEs after Fourier transform; write β₁, β₂ (layer) and m₁, m₂ (substrate) explicitly.
+- [ ] Write the O(1) and O(ε) linear systems (shorted case first, then open).
+- [ ] Derive the frequency relation; check V1 analytically (symbolic limit to AMM eq. 54).
+- [ ] Code: complex root finder for k₁ = k_r + i k_i (Python/MATLAB/Mathematica), reproduce AMM Fig. 3 for V1.
+- [ ] Parameter study (section 7 of 05), ZGV search.
+- [ ] COMSOL check (V4).
+- [ ] Confirm DOIs of the two Springer 2026 papers in `02_literature.md` section B.
+- [ ] Check Google Scholar for papers citing AMM 2026.
+- [ ] Choose target journal; draft manuscript.
+
+## Decision log
+- 2026-12-13: Literature reviewed (7 checked 2025–26 papers). Four ideas proposed.
+- 2026-12-13: Author wants a problem that validates the old model and looks new, for an SCI Q1 journal. Chosen: imperfect bond + strain gradient/micro-inertia (ideas 1 + 2).
+- 2026-12-13: Noted that AMM 2026 already has substrate strain gradient and a group-velocity plot; novelty reworded accordingly.
+- 2026-12-13: Work moved to this repository as the single working place.
