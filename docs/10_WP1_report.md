@@ -394,3 +394,8 @@ No run raised `UnresolvedLink`, and no root that was accepted before is rejected
 `accept()`. **No previously reported number changed.** The only changed outputs are the two PNGs above,
 and only their colour-bar labels changed (item 3). The baseline manifest still passes
 (`sha256sum -c`, all OK).
+
+**Addendum (PZT-4 provenance step, docs/12 §8).** One more unresolved-link path was found after the cleanup above:
+the inline γ-tracking loop in `investigate_45.py` (part b) still accepted a link once the γ step was ≤ 0.01°.
+It now raises `UnresolvedLink` like the other trackers. `investigate_45.py` was rerun; no link was unresolved and
+`investigate_45.txt`, `investigate_45_tracks.csv` and `investigate_45.log` are byte-identical to the committed files.

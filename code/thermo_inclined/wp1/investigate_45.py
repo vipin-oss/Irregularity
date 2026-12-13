@@ -5,7 +5,7 @@
 (c) displacement profiles before, at and after the avoided crossing.
 Writes out/investigate_45.txt, out/investigate_45_tracks.csv, fig_45_branches.png, fig_45_profiles.png."""
 from common import *
-from tracking import spectrum, link, track
+from tracking import spectrum, link, track, UnresolvedLink
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 lines = []
 P = lambda s: (lines.append(s), print(s, flush=True))
@@ -55,6 +55,8 @@ for kt in (0.75, 1.0):
         pairs, ok, mn, ru, M = link(sp, spn)
         if not ok and dg > 0.01:
             dg /= 2; continue
+        if not ok:      # never accept an ambiguous link at the minimum step (review item 2)
+            raise UnresolvedLink(f"gamma tracking k~={kt}: unresolved link {g:.4f}->{gn:.4f} deg, min MAC {mn:.3f}, runner-up {ru:.3f}")
         jn = dict(pairs)[j]
         g, sp, j = gn, spn, jn; path.append((g, sp[j])); dg = min(2.5, dg * 2)
     P("    path: " + "; ".join(f"{gg:.2f}deg c/cL={r.c.real/CL:.6f} (root {sorted_i}, SH {r.sh:.3f})"
