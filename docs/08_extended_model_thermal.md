@@ -12,7 +12,11 @@ Liu's structure is 6mm (transversely isotropic), poled along x₃, and the SH wa
 Heat can enter the SH problem legitimately in these ways:
 1. **Thermal initial stress (recommended main route):** a uniform temperature change ΔT from the stress-free state gives in-plane initial stresses, σ⁰₁₁ = −β₁₁ ΔT in each medium (β₁₁ = (c₁₁ + c₁₂)α₁₁ + c₁₃α₃₃). The SH equation becomes
    c₄₄ ∇²u₃ + σ⁰₁₁ u₃,₁₁ + e₁₅ ∇²φ + h₁₅ ∇²ψ = ρ ü₃
-   (and σ⁰₂₂ = 0 at the traction-free surface for a thin layer). Different β₁₁ in layer and half-space make ΔT a real, tunable parameter.
+   (and σ⁰₂₂ = 0 at the traction-free surface for a thin layer).
+   **Assumption to state explicitly:** a body free to expand has no thermal stress, so σ⁰₁₁ needs a constraint. Two options:
+   (a) both media laterally constrained, σ⁰₁₁ = −β₁₁ΔT in each (common in the literature, simple, but an idealisation);
+   (b) thermal mismatch: the half-space expands freely and the thin layer is forced to follow it, so σ⁰₁₁(layer) ≈ −E*_L(α₁₁^L − α₁₁^S)ΔT and the half-space is stress-free (more physical).
+   We recommend (b) as the main case and (a) as a comparison; the paper must say which is used.
 2. **Temperature-dependent constants (optional second route):** c₄₄(T), e₁₅(T), h₁₅(T), κ₁₁(T), μ₁₁(T), linearised about T₀ with measured temperature coefficients. This is what SAW-device papers call the temperature coefficient of delay (TCD); it needs reliable coefficient data for each material, so we use it only where data exist.
 3. Changing the poling direction to in-plane couples the heat equation, but that is a different problem class and breaks the comparison with Liu 2008. Not recommended.
 
