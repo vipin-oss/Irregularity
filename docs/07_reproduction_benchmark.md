@@ -22,6 +22,10 @@
 3. Then build the new model; its limits must give paper 1/2 (flat interface) and AMM 2026 eq. (54) (parabolic, perfect bond).
 4. Paper 5 is an optional check of the strain-gradient terms.
 
+## Progress
+
+- 2026-12-13: Author chose Liu et al. 2008 JSV first. Code in [`code/benchmark_liu2008`](../code/benchmark_liu2008/README.md): general determinant, passes the classical Love-wave check exactly; the PM-layer-on-PE curves follow the trend stated in Liu's abstract. Waiting for the PDF to compare figure by figure.
+
 ## Needed from the author
 
 The PDFs of papers 1 and 2 (publisher sites are blocked from this workspace). Paper 3 is open access.

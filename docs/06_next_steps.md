@@ -1,7 +1,8 @@
 # Next steps and decision log
 
 ## Next steps
-- [ ] Get PDFs of Liu et al. 2008 JSV and Nie et al. 2013 Acta Mech; reproduce Liu 2008 first, then Nie 2013 (see 07).
+- [x] Code the Liu 2008 flat model and check it on the classical Love limit (code/benchmark_liu2008).
+- [ ] Get the Liu 2008 PDF; confirm constants and compare figures. Then Nie et al. 2013 (imperfect bond).
 - [ ] Fix the extra boundary conditions for the 4th-order layer equation (double stress at x = −H; interface condition on u_{z,x}).
 - [ ] Derive governing ODEs after Fourier transform; write β₁, β₂ (layer) and m₁, m₂ (substrate) explicitly.
 - [ ] Write the O(1) and O(ε) linear systems (shorted case first, then open).
@@ -19,3 +20,4 @@
 - 2026-12-13: Noted that AMM 2026 already has substrate strain gradient and a group-velocity plot; novelty reworded accordingly.
 - 2026-12-13: Work moved to this repository as the single working place.
 - 2026-12-13: Author asked to first reproduce a data-rich Chinese paper in the same field. Chinese irregular-interface SH papers are rare, so the benchmark is a flat-interface paper (Liu et al. 2008 JSV recommended, Nie et al. 2013 for imperfect bond). See 07.
+- 2026-12-13: Author chose Liu 2008 JSV as the first benchmark. Code written and checked on the classical Love limit; constants taken from Sun et al. 2011 (Ultrasonics), which quotes Liu 2008.
