@@ -1,0 +1,31 @@
+d/h = 1e-02
+  c/cL = 0.9435354924-6.1e-08i  surface |T|/scale 2.7e-03  interface: field jump 0.0e+00, traction jump 5.4e-04, D2 jump 6.5e-02, B2 jump 1.0e+00, q2 jump 7.2e-02; surface D2/|D2 mid| 3.4e-04
+  PDE residual layer x2/h=-0.37: max|res|/max|term| = 1.0e-04
+  PDE residual substrate x2/h=+0.21: max|res|/max|term| = 1.9e-04
+  c/cL = 0.9889377879-5.2e-08i  surface |T|/scale 2.3e-03  interface: field jump 0.0e+00, traction jump 2.0e-03, D2 jump 2.9e-01, B2 jump 2.2e-02, q2 jump 8.0e-02; surface D2/|D2 mid| 7.3e-05
+  PDE residual layer x2/h=-0.37: max|res|/max|term| = 7.5e-05
+  PDE residual substrate x2/h=+0.21: max|res|/max|term| = 8.5e-05
+d/h = 1e-03
+  c/cL = 0.9435354924-6.1e-08i  surface |T|/scale 2.7e-05  interface: field jump 0.0e+00, traction jump 5.6e-06, D2 jump 7.2e-04, B2 jump 3.5e-02, q2 jump 2.7e-03; surface D2/|D2 mid| 3.4e-06
+  PDE residual layer x2/h=-0.37: max|res|/max|term| = 1.0e-06
+  PDE residual substrate x2/h=+0.21: max|res|/max|term| = 1.9e-06
+  c/cL = 0.9889377879-5.2e-08i  surface |T|/scale 2.4e-05  interface: field jump 0.0e+00, traction jump 2.0e-05, D2 jump 2.3e-03, B2 jump 2.4e-04, q2 jump 2.8e-03; surface D2/|D2 mid| 9.3e-07
+  PDE residual layer x2/h=-0.37: max|res|/max|term| = 7.5e-07
+  PDE residual substrate x2/h=+0.21: max|res|/max|term| = 8.5e-07
+d/h = 1e-04
+  c/cL = 0.9435354924-6.1e-08i  surface |T|/scale 2.7e-07  interface: field jump 0.0e+00, traction jump 5.6e-08, D2 jump 7.2e-06, B2 jump 3.5e-04, q2 jump 3.1e-05; surface D2/|D2 mid| 3.4e-08
+  PDE residual layer x2/h=-0.37: max|res|/max|term| = 1.2e-08
+  PDE residual substrate x2/h=+0.21: max|res|/max|term| = 2.1e-08
+  c/cL = 0.9889377879-5.2e-08i  surface |T|/scale 2.4e-07  interface: field jump 0.0e+00, traction jump 2.0e-07, D2 jump 2.4e-05, B2 jump 2.4e-06, q2 jump 3.3e-05; surface D2/|D2 mid| 9.5e-09
+  PDE residual layer x2/h=-0.37: max|res|/max|term| = 8.1e-09
+  PDE residual substrate x2/h=+0.21: max|res|/max|term| = 8.7e-09
+d/h = 1e-05
+  c/cL = 0.9435354924-6.1e-08i  surface |T|/scale 2.8e-09  interface: field jump 0.0e+00, traction jump 7.3e-10, D2 jump 7.2e-08, B2 jump 5.2e-05, q2 jump 3.4e-07; surface D2/|D2 mid| 3.7e-10
+  PDE residual layer x2/h=-0.37: max|res|/max|term| = 2.8e-07
+  PDE residual substrate x2/h=+0.21: max|res|/max|term| = 6.6e-08
+  c/cL = 0.9889377879-5.2e-08i  surface |T|/scale 2.3e-09  interface: field jump 0.0e+00, traction jump 3.4e-09, D2 jump 2.4e-07, B2 jump 5.9e-07, q2 jump 3.4e-07; surface D2/|D2 mid| 4.9e-11
+  PDE residual layer x2/h=-0.37: max|res|/max|term| = 8.5e-08
+  PDE residual substrate x2/h=+0.21: max|res|/max|term| = 6.3e-09
+  c/cL = 0.9889377879-5.2e-08i  surface |T|/scale 2.3e-09  interface: field jump 0.0e+00, traction jump 3.4e-09, D2 jump 2.4e-07, B2 jump 5.9e-07, q2 jump 3.4e-07; surface D2/|D2 mid| 4.9e-11
+  PDE residual layer x2/h=-0.37: max|res|/max|term| = 8.5e-08
+  PDE residual substrate x2/h=+0.21: max|res|/max|term| = 6.3e-09

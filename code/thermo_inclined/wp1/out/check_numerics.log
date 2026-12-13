@@ -1,0 +1,44 @@
+1. Error floor.  Same root solved with variants: QZ vs explicit inverse, 3 random P matrices,
+   referencing threshold 3/5/8, Muller start spacing 1e-5/1e-7/1e-9.  Spread = max |c_i - c_ref|/|c|.
+   Compared with the heat-coupling shift |c_on - c_off|/|c| (Fourier) and |Im c|/|c|.
+  gamma= 0 k~=1.0 c/cL=1.0169827868 h=1e-03: spread Re 1.2e-14, Im 4.2e-15 (all converged True, max smin 2e-13); heat shift Re 1.72e-16, |Im c|/c 4.20e-15; old solver - new 2.6e-14
+  gamma= 0 k~=1.0 c/cL=1.0169827868 h=1e-06: spread Re 1.4e-17, Im 1.4e-17 (all converged True, max smin 5e-16); heat shift Re 0.00e+00, |Im c|/c 1.79e-18; old solver - new 7.0e-14
+  gamma= 0 k~=1.0 c/cL=1.0169827868 h=1e-07: spread Re 3.0e-17, Im 3.0e-17 (all converged True, max smin 5e-16); heat shift Re 0.00e+00, |Im c|/c 1.33e-18; old solver - new 4.7e-14
+  gamma= 0 k~=1.0 c/cL=1.0169827868 h=1e-08: spread Re 1.7e-16, Im 1.5e-17 (all converged True, max smin 2e-15); heat shift Re 0.00e+00, |Im c|/c 5.36e-18; old solver - new 2.7e-14
+  gamma=45 k~=1.0 c/cL=0.9427071582 h=1e-03: spread Re 3.1e-12, Im 6.7e-13 (all converged True, max smin 3e-14); heat shift Re 1.50e-05, |Im c|/c 8.75e-10; old solver - new 3.1e-12
+  gamma=45 k~=1.0 c/cL=0.9427071331 h=1e-06: spread Re 1.4e-15, Im 1.4e-15 (all converged True, max smin 6e-16); heat shift Re 1.50e-05, |Im c|/c 6.44e-08; old solver - new 5.3e-13
+  gamma=45 k~=1.0 c/cL=0.9427070488 h=1e-07: spread Re 1.2e-15, Im 1.0e-15 (all converged True, max smin 5e-16); heat shift Re 1.49e-05, |Im c|/c 4.40e-07; old solver - new 7.8e-13
+  gamma=45 k~=1.0 c/cL=0.9427059805 h=1e-08: spread Re 1.2e-15, Im 7.6e-16 (all converged True, max smin 4e-16); heat shift Re 1.37e-05, |Im c|/c 3.02e-06; old solver - new 8.8e-13
+  gamma=45 k~=1.0 c/cL=0.9881572471 h=1e-03: spread Re 7.7e-13, Im 5.8e-15 (all converged True, max smin 3e-14); heat shift Re 7.08e-06, |Im c|/c 1.04e-09; old solver - new 7.7e-13
+  gamma=45 k~=1.0 c/cL=0.9881572155 h=1e-06: spread Re 1.1e-15, Im 1.1e-15 (all converged True, max smin 8e-16); heat shift Re 7.05e-06, |Im c|/c 5.29e-08; old solver - new 3.3e-13
+  gamma=45 k~=1.0 c/cL=0.9881571273 h=1e-07: spread Re 9.1e-16, Im 7.5e-16 (all converged True, max smin 5e-16); heat shift Re 6.96e-06, |Im c|/c 2.95e-07; old solver - new 3.4e-13
+  gamma=45 k~=1.0 c/cL=0.9881563336 h=1e-08: spread Re 5.3e-16, Im 2.4e-16 (all converged True, max smin 2e-16); heat shift Re 6.16e-06, |Im c|/c 1.76e-06; old solver - new 6.4e-13
+
+2. Substrate decay test for complex k (fixed real omega).  New: Im(k p) > 0; old: Im(p) > 0.
+   For each spatial root: number of decaying waves, smallest margin h*Im(k p) of the chosen six,
+   largest h*Im(k p) of the rejected six, and whether the old rule would pick a different set.
+  gamma= 0 k~=1.0 h=1e-06: Im k/Re k = -5.03e-18, n_decay 6, margin 2.930, rejected max -2.930, same set as old rule: True
+  gamma= 0 k~=1.0 h=1e-08: Im k/Re k = -1.44e-18, n_decay 6, margin 2.930, rejected max -2.930, same set as old rule: True
+  gamma=45 k~=1.0 h=1e-06: Im k/Re k = +7.46e-08, n_decay 6, margin 3.191, rejected max -3.191, same set as old rule: True
+  gamma=45 k~=1.0 h=1e-08: Im k/Re k = +2.11e-06, n_decay 6, margin 3.190, rejected max -3.190, same set as old rule: True
+  gamma=45 k~=1.0 h=1e-06: Im k/Re k = +6.29e-08, n_decay 6, margin 2.856, rejected max -2.856, same set as old rule: True
+  gamma=45 k~=1.0 h=1e-08: Im k/Re k = +1.37e-06, n_decay 6, margin 2.856, rejected max -2.856, same set as old rule: True
+  Stress test near the limiting speed: c = 0.9999 c_lim, k = k_r (1 + i eta):
+    eta=1e-07: elastic waves with Im(kp)>0: 6, with Im(p)>0: 6; smallest |Im p| = 1.27e-02
+    eta=1e-04: elastic waves with Im(kp)>0: 6, with Im(p)>0: 6; smallest |Im p| = 1.39e-02
+    eta=1e-02: elastic waves with Im(kp)>0: 6, with Im(p)>0: 6; smallest |Im p| = 9.08e-02
+
+3. Temporal vs spatial attenuation (gamma 45, k~ = 1, mode at c/cL ~ 0.9427 and 0.9882).
+   temporal: real k, omega_I = k Im c.  spatial: real omega = Re(k c), solve for complex k.
+   v_g from the heat-off branch (central difference).  Check k_I against -omega_I/v_g and -omega_I/c.
+  c/cL=0.942693 h=1e-03 vg/c=0.8651 | fourier: wI/w -8.751e-10 kI/k +1.012e-09 [kI/(-wI/vg) 0.999993, kI/(-wI/c) 1.1559] | LS: wI/w -8.751e-10 kI/k +1.012e-09 [kI/(-wI/vg) 0.999993, kI/(-wI/c) 1.1559] | DPL: wI/w -8.751e-10 kI/k +1.012e-09 [kI/(-wI/vg) 0.999992, kI/(-wI/c) 1.1559] | MGT: wI/w -4.012e-07 kI/k +4.637e-07 [kI/(-wI/vg) 0.999946, kI/(-wI/c) 1.1558]
+  c/cL=0.942693 h=1e-06 vg/c=0.8651 | fourier: wI/w -6.435e-08 kI/k +7.438e-08 [kI/(-wI/vg) 0.999992, kI/(-wI/c) 1.1559] | LS: wI/w -6.457e-08 kI/k +7.463e-08 [kI/(-wI/vg) 0.999992, kI/(-wI/c) 1.1559] | DPL: wI/w -6.446e-08 kI/k +7.451e-08 [kI/(-wI/vg) 0.999992, kI/(-wI/c) 1.1559] | MGT: wI/w -1.557e-07 kI/k +1.799e-07 [kI/(-wI/vg) 0.999992, kI/(-wI/c) 1.1559]
+  c/cL=0.942693 h=1e-07 vg/c=0.8651 | fourier: wI/w -4.396e-07 kI/k +5.082e-07 [kI/(-wI/vg) 0.999992, kI/(-wI/c) 1.1559] | LS: wI/w -4.451e-07 kI/k +5.145e-07 [kI/(-wI/vg) 0.999992, kI/(-wI/c) 1.1559] | DPL: wI/w -4.423e-07 kI/k +5.112e-07 [kI/(-wI/vg) 0.999992, kI/(-wI/c) 1.1559] | MGT: wI/w -4.782e-07 kI/k +5.527e-07 [kI/(-wI/vg) 0.999992, kI/(-wI/c) 1.1559]
+  c/cL=0.942693 h=1e-08 vg/c=0.8651 | fourier: wI/w -3.025e-06 kI/k +3.496e-06 [kI/(-wI/vg) 0.999996, kI/(-wI/c) 1.1559] | LS: wI/w -1.826e-06 kI/k +2.110e-06 [kI/(-wI/vg) 0.999990, kI/(-wI/c) 1.1559] | DPL: wI/w -2.505e-06 kI/k +2.895e-06 [kI/(-wI/vg) 0.999993, kI/(-wI/c) 1.1559] | MGT: wI/w -1.760e-06 kI/k +2.035e-06 [kI/(-wI/vg) 0.999990, kI/(-wI/c) 1.1559]
+  c/cL=0.988150 h=1e-03 vg/c=0.8455 | fourier: wI/w -1.043e-09 kI/k +1.234e-09 [kI/(-wI/vg) 1.000025, kI/(-wI/c) 1.1827] | LS: wI/w -1.043e-09 kI/k +1.234e-09 [kI/(-wI/vg) 1.000026, kI/(-wI/c) 1.1827] | DPL: wI/w -1.043e-09 kI/k +1.234e-09 [kI/(-wI/vg) 1.000024, kI/(-wI/c) 1.1827] | MGT: wI/w -2.654e-07 kI/k +3.139e-07 [kI/(-wI/vg) 1.000013, kI/(-wI/c) 1.1827]
+  c/cL=0.988150 h=1e-06 vg/c=0.8455 | fourier: wI/w -5.293e-08 kI/k +6.261e-08 [kI/(-wI/vg) 1.000024, kI/(-wI/c) 1.1827] | LS: wI/w -5.320e-08 kI/k +6.292e-08 [kI/(-wI/vg) 1.000024, kI/(-wI/c) 1.1827] | DPL: wI/w -5.307e-08 kI/k +6.276e-08 [kI/(-wI/vg) 1.000024, kI/(-wI/c) 1.1827] | MGT: wI/w -1.472e-07 kI/k +1.741e-07 [kI/(-wI/vg) 1.000025, kI/(-wI/c) 1.1827]
+  c/cL=0.988150 h=1e-07 vg/c=0.8455 | fourier: wI/w -2.947e-07 kI/k +3.485e-07 [kI/(-wI/vg) 1.000023, kI/(-wI/c) 1.1827] | LS: wI/w -3.021e-07 kI/k +3.573e-07 [kI/(-wI/vg) 1.000023, kI/(-wI/c) 1.1827] | DPL: wI/w -2.983e-07 kI/k +3.528e-07 [kI/(-wI/vg) 1.000023, kI/(-wI/c) 1.1827] | MGT: wI/w -3.385e-07 kI/k +4.004e-07 [kI/(-wI/vg) 1.000024, kI/(-wI/c) 1.1827]
+  c/cL=0.988150 h=1e-08 vg/c=0.8455 | fourier: wI/w -1.757e-06 kI/k +2.078e-06 [kI/(-wI/vg) 1.000020, kI/(-wI/c) 1.1827] | LS: wI/w -1.157e-06 kI/k +1.368e-06 [kI/(-wI/vg) 1.000025, kI/(-wI/c) 1.1827] | DPL: wI/w -1.505e-06 kI/k +1.780e-06 [kI/(-wI/vg) 1.000022, kI/(-wI/c) 1.1827] | MGT: wI/w -1.126e-06 kI/k +1.332e-06 [kI/(-wI/vg) 1.000025, kI/(-wI/c) 1.1827]
+  c/cL=0.988150 h=1e-06 vg/c=0.8455 | fourier: wI/w -5.293e-08 kI/k +6.261e-08 [kI/(-wI/vg) 1.000024, kI/(-wI/c) 1.1827] | LS: wI/w -5.320e-08 kI/k +6.292e-08 [kI/(-wI/vg) 1.000024, kI/(-wI/c) 1.1827] | DPL: wI/w -5.307e-08 kI/k +6.276e-08 [kI/(-wI/vg) 1.000024, kI/(-wI/c) 1.1827] | MGT: wI/w -1.472e-07 kI/k +1.741e-07 [kI/(-wI/vg) 1.000025, kI/(-wI/c) 1.1827]
+  c/cL=0.988150 h=1e-07 vg/c=0.8455 | fourier: wI/w -2.947e-07 kI/k +3.485e-07 [kI/(-wI/vg) 1.000023, kI/(-wI/c) 1.1827] | LS: wI/w -3.021e-07 kI/k +3.573e-07 [kI/(-wI/vg) 1.000023, kI/(-wI/c) 1.1827] | DPL: wI/w -2.983e-07 kI/k +3.528e-07 [kI/(-wI/vg) 1.000023, kI/(-wI/c) 1.1827] | MGT: wI/w -3.385e-07 kI/k +4.004e-07 [kI/(-wI/vg) 1.000024, kI/(-wI/c) 1.1827]
+  c/cL=0.988150 h=1e-08 vg/c=0.8455 | fourier: wI/w -1.757e-06 kI/k +2.078e-06 [kI/(-wI/vg) 1.000020, kI/(-wI/c) 1.1827] | LS: wI/w -1.157e-06 kI/k +1.368e-06 [kI/(-wI/vg) 1.000025, kI/(-wI/c) 1.1827] | DPL: wI/w -1.505e-06 kI/k +1.780e-06 [kI/(-wI/vg) 1.000022, kI/(-wI/c) 1.1827] | MGT: wI/w -1.126e-06 kI/k +1.332e-06 [kI/(-wI/vg) 1.000025, kI/(-wI/c) 1.1827]
