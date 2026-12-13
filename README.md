@@ -16,6 +16,7 @@ Research workspace of Dr. Vipin Gupta (Department of Mathematics, Gurugram Unive
 | Candidate problems (4) | Done | [docs/04_problem_ideas.md](docs/04_problem_ideas.md) |
 | Chosen problem + formulation outline + validation chain | Done (outline) | [docs/05_formulation_outline.md](docs/05_formulation_outline.md) |
 | Reproduction benchmark: Liu et al. 2008 JSV ([code and results](code/benchmark_liu2008/README.md)) | Done: Figs. 2, 4, 5 reproduced | [docs/07_reproduction_benchmark.md](docs/07_reproduction_benchmark.md) |
+| Extended model (Liu 2008 + heat + parabolic irregularity), outline | Draft, waiting for the author's OK | [docs/08_extended_model_thermal.md](docs/08_extended_model_thermal.md) |
 | Full derivation, numerics, figures, manuscript | Not started | [docs/06_next_steps.md](docs/06_next_steps.md) |
 | BibTeX of all papers cited here | Done | [references.bib](references.bib) |
 

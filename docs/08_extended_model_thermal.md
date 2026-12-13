@@ -1,0 +1,41 @@
+# Extended model: Liu 2008 + heat + parabolic irregularity (draft for the author's OK)
+
+**Author's direction (13 Dec 2026):** extend the reproduced Liu et al. (2008) model into a richer one, **must include a heat (thermal) effect**, and make **no claim we cannot back**, even where the base paper has glitches.
+
+## 1. A physics point to settle first (so we claim nothing wrong)
+
+Liu's structure is 6mm (transversely isotropic), poled along x₃, and the SH wave is anti-plane: u₃(x₁, x₂, t), φ, ψ.
+- Thermal moduli β_ij are diagonal (β₁₁, β₃₃) and pyroelectric/pyromagnetic vectors point along x₃ (p₃, m₃).
+- So in the anti-plane equations the temperature θ(x₁, x₂, t) appears **nowhere**: σ₃β, D_β, B_β (β = 1, 2) have no θ term. The heat equation decouples from the SH wave.
+- Consequence: a model that just "adds Lord–Shulman / Green–Lindsay heat conduction" to anti-plane SH waves in a 6mm PE/PM structure gives **no thermal effect on dispersion**. Any curve showing one would be wrong. Several published papers come close to this trap; we will state the decoupling explicitly in our paper.
+
+Heat can enter the SH problem legitimately in these ways:
+1. **Thermal initial stress (recommended main route):** a uniform temperature change ΔT from the stress-free state gives in-plane initial stresses, σ⁰₁₁ = −β₁₁ ΔT in each medium (β₁₁ = (c₁₁ + c₁₂)α₁₁ + c₁₃α₃₃). The SH equation becomes
+   c₄₄ ∇²u₃ + σ⁰₁₁ u₃,₁₁ + e₁₅ ∇²φ + h₁₅ ∇²ψ = ρ ü₃
+   (and σ⁰₂₂ = 0 at the traction-free surface for a thin layer). Different β₁₁ in layer and half-space make ΔT a real, tunable parameter.
+2. **Temperature-dependent constants (optional second route):** c₄₄(T), e₁₅(T), h₁₅(T), κ₁₁(T), μ₁₁(T), linearised about T₀ with measured temperature coefficients. This is what SAW-device papers call the temperature coefficient of delay (TCD); it needs reliable coefficient data for each material, so we use it only where data exist.
+3. Changing the poling direction to in-plane couples the heat equation, but that is a different problem class and breaks the comparison with Liu 2008. Not recommended.
+
+## 2. Proposed model
+
+- **Structure:** Liu's case (a): PM layer (CoFe2O4 or Terfenol-D), thickness H, on a PE half-space (BaTiO3, PZT-4), and the reverse case (b). The code already handles both orders.
+- **Interface:** parabolic irregularity εh(x₁) = H₀(1 − 4x₁²/s²), |x₁| ≤ s/2, as in AMM 2026 (the author's own method: Fourier transform + first-order perturbation in ε = H₀/s).
+- **Heat:** uniform ΔT giving thermal initial stress in both media (route 1); temperature-dependent constants as an optional section (route 2).
+- **Optional extra:** spring-type imperfect interface K_T, K_E, K_M (Nie et al. 2013).
+- **Surface:** traction free; electric and magnetic open/short cases (four combinations).
+- **Outputs:** phase and group velocity vs kh; effect of ΔT, H₀/s, layer material, surface conditions; critical ΔT where a mode changes or disappears; mode shapes.
+
+## 3. Validation chain (every limit is checkable)
+
+| Limit | Must reduce to | Status |
+| --- | --- | --- |
+| ΔT = 0, H₀ = 0 | Liu et al. 2008, Eqs. (28)–(29), Figs. 2, 4, 5 | Reproduced (code/benchmark_liu2008) |
+| ΔT ≠ 0 only through an initial stress, flat interface | Nie, Liu, Li 2015, CMC 48(3) 133–145 (initial stress in PE layer on PM substrate, open access) | To do |
+| Coupling off (e₁₅ = h₁₅ = 0), ΔT = 0 | classical Love wave (already in check_limits.py) with an irregular interface (classical limit used in AMM 2026) | To do for the irregular part |
+| Imperfect bond, flat | Nie et al. 2013 Acta Mech. | Optional |
+
+## 4. Data needed
+Thermal expansion α₁₁, α₃₃ and elastic c₁₁, c₁₂, c₁₃ for BaTiO3, PZT-4, CoFe2O4, Terfenol-D, from one consistent source (to be collected and recorded with citations in references.bib).
+
+## 5. Novelty check still to do
+Search 2020–26 for "thermal stress / temperature" + "Love wave" + "piezoelectric–piezomagnetic" + "irregular interface". Nothing found so far that combines all three; this must be confirmed before we write the novelty statement.
