@@ -84,3 +84,7 @@ Author's answer: add whatever is best for an SCI-level paper. Added a uniform dT
 
 Next: parabolic irregularity on top of this solver, following the AMM 2026 method.
 
+### 6.4 Mode map (13 Dec 2026)
+
+`fig_mode_map.png`: at gamma = 0 the Liu (SH) modes and the in-plane (Rayleigh/Sezawa-type) modes are separate. At gamma = 30 and 45 deg every mode is a hybrid of SH and in-plane motion, with avoided crossings. So for gamma > 0 the paper must speak of quasi-Love (hybrid) modes, not Love waves. Point detection on the map is coarse (some points missed); a finer map is needed for final figures.
+

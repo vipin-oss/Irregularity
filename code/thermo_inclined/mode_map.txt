@@ -1,0 +1,268 @@
+gamma= 0 k~=0.050 c/c_sh=1.128906 SH fraction=0.000
+gamma= 0 k~=0.050 c/c_sh=1.142573 SH fraction=1.000
+gamma= 0 k~=0.100 c/c_sh=1.127295 SH fraction=1.000
+gamma= 0 k~=0.150 c/c_sh=1.044562 SH fraction=0.000
+gamma= 0 k~=0.250 c/c_sh=1.081272 SH fraction=1.000
+gamma= 0 k~=0.300 c/c_sh=0.922673 SH fraction=0.000
+gamma= 0 k~=0.350 c/c_sh=0.888436 SH fraction=0.000
+gamma= 0 k~=0.400 c/c_sh=0.860066 SH fraction=0.000
+gamma= 0 k~=0.450 c/c_sh=1.047423 SH fraction=1.000
+gamma= 0 k~=0.500 c/c_sh=0.819565 SH fraction=0.000
+gamma= 0 k~=0.500 c/c_sh=1.042175 SH fraction=1.000
+gamma= 0 k~=0.600 c/c_sh=0.795130 SH fraction=0.000
+gamma= 0 k~=0.600 c/c_sh=1.033954 SH fraction=1.000
+gamma= 0 k~=0.600 c/c_sh=1.143221 SH fraction=0.000
+gamma= 0 k~=0.650 c/c_sh=0.786942 SH fraction=0.000
+gamma= 0 k~=0.650 c/c_sh=1.030707 SH fraction=1.000
+gamma= 0 k~=0.650 c/c_sh=1.123196 SH fraction=0.000
+gamma= 0 k~=0.700 c/c_sh=1.027900 SH fraction=1.000
+gamma= 0 k~=0.700 c/c_sh=1.102987 SH fraction=0.000
+gamma= 0 k~=0.750 c/c_sh=0.775774 SH fraction=0.000
+gamma= 0 k~=0.750 c/c_sh=1.025458 SH fraction=1.000
+gamma= 0 k~=0.800 c/c_sh=1.062942 SH fraction=0.000
+gamma= 0 k~=0.850 c/c_sh=0.769099 SH fraction=0.000
+gamma= 0 k~=0.850 c/c_sh=1.021441 SH fraction=1.000
+gamma= 0 k~=0.850 c/c_sh=1.043757 SH fraction=0.000
+gamma= 0 k~=0.900 c/c_sh=0.766832 SH fraction=0.000
+gamma= 0 k~=0.900 c/c_sh=1.019778 SH fraction=1.000
+gamma= 0 k~=0.900 c/c_sh=1.025523 SH fraction=0.000
+gamma= 0 k~=0.950 c/c_sh=0.765064 SH fraction=0.000
+gamma= 0 k~=0.950 c/c_sh=1.143128 SH fraction=1.000
+gamma= 0 k~=1.000 c/c_sh=1.016983 SH fraction=1.000
+gamma= 0 k~=1.050 c/c_sh=0.762597 SH fraction=0.000
+gamma= 0 k~=1.050 c/c_sh=0.978015 SH fraction=0.000
+gamma= 0 k~=1.100 c/c_sh=0.761745 SH fraction=0.000
+gamma= 0 k~=1.100 c/c_sh=0.964690 SH fraction=0.000
+gamma= 0 k~=1.100 c/c_sh=1.014739 SH fraction=1.000
+gamma= 0 k~=1.100 c/c_sh=1.121698 SH fraction=1.000
+gamma= 0 k~=1.150 c/c_sh=0.761074 SH fraction=0.000
+gamma= 0 k~=1.150 c/c_sh=1.013780 SH fraction=1.000
+gamma= 0 k~=1.150 c/c_sh=1.114916 SH fraction=1.000
+gamma= 0 k~=1.150 c/c_sh=1.130680 SH fraction=0.000
+gamma= 0 k~=1.200 c/c_sh=1.012911 SH fraction=1.000
+gamma= 0 k~=1.250 c/c_sh=0.760125 SH fraction=0.000
+gamma= 0 k~=1.250 c/c_sh=1.012122 SH fraction=1.000
+gamma= 0 k~=1.250 c/c_sh=1.102573 SH fraction=1.000
+gamma= 0 k~=1.300 c/c_sh=1.011403 SH fraction=1.000
+gamma= 0 k~=1.300 c/c_sh=1.087933 SH fraction=0.000
+gamma= 0 k~=1.400 c/c_sh=0.759322 SH fraction=0.000
+gamma= 0 k~=1.400 c/c_sh=1.061495 SH fraction=0.000
+gamma= 0 k~=1.450 c/c_sh=0.759156 SH fraction=0.000
+gamma= 0 k~=1.450 c/c_sh=1.009591 SH fraction=1.000
+gamma= 0 k~=1.450 c/c_sh=1.049059 SH fraction=0.000
+gamma= 0 k~=1.500 c/c_sh=0.893860 SH fraction=0.000
+gamma= 0 k~=1.500 c/c_sh=1.037191 SH fraction=0.000
+gamma= 0 k~=1.550 c/c_sh=1.074605 SH fraction=1.000
+gamma= 0 k~=1.600 c/c_sh=1.008178 SH fraction=1.000
+gamma= 0 k~=1.650 c/c_sh=0.878517 SH fraction=0.000
+gamma= 0 k~=1.700 c/c_sh=0.874270 SH fraction=0.000
+gamma= 0 k~=1.700 c/c_sh=0.995564 SH fraction=0.000
+gamma= 0 k~=1.700 c/c_sh=1.007403 SH fraction=1.000
+gamma= 0 k~=1.750 c/c_sh=0.870384 SH fraction=0.000
+gamma= 0 k~=1.750 c/c_sh=1.007056 SH fraction=1.000
+gamma= 0 k~=1.750 c/c_sh=1.061631 SH fraction=1.000
+gamma= 0 k~=1.750 c/c_sh=1.112523 SH fraction=0.000
+gamma= 0 k~=1.800 c/c_sh=0.758638 SH fraction=0.000
+gamma= 0 k~=1.800 c/c_sh=0.866824 SH fraction=0.000
+gamma= 0 k~=1.800 c/c_sh=0.978105 SH fraction=0.000
+gamma= 0 k~=1.800 c/c_sh=1.058903 SH fraction=1.000
+gamma= 0 k~=1.800 c/c_sh=1.101618 SH fraction=0.000
+gamma= 0 k~=1.800 c/c_sh=1.147615 SH fraction=1.000
+gamma= 0 k~=1.850 c/c_sh=0.758611 SH fraction=0.000
+gamma= 0 k~=1.850 c/c_sh=0.863557 SH fraction=0.000
+gamma= 0 k~=1.850 c/c_sh=1.006431 SH fraction=1.000
+gamma= 0 k~=1.850 c/c_sh=1.056347 SH fraction=1.000
+gamma= 0 k~=1.850 c/c_sh=1.143382 SH fraction=1.000
+gamma= 0 k~=1.900 c/c_sh=0.758589 SH fraction=0.000
+gamma= 0 k~=1.900 c/c_sh=1.006149 SH fraction=1.000
+gamma= 0 k~=1.900 c/c_sh=1.053952 SH fraction=1.000
+gamma= 0 k~=1.900 c/c_sh=1.080731 SH fraction=0.000
+gamma= 0 k~=1.950 c/c_sh=0.758572 SH fraction=0.000
+gamma= 0 k~=1.950 c/c_sh=0.857790 SH fraction=0.000
+gamma= 0 k~=1.950 c/c_sh=0.955598 SH fraction=0.000
+gamma= 0 k~=1.950 c/c_sh=1.070784 SH fraction=0.000
+gamma= 0 k~=1.950 c/c_sh=1.133948 SH fraction=1.000
+gamma= 0 k~=2.000 c/c_sh=0.758558 SH fraction=0.000
+gamma= 0 k~=2.000 c/c_sh=0.855242 SH fraction=0.000
+gamma= 0 k~=2.000 c/c_sh=1.005639 SH fraction=1.000
+gamma= 0 k~=2.000 c/c_sh=1.049589 SH fraction=1.000
+gamma= 0 k~=2.000 c/c_sh=1.129261 SH fraction=1.000
+gamma=30 k~=0.050 c/c_sh=1.092161 SH fraction=0.150
+gamma=30 k~=0.150 c/c_sh=1.103289 SH fraction=0.964
+gamma=30 k~=0.200 c/c_sh=1.073880 SH fraction=1.000
+gamma=30 k~=0.250 c/c_sh=0.953762 SH fraction=0.007
+gamma=30 k~=0.250 c/c_sh=1.053939 SH fraction=0.977
+gamma=30 k~=0.300 c/c_sh=0.917191 SH fraction=0.015
+gamma=30 k~=0.350 c/c_sh=0.885337 SH fraction=0.019
+gamma=30 k~=0.450 c/c_sh=0.838435 SH fraction=0.024
+gamma=30 k~=0.450 c/c_sh=1.016407 SH fraction=0.915
+gamma=30 k~=0.500 c/c_sh=1.011348 SH fraction=0.921
+gamma=30 k~=0.550 c/c_sh=1.007117 SH fraction=0.932
+gamma=30 k~=0.600 c/c_sh=0.800278 SH fraction=0.032
+gamma=30 k~=0.650 c/c_sh=1.000332 SH fraction=0.962
+gamma=30 k~=0.650 c/c_sh=1.112436 SH fraction=0.085
+gamma=30 k~=0.750 c/c_sh=0.994652 SH fraction=0.987
+gamma=30 k~=0.800 c/c_sh=1.053244 SH fraction=0.065
+gamma=30 k~=0.800 c/c_sh=1.147576 SH fraction=0.841
+gamma=30 k~=0.850 c/c_sh=1.036386 SH fraction=0.041
+gamma=30 k~=0.850 c/c_sh=1.140683 SH fraction=0.831
+gamma=30 k~=0.900 c/c_sh=0.775058 SH fraction=0.061
+gamma=30 k~=0.900 c/c_sh=1.022221 SH fraction=0.013
+gamma=30 k~=0.900 c/c_sh=1.132509 SH fraction=0.832
+gamma=30 k~=0.950 c/c_sh=0.773487 SH fraction=0.066
+gamma=30 k~=0.950 c/c_sh=1.124142 SH fraction=0.842
+gamma=30 k~=1.000 c/c_sh=0.967730 SH fraction=0.455
+gamma=30 k~=1.000 c/c_sh=1.004782 SH fraction=0.036
+gamma=30 k~=1.050 c/c_sh=1.000591 SH fraction=0.110
+gamma=30 k~=1.050 c/c_sh=1.108109 SH fraction=0.882
+gamma=30 k~=1.100 c/c_sh=0.947083 SH fraction=0.308
+gamma=30 k~=1.100 c/c_sh=0.997913 SH fraction=0.189
+gamma=30 k~=1.100 c/c_sh=1.100582 SH fraction=0.913
+gamma=30 k~=1.100 c/c_sh=1.133214 SH fraction=0.072
+gamma=30 k~=1.150 c/c_sh=0.769928 SH fraction=0.088
+gamma=30 k~=1.150 c/c_sh=0.937090 SH fraction=0.274
+gamma=30 k~=1.150 c/c_sh=1.093269 SH fraction=0.951
+gamma=30 k~=1.200 c/c_sh=0.769452 SH fraction=0.093
+gamma=30 k~=1.200 c/c_sh=0.927751 SH fraction=0.251
+gamma=30 k~=1.200 c/c_sh=0.994672 SH fraction=0.296
+gamma=30 k~=1.200 c/c_sh=1.085844 SH fraction=0.984
+gamma=30 k~=1.200 c/c_sh=1.105032 SH fraction=0.000
+gamma=30 k~=1.250 c/c_sh=0.769073 SH fraction=0.098
+gamma=30 k~=1.250 c/c_sh=1.093201 SH fraction=0.050
+gamma=30 k~=1.300 c/c_sh=0.911252 SH fraction=0.223
+gamma=30 k~=1.300 c/c_sh=1.084054 SH fraction=0.233
+gamma=30 k~=1.350 c/c_sh=0.768532 SH fraction=0.107
+gamma=30 k~=1.350 c/c_sh=1.056293 SH fraction=0.620
+gamma=30 k~=1.350 c/c_sh=1.077246 SH fraction=0.417
+gamma=30 k~=1.400 c/c_sh=0.768340 SH fraction=0.111
+gamma=30 k~=1.400 c/c_sh=0.991093 SH fraction=0.274
+gamma=30 k~=1.400 c/c_sh=1.044694 SH fraction=0.511
+gamma=30 k~=1.450 c/c_sh=0.990342 SH fraction=0.209
+gamma=30 k~=1.450 c/c_sh=1.067092 SH fraction=0.606
+gamma=30 k~=1.500 c/c_sh=0.886061 SH fraction=0.196
+gamma=30 k~=1.500 c/c_sh=0.989509 SH fraction=0.119
+gamma=30 k~=1.500 c/c_sh=1.062920 SH fraction=0.655
+gamma=30 k~=1.550 c/c_sh=0.881092 SH fraction=0.193
+gamma=30 k~=1.550 c/c_sh=1.059147 SH fraction=0.690
+gamma=30 k~=1.600 c/c_sh=1.055700 SH fraction=0.717
+gamma=30 k~=1.600 c/c_sh=1.148406 SH fraction=0.981
+gamma=30 k~=1.650 c/c_sh=0.767822 SH fraction=0.128
+gamma=30 k~=1.650 c/c_sh=1.143166 SH fraction=0.906
+gamma=30 k~=1.700 c/c_sh=0.767771 SH fraction=0.130
+gamma=30 k~=1.700 c/c_sh=0.868622 SH fraction=0.185
+gamma=30 k~=1.700 c/c_sh=0.977831 SH fraction=0.147
+gamma=30 k~=1.700 c/c_sh=0.993999 SH fraction=0.632
+gamma=30 k~=1.700 c/c_sh=1.049613 SH fraction=0.759
+gamma=30 k~=1.750 c/c_sh=0.767730 SH fraction=0.133
+gamma=30 k~=1.750 c/c_sh=0.865148 SH fraction=0.183
+gamma=30 k~=1.750 c/c_sh=0.992205 SH fraction=0.742
+gamma=30 k~=1.750 c/c_sh=1.098963 SH fraction=0.146
+gamma=30 k~=1.750 c/c_sh=1.132284 SH fraction=0.832
+gamma=30 k~=1.800 c/c_sh=0.767697 SH fraction=0.135
+gamma=30 k~=1.800 c/c_sh=0.861960 SH fraction=0.181
+gamma=30 k~=1.800 c/c_sh=0.963827 SH fraction=0.195
+gamma=30 k~=1.800 c/c_sh=0.991194 SH fraction=0.809
+gamma=30 k~=1.800 c/c_sh=1.087990 SH fraction=0.154
+gamma=30 k~=1.850 c/c_sh=0.767670 SH fraction=0.137
+gamma=30 k~=1.850 c/c_sh=0.990510 SH fraction=0.842
+gamma=30 k~=1.850 c/c_sh=1.042071 SH fraction=0.812
+gamma=30 k~=1.850 c/c_sh=1.077416 SH fraction=0.155
+gamma=30 k~=1.900 c/c_sh=0.767648 SH fraction=0.139
+gamma=30 k~=1.900 c/c_sh=1.039893 SH fraction=0.832
+gamma=30 k~=1.900 c/c_sh=1.067267 SH fraction=0.151
+gamma=30 k~=1.950 c/c_sh=0.767631 SH fraction=0.140
+gamma=30 k~=1.950 c/c_sh=0.943815 SH fraction=0.203
+gamma=30 k~=1.950 c/c_sh=0.989521 SH fraction=0.849
+gamma=30 k~=1.950 c/c_sh=1.037851 SH fraction=0.857
+gamma=30 k~=1.950 c/c_sh=1.112386 SH fraction=0.806
+gamma=30 k~=2.000 c/c_sh=0.767617 SH fraction=0.142
+gamma=30 k~=2.000 c/c_sh=0.937815 SH fraction=0.202
+gamma=45 k~=0.100 c/c_sh=1.141657 SH fraction=0.911
+gamma=45 k~=0.150 c/c_sh=1.089780 SH fraction=0.972
+gamma=45 k~=0.200 c/c_sh=0.983017 SH fraction=0.002
+gamma=45 k~=0.250 c/c_sh=1.025578 SH fraction=0.919
+gamma=45 k~=0.400 c/c_sh=0.860297 SH fraction=0.072
+gamma=45 k~=0.450 c/c_sh=0.841682 SH fraction=0.078
+gamma=45 k~=0.450 c/c_sh=0.984590 SH fraction=0.800
+gamma=45 k~=0.600 c/c_sh=0.807882 SH fraction=0.103
+gamma=45 k~=0.600 c/c_sh=0.971459 SH fraction=0.869
+gamma=45 k~=0.600 c/c_sh=1.123146 SH fraction=0.211
+gamma=45 k~=0.700 c/c_sh=0.965459 SH fraction=0.937
+gamma=45 k~=0.700 c/c_sh=1.079130 SH fraction=0.276
+gamma=45 k~=0.750 c/c_sh=0.792717 SH fraction=0.141
+gamma=45 k~=0.750 c/c_sh=0.962734 SH fraction=0.967
+gamma=45 k~=0.800 c/c_sh=1.039772 SH fraction=0.273
+gamma=45 k~=0.800 c/c_sh=1.133011 SH fraction=0.626
+gamma=45 k~=0.850 c/c_sh=0.787503 SH fraction=0.170
+gamma=45 k~=0.850 c/c_sh=1.023074 SH fraction=0.253
+gamma=45 k~=0.850 c/c_sh=1.123925 SH fraction=0.619
+gamma=45 k~=0.900 c/c_sh=0.953128 SH fraction=0.907
+gamma=45 k~=0.900 c/c_sh=1.008765 SH fraction=0.223
+gamma=45 k~=0.900 c/c_sh=1.115028 SH fraction=0.626
+gamma=45 k~=0.950 c/c_sh=0.784329 SH fraction=0.200
+gamma=45 k~=0.950 c/c_sh=0.997095 SH fraction=0.184
+gamma=45 k~=0.950 c/c_sh=1.106485 SH fraction=0.644
+gamma=45 k~=1.000 c/c_sh=0.942693 SH fraction=0.725
+gamma=45 k~=1.000 c/c_sh=0.988150 SH fraction=0.140
+gamma=45 k~=1.000 c/c_sh=1.098346 SH fraction=0.674
+gamma=45 k~=1.050 c/c_sh=1.090597 SH fraction=0.716
+gamma=45 k~=1.100 c/c_sh=0.781669 SH fraction=0.243
+gamma=45 k~=1.100 c/c_sh=0.977141 SH fraction=0.066
+gamma=45 k~=1.100 c/c_sh=1.083164 SH fraction=0.772
+gamma=45 k~=1.150 c/c_sh=0.781118 SH fraction=0.256
+gamma=45 k~=1.150 c/c_sh=0.973914 SH fraction=0.046
+gamma=45 k~=1.150 c/c_sh=1.106461 SH fraction=0.098
+gamma=45 k~=1.250 c/c_sh=0.780322 SH fraction=0.279
+gamma=45 k~=1.250 c/c_sh=0.969686 SH fraction=0.034
+gamma=45 k~=1.250 c/c_sh=1.081333 SH fraction=0.000
+gamma=45 k~=1.300 c/c_sh=0.780037 SH fraction=0.290
+gamma=45 k~=1.300 c/c_sh=1.050738 SH fraction=0.943
+gamma=45 k~=1.300 c/c_sh=1.072140 SH fraction=0.042
+gamma=45 k~=1.350 c/c_sh=0.893786 SH fraction=0.456
+gamma=45 k~=1.350 c/c_sh=1.040361 SH fraction=0.853
+gamma=45 k~=1.400 c/c_sh=0.965630 SH fraction=0.076
+gamma=45 k~=1.400 c/c_sh=1.029735 SH fraction=0.768
+gamma=45 k~=1.400 c/c_sh=1.148436 SH fraction=0.391
+gamma=45 k~=1.450 c/c_sh=0.779467 SH fraction=0.316
+gamma=45 k~=1.450 c/c_sh=0.964421 SH fraction=0.113
+gamma=45 k~=1.450 c/c_sh=1.054893 SH fraction=0.308
+gamma=45 k~=1.450 c/c_sh=1.143846 SH fraction=0.359
+gamma=45 k~=1.500 c/c_sh=0.779344 SH fraction=0.323
+gamma=45 k~=1.500 c/c_sh=0.963135 SH fraction=0.162
+gamma=45 k~=1.500 c/c_sh=1.009632 SH fraction=0.663
+gamma=45 k~=1.500 c/c_sh=1.138288 SH fraction=0.285
+gamma=45 k~=1.500 c/c_sh=1.147526 SH fraction=0.727
+gamma=45 k~=1.550 c/c_sh=0.779243 SH fraction=0.330
+gamma=45 k~=1.550 c/c_sh=1.000643 SH fraction=0.635
+gamma=45 k~=1.550 c/c_sh=1.047294 SH fraction=0.415
+gamma=45 k~=1.550 c/c_sh=1.134710 SH fraction=0.988
+gamma=45 k~=1.600 c/c_sh=0.779161 SH fraction=0.335
+gamma=45 k~=1.600 c/c_sh=0.870118 SH fraction=0.422
+gamma=45 k~=1.600 c/c_sh=1.044089 SH fraction=0.455
+gamma=45 k~=1.600 c/c_sh=1.127533 SH fraction=0.640
+gamma=45 k~=1.650 c/c_sh=0.779094 SH fraction=0.341
+gamma=45 k~=1.650 c/c_sh=0.985674 SH fraction=0.611
+gamma=45 k~=1.650 c/c_sh=1.041187 SH fraction=0.491
+gamma=45 k~=1.700 c/c_sh=0.954385 SH fraction=0.379
+gamma=45 k~=1.700 c/c_sh=1.095603 SH fraction=0.426
+gamma=45 k~=1.700 c/c_sh=1.116529 SH fraction=0.527
+gamma=45 k~=1.750 c/c_sh=0.860121 SH fraction=0.413
+gamma=45 k~=1.750 c/c_sh=0.950437 SH fraction=0.407
+gamma=45 k~=1.750 c/c_sh=1.084108 SH fraction=0.426
+gamma=45 k~=1.800 c/c_sh=0.972777 SH fraction=0.625
+gamma=45 k~=1.800 c/c_sh=1.033886 SH fraction=0.596
+gamma=45 k~=1.800 c/c_sh=1.073154 SH fraction=0.418
+gamma=45 k~=1.800 c/c_sh=1.106483 SH fraction=0.522
+gamma=45 k~=1.850 c/c_sh=0.970589 SH fraction=0.631
+gamma=45 k~=1.900 c/c_sh=0.935545 SH fraction=0.437
+gamma=45 k~=1.900 c/c_sh=0.968960 SH fraction=0.633
+gamma=45 k~=1.900 c/c_sh=1.029872 SH fraction=0.691
+gamma=45 k~=1.900 c/c_sh=1.052889 SH fraction=0.379
+gamma=45 k~=1.900 c/c_sh=1.097326 SH fraction=0.539
+gamma=45 k~=1.950 c/c_sh=0.850133 SH fraction=0.406
+gamma=45 k~=1.950 c/c_sh=0.930387 SH fraction=0.438
+gamma=45 k~=1.950 c/c_sh=1.027996 SH fraction=0.768
+gamma=45 k~=1.950 c/c_sh=1.093070 SH fraction=0.551
+gamma=45 k~=1.950 c/c_sh=1.148390 SH fraction=0.084
+gamma=45 k~=2.000 c/c_sh=0.925369 SH fraction=0.438
+gamma=45 k~=2.000 c/c_sh=1.089020 SH fraction=0.566

@@ -16,6 +16,7 @@ depend on how the eigenvectors are scaled or phased, and Muller's method.
 | `scan_gamma.py` / `.txt` | mode 1 vs gamma (0 to 45 deg), heat off vs on, h = 1 mm, 1 um, 10 nm |
 | `check_prestress.py` / `.txt` | gamma = 0, uniform dT: 18x18 solver vs independent 9x9 Liu-type solver with layer initial stress, agree to 1e-14 |
 | `scan_dT.py` / `.txt`, `fig_dT.png` | mode 1 vs k~ for gamma = 0, 30, 45 deg and dT = 0, 100 K (LS, h = 1 um), with the SH fraction at the interface |
+| `mode_map.py` / `.txt`, `fig_mode_map.png` | all trapped modes for gamma = 0, 30, 45 deg (heat off), coloured by SH fraction |
 | `compare_laws.py` / `.txt` | Fourier, LS, DPL, MGT at gamma = 45 deg, k~ = 1, h = 1 mm to 1 nm |
 
 ## Results so far (honest sizes)
