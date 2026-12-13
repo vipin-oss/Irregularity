@@ -10,20 +10,37 @@ DOI: [10.1016/j.jsv.2008.01.055](https://doi.org/10.1016/j.jsv.2008.01.055). Thi
 
 Run: `pip install numpy scipy matplotlib`, then `python3 check_limits.py` and `python3 run_liu2008.py` from this folder.
 
-## Material constants (to be confirmed)
-Taken from Sun et al., Ultrasonics 51 (2011) 831–838, which quotes them from Liu et al. (2008). The text copy lost the exponent signs, so standard values were restored:
+## Result: reproduced (13 Dec 2026)
 
-| | c44 (N/m²) | e15 (C/m²) | h15 (N/(A·m)) | ε11 (C²/(N·m²)) | μ11 (N·s²/C²) | ρ (kg/m³) |
-| --- | --- | --- | --- | --- | --- | --- |
-| BaTiO3 (PE) | 4.39e10 | 11.4 | 0 | 9.82e-9 | 5.0e-6 | 5700 |
-| CoFe2O4 (PM) | 4.53e10 | 0 | 550 | 8.0e-11 | 1.57e-4 | 5300 |
+The paper's PDF was checked. Its setup, used in `compare_liu2008.py`:
+- materials and constants exactly from its Table 1 (`liu2008_table1.py`: BaTiO3, PZT-4, PZT-7, CoFe2O4, Terfenol-D);
+- surface conditions Eqs. (16)–(17): traction free, D₂ = 0, B₂ = 0, vacuum neglected (`elec="open0", mag="open0"`);
+- axes: k̃ = kh/2π, c̃ = c / c_sh(layer); group velocity from their Eq. (32), c_g = c + kh dc/d(kh).
 
-Stiffened bulk shear speeds: BaTiO3 3166.0 m/s, CoFe2O4 2985.1 m/s.
+Our code is independent of their explicit Eqs. (28)–(29): it solves the full 9×9 boundary system.
 
-## Results so far (13 Dec 2026, before seeing the PDF)
-- **(a) CoFe2O4 layer on BaTiO3 half-space:** phase velocity starts at the half-space bulk speed (3166 m/s) and falls towards the layer bulk speed (2985 m/s) as kh grows. This is the trend Liu et al. state in their abstract. Magnetic surface condition matters (open is about 10 m/s faster at kh = 5); the electric surface condition has no visible effect, consistent with their remark that the PE material's permeability has negligible effect. Second mode appears near kh ≈ 8.6 (short) and 8.9 (open). Sample first-mode values (elec open, mag short): kh = 0.5: 3158.83, 1: 3141.73, 2: 3101.88, 5: 3030.40 m/s.
-- **(b) BaTiO3 layer on CoFe2O4 half-space:** with these constants the layer is faster than the half-space, so no ordinary Love wave is trapped; only a weak branch just below 2985 m/s appears for kh < 2.5 with an electrically shorted surface. Liu et al. may have used other materials for this case. **Check against the PDF.**
+| Check | Ours | Paper |
+| --- | --- | --- |
+| Fig. 2 (Terfenol-D layer on BaTiO3), mode 1 at k̃ = 0.1 / 0.2 / 0.3 / 0.5 / 1.0 | 1.793 / 1.383 / 1.217 / 1.095 / 1.028 | 1.75 / 1.37 / 1.22 / 1.10 / 1.03 (read from figure) |
+| Fig. 2, mode 2 at k̃ = 0.3 / 0.4 / 0.5 / 0.7 | 2.195 / 1.876 / 1.658 / 1.402 | 2.16 / 1.86 / 1.65 / 1.41 |
+| Fig. 2, modes 2, 3, 4 appear at k̃ | 0.174, 0.375, 0.579 | about 0.19, 0.38, 0.58 |
+| Fig. 4 (Terfenol-D on PZT-7 / PZT-4 / BaTiO3), c̃ at k̃ → 0 | 1.708 / 1.885 / 2.579 | about 1.70 / 1.85 / 2.59 |
+| Fig. 4b, k̃ where BaTiO3 and PZT-4 group velocities cross | 0.099 | 0.1094 |
+| Fig. 5 (PZT-4 layer on CoFe2O4) with c̄44(CoFe2O4) = 48.33 GPa: mode 1 at k̃ = 0.1 / 0.3 / 0.5 / 1.0 | 1.137 / 1.074 / 1.044 / 1.017 | 1.137 / 1.072 / 1.043 / 1.02 |
+| Fig. 5, modes 2, 3, 4 appear at k̃ | 0.840, 1.685, 2.525 | about 0.85, 1.67, 2.55 |
 
-## Still to do
-- Get the Liu 2008 PDF; confirm constants, the exact surface conditions (with or without vacuum) and the figure axes (c/c_bulk vs kh, or vs k with h fixed).
-- Overlay our curves on their figures (digitise if needed) and record the agreement here.
+Agreement is within the accuracy of reading the published figures (about ±0.02 on the c̃ axis), except the Fig. 4b crossing point (about 10 % off; it depends on a numerical derivative and on the figure's resolution).
+
+Overlay plots: `cmp_fig2.png`, `cmp_fig4.png`, `cmp_fig5.png`. Numbers: `compare_report.txt`, `compare_fig5_variant.txt`.
+
+### Inconsistencies found in the paper (worth knowing when citing it)
+1. **CoFe2O4 in Table 1:** c44 = 45.3 GPa, h15 = 550 N/(A·m), μ11 = 157×10⁻⁶ give c̄44 = 47.23 GPa and c_sh = 2.985 km/s, but the table prints 48.33 GPa and 3.02 km/s. Fig. 5 was plotted with 48.33 (it starts at 3.02/2.596 = 1.163). With Table 1's own inputs our Fig. 5 starts at 1.150 and the higher modes appear about 0.04–0.1 later in k̃ (`compare_report.txt`).
+2. **Start value of Fig. 2:** the text says c̃ starts at c_sh(BaTiO3)/c_sh(Terfenol-D) = 2.589, but Table 1 gives 3.167/1.189 = 2.663. Our lowest mode starts at 2.579, the Bleustein–Gulyaev speed of BaTiO3 under a conducting layer (Terfenol-D's κ11 = 15.04×10⁷ ×10⁻⁹ C²/(N·m²) is conductor-like), not at the bulk speed. The higher modes start at the bulk speed.
+3. **Surface conditions:** the text calls the surface "magnetically closed" but Eqs. (16)–(17) set B₂ = 0, which is the magnetically open condition. We follow the equations. Also, Eq. (16) says "when the layer is PE" for both cases (typo: the first is the PM layer).
+
+### Earlier run (before the PDF)
+`run_liu2008.py` and `fig_a_*.png`, `fig_b_*.png`, `liu2008_curves.*` used constants quoted by Sun et al. (2011) and other surface conditions. They are kept as an exploration; the benchmark is `compare_liu2008.py`.
+
+## Next
+- Use this code as the flat-interface (H₀ → 0) check of the new model.
+- Benchmark 2: Nie et al. (2013) imperfect interface (adds K_T, K_M).

@@ -1,0 +1,28 @@
+Fig 2: c~ at k~->0 (ours) = 2.579 ; paper text says 2.589
+Fig 2 mode 1 k~=0.10: ours 1.793, paper 1.75
+Fig 2 mode 1 k~=0.20: ours 1.383, paper 1.37
+Fig 2 mode 1 k~=0.30: ours 1.217, paper 1.22
+Fig 2 mode 1 k~=0.50: ours 1.095, paper 1.10
+Fig 2 mode 1 k~=1.00: ours 1.028, paper 1.03
+Fig 2 mode 2 k~=0.30: ours 2.195, paper 2.16
+Fig 2 mode 2 k~=0.40: ours 1.876, paper 1.86
+Fig 2 mode 2 k~=0.50: ours 1.658, paper 1.65
+Fig 2 mode 2 k~=0.70: ours 1.402, paper 1.41
+Fig 2 mode 2 k~=1.00: ours 1.225, paper 1.25
+Fig 2 mode 2 first appears at k~ = 0.174
+Fig 2 mode 3 first appears at k~ = 0.375
+Fig 2 mode 4 first appears at k~ = 0.579
+Fig 2 mode 1 group velocity minimum 0.884 at k~ = 0.243
+Fig 4 PZT-7: c~ at k~->0 = 1.708, at k~=0.2: 1.229, at 0.4: 1.101
+Fig 4 PZT-4: c~ at k~->0 = 1.885, at k~=0.2: 1.244, at 0.4: 1.104
+Fig 4 BaTiO3: c~ at k~->0 = 2.579, at k~=0.2: 1.383, at 0.4: 1.139
+Fig 4b: group velocity of Terfenol-D/BaTiO3 crosses Terfenol-D/PZT-4 at k~ = [0.0988] ; paper: 0.1094
+Fig 4b: BaTiO3 vs PZT-7 crossing at k~ = [0.0955]
+Fig 5: start value (ours) 1.1496 = c_sh(CoFe2O4)/c_sh(PZT-4) from Table 1 inputs; paper plots 1.163
+Fig 5 mode 1 k~=0.10: ours 1.127, paper 1.137
+Fig 5 mode 1 k~=0.30: ours 1.070, paper 1.072
+Fig 5 mode 1 k~=0.50: ours 1.042, paper 1.043
+Fig 5 mode 1 k~=1.00: ours 1.017, paper 1.020
+Fig 5 mode 2 first appears at k~ = 0.883 (paper about 0.85)
+Fig 5 mode 3 first appears at k~ = 1.772 (paper about 1.67)
+Fig 5 mode 4 first appears at k~ = 2.645 (paper about 2.55)

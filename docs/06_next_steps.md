@@ -2,7 +2,8 @@
 
 ## Next steps
 - [x] Code the Liu 2008 flat model and check it on the classical Love limit (code/benchmark_liu2008).
-- [ ] Get the Liu 2008 PDF; confirm constants and compare figures. Then Nie et al. 2013 (imperfect bond).
+- [x] Liu 2008 PDF checked; Figs. 2, 4, 5 reproduced (code/benchmark_liu2008/README.md).
+- [ ] Benchmark 2: Nie et al. 2013 (imperfect bond); needs its PDF.
 - [ ] Fix the extra boundary conditions for the 4th-order layer equation (double stress at x = −H; interface condition on u_{z,x}).
 - [ ] Derive governing ODEs after Fourier transform; write β₁, β₂ (layer) and m₁, m₂ (substrate) explicitly.
 - [ ] Write the O(1) and O(ε) linear systems (shorted case first, then open).
@@ -21,3 +22,4 @@
 - 2026-12-13: Work moved to this repository as the single working place.
 - 2026-12-13: Author asked to first reproduce a data-rich Chinese paper in the same field. Chinese irregular-interface SH papers are rare, so the benchmark is a flat-interface paper (Liu et al. 2008 JSV recommended, Nie et al. 2013 for imperfect bond). See 07.
 - 2026-12-13: Author chose Liu 2008 JSV as the first benchmark. Code written and checked on the classical Love limit; constants taken from Sun et al. 2011 (Ultrasonics), which quotes Liu 2008.
+- 2026-12-13: Liu 2008 reproduced (Figs. 2, 4, 5) with Table 1 constants and B₂ = D₂ = 0 at the surface. Paper's Table 1 c̄44 for CoFe2O4 is inconsistent with its own inputs; Fig. 5 uses 48.33 GPa.

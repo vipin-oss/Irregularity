@@ -25,10 +25,11 @@
 ## Progress
 
 - 2026-12-13: Author chose Liu et al. 2008 JSV first. Code in [`code/benchmark_liu2008`](../code/benchmark_liu2008/README.md): general determinant, passes the classical Love-wave check exactly; the PM-layer-on-PE curves follow the trend stated in Liu's abstract. Waiting for the PDF to compare figure by figure.
+- 2026-12-13: PDF received from the author. Figs. 2, 4 and 5 reproduced within figure-reading accuracy using Table 1 and Eqs. (16)–(17). Three inconsistencies in the paper noted (CoFe2O4 c̄44 in Table 1; Fig. 2 start value; 'magnetically closed' vs B₂ = 0). Details in the code README.
 
 ## Needed from the author
 
-The PDFs of papers 1 and 2 (publisher sites are blocked from this workspace). Paper 3 is open access.
+PDF of paper 2 (Nie et al. 2013) when we move to the imperfect interface. Paper 1 received (kept outside the repo for copyright).
 
 ## Other ideas in the same field (not a new field)
 

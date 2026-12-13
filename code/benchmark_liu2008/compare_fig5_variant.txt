@@ -1,0 +1,8 @@
+start value 1.163
+k~=0.1: ours 1.137, paper 1.137
+k~=0.3: ours 1.074, paper 1.072
+k~=0.5: ours 1.044, paper 1.043
+k~=1.0: ours 1.017, paper 1.02
+mode 2 first appears at k~ = 0.840 (paper about 0.85)
+mode 3 first appears at k~ = 1.685 (paper about 1.67)
+mode 4 first appears at k~ = 2.525 (paper about 2.55)
