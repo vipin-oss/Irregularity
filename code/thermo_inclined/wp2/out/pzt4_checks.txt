@@ -1,0 +1,39 @@
+P1. Stiffness c^E (GPa) obtained by inverting published s^E, against the historical code set
+                      c11      c12      c13      c33      c44      c66
+  code (HIST)      135.00    67.90    68.10   113.00    25.60    33.40
+  PZT-4 [N91]      139.00    77.84    74.28   115.41    25.64    30.58
+  PZT-4 [eF]       139.00    77.84    74.28   115.41    25.64    30.58
+  PZT-2 [eF]       134.87    67.89    68.09   113.30    22.22    33.44
+  code vs PZT-4 [N91] (%)    -2.88   -12.77    -8.32    -2.09    -0.16    +9.22   max |diff| in-plane (c11,c12,c13,c33,c66) 12.77 %
+  code vs PZT-2 [eF]  (%)    +0.10    +0.02    +0.02    -0.26   +15.20    -0.13   max |diff| in-plane (c11,c12,c13,c33,c66) 0.26 %
+  -> the historical c11, c12, c13, c33, c66 equal PZT-2 to <= 0.3 %; c44 = 25.6 is PZT-4 (PZT-2 has 22.2).
+     Yang (2006) App. 2 prints PZT-4 c^E = 13.9, 7.78, 7.40, 11.5, 2.56, 3.06 (1e10 N/m^2), i.e. the [N91] inversion.
+
+P2. Piezoelectric and dielectric constants implied by each published set (e = d c^E, eps^S = eps^T - d c^E d^T)
+  PZT-4 [N91] : e31  -5.20 e33  15.08 e15  12.72 C/m^2; eps^S/eps0 33  663.2 (printed eps^S 11 730, 33 635)
+  PZT-4 [eF]  : e31  -5.20 e33  15.08 e15  12.72 C/m^2; eps^S/eps0 11  762.6 33  663.2
+  PZT-2 [eF]  : e31  -1.82 e33   9.05 e15   9.78 C/m^2; eps^S/eps0 11  504.1 33  270.0
+  code (HIST)  : e31  -5.20 e33  15.10 e15  12.70; eps/eps0 11  729.6 33  635.0
+  -> code e and eps^S are PZT-4 (strain/e-form with eps^S); they are not PZT-2 (e33 9.05, eps33^S 270).
+
+P3. Implied strain-charge constants of the code's mixed set: d = e s^E with the code's own stiffness
+  HIST (PZT-2 c, PZT-4 e) : d31  -118.4 d33  276.3 d15  496.1 pC/N; eps^T/eps0 11   1441 33   1245; k33 0.683 k31 -0.331 kp 0.554 k15 0.703
+  PZT4C                   : d31  -123.1 d33  289.3 d15  496.1 pC/N; eps^T/eps0 11   1441 33   1273; k33 0.692 k31 -0.331 kp 0.571 k15 0.703
+  published PZT-4 [N91]: d31 -123, d33 289, d15 496 pC/N; eps33^T/eps0 1300; k33 0.70, kp 0.58 (printed sign -0.58)
+  -> PZT4C reproduces the published PZT-4 d's (as it must, e and c come from the same table). HIST gives d's 4-5 % off
+     PZT-4 (and far from PZT-2: d33 152); it is a mixed set (PZT-2 stiffness, PZT-4 coupling) that is no published material.
+
+P4. Stability: positive definiteness of c^E, eps^S and of the open-circuit stiffness c^D = c^E + e^T (eps^S)^-1 e
+  HIST  : min eig c^E   25.60 GPa, eps^S  635.0 eps0, c^D   33.40 GPa; c66 - (c11-c12)/2 = -0.150 GPa
+  PZT4C : min eig c^E   25.60 GPa, eps^S  635.0 eps0, c^D   30.58 GPa; c66 - (c11-c12)/2 = -0.000 GPa
+
+P5. Electrical convention used by the solver: sigma = c^E S - e^T E, D = e S + eps^S E + p theta (strain / e-form).
+  So c must be c^E (short-circuit) and eps must be eps^S (clamped).  Both datasets satisfy this: c from s^E, eps33 = 635 eps0 = eps^S.
+
+P6. Pyroelectric coefficient in the solver's form (D = ... + p theta, strain form, x3 = poling axis with e33 > 0):
+  p^sigma -2.50e-04 (NASA CR-4350 App. Table VI, PZT-4; taken as constant stress, E = 0 - not stated in [N91]) -> p^S = p^sigma - e:alpha = -2.361e-04 C/(m^2 K)
+  p^sigma -2.80e-04 (NASA CR-4350 App. Table VI, PZT-4; taken as constant stress, E = 0 - not stated in [N91]) -> p^S = p^sigma - e:alpha = -2.661e-04 C/(m^2 K)
+  Sign: [N91] prints the PZT-4 coefficient as negative; by the usual convention this is relative to the poling direction,
+  which is the solver's +x3 (the axis that makes e33 > 0).  So p3 < 0 in the solver's convention.  The solver's entropy/heat equation uses the same p with the Maxwell-consistent sign
+  (D = ... + p theta and rho*eta = ... + p.E, read from solver.py), so no separate sign flip is needed in the heat equation.
+  [N91] does not state the electrical condition explicitly; a short-circuit (E = 0) measurement is assumed (usual method).

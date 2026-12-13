@@ -1,0 +1,17 @@
+PZT4C gamma=0: 81 k~ points (adaptive), 8 branches, unresolved steps: none (an unresolved step raises), min accepted MAC 0.9063, max runner-up 0.0004, max smin 9.7e-14
+  links that change sorted index (true crossings): 10
+  branch 0: k~ 0.050-2.000, c/cL 1.1275->0.7282; k~=0.50: 0.794188 (SH 0.000); k~=0.75: 0.746562 (SH 0.000); k~=1.00: 0.733659 (SH 0.000); k~=1.25: 0.729885 (SH 0.000); k~=2.00: 0.728210 (SH 0.000)
+  branch 1: k~ 0.050-2.000, c/cL 1.1426->1.0056; k~=0.50: 1.042175 (SH 1.000); k~=0.75: 1.025458 (SH 1.000); k~=1.00: 1.016983 (SH 1.000); k~=1.25: 1.012122 (SH 1.000); k~=2.00: 1.005639 (SH 1.000)
+  branch 2: k~ 0.525-2.000, c/cL 1.1445->0.8189; k~=0.75: 1.050596 (SH 0.000); k~=1.00: 0.956694 (SH 0.000); k~=1.25: 0.894704 (SH 0.000); k~=2.00: 0.818895 (SH 0.000)
+  branch 3: k~ 0.900-2.000, c/cL 1.1487->1.0496; k~=1.00: 1.136103 (SH 1.000); k~=1.25: 1.102573 (SH 1.000); k~=2.00: 1.049589 (SH 1.000)
+  branch 4: k~ 1.000-2.000, c/cL 1.1422->0.9098; k~=1.00: 1.142204 (SH 0.000); k~=1.25: 1.064821 (SH 0.000); k~=2.00: 0.909768 (SH 0.000)
+  branch 5: k~ 1.450-2.000, c/cL 1.1459->1.0201; k~=2.00: 1.020146 (SH 0.000)
+  branch 6: k~ 1.775-2.000, c/cL 1.1492->1.1293; k~=2.00: 1.129261 (SH 1.000)
+  branch 7: k~ 1.900-2.000, c/cL 1.1486->1.1271; k~=2.00: 1.127148 (SH 0.000)
+  branches 0,1: smallest separation 0.01505 cL at k~ = 0.0500 (SH 0.000 / 1.000)
+  branches 1,2: smallest separation -0.18674 cL at k~ = 2.0000 (SH 1.000 / 0.000)
+  branches 2,3: smallest separation 0.15799 cL at k~ = 0.9000 (SH 0.000 / 1.000)
+  branches 3,4: smallest separation -0.13982 cL at k~ = 2.0000 (SH 1.000 / 0.000)
+  branches 4,5: smallest separation 0.11038 cL at k~ = 2.0000 (SH 0.000 / 0.000)
+  branches 5,6: smallest separation 0.08221 cL at k~ = 1.7750 (SH 0.000 / 1.000)
+  branches 6,7: smallest separation -0.00211 cL at k~ = 2.0000 (SH 1.000 / 0.000)

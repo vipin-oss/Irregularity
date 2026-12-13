@@ -41,3 +41,7 @@
 - 2026-12-13: WP2 done (docs/11_WP2_report.md). materials.py unchanged. Open author decisions: PZT-4 in-plane stiffness (code set vs
   NASA CR-4350, about 2 % on gamma != 0 speeds, Liu limit unaffected), PZT-4 K and p3, CoFe2O4 C. MGT admissible only for tau K*/K <= 1;
   present MGT dimensionlessly. Waiting for review.
+- 2026-12-13: PZT-4 provenance (docs/12). The code's PZT-4 in-plane stiffness is PZT-2 (match <= 0.26 %); c44, e, eps, rho are PZT-4.
+  TP-226 not located. Consistent PZT-4 set (Clevite 1965 via NASA CR-4350 = Yang 2006) gives identical Liu limit, moves 45 deg roots
+  by 0.6-3.6 % and the 45 deg avoided crossing from k~ 1.020 to 0.925. Recommended for gamma != 0; historical set kept for reproduction.
+  Thermal constants and MGT K* assumed. materials.py unchanged. Waiting for the author's decision before WP3.

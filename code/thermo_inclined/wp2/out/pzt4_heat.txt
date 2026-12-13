@@ -1,0 +1,34 @@
+H1. gamma 45, k~ = 1, dT = 0.  Each root followed from the HIST root by continuation in the data (MAC >= 0.9 per step).
+    Im c / Re c is temporal damping (dimensionless).  omega*tau0 is given for LS (tau0 = 1 ps).
+  h 1e-06, root 0.9427, Fourier:
+      HIST: c/cL 0.94270713, Im c/Re c -6.435e-08, SH 0.650, MAC to HIST 1.000
+      PZT4C (thermal as HIST): c/cL 0.92155330, Im c/Re c -8.732e-08, SH 0.532, MAC to HIST 0.929
+      PZT4C + p3 -2.36e-4, K 1.8, C_CFO 600: c/cL 0.92154995, Im c/Re c -1.193e-07, SH 0.532, MAC to HIST 0.929
+  h 1e-06, root 0.9427, LS (omega tau0 1.54e-02):
+      HIST: c/cL 0.94270713, Im c/Re c -6.457e-08, SH 0.650, MAC to HIST 1.000
+      PZT4C (thermal as HIST): c/cL 0.92155330, Im c/Re c -8.765e-08, SH 0.532, MAC to HIST 0.929
+      PZT4C + p3 -2.36e-4, K 1.8, C_CFO 600: c/cL 0.92154995, Im c/Re c -1.200e-07, SH 0.532, MAC to HIST 0.929
+  h 1e-06, root 0.9882, Fourier:
+      HIST: c/cL 0.98815722, Im c/Re c -5.293e-08, SH 0.565, MAC to HIST 1.000
+      PZT4C (thermal as HIST): c/cL 0.96922125, Im c/Re c -3.441e-08, SH 0.651, MAC to HIST 0.928
+      PZT4C + p3 -2.36e-4, K 1.8, C_CFO 600: c/cL 0.96922030, Im c/Re c -2.324e-08, SH 0.651, MAC to HIST 0.929
+  h 1e-06, root 0.9882, LS (omega tau0 1.61e-02):
+      HIST: c/cL 0.98815722, Im c/Re c -5.320e-08, SH 0.565, MAC to HIST 1.000
+      PZT4C (thermal as HIST): c/cL 0.96922125, Im c/Re c -3.452e-08, SH 0.651, MAC to HIST 0.928
+      PZT4C + p3 -2.36e-4, K 1.8, C_CFO 600: c/cL 0.96922030, Im c/Re c -2.328e-08, SH 0.651, MAC to HIST 0.929
+  h 1e-08, root 0.9427, Fourier:
+      HIST: c/cL 0.94270598, Im c/Re c -3.025e-06, SH 0.650, MAC to HIST 1.000
+      PZT4C (thermal as HIST): c/cL 0.92155179, Im c/Re c -3.690e-06, SH 0.532, MAC to HIST 0.929
+      PZT4C + p3 -2.36e-4, K 1.8, C_CFO 600: c/cL 0.92154821, Im c/Re c -3.401e-06, SH 0.532, MAC to HIST 0.929
+  h 1e-08, root 0.9427, LS (omega tau0 1.54e+00):
+      HIST: c/cL 0.94270831, Im c/Re c -1.826e-06, SH 0.650, MAC to HIST 1.000
+      PZT4C (thermal as HIST): c/cL 0.92155465, Im c/Re c -2.416e-06, SH 0.532, MAC to HIST 0.929
+      PZT4C + p3 -2.36e-4, K 1.8, C_CFO 600: c/cL 0.92155093, Im c/Re c -2.527e-06, SH 0.532, MAC to HIST 0.929
+  h 1e-08, root 0.9882, Fourier:
+      HIST: c/cL 0.98815633, Im c/Re c -1.757e-06, SH 0.565, MAC to HIST 1.000
+      PZT4C (thermal as HIST): c/cL 0.96922057, Im c/Re c -1.735e-06, SH 0.651, MAC to HIST 0.929
+      PZT4C + p3 -2.36e-4, K 1.8, C_CFO 600: c/cL 0.96921981, Im c/Re c -1.450e-06, SH 0.651, MAC to HIST 0.929
+  h 1e-08, root 0.9882, LS (omega tau0 1.61e+00):
+      HIST: c/cL 0.98815784, Im c/Re c -1.157e-06, SH 0.565, MAC to HIST 1.000
+      PZT4C (thermal as HIST): c/cL 0.96922197, Im c/Re c -1.011e-06, SH 0.651, MAC to HIST 0.928
+      PZT4C + p3 -2.36e-4, K 1.8, C_CFO 600: c/cL 0.96922095, Im c/Re c -7.621e-07, SH 0.651, MAC to HIST 0.929
