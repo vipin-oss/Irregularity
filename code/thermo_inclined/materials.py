@@ -1,0 +1,69 @@
+"""Full-tensor data for the inclined-poling thermo-MEE extension of Liu et al. (2008).
+
+Rule: at gamma = 0 the anti-plane constants (c44, e15, eps11, mu11, h15, rho) are exactly
+Liu 2008 Table 1, so the SH sub-problem is Liu's.  In-plane and thermal constants come from
+the sources named below.  Entries marked ASSUMED are not from a checked source and must be
+replaced (or shown as a sensitivity) before any claim is made.
+"""
+import numpy as np
+EPS0 = 8.854187817e-12
+
+# PZT-4 layer.  c11,c12,c13,c33,c66, e31,e33, eps33: Berlincourt, Morgan TP-226 (c^E, eps^S).
+# c44, e15, eps11, rho: Liu 2008 Table 1 (note: TP-226 gives c44E = 22.2 GPa; Liu uses 25.6).
+# alpha1, alpha3: TP-226, poled PZT-4, "subsequent heating", 0-50 C.
+# K, C: TP-226 generic "PZT" values (not PZT-4 specific).
+# p3: TP-226 value unclear in units -> 0 here (ASSUMED; run sensitivity).
+PZT4 = dict(name="PZT-4", rho=7.5e3,
+            c11=135e9, c12=67.9e9, c13=68.1e9, c33=113e9, c44=25.6e9, c66=33.4e9,
+            e31=-5.2, e33=15.1, e15=12.7,
+            eps11=6.46e-9, eps33=635*EPS0,
+            h31=0.0, h33=0.0, h15=0.0, mu11=5e-6, mu33=5e-6,
+            alpha1=3.8e-6, alpha3=1.7e-6, K1=1.25, K3=1.25, C=420.0,
+            p3=0.0, m3=0.0)
+
+# CoFe2O4 half-space.  c11,c12,c13,c33,c66, eps33, h31,h33: Tocci Monaco et al. 2021,
+# Nanomaterials 11:87, doi 10.3390/nano11010087 (Table 1, via Aboudi 2001).
+# c44, h15, eps11, mu11, rho: Liu 2008 Table 1.  mu33 set equal to Liu's mu11 = 157e-6
+# (the often-quoted mu11 = -590e-6 is negative, i.e. unphysical, and is not used).
+# alpha, K: Ganesan, Kumaravel, Sethuraman 2007, JoMMS 2(4) (via Ootao & Tanigawa 2005).
+# m3 (pyromagnetic): Tocci Monaco 2021 lists -36.2e-5 Wb/(m^2 K), source not given -> 0 here.
+# C: ASSUMED 640 J/(kg K) (no checked source yet).
+CoFe2O4 = dict(name="CoFe2O4", rho=5.3e3,
+               c11=286e9, c12=173e9, c13=170.5e9, c33=269.5e9, c44=45.3e9, c66=56.5e9,
+               e31=0.0, e33=0.0, e15=0.0,
+               eps11=0.08e-9, eps33=0.093e-9,
+               h31=580.3, h33=699.7, h15=550.0, mu11=157e-6, mu33=157e-6,
+               alpha1=10e-6, alpha3=10e-6, K1=3.2, K3=3.2, C=640.0,
+               p3=0.0, m3=0.0)
+
+VOIGT = {(0,0):0,(1,1):1,(2,2):2,(1,2):3,(2,1):3,(0,2):4,(2,0):4,(0,1):5,(1,0):5}
+
+def tensors(m, gamma=0.0, thermal=True):
+    """Return C(3,3,3,3), e(3,3,3), h(3,3,3), eps(3,3), mu(3,3), beta(3,3), p(3), mm(3), K(3,3)
+    in the global frame, poling axis rotated by gamma (rad) about x1 (propagation direction)."""
+    Cv = np.zeros((6,6))
+    Cv[0,0]=Cv[1,1]=m["c11"]; Cv[2,2]=m["c33"]; Cv[0,1]=Cv[1,0]=m["c12"]
+    Cv[0,2]=Cv[2,0]=Cv[1,2]=Cv[2,1]=m["c13"]; Cv[3,3]=Cv[4,4]=m["c44"]; Cv[5,5]=m["c66"]
+    ev = np.zeros((3,6)); ev[2,0]=ev[2,1]=m["e31"]; ev[2,2]=m["e33"]; ev[0,4]=ev[1,3]=m["e15"]
+    hv = np.zeros((3,6)); hv[2,0]=hv[2,1]=m["h31"]; hv[2,2]=m["h33"]; hv[0,4]=hv[1,3]=m["h15"]
+    C = np.zeros((3,3,3,3)); e = np.zeros((3,3,3)); h = np.zeros((3,3,3))
+    for (i,j),I in VOIGT.items():
+        for (k,l),J in VOIGT.items():
+            C[i,j,k,l] = Cv[I,J]
+        for k in range(3):
+            e[k,i,j] = ev[k,I]; h[k,i,j] = hv[k,I]
+    eps = np.diag([m["eps11"], m["eps11"], m["eps33"]])
+    mu = np.diag([m["mu11"], m["mu11"], m["mu33"]])
+    a = np.diag([m["alpha1"], m["alpha1"], m["alpha3"]])
+    beta = np.einsum("ijkl,kl->ij", C, a) if thermal else np.zeros((3,3))
+    p = np.array([0, 0, m["p3"]]) if thermal else np.zeros(3)
+    mm = np.array([0, 0, m["m3"]]) if thermal else np.zeros(3)
+    K = np.diag([m["K1"], m["K1"], m["K3"]])
+    c, s = np.cos(gamma), np.sin(gamma)
+    R = np.array([[1,0,0],[0,c,-s],[0,s,c]])   # new axis 3' = R e3 = (0,-s,c)
+    C = np.einsum("ia,jb,kc,ld,abcd->ijkl", R,R,R,R, C)
+    e = np.einsum("ka,ib,jc,abc->kij", R,R,R, e)
+    h = np.einsum("ka,ib,jc,abc->kij", R,R,R, h)
+    eps = R@eps@R.T; mu = R@mu@R.T; beta = R@beta@R.T; K = R@K@R.T
+    return dict(C=C, e=e, h=h, eps=eps, mu=mu, beta=beta, p=R@p, m=R@mm, K=K,
+                rho=m["rho"], Cv=m["C"])

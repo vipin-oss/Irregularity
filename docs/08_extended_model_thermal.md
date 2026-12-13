@@ -70,3 +70,11 @@ Chosen route: **B (inclined poling + LS, DPL or MGT)**. Validation without a the
 3. Single thermoelastic half-space limit: LS/DPL/MGT bulk-wave dispersion and attenuation against the classical closed-form roots.
 4. Initial-stress term: Nie, Liu, Li 2015 CMC 48(3) 133-145.
 
+### 6.2 First results of route B (flat interface, 13 Dec 2026)
+
+Code: `code/thermo_inclined/`. Checks passed: gamma = 0 reproduces Liu 2008 to about 1e-13 with heat on (Fourier, LS, DPL, MGT); with heat off, gamma > 0 gives real roots (no attenuation), as it must.
+
+True size of the heat effect (PZT-4 on CoFe2O4, mode 1): phase speed up by at most about 7 ppm; attenuation Im c / c about -1e-9 (h = 1 mm), -5e-8 (h = 1 um), -2e-6 (h = 10 nm). LS, DPL and MGT differ from Fourier only for h of about 100 nm or less, with 1 ps relaxation times. A paper must report these sizes as they are.
+
+Consequence for the plan: on its own, route B gives a real but very small effect at device scales. Combining it with a uniform temperature change (thermal initial stress, route A, and optionally temperature-dependent constants) keeps Liu as the limit and adds an effect of order 0.1 to 1 percent for a 100 K change. Waiting for the author's decision.
+

@@ -27,3 +27,4 @@
 - 2026-12-13: Author: target is to extend Liu 2008; Liu must be recovered as a limiting case to show the work is validated.
 - 2026-12-13: Author asked for a thermoelastic material with LS/DPL/MGT. A dynamic temperature cannot couple to a pure SH wave (θ always ties to in-plane strain). Options A/B/C in 08 section 6; recommended B (inclined poling, γ = 0 gives Liu exactly).
 - 2026-12-13: Author left the route to us. No sound in-field thermal paper found to reproduce; chose route B (inclined poling + LS/DPL/MGT) with the validation ladder in 08 section 6.1.
+- 2026-12-13: Route B solver built (code/thermo_inclined). Liu exact at gamma = 0. Heat effect is ppm-level; LS/DPL/MGT matter only at h <= ~100 nm. Proposed adding uniform Delta T (route A) on top; waiting for the author.
