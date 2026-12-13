@@ -1,0 +1,83 @@
+A. Rotation invariants (max relative change vs gamma = 0)
+  PZT-4    gamma= 15: C 1.7e-16  e 4.0e-16  h 0.0e+00  eps/mu/beta/K 1.7e-16  C symmetry 4.3e-06 Pa
+  PZT-4    gamma= 30: C 1.7e-16  e 2.0e-16  h 0.0e+00  eps/mu/beta/K 1.3e-16  C symmetry 7.6e-06 Pa
+  PZT-4    gamma= 45: C 3.5e-16  e 2.0e-16  h 0.0e+00  eps/mu/beta/K 1.3e-16  C symmetry 3.8e-06 Pa
+  PZT-4    gamma= 90: C 1.2e-16  e 0.0e+00  h 0.0e+00  eps/mu/beta/K 0.0e+00  C symmetry 2.1e-22 Pa
+  PZT-4    gamma=137: C 1.4e-16  e 4.0e-16  h 0.0e+00  eps/mu/beta/K 2.6e-16  C symmetry 3.8e-06 Pa
+  CoFe2O4  gamma= 15: C 5.9e-16  e 0.0e+00  h 2.9e-16  eps/mu/beta/K 1.7e-16  C symmetry 3.1e-05 Pa
+  CoFe2O4  gamma= 30: C 9.8e-16  e 0.0e+00  h 0.0e+00  eps/mu/beta/K 1.5e-16  C symmetry 1.5e-05 Pa
+  CoFe2O4  gamma= 45: C 5.9e-16  e 0.0e+00  h 2.9e-16  eps/mu/beta/K 1.7e-16  C symmetry 0.0e+00 Pa
+  CoFe2O4  gamma= 90: C 2.4e-17  e 0.0e+00  h 0.0e+00  eps/mu/beta/K 0.0e+00  C symmetry 1.7e-21 Pa
+  CoFe2O4  gamma=137: C 9.8e-16  e 0.0e+00  h 2.9e-16  eps/mu/beta/K 1.7e-16  C symmetry 1.5e-05 Pa
+A2. Spectrum symmetry gamma, -gamma, 180-gamma (heat ON, Fourier, h = 1 um): |dc|/c
+  gamma=30 k~=0.5 c/cL=0.8223126592: -gamma 2.2e-15, 180-gamma 2.0e-15
+  gamma=30 k~=0.5 c/cL=1.0113521522: -gamma 7.5e-17, 180-gamma 6.6e-17
+  gamma=30 k~=1.0 c/cL=0.7722730874: -gamma 1.1e-15, 180-gamma 1.7e-15
+  gamma=30 k~=1.0 c/cL=0.9677450295: -gamma 1.6e-15, 180-gamma 4.4e-16
+  gamma=30 k~=1.0 c/cL=1.0047869581: -gamma 2.5e-16, 180-gamma 2.4e-16
+  gamma=30 k~=1.0 c/cL=1.1159686810: -gamma 1.6e-16, 180-gamma 3.8e-16
+  gamma=45 k~=0.5 c/cL=0.8273362763: -gamma 1.6e-15, 180-gamma 1.1e-15
+  gamma=45 k~=0.5 c/cL=0.9793858494: -gamma 6.2e-16, 180-gamma 6.2e-16
+  gamma=45 k~=1.0 c/cL=0.7832450809: -gamma 5.3e-16, 180-gamma 2.0e-15
+  gamma=45 k~=1.0 c/cL=0.9427071331: -gamma 5.0e-16, 180-gamma 1.9e-16
+  gamma=45 k~=1.0 c/cL=0.9881572155: -gamma 5.0e-16, 180-gamma 3.7e-16
+  gamma=45 k~=1.0 c/cL=1.0983539340: -gamma 5.3e-17, 180-gamma 3.2e-16
+B. gamma = 90 deg: SH part vs closed form tan(k h qL) = c44S sS / (c44L qL)
+  rotated moduli: C1313 layer 33.4000 GPa (c66 33.4), C2323 layer 25.6000 (c44 25.6)
+  k~=0.5 heat off: exact 0.863779849359  solver 0.863779849359  rel 2.0e-16  Im c/c +2.4e-17  SH frac 1.000000000000  conv True smin 1e-16
+  k~=0.5 heat on : exact 0.863779849359  solver 0.863779849359  rel 2.0e-16  Im c/c +1.8e-17  SH frac 1.000000000000  conv True smin 1e-16
+  k~=1.0 heat off: exact 0.828467573364  solver 0.828467573364  rel 2.1e-16  Im c/c +4.8e-18  SH frac 1.000000000000  conv True smin 1e-15
+  k~=1.0 heat on : exact 0.828467573364  solver 0.828467573364  rel 2.1e-16  Im c/c +7.9e-18  SH frac 1.000000000000  conv True smin 1e-15
+  k~=1.0 heat off: exact 0.943711075821  solver 0.943711075821  rel 1.9e-16  Im c/c -3.4e-18  SH frac 1.000000000000  conv True smin 3e-16
+  k~=1.0 heat on : exact 0.943711075821  solver 0.943711075821  rel 1.9e-16  Im c/c -3.1e-18  SH frac 1.000000000000  conv True smin 3e-16
+  k~=1.0 heat off: exact 1.131038948516  solver 1.131038948516  rel 9.4e-19  Im c/c +9.4e-19  SH frac 1.000000000000  conv True smin 8e-17
+  k~=1.0 heat on : exact 1.131038948516  solver 1.131038948516  rel 5.0e-18  Im c/c -5.0e-18  SH frac 1.000000000000  conv True smin 2e-16
+  k~=2.0 heat off: exact 0.817091894535  solver 0.817091894535  rel 2.1e-16  Im c/c +2.5e-19  SH frac 1.000000000000  conv True smin 4e-15
+  k~=2.0 heat on : exact 0.817091894535  solver 0.817091894535  rel 2.1e-16  Im c/c +9.7e-19  SH frac 1.000000000000  conv True smin 3e-15
+  k~=2.0 heat off: exact 0.851251507887  solver 0.851251507887  rel 2.1e-16  Im c/c +2.8e-18  SH frac 1.000000000000  conv True smin 1e-16
+  k~=2.0 heat on : exact 0.851251507887  solver 0.851251507887  rel 2.1e-16  Im c/c -5.7e-18  SH frac 1.000000000000  conv True smin 6e-16
+  k~=2.0 heat off: exact 0.915451187999  solver 0.915451187999  rel 1.7e-19  Im c/c +1.7e-19  SH frac 1.000000000000  conv True smin 3e-16
+  k~=2.0 heat on : exact 0.915451187999  solver 0.915451187999  rel 1.2e-19  Im c/c +1.2e-19  SH frac 1.000000000000  conv True smin 9e-16
+  k~=2.0 heat off: exact 1.003251853793  solver 1.003251853793  rel 1.7e-16  Im c/c -1.3e-18  SH frac 1.000000000000  conv True smin 1e-16
+  k~=2.0 heat on : exact 1.003251853793  solver 1.003251853793  rel 1.7e-16  Im c/c +5.1e-18  SH frac 1.000000000000  conv True smin 3e-16
+  k~=2.0 heat off: exact 1.107605653990  solver 1.107605653990  rel 3.2e-18  Im c/c +3.2e-18  SH frac 1.000000000000  conv True smin 6e-16
+  k~=2.0 heat on : exact 1.107605653990  solver 1.107605653990  rel 1.6e-16  Im c/c -1.2e-17  SH frac 1.000000000000  conv True smin 2e-15
+  k~=3.0 heat off: exact 0.814729375257  solver 0.814729375257  rel 2.0e-19  Im c/c +2.0e-19  SH frac 1.000000000000  conv True smin 4e-15
+  k~=3.0 heat on : exact 0.814729375257  solver 0.814729375257  rel 5.2e-19  Im c/c -5.2e-19  SH frac 1.000000000000  conv True smin 4e-15
+  k~=3.0 heat off: exact 0.830671371258  solver 0.830671371258  rel 2.0e-19  Im c/c +2.0e-19  SH frac 1.000000000000  conv True smin 8e-16
+  k~=3.0 heat on : exact 0.830671371258  solver 0.830671371258  rel 2.7e-18  Im c/c +2.7e-18  SH frac 1.000000000000  conv True smin 1e-15
+  k~=3.0 heat off: exact 0.861627386702  solver 0.861627386702  rel 2.0e-16  Im c/c +6.8e-19  SH frac 1.000000000000  conv True smin 6e-15
+  k~=3.0 heat on : exact 0.861627386702  solver 0.861627386702  rel 2.0e-16  Im c/c -3.5e-18  SH frac 1.000000000000  conv True smin 5e-15
+  k~=3.0 heat off: exact 0.905968672689  solver 0.905968672689  rel 4.9e-19  Im c/c +4.9e-19  SH frac 1.000000000000  conv True smin 7e-16
+  k~=3.0 heat on : exact 0.905968672689  solver 0.905968672689  rel 4.6e-18  Im c/c +4.6e-18  SH frac 1.000000000000  conv True smin 5e-16
+  k~=3.0 heat off: exact 0.961693286582  solver 0.961693286582  rel 2.1e-18  Im c/c +2.1e-18  SH frac 1.000000000000  conv True smin 1e-15
+  k~=3.0 heat on : exact 0.961693286582  solver 0.961693286582  rel 3.8e-18  Im c/c -3.8e-18  SH frac 1.000000000000  conv True smin 8e-16
+  k~=3.0 heat off: exact 1.026701878742  solver 1.026701878742  rel 4.8e-18  Im c/c -4.8e-18  SH frac 1.000000000000  conv True smin 1e-16
+  k~=3.0 heat on : exact 1.026701878742  solver 1.026701878742  rel 1.4e-18  Im c/c -1.4e-18  SH frac 1.000000000000  conv True smin 1e-15
+  k~=3.0 heat off: exact 1.098915563946  solver 1.098915563946  rel 1.6e-16  Im c/c -1.6e-18  SH frac 1.000000000000  conv True smin 5e-16
+  k~=3.0 heat on : exact 1.098915563946  solver 1.098915563946  rel 1.6e-16  Im c/c -7.9e-18  SH frac 1.000000000000  conv True smin 1e-15
+C. Collocation (independent) vs partial waves, heat off, h = 1 um, all trapped modes
+  gamma= 0 k~=0.25: 2 modes: 0.961796808(d 2e-11, conv-colloc 2e-11, SH 0.000/0.000); 1.081272264(d 2e-12, conv-colloc 4e-11, SH 1.000/1.000)
+  gamma= 0 k~=0.5: 2 modes: 0.819565257(d 2e-12, conv-colloc 2e-12, SH 0.000/0.000); 1.042175400(d 3e-13, conv-colloc 4e-13, SH 1.000/1.000)
+  gamma= 0 k~=1.0: 4 modes: 0.763681314(d 1e-13, conv-colloc 2e-13, SH 0.000/0.000); 0.992586937(d 8e-13, conv-colloc 8e-13, SH 0.000/0.000); 1.016982787(d 1e-13, conv-colloc 8e-14, SH 1.000/1.000); 1.136103037(d 2e-13, conv-colloc 2e-13, SH 1.000/1.000)
+  gamma= 0 k~=1.5: 5 modes: 0.759023618(d 1e-13, conv-colloc 5e-14, SH 0.000/0.000); 0.893859700(d 2e-13, conv-colloc 3e-13, SH 0.000/0.000); 1.009081834(d 9e-15, conv-colloc 4e-15, SH 1.000/1.000); 1.037191458(d 1e-12, conv-colloc 1e-12, SH 0.000/0.000); 1.078459361(d 2e-16, conv-colloc 2e-14, SH 1.000/1.000)
+  gamma=15 k~=0.25: 2 modes: 0.959462000(d 2e-11, conv-colloc 2e-11, SH 0.005/0.005); 1.074051022(d 1e-12, conv-colloc 3e-11, SH 0.993/0.993)
+  gamma=15 k~=0.5: 2 modes: 0.820115598(d 4e-12, conv-colloc 3e-12, SH 0.018/0.018); 1.033962084(d 2e-12, conv-colloc 2e-12, SH 0.981/0.981)
+  gamma=15 k~=1.0: 4 modes: 0.765797966(d 2e-13, conv-colloc 2e-14, SH 0.024/0.024); 0.985800595(d 1e-12, conv-colloc 1e-12, SH 0.205/0.205); 1.014211498(d 3e-13, conv-colloc 2e-13, SH 0.813/0.813); 1.130580461(d 2e-13, conv-colloc 3e-13, SH 0.957/0.957)
+  gamma=15 k~=1.5: 5 modes: 0.761274984(d 1e-13, conv-colloc 2e-13, SH 0.026/0.026); 0.891765783(d 1e-13, conv-colloc 3e-13, SH 0.067/0.067); 1.004555483(d 1e-13, conv-colloc 1e-13, SH 0.945/0.945); 1.033155576(d 3e-13, conv-colloc 8e-14, SH 0.080/0.080); 1.073794049(d 6e-14, conv-colloc 1e-13, SH 0.923/0.923)
+  gamma=30 k~=0.25: 2 modes: 0.953762136(d 2e-11, conv-colloc 2e-11, SH 0.022/0.022); 1.053938825(d 2e-12, conv-colloc 8e-12, SH 0.973/0.973)
+  gamma=30 k~=0.5: 2 modes: 0.822281555(d 2e-12, conv-colloc 3e-12, SH 0.075/0.075); 1.011347922(d 5e-13, conv-colloc 4e-14, SH 0.923/0.923)
+  gamma=30 k~=1.0: 4 modes: 0.772257376(d 6e-14, conv-colloc 1e-13, SH 0.096/0.096); 0.967730292(d 3e-13, conv-colloc 3e-13, SH 0.507/0.507); 1.004781761(d 3e-13, conv-colloc 4e-13, SH 0.579/0.579); 1.115964000(d 5e-13, conv-colloc 2e-13, SH 0.829/0.829)
+  gamma=30 k~=1.5: 5 modes: 0.768063714(d 2e-13, conv-colloc 1e-13, SH 0.104/0.104); 0.886060821(d 5e-13, conv-colloc 6e-13, SH 0.244/0.244); 0.989508543(d 2e-13, conv-colloc 2e-13, SH 0.829/0.829); 1.022665379(d 9e-13, conv-colloc 9e-13, SH 0.269/0.269); 1.062920386(d 4e-13, conv-colloc 5e-13, SH 0.725/0.725)
+  gamma=45 k~=0.25: 2 modes: 0.947553811(d 5e-12, conv-colloc 8e-12, SH 0.068/0.068); 1.025578238(d 6e-12, conv-colloc 3e-12, SH 0.928/0.928)
+  gamma=45 k~=0.5: 2 modes: 0.827308449(d 7e-13, conv-colloc 1e-12, SH 0.177/0.177); 0.979377294(d 2e-12, conv-colloc 2e-12, SH 0.822/0.822)
+  gamma=45 k~=1.0: 4 modes: 0.783230060(d 3e-13, conv-colloc 2e-13, SH 0.218/0.218); 0.942693034(d 8e-14, conv-colloc 3e-15, SH 0.650/0.650); 0.988150249(d 2e-13, conv-colloc 4e-13, SH 0.565/0.565); 1.098345555(d 7e-14, conv-colloc 3e-13, SH 0.591/0.591)
+  gamma=45 k~=1.5: 6 modes: 0.779343906(d 8e-14, conv-colloc 7e-14, SH 0.236/0.236); 0.878372168(d 7e-14, conv-colloc 9e-14, SH 0.467/0.467); 0.963134754(d 7e-14, conv-colloc 1e-13, SH 0.738/0.738); 1.009632132(d 1e-13, conv-colloc 9e-14, SH 0.452/0.452); 1.050863395(d 1e-13, conv-colloc 1e-13, SH 0.504/0.504); 1.138287995(d 8e-14, conv-colloc 2e-13, SH 0.455/0.455)
+  worst |c_colloc - c_partialwave|/c = 2.2e-11; worst SH-fraction difference = 6.1e-11
+D. Field residuals of a reconstructed mode (heat ON, LS tau0 = 1 ps, gamma 45, dT 100 K, k~ = 1)
+  c/cL = 0.9435354924-6.1e-08i  surface |T|/scale 2.7e-07  interface: field jump 0.0e+00, traction jump 5.6e-08, D2 jump 7.2e-06, B2 jump 3.5e-04, q2 jump 3.1e-05; surface D2/|D2 mid| 3.4e-08
+    PDE residual layer x2/h=-0.37: max|res|/max|term| = 1.2e-08
+    PDE residual substrate x2/h=+0.21: max|res|/max|term| = 2.1e-08
+  c/cL = 0.9889377879-5.2e-08i  surface |T|/scale 2.4e-07  interface: field jump 0.0e+00, traction jump 2.0e-07, D2 jump 2.4e-05, B2 jump 2.4e-06, q2 jump 3.3e-05; surface D2/|D2 mid| 9.5e-09
+    PDE residual layer x2/h=-0.37: max|res|/max|term| = 8.1e-09
+    PDE residual substrate x2/h=+0.21: max|res|/max|term| = 8.7e-09
