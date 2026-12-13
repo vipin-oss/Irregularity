@@ -88,3 +88,13 @@ Next: parabolic irregularity on top of this solver, following the AMM 2026 metho
 
 `fig_mode_map.png`: at gamma = 0 the Liu (SH) modes and the in-plane (Rayleigh/Sezawa-type) modes are separate. At gamma = 30 and 45 deg every mode is a hybrid of SH and in-plane motion, with avoided crossings. So for gamma > 0 the paper must speak of quasi-Love (hybrid) modes, not Love waves. Point detection on the map is coarse (some points missed); a finer map is needed for final figures.
 
+### 6.5 How to add the parabolic irregularity: decision needed (13 Dec 2026)
+
+AMM 2026 (eqs. 37-56) expands the interface conditions at x = eps h(y) to first order, Fourier-transforms in y, and uses the large-s asymptotics of the parabola's transform (Bessel J_3/2) to reach E0(k1)[1 - 4 H0 Upsilon(k1) / (3 pi (Delta1 + Delta2))] = 0. In that relation Upsilon and Delta1, Delta2 contain the point-source terms exp(-m d_s), so the frequency relation depends on the source depth d_s. For the coupled 6-field system this needs a new vector derivation, and the source-depth dependence would have to be stated as a property of the method.
+
+Two ways for the new paper:
+1. Generalise the AMM 2026 method to the coupled system (consistent with the earlier paper; heavy derivation; source-depth dependence carried over).
+2. Slowly varying waveguide (local modes): for s much longer than the wavelength, use the validated flat solver at the local thickness h + H0(1 - 4x^2/s^2) to give local dispersion, phase accumulated across the dip and, via first-order coupled-mode theory, reflection and mode conversion at the dip. Liu is exact at H0 = 0; no dependence on source depth.
+
+Recommendation: 2, because each step can be checked with the solver already validated. Waiting for the author.
+
