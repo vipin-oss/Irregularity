@@ -1,5 +1,7 @@
 # Extended model: Liu 2008 + heat + parabolic irregularity (draft for the author's OK)
 
+**Goal (author, 13 Dec 2026):** the new paper is an extension of Liu et al. (2008). Liu's dispersion relations (28)–(29) must come out exactly as a limiting case (ΔT = 0, H₀ = 0), so the reproduced Liu results show the new work is validated and can be trusted.
+
 **Author's direction (13 Dec 2026):** extend the reproduced Liu et al. (2008) model into a richer one, **must include a heat (thermal) effect**, and make **no claim we cannot back**, even where the base paper has glitches.
 
 ## 1. A physics point to settle first (so we claim nothing wrong)
