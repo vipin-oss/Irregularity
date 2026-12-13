@@ -21,6 +21,24 @@ PZT4 = dict(name="PZT-4", rho=7.5e3,
             alpha1=3.8e-6, alpha3=1.7e-6, K1=1.25, K3=1.25, C=420.0,
             p3=0.0, m3=0.0)
 
+# PZT4_CLEVITE (added in WP3, approved by the author 2026-12-13; see docs/12_PZT4_provenance_decision.md).
+# Consistent PZT-4 set.  c11, c12, c13, c33, c66 = inverse of the Clevite (1965) compliances s^E of PZT-4
+# (s11 12.3, s12 -4.05, s13 -5.31, s33 15.5, s44 39.0, s66 = 2(s11 - s12); 1e-12 m^2/N) as printed in
+# NASA CR-4350 (Fabunmi 1991), Appendix Table III; equal to Yang (2006), Analysis of Piezoelectric Devices,
+# App. 2 (13.9, 7.78, 7.40, 11.5, 3.06 x 1e10 N/m^2).  c44, e15, eps11, rho, mu as Liu 2008 Table 1 (= Clevite
+# to 0.2 %), so the gamma = 0 SH problem is exactly Liu's.  e31, e33, eps33^S as in PZT4.
+# Thermal constants are NOT measured for this material: they are copied unchanged from PZT4 (K 1.25, C 420,
+# p3 0) and are treated as assumed/parametric inputs (WP3 report).  The historical dict PZT4 above is the
+# mixed set (PZT-2 in-plane stiffness) and is kept unchanged for reproduction of earlier results.
+def _pzt4_clevite():
+    S = np.zeros((6, 6)); s11, s12, s13, s33, s44 = 12.3e-12, -4.05e-12, -5.31e-12, 15.5e-12, 39.0e-12
+    S[0,0]=S[1,1]=s11; S[0,1]=S[1,0]=s12; S[0,2]=S[2,0]=S[1,2]=S[2,1]=s13; S[2,2]=s33
+    S[3,3]=S[4,4]=s44; S[5,5]=2*(s11 - s12)
+    C = np.linalg.inv(S)
+    m = dict(PZT4); m.update(name="PZT-4 (Clevite)", c11=C[0,0], c12=C[0,1], c13=C[0,2], c33=C[2,2], c66=C[5,5])
+    return m
+PZT4_CLEVITE = _pzt4_clevite()
+
 # CoFe2O4 half-space.  c11,c12,c13,c33,c66, eps33, h31,h33: Tocci Monaco et al. 2021,
 # Nanomaterials 11:87, doi 10.3390/nano11010087 (Table 1, via Aboudi 2001).
 # c44, h15, eps11, mu11, rho: Liu 2008 Table 1.  mu33 set equal to Liu's mu11 = 157e-6
