@@ -1,0 +1,14 @@
+base
+reference p7 Ls4.5 Lp3
+p 6
+p 7
+epu 3 (x1 mesh)
+layer nL 3
+substrate nS 6
+depth Ls 4.5, nS 6
+depth Ls 6, nS 9
+PML Lp 3, nP 5
+PML nP 6
+PML beta 1.5
+PML beta 6
+margin 2.5

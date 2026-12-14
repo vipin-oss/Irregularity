@@ -1,0 +1,50 @@
+liu075 H0 0.3 s/l 12 I-coarse (72960 dof): max |k - k_ref|/(2 pi) 1.7e-04
+    b2: T ref 0.88408  indep 0.88303  diff -1.0e-03  phase diff -4.4e-03 rad
+    b1: T ref 0.10294  indep 0.10389  diff +9.5e-04  phase diff -1.3e-02 rad
+    b0: T ref 0.00046  indep 0.00047  diff +8.1e-06
+    reflected ref 4.4e-08 indep 1.7e-08; radiated ref 0.01251 indep 0.01261
+liu075 H0 0.3 s/l 12 I-fine (150810 dof): max |k - k_ref|/(2 pi) 1.8e-05
+    b2: T ref 0.88408  indep 0.88449  diff +4.1e-04  phase diff -3.8e-04 rad
+    b1: T ref 0.10294  indep 0.10304  diff +9.3e-05  phase diff -6.8e-04 rad
+    b0: T ref 0.00046  indep 0.00047  diff +5.3e-06
+    reflected ref 4.4e-08 indep 4.6e-07; radiated ref 0.01251 indep 0.01201
+x12 H0 0.3 s/l 6.75 I-coarse (38400 dof): max |k - k_ref|/(2 pi) 5.4e-04
+    b3: T ref 0.00050  indep 0.00049  diff -1.4e-05
+    b2: T ref 0.84935  indep 0.85254  diff +3.2e-03  phase diff -4.8e-03 rad
+    b1: T ref 0.14541  indep 0.14210  diff -3.3e-03  phase diff -1.6e-02 rad
+    b0: T ref 0.00046  indep 0.00059  diff +1.3e-04
+    reflected ref 9.8e-08 indep 1.0e-07; radiated ref 0.00428 indep 0.00428
+x12 H0 0.3 s/l 6.75 I-fine (78540 dof): max |k - k_ref|/(2 pi) 6.0e-05
+    b3: T ref 0.00050  indep 0.00049  diff -5.1e-06
+    b2: T ref 0.84935  indep 0.84997  diff +6.2e-04  phase diff -6.0e-04 rad
+    b1: T ref 0.14541  indep 0.14514  diff -2.7e-04  phase diff -1.8e-03 rad
+    b0: T ref 0.00046  indep 0.00048  diff +2.2e-05
+    reflected ref 9.8e-08 indep 5.8e-07; radiated ref 0.00428 indep 0.00391
+x34 H0 0.3 s/l 6.75 I-coarse (33360 dof): max |k - k_ref|/(2 pi) 3.6e-03
+    b4: T ref 0.81689  indep 0.83790  diff +2.1e-02  phase diff -2.0e-02 rad
+    b3: T ref 0.01004  indep 0.00441  diff -5.6e-03  phase diff -7.0e-01 rad
+    b2: T ref 0.11000  indep 0.09703  diff -1.3e-02  phase diff +6.2e-03 rad
+    b1: T ref 0.01424  indep 0.01180  diff -2.4e-03  phase diff -6.3e-02 rad
+    b0: T ref 0.00011  indep 0.00017  diff +6.2e-05
+    reflected ref 6.9e-07 indep 6.5e-07; radiated ref 0.04872 indep 0.04868
+x34 H0 0.3 s/l 6.75 I-fine (67650 dof): max |k - k_ref|/(2 pi) 4.8e-04
+    b4: T ref 0.81689  indep 0.81972  diff +2.8e-03  phase diff -3.0e-03 rad
+    b3: T ref 0.01004  indep 0.00904  diff -1.0e-03  phase diff -5.5e-02 rad
+    b2: T ref 0.11000  indep 0.10857  diff -1.4e-03  phase diff -7.2e-05 rad
+    b1: T ref 0.01424  indep 0.01395  diff -2.9e-04  phase diff -9.4e-03 rad
+    b0: T ref 0.00011  indep 0.00013  diff +1.6e-05
+    reflected ref 6.9e-07 indep 9.2e-07; radiated ref 0.04872 indep 0.04860
+x34 H0 0.1 s/l 17 I-coarse (69360 dof): max |k - k_ref|/(2 pi) 3.6e-03
+    b4: T ref 0.74439  indep 0.76852  diff +2.4e-02  phase diff -1.9e-02 rad
+    b3: T ref 0.25041  indep 0.22649  diff -2.4e-02  phase diff -1.6e-01 rad
+    b2: T ref 0.00118  indep 0.00075  diff -4.3e-04
+    b1: T ref 0.00081  indep 0.00081  diff +4.5e-06
+    b0: T ref 0.00000  indep 0.00000  diff -9.8e-07
+    reflected ref 4.4e-08 indep 4.8e-08; radiated ref 0.00321 indep 0.00343
+x34 H0 0.1 s/l 17 I-fine (142890 dof): max |k - k_ref|/(2 pi) 4.8e-04
+    b4: T ref 0.74439  indep 0.74760  diff +3.2e-03  phase diff -2.4e-03 rad
+    b3: T ref 0.25041  indep 0.24730  diff -3.1e-03  phase diff -1.7e-02 rad
+    b2: T ref 0.00118  indep 0.00112  diff -5.7e-05
+    b1: T ref 0.00081  indep 0.00081  diff +1.5e-06
+    b0: T ref 0.00000  indep 0.00000  diff -2.1e-07
+    reflected ref 4.4e-08 indep 6.3e-08; radiated ref 0.00321 indep 0.00317

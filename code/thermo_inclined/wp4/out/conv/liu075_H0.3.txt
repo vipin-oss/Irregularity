@@ -1,0 +1,45 @@
+DATASET: layer = PZT4_CLEVITE (PZT-4 (Clevite)), substrate = CoFe2O4 (materials.py); convergence liu075 H0 0.3; base = scan mesh {'p': 5, 'nL': 2, 'nS': 4, 'nP': 3, 'Ls': 3.0, 'Lp': 2.0, 'beta': 3.0, 'epu': 2.0, 'margin': 1.0}
+  max          s/l  12.000 | base                     | T b2 0.88408(+0.0e+00), b1 0.10295(+0.0e+00), b0 0.00046(+0.0e+00) | rad 0.01251(+0.0e+00) | R 4.4e-08 | max phase diff 0.0e+00 | recip 2.8e-07
+  min          s/l  27.000 | base                     | T b2 0.00010(+0.0e+00), b1 0.99945(+0.0e+00), b0 0.00000(+0.0e+00) | rad 0.00045(+0.0e+00) | R 5.3e-09 | max phase diff 0.0e+00 | recip 3.3e-11
+  intermediate s/l  19.500 | base                     | T b2 0.34262(+0.0e+00), b1 0.65602(+0.0e+00), b0 0.00004(+0.0e+00) | rad 0.00132(+0.0e+00) | R 1.5e-08 | max phase diff 0.0e+00 | recip 1.1e-07
+  max          s/l  12.000 | reference p7 Ls4.5 Lp3   | T b2 0.88408(+1.3e-06), b1 0.10294(-1.5e-06), b0 0.00046(-2.9e-09) | rad 0.01251(+2.3e-07) | R 4.4e-08 | max phase diff 6.9e-05 | recip 3.6e-10
+  min          s/l  27.000 | reference p7 Ls4.5 Lp3   | T b2 0.00010(+5.6e-07), b1 0.99945(-9.6e-07), b0 0.00000(+1.4e-08) | rad 0.00045(+3.9e-07) | R 5.5e-09 | max phase diff 5.0e-05 | recip 4.3e-14
+  intermediate s/l  19.500 | reference p7 Ls4.5 Lp3   | T b2 0.34260(-2.3e-05), b1 0.65605(+2.3e-05), b0 0.00004(+2.1e-10) | rad 0.00132(+4.7e-07) | R 1.5e-08 | max phase diff 3.9e-05 | recip 1.4e-10
+  max          s/l  12.000 | p 6                      | T b2 0.88408(+1.6e-06), b1 0.10294(-1.5e-06), b0 0.00046(+4.0e-09) | rad 0.01251(-9.3e-08) | R 4.4e-08 | max phase diff 6.7e-05 | recip 1.6e-07
+  min          s/l  27.000 | p 6                      | T b2 0.00010(+5.7e-07), b1 0.99945(-6.8e-07), b0 0.00000(+1.3e-08) | rad 0.00045(+9.8e-08) | R 5.4e-09 | max phase diff 5.0e-05 | recip 1.9e-11
+  intermediate s/l  19.500 | p 6                      | T b2 0.34260(-2.2e-05), b1 0.65605(+2.2e-05), b0 0.00004(+2.9e-10) | rad 0.00132(-1.1e-07) | R 1.5e-08 | max phase diff 3.8e-05 | recip 6.1e-08
+  max          s/l  12.000 | p 7                      | T b2 0.88408(+1.6e-06), b1 0.10294(-1.5e-06), b0 0.00046(-1.5e-09) | rad 0.01251(-1.3e-07) | R 4.4e-08 | max phase diff 6.9e-05 | recip 1.7e-07
+  min          s/l  27.000 | p 7                      | T b2 0.00010(+5.8e-07), b1 0.99945(-7.0e-07), b0 0.00000(+1.4e-08) | rad 0.00045(+1.1e-07) | R 5.4e-09 | max phase diff 5.1e-05 | recip 2.0e-11
+  intermediate s/l  19.500 | p 7                      | T b2 0.34260(-2.3e-05), b1 0.65605(+2.3e-05), b0 0.00004(+5.1e-11) | rad 0.00132(-1.3e-07) | R 1.5e-08 | max phase diff 3.8e-05 | recip 6.4e-08
+  max          s/l  12.000 | epu 3 (x1 mesh)          | T b2 0.88408(+1.5e-06), b1 0.10294(-1.5e-06), b0 0.00046(+8.2e-08) | rad 0.01251(-5.7e-08) | R 4.4e-08 | max phase diff 2.9e-05 | recip 2.8e-07
+  min          s/l  27.000 | epu 3 (x1 mesh)          | T b2 0.00010(+1.7e-07), b1 0.99945(-2.0e-07), b0 0.00000(+4.2e-10) | rad 0.00045(+2.5e-08) | R 5.4e-09 | max phase diff 2.8e-05 | recip 3.3e-11
+  intermediate s/l  19.500 | epu 3 (x1 mesh)          | T b2 0.34261(-7.2e-06), b1 0.65603(+7.2e-06), b0 0.00004(+6.9e-09) | rad 0.00132(-5.5e-08) | R 1.5e-08 | max phase diff 2.1e-05 | recip 1.1e-07
+  max          s/l  12.000 | layer nL 3               | T b2 0.88408(+8.1e-07), b1 0.10294(-5.9e-07), b0 0.00046(-8.8e-08) | rad 0.01251(-1.3e-07) | R 4.4e-08 | max phase diff 1.9e-05 | recip 2.8e-07
+  min          s/l  27.000 | layer nL 3               | T b2 0.00010(+1.4e-07), b1 0.99945(-1.7e-07), b0 0.00000(+1.3e-08) | rad 0.00045(+1.5e-08) | R 5.3e-09 | max phase diff 1.9e-05 | recip 3.3e-11
+  intermediate s/l  19.500 | layer nL 3               | T b2 0.34262(-5.0e-06), b1 0.65603(+5.1e-06), b0 0.00004(-6.9e-09) | rad 0.00132(-4.8e-08) | R 1.5e-08 | max phase diff 1.5e-05 | recip 1.1e-07
+  max          s/l  12.000 | substrate nS 6           | T b2 0.88408(-4.1e-07), b1 0.10295(+5.5e-07), b0 0.00046(+8.1e-09) | rad 0.01251(-1.5e-07) | R 4.4e-08 | max phase diff 1.9e-05 | recip 2.8e-07
+  min          s/l  27.000 | substrate nS 6           | T b2 0.00010(+2.5e-07), b1 0.99945(-2.9e-07), b0 0.00000(-1.8e-10) | rad 0.00045(+4.1e-08) | R 5.3e-09 | max phase diff 3.2e-06 | recip 3.3e-11
+  intermediate s/l  19.500 | substrate nS 6           | T b2 0.34261(-9.7e-06), b1 0.65603(+9.8e-06), b0 0.00004(+2.1e-10) | rad 0.00132(-1.1e-07) | R 1.5e-08 | max phase diff 2.1e-05 | recip 1.1e-07
+  max          s/l  12.000 | depth Ls 4.5, nS 6       | T b2 0.88408(-1.5e-06), b1 0.10295(+9.1e-07), b0 0.00046(-1.4e-09) | rad 0.01251(+6.0e-07) | R 4.4e-08 | max phase diff 9.9e-06 | recip 3.7e-09
+  min          s/l  27.000 | depth Ls 4.5, nS 6       | T b2 0.00010(-9.3e-08), b1 0.99945(-3.5e-07), b0 0.00000(+3.1e-10) | rad 0.00045(+4.4e-07) | R 5.3e-09 | max phase diff 1.1e-05 | recip 4.3e-13
+  intermediate s/l  19.500 | depth Ls 4.5, nS 6       | T b2 0.34262(+1.9e-06), b1 0.65602(-2.6e-06), b0 0.00004(+3.8e-10) | rad 0.00132(+7.2e-07) | R 1.5e-08 | max phase diff 8.1e-06 | recip 1.4e-09
+  max          s/l  12.000 | depth Ls 6, nS 9         | T b2 0.88408(-1.5e-06), b1 0.10295(+9.5e-07), b0 0.00046(+4.4e-09) | rad 0.01251(+5.3e-07) | R 4.4e-08 | max phase diff 1.2e-05 | recip 4.9e-11
+  min          s/l  27.000 | depth Ls 6, nS 9         | T b2 0.00010(+8.7e-08), b1 0.99945(-4.5e-07), b0 0.00000(+8.8e-11) | rad 0.00045(+3.6e-07) | R 5.3e-09 | max phase diff 5.2e-06 | recip 5.5e-15
+  intermediate s/l  19.500 | depth Ls 6, nS 9         | T b2 0.34262(-4.9e-06), b1 0.65603(+4.3e-06), b0 0.00004(+4.0e-10) | rad 0.00132(+6.5e-07) | R 1.5e-08 | max phase diff 1.9e-05 | recip 1.9e-11
+  max          s/l  12.000 | PML Lp 3, nP 5           | T b2 0.88408(-5.7e-07), b1 0.10295(-5.2e-09), b0 0.00046(-5.9e-11) | rad 0.01251(+5.7e-07) | R 4.4e-08 | max phase diff 1.8e-06 | recip 2.1e-08
+  min          s/l  27.000 | PML Lp 3, nP 5           | T b2 0.00010(-1.6e-08), b1 0.99945(-3.3e-07), b0 0.00000(+2.1e-10) | rad 0.00045(+3.5e-07) | R 5.3e-09 | max phase diff 6.4e-07 | recip 2.5e-12
+  intermediate s/l  19.500 | PML Lp 3, nP 5           | T b2 0.34262(-5.9e-07), b1 0.65602(-7.7e-08), b0 0.00004(+2.0e-10) | rad 0.00132(+6.7e-07) | R 1.5e-08 | max phase diff 2.6e-06 | recip 8.3e-09
+  max          s/l  12.000 | PML nP 6                 | T b2 0.88408(-2.3e-07), b1 0.10295(+2.6e-10), b0 0.00046(+1.5e-12) | rad 0.01251(+2.3e-07) | R 4.4e-08 | max phase diff 5.9e-08 | recip 1.7e-07
+  min          s/l  27.000 | PML nP 6                 | T b2 0.00010(-1.2e-09), b1 0.99945(-2.0e-08), b0 0.00000(-6.3e-13) | rad 0.00045(+2.1e-08) | R 5.3e-09 | max phase diff 1.9e-08 | recip 2.0e-11
+  intermediate s/l  19.500 | PML nP 6                 | T b2 0.34262(-1.0e-07), b1 0.65602(+1.1e-08), b0 0.00004(-1.3e-11) | rad 0.00132(+9.1e-08) | R 1.5e-08 | max phase diff 7.1e-08 | recip 6.5e-08
+  max          s/l  12.000 | PML beta 1.5             | T b2 0.88408(-3.1e-07), b1 0.10295(+5.4e-07), b0 0.00046(-1.5e-09) | rad 0.01251(-2.3e-07) | R 4.4e-08 | max phase diff 1.2e-06 | recip 3.9e-07
+  min          s/l  27.000 | PML beta 1.5             | T b2 0.00010(-2.1e-07), b1 0.99944(-3.9e-06), b0 0.00000(+7.9e-11) | rad 0.00045(+4.2e-06) | R 5.3e-09 | max phase diff 2.4e-06 | recip 4.5e-11
+  intermediate s/l  19.500 | PML beta 1.5             | T b2 0.34262(-2.5e-06), b1 0.65603(+4.1e-06), b0 0.00004(-4.7e-09) | rad 0.00132(-1.6e-06) | R 1.5e-08 | max phase diff 1.0e-05 | recip 1.5e-07
+  max          s/l  12.000 | PML beta 6               | T b2 0.88408(-2.6e-06), b1 0.10295(-5.1e-09), b0 0.00046(-4.8e-11) | rad 0.01252(+2.6e-06) | R 4.4e-08 | max phase diff 1.6e-07 | recip 1.4e-06
+  min          s/l  27.000 | PML beta 6               | T b2 0.00010(-1.7e-08), b1 0.99945(-2.9e-07), b0 0.00000(+2.1e-10) | rad 0.00045(+3.0e-07) | R 5.3e-09 | max phase diff 6.8e-07 | recip 1.7e-10
+  intermediate s/l  19.500 | PML beta 6               | T b2 0.34262(-1.6e-06), b1 0.65602(-8.3e-08), b0 0.00004(+2.1e-10) | rad 0.00132(+1.6e-06) | R 1.5e-08 | max phase diff 9.1e-07 | recip 5.6e-07
+  max          s/l  12.000 | margin 2.5               | T b2 0.88408(+2.8e-07), b1 0.10294(-4.0e-07), b0 0.00046(+1.2e-07) | rad 0.01251(+1.1e-09) | R 4.4e-08 | max phase diff 7.7e-07 | recip 2.8e-07
+  min          s/l  27.000 | margin 2.5               | T b2 0.00010(+1.4e-08), b1 0.99945(-8.4e-10), b0 0.00000(-1.3e-08) | rad 0.00045(-2.3e-10) | R 5.3e-09 | max phase diff 6.4e-07 | recip 3.3e-11
+  intermediate s/l  19.500 | margin 2.5               | T b2 0.34262(-4.4e-07), b1 0.65603(+4.4e-07), b0 0.00004(-1.1e-09) | rad 0.00132(+6.8e-09) | R 1.5e-08 | max phase diff 7.7e-07 | recip 1.1e-07
+  maximum of T(b2), base: s/lambda 12.050, value 0.88412
+  maximum of T(b2), reference: s/lambda 12.050, value 0.88412

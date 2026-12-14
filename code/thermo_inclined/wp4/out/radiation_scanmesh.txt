@@ -1,0 +1,5 @@
+same as radiation.py, scan mesh (memory limit)
+x34 H0 0.3 s/l 20: inferred radiated 0.00466 | direct: PML absorption 0.00205 + non-guided end flux +0.00262 = 0.00466 | flux balance of the dip domain (in - out - absorbed) +9.7e-15
+x34 H0 0.1 s/l 5: inferred radiated 0.03224 | direct: PML absorption 0.00021 + non-guided end flux +0.03203 = 0.03224 | flux balance of the dip domain (in - out - absorbed) -2.0e-15
+liu075 H0 0.3 s/l 5: inferred radiated 0.01331 | direct: PML absorption 0.00013 + non-guided end flux +0.01318 = 0.01331 | flux balance of the dip domain (in - out - absorbed) -1.2e-15
+iso05 H0 0.3 s/l 5: inferred radiated 0.02319 | direct: PML absorption 0.00026 + non-guided end flux +0.02293 = 0.02319 | flux balance of the dip domain (in - out - absorbed) -7.0e-15

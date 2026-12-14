@@ -1,0 +1,10 @@
+x12 H0 0.3: 201 widths, max reciprocity defect 7.8e-06, 896 s
+x34 H0 0.3: 267 widths, max reciprocity defect 2.8e-08, 1057 s
+x34 H0 0.1: 123 widths, max reciprocity defect 2.6e-08, 401 s
+x12 H0 0.1: 113 widths, max reciprocity defect 2.0e-06, 460 s
+liu075 H0 0.3: 113 widths, max reciprocity defect 2.8e-07, 565 s
+liu10 H0 0.3: 131 widths, max reciprocity defect 1.7e-07, 466 s
+iso05 H0 0.3: 113 widths, max reciprocity defect 1.6e-10, 816 s
+liu075 H0 0.1: 113 widths, max reciprocity defect 2.0e-08, 554 s
+liu10 H0 0.1: 113 widths, max reciprocity defect 3.9e-08, 607 s
+iso05 H0 0.1: 113 widths, max reciprocity defect 1.3e-11, 1042 s
