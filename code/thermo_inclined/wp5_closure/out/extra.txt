@@ -1,0 +1,2 @@
+strongest, CLEVITE : fixed width 0.9876; best width at the same frequency 0.9876 at s/l 9.90
+strongest, TC20    : fixed width 0.4327; best width at the same frequency 0.4550 at s/l 11.75

@@ -66,3 +66,7 @@
   uniform prestress is small; the flat value is 80 or 102 MPa (dT +100 K) depending on the static electric condition. Temperature
   dependence of PZT-4 constants (published ratios, 20-120 C) changes partner power by up to 0.4, so WP5's "thermal corrections stay
   small" is withdrawn for real heating. No heat-law discrimination. No manuscript change. Waiting for review and author approval.
+- 2026-12-15: GPT review gave the WP5 addendum a CONDITIONAL PASS. Closure done (docs/19_closure.md). Tang-Cao erratum
+  (10.1063/1.4921128) swaps the eps11/eps33 labels: docs/18 temperature numbers are superseded. With a second PZT-4 set,
+  large conversion survives re-optimisation (0.89-0.99) but values at fixed frequency/width do not; 98.76 % is specific to
+  PZT4_CLEVITE. No thermal expansion of scope. Next: GPT review, then manuscript only after the author approves.

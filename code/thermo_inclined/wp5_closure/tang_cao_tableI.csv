@@ -1,0 +1,6 @@
+# PZT-4, Tang & Cao, Appl. Phys. Lett. 106, 052902 (2015), doi 10.1063/1.4907412, Table I as CORRECTED by the erratum
+# Appl. Phys. Lett. 106, 199901 (2015), doi 10.1063/1.4921128 (labels of the two permittivity columns exchanged).
+# c in 1e10 N/m2, e in C/m2, permittivities eps^S / eps0.  Density 7609.2 kg/m3 (original article).
+T_C,c11,c12,c13,c33,c44,e15,e31,e33,eps33,eps11
+20,13.910,7.544,7.761,12.644,2.784,11.328,-5.496,15.082,748,871
+120,14.445,7.674,7.892,13.193,2.996,12.528,-5.925,17.181,982,1101

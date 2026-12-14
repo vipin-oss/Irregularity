@@ -1,0 +1,17 @@
+ CLEVITE: 5 trapped modes, k h = b4 6.9427, b3 7.1156, b2 7.9158, b1 8.8849, b0 10.1177
+    incident: |u1|^2 0.164, |u2|^2 0.251, |u3|^2 0.585
+    partner: |u1|^2 0.188, |u2|^2 0.571, |u3|^2 0.241
+ TC20: 5 trapped modes, k h = b4 6.8631, b3 7.4565, b2 8.2928, b1 8.7983, b0 10.0269
+    incident: |u1|^2 0.093, |u2|^2 0.332, |u3|^2 0.575
+    partner: |u1|^2 0.249, |u2|^2 0.532, |u3|^2 0.219
+ MAC continuation keeps the branch index of incident and partner: True
+ CLEVITE: smallest pair gap 0.1727 (k h) at r = 1.0028
+ TC20: smallest pair gap 0.2838 (k h) at r = 1.2363
+ A CLEVITE : s/l 6.7629: partner 0.8174, same 0.0098, radiated 0.0484
+ A TC20    : s/l 6.7629: partner 0.2661, same 0.6121, radiated 0.0996
+ B CLEVITE : best width s/l 6.764: partner 0.8174; first maximum near s/l 7.0 (0.812); 3 interference minima in [2, 40], lowest 0.038
+ B TC20    : best width s/l 21.425: partner 0.8921; first maximum near s/l 21.5 (0.892); 0 interference minima in [2, 40], lowest nan
+ D CLEVITE : at its own minimum-gap frequency r 1.0028: best width s/l 6.710: partner 0.8011; first maximum near s/l 6.5 (0.797)
+ D TC20    : at its own minimum-gap frequency r 1.2363: best width s/l 26.486: partner 0.6240; first maximum near s/l 6.5 (0.497)
+ C CLEVITE : local optimum r 0.9046, s/l 39.414: partner 0.8869, same 0.0413, radiated 0.0570
+ C TC20    : local optimum r 1.0294, s/l 17.875: partner 0.9538, same 0.0006, radiated 0.0281

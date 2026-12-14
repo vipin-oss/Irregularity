@@ -1,0 +1,10 @@
+ratios 120/20 C  : c11 1.0385, c12 1.0172, c13 1.0169, c33 1.0434, c44 1.0761, e15 1.1059, e31 1.0781, e33 1.1392, eps11 1.2641, eps33 1.3128
+superseded (wp5_addendum): eps11 1.3128, eps33 1.2641; all other ratios identical
+x12       corrected : fixed width 0.8498 -> 0.8524; re-optimised width (+-5 lambda0) 0.9566 at 8.485; trapped modes 4 -> 3
+x12       superseded: fixed width 0.8498 -> 0.8111; re-optimised width (+-5 lambda0) 0.9619 at 9.028; trapped modes 4 -> 4
+x34       corrected : fixed width 0.8174 -> 0.5235; re-optimised width (+-5 lambda0) 0.6282 at 8.817; trapped modes 5 -> 5
+x34       superseded: fixed width 0.8174 -> 0.4759; re-optimised width (+-5 lambda0) 0.6191 at 10.036; trapped modes 5 -> 5
+liu075    corrected : fixed width 0.8841 -> 0.5801; re-optimised width (+-5 lambda0) 0.5803 at 12.183; trapped modes 3 -> 3
+liu075    superseded: fixed width 0.8841 -> 0.4927; re-optimised width (+-5 lambda0) 0.4944 at 11.552; trapped modes 3 -> 3
+strongest corrected : fixed width 0.9876 -> 0.8545; re-optimised width (+-5 lambda0) 0.9481 at 12.584; trapped modes 3 -> 3
+strongest superseded: fixed width 0.9876 -> 0.8009; re-optimised width (+-5 lambda0) 0.9155 at 13.055; trapped modes 3 -> 3

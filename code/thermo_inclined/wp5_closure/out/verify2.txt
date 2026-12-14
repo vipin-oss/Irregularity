@@ -1,0 +1,5 @@
+Tang-Cao 20 C, x12 pair optimum: r 1.0847, s/lambda0 9.707
+  scan p5       : partner 0.908915, same 0.086266, radiated 0.002239, recip 4.4e-10
+  fine p6       : partner 0.908878, same 0.086295, radiated 0.002239, recip 4.9e-10
+  p7 Ls4.5 Lp3  : partner 0.908878, same 0.086296, radiated 0.002239, recip 2.0e-12
+  independent   : partner 0.909091, same 0.086147
