@@ -1,0 +1,26 @@
+DATASET: layer = PZT4_CLEVITE (PZT-4 (Clevite)), substrate = CoFe2O4 (materials.py); gamma 45 deg, heat off; negative inferred radiation and reciprocity defect of the coarse scans
+1400 scan points: reciprocity defect median 7.0e-09, 99th percentile 2.0e-06, max 7.8e-06; min inferred radiation -6.4e-06; points with inferred radiation < 0: 1, < -1e-6: 1
+x12 H0 0.3 s/l 3.0
+   scan p5                 : reciprocity defect 7.8e-06; min radiated +1.0e-03 (incident b0)
+   p6 scan-layout          : reciprocity defect 5.9e-06; min radiated +1.0e-03 (incident b0)
+   fine p6                 : reciprocity defect 6.1e-06; min radiated +1.0e-03 (incident b0)
+   p7 nS9 Ls4.5 Lp3 epu3   : reciprocity defect 1.6e-06; min radiated +1.0e-03 (incident b0)
+x12 H0 0.3 s/l 2.5
+   scan p5                 : reciprocity defect 7.4e-06; min radiated +1.3e-03 (incident b0)
+   p6 scan-layout          : reciprocity defect 5.5e-06; min radiated +1.3e-03 (incident b0)
+   fine p6                 : reciprocity defect 5.8e-06; min radiated +1.3e-03 (incident b0)
+   p7 nS9 Ls4.5 Lp3 epu3   : reciprocity defect 1.5e-06; min radiated +1.3e-03 (incident b0)
+x12 H0 0.3 s/l 3.5
+   scan p5                 : reciprocity defect 7.3e-06; min radiated +7.0e-04 (incident b0)
+   p6 scan-layout          : reciprocity defect 5.5e-06; min radiated +7.0e-04 (incident b0)
+   fine p6                 : reciprocity defect 5.7e-06; min radiated +7.0e-04 (incident b0)
+   p7 nS9 Ls4.5 Lp3 epu3   : reciprocity defect 1.5e-06; min radiated +7.0e-04 (incident b0)
+x12 H0 0.1 s/l 100.0
+   scan p5                 : reciprocity defect 1.4e-09; min radiated -6.4e-06 (incident b3)
+   p6 scan-layout          : reciprocity defect 1.1e-09; min radiated -1.0e-03 (incident b3)
+   fine p6                 : reciprocity defect 1.1e-09; min radiated -1.0e-03 (incident b3)
+   p7 nS9 Ls4.5 Lp3 epu3   : reciprocity defect 2.9e-10; min radiated +1.6e-08 (incident b0)
+x34 H0 0.1 s/l 100.0
+   scan p5                 : reciprocity defect 6.7e-10; min radiated +1.2e-08 (incident b0)
+   p6 scan-layout          : reciprocity defect 7.7e-10; min radiated +9.9e-09 (incident b0)
+   fine p6                 : reciprocity defect 8.7e-10; min radiated +9.9e-09 (incident b0)

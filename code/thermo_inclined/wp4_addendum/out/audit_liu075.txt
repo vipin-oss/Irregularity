@@ -1,0 +1,5 @@
+DATASET: layer = PZT4_CLEVITE (PZT-4 (Clevite)), substrate = CoFe2O4 (materials.py); gamma 45 deg, heat off; audit of the coupled local-mode model, liu075
+liu075 H0 0.3: modes ['b2', 'b1', 'b0']; gauge 3.0e-09; max |C1| forward-backward 0.025
+  s/l 3: 2D partner 0.1290 radiated 0.0213 | A: amp err 0.0192, partner 0.1348 | B: amp err 0.0193, partner 0.1344 | C: amp err 0.0193, partner 0.1344
+  s/l 12: 2D partner 0.8841 radiated 0.0125 | A: amp err 0.0114, partner 0.8955 | B: amp err 0.0116, partner 0.8955 | C: amp err 0.0116, partner 0.8955
+  s/l 35: 2D partner 0.0699 radiated 0.0003 | A: amp err 0.0022, partner 0.0708 | B: amp err 0.0022, partner 0.0708 | C: amp err 0.0022, partner 0.0708

@@ -19,6 +19,7 @@ Research workspace of Dr. Vipin Gupta (Department of Mathematics, Gurugram Unive
 | Extended model (Liu 2008 + heat + parabolic irregularity), outline | Draft, waiting for the author's OK | [docs/08_extended_model_thermal.md](docs/08_extended_model_thermal.md) |
 | Full derivation, numerics, figures, manuscript | Not started | [docs/06_next_steps.md](docs/06_next_steps.md) |
 | WP4: dip-width scans, conversion mechanism, independent check (branch `wp1-solver-validation`) | Done, waiting for review | [docs/14_WP4_report.md](docs/14_WP4_report.md) |
+| WP4 verification addendum after GPT conditional pass (audit, edge asymptotics, frequency scan) | Done, waiting for review | [docs/16_WP4_addendum.md](docs/16_WP4_addendum.md) |
 | BibTeX of all papers cited here | Done | [references.bib](references.bib) |
 
 ## Chosen problem (working title)

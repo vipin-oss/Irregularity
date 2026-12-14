@@ -1,0 +1,6 @@
+DATASET: layer = PZT4_CLEVITE (PZT-4 (Clevite)), substrate = CoFe2O4 (materials.py); gamma 45 deg, heat off; near-cut-off mode b3 of x12: H0 0.1, s/lambda 100
+p5 Ls3          : modes ['b3', 'b2', 'b1', 'b0']; b3 k~ 0.764942 (c/cL 1.133749), radiated -6.43e-06, sum T 1.000006; incident b1: radiated +1.03e-06, partner b2 0.005275; reciprocity defect 1.4e-09, without b3 1.1e-13
+p6 Ls3          : modes ['b3', 'b2', 'b1', 'b0']; b3 k~ 0.764942 (c/cL 1.133749), radiated -1.01e-03, sum T 1.001010; incident b1: radiated +1.03e-06, partner b2 0.005286; reciprocity defect 1.1e-09, without b3 1.2e-13
+p6 Ls4.5        : modes ['b3', 'b2', 'b1', 'b0']; b3 k~ 0.764924 (c/cL 1.133776), radiated +4.94e-03, sum T 0.995057; incident b1: radiated +1.05e-06, partner b2 0.005286; reciprocity defect 1.2e-10, without b3 1.6e-14
+p6 Ls6          : modes ['b3', 'b2', 'b1', 'b0']; b3 k~ 0.764922 (c/cL 1.133779), radiated +4.31e-03, sum T 0.995687; incident b1: radiated +1.04e-06, partner b2 0.005286; reciprocity defect 1.4e-11, without b3 1.7e-14
+p6 Ls9          : modes ['b3', 'b2', 'b1', 'b0']; b3 k~ 0.764922 (c/cL 1.133779), radiated +4.50e-03, sum T 0.995499; incident b1: radiated +1.03e-06, partner b2 0.005286; reciprocity defect 2.0e-13, without b3 1.6e-14

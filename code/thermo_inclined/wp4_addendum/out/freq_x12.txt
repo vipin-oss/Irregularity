@@ -1,0 +1,14 @@
+DATASET: layer = PZT4_CLEVITE (PZT-4 (Clevite)), substrate = CoFe2O4 (materials.py); gamma 45 deg, heat off; frequency scan x12, H0 0.3, scan mesh
+Omega0 = 5.44911; WP4 extrema of the partner power at s/lambda0 = [6.75, 13.5, 19.75] (max, min, max)
+peak1, s/lambda0 = 6.75: 21 frequencies; partner power 0.7255 / 0.9203 / 0.8494 / 0.6030 / 0.2409 (r = 0.90/0.96/1.00/1.04/1.10); largest 0.9227 at r = 0.97000, smallest 2.4e-01 at r = 1.10000; max radiated 0.007, max reflected 3.2e-07; trapped modes [3, 4]
+   change of partner power for +-1 % in frequency about r = 1: max 0.0500
+node1, s/lambda0 = 13.5: 21 frequencies; partner power 0.7991 / 0.1883 / 0.0001 / 0.0961 / 0.1757 (r = 0.90/0.96/1.00/1.04/1.10); largest 0.7991 at r = 0.90000, smallest 1.2e-04 at r = 1.00000; max radiated 0.002, max reflected 1.0e-07; trapped modes [3, 4]
+   change of partner power for +-1 % in frequency about r = 1: max 0.0129
+peak2, s/lambda0 = 19.75: 25 frequencies; partner power 0.0437 / 0.3821 / 0.5974 / 0.2374 / 0.0073 (r = 0.90/0.96/1.00/1.04/1.10); largest 0.6098 at r = 0.99000, smallest 1.7e-04 at r = 0.91500; max radiated 0.002, max reflected 1.6e-07; trapped modes [3, 4]
+   change of partner power for +-1 % in frequency about r = 1: max 0.0572
+first maximum and following minimum of the partner power over the width, at selected r
+  r 0.90 (Omega 4.9042): max 0.9872 at s/lambda0 10.43; min 1.7e-08 at 21.29
+  r 0.95 (Omega 5.1767): max 0.9741 at s/lambda0 8.13; min 6.2e-07 at 16.61
+  r 1.00 (Omega 5.4491): max 0.8498 at s/lambda0 6.66; min 7.1e-07 at 13.55
+  r 1.05 (Omega 5.7216): max 0.5884 at s/lambda0 5.65; min 6.8e-08 at 11.47
+  r 1.10 (Omega 5.9940): max 0.3510 at s/lambda0 4.98; min 5.3e-08 at 9.98

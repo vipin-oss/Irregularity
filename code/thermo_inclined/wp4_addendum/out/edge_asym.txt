@@ -1,0 +1,43 @@
+DATASET: layer = PZT4_CLEVITE (PZT-4 (Clevite)), substrate = CoFe2O4 (materials.py); gamma 45 deg, heat off; edge-endpoint asymptotics
+x12 H0 0.3: estimate max power = (28.82 / (s/lambda))^2, predicted period 12.02
+  window    50: reduced max 3.201e-01 at 45.04, min 1.6e-04, max/estimate 0.782 | 2D max 3.213e-01, 2D/estimate 0.785
+  window   100: reduced max 1.124e-01 at 94.59, min 1.8e-04, max/estimate 1.210 | 2D max 1.127e-01, 2D/estimate 1.214
+  window   200: reduced max 2.275e-02 at 204.06, min 3.4e-05, max/estimate 1.140 | 2D max 2.276e-02, 2D/estimate 1.141
+  window   400: reduced max 5.433e-03 at 396.39, min 3.7e-06, max/estimate 1.028
+  window   800: reduced max 1.329e-03 at 793.24, min 4.3e-06, max/estimate 1.006
+  window  1600: reduced max 3.254e-04 at 1598.65, min 1.2e-07, max/estimate 1.001
+x12 H0 0.1: estimate max power = (9.61 / (s/lambda))^2, predicted period 17.42
+  window    50: reduced max 4.093e-02 at 50.65, min 2.2e-05, max/estimate 1.138 | 2D max 4.097e-02, 2D/estimate 1.139
+  window   100: reduced max 9.014e-03 at 103.92, min 2.5e-07, max/estimate 1.055 | 2D max 9.017e-03, 2D/estimate 1.055
+  window   200: reduced max 2.555e-03 at 191.51, min 2.2e-06, max/estimate 1.015 | 2D max 2.560e-03, 2D/estimate 1.017
+  window   400: reduced max 5.769e-04 at 400.65, min 4.8e-07, max/estimate 1.003
+  window   800: reduced max 1.439e-04 at 801.31, min 2.0e-07, max/estimate 1.001
+  window  1600: reduced max 3.594e-05 at 1602.61, min 2.1e-08, max/estimate 1.000
+x34 H0 0.1: estimate max power = (41.21 / (s/lambda))^2, predicted period 28.93
+  window    50: reduced max 4.235e-01 at 50.00, min 1.6e-04, max/estimate 0.623 | 2D max 4.238e-01, 2D/estimate 0.624
+  window   100: reduced max 1.616e-01 at 110.85, min 1.1e-05, max/estimate 1.169 | 2D max 1.618e-01, 2D/estimate 1.171
+  window   200: reduced max 5.270e-02 at 201.09, min 1.0e-04, max/estimate 1.255 | 2D max 5.274e-02, 2D/estimate 1.256
+  window   400: reduced max 1.110e-02 at 404.34, min 1.2e-06, max/estimate 1.069
+  window   800: reduced max 2.623e-03 at 809.77, min 2.3e-07, max/estimate 1.013
+  window  1600: reduced max 6.730e-04 at 1591.32, min 1.1e-06, max/estimate 1.003
+x34 H0 0.3: estimate max power = (123.63 / (s/lambda))^2, predicted period 14.71
+  window    50: reduced max 7.798e-01 at 54.41, min 2.1e-03, max/estimate 0.151 | 2D max 7.774e-01, 2D/estimate 0.151
+  window   100: reduced max 6.010e-01 at 98.90, min 9.3e-04, max/estimate 0.385 | 2D max 5.998e-01, 2D/estimate 0.384
+  window   200: reduced max 3.538e-01 at 203.31, min 3.9e-04, max/estimate 0.957 | 2D max 3.540e-01, 2D/estimate 0.957
+  window   400: reduced max 1.334e-01 at 396.14, min 3.5e-05, max/estimate 1.369
+  window   800: reduced max 2.915e-02 at 794.48, min 5.1e-07, max/estimate 1.204
+  window  1600: reduced max 6.117e-03 at 1603.31, min 2.0e-06, max/estimate 1.029
+liu10 H0 0.3: estimate max power = (14.25 / (s/lambda))^2, predicted period 8.85
+  window    50: reduced max 4.367e-02 at 51.33, min 7.0e-07, max/estimate 0.567 | 2D max 4.378e-02, 2D/estimate 0.568
+  window   100: reduced max 1.731e-02 at 96.35, min 3.1e-05, max/estimate 0.792 | 2D max 1.734e-02, 2D/estimate 0.793
+  window   200: reduced max 4.625e-03 at 202.99, min 3.9e-06, max/estimate 0.939 | 2D max 4.628e-03, 2D/estimate 0.939
+  window   400: reduced max 1.260e-03 at 398.01, min 2.2e-06, max/estimate 0.984
+  window   800: reduced max 3.183e-04 at 796.35, min 5.1e-07, max/estimate 0.994
+  window  1600: reduced max 7.901e-05 at 1601.99, min 1.5e-07, max/estimate 0.999
+interference phase int (dk(d(x1)) - dk(0)) dx1 for rounded profiles (geometry changes, so does the phase); cycles = phase/2pi
+  x12 s/l 6.75: f 0.0: support +0.0 %, cycles shift +0.000; f 0.05: support +5.3 %, cycles shift -0.000; f 0.15: support +17.6 %, cycles shift -0.000; f 0.3: support +42.9 %, cycles shift +0.003; f 0.5: support +100.0 %, cycles shift +0.025
+  x12 s/l 45: f 0.0: support +0.0 %, cycles shift +0.000; f 0.05: support +5.3 %, cycles shift -0.000; f 0.15: support +17.6 %, cycles shift -0.000; f 0.3: support +42.9 %, cycles shift +0.022; f 0.5: support +100.0 %, cycles shift +0.167
+  x12 s/l 95: f 0.0: support +0.0 %, cycles shift +0.000; f 0.05: support +5.3 %, cycles shift -0.001; f 0.15: support +17.6 %, cycles shift -0.001; f 0.3: support +42.9 %, cycles shift +0.046; f 0.5: support +100.0 %, cycles shift +0.353
+  x34 s/l 6.75: f 0.0: support +0.0 %, cycles shift +0.000; f 0.05: support +5.3 %, cycles shift -0.000; f 0.15: support +17.6 %, cycles shift +0.001; f 0.3: support +42.9 %, cycles shift +0.010; f 0.5: support +100.0 %, cycles shift +0.057
+  x34 s/l 45: f 0.0: support +0.0 %, cycles shift +0.000; f 0.05: support +5.3 %, cycles shift -0.000; f 0.15: support +17.6 %, cycles shift +0.007; f 0.3: support +42.9 %, cycles shift +0.070; f 0.5: support +100.0 %, cycles shift +0.380
+  x34 s/l 95: f 0.0: support +0.0 %, cycles shift +0.000; f 0.05: support +5.3 %, cycles shift -0.000; f 0.15: support +17.6 %, cycles shift +0.014; f 0.3: support +42.9 %, cycles shift +0.147; f 0.5: support +100.0 %, cycles shift +0.801

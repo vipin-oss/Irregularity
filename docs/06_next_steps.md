@@ -55,3 +55,6 @@
   Wide-dip conversion is caused by the slope jumps of the truncated parabola (vanishes with rounded edges). Independent FEM agrees
   to <= 0.008 in power. Some WP3 statements corrected (section 7.5). No thermal coupling, no manuscript change. Waiting for GPT review
   and the author's approval.
+- 2026-12-14: GPT review gave WP4 a CONDITIONAL PASS. Verification addendum done (docs/16_WP4_addendum.md). Sharp parabola stays the
+  primary geometry. 0.884 is the maximum at the five chosen frequencies only; x12 reaches 0.987 at 0.90 of the crossing frequency.
+  Edge estimate is asymptotic, not a bound. Thermal stage not started. Waiting for review.
