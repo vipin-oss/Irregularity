@@ -1,0 +1,47 @@
+DATASET: layer = PZT4_CLEVITE (PZT-4 (Clevite)), substrate = CoFe2O4 (materials.py); gamma 45 deg, heat off; local-mode coupled equations, mesh p 5
+x12 H0 0.3: incident b1, partner b2; modes ['b3', 'b2', 'b1', 'b0']; min tracking MAC 0.9989; antisymmetry defect of C 1.7e-06
+   dk(b1,b2) edge 0.3122, min over dip 0.3091 at d = 0.018, max 0.6005; |C| edge 4.042, centre 0.673; local k~ of b1 from 0.9275 (edge) to 0.9979 (centre)
+   predicted oscillation period in s/lambda = 2 pi kt / int_0^1 dk dt = 12.02; edge-endpoint envelope |a|^2 <= (28.82 / (s/lambda))^2
+   coupling to b3: max |C_b1,b3| 0.318, max |C_b2,b3| 0.216
+   coupling to b0: max |C_b1,b0| 0.274, max |C_b2,b0| 0.243
+x34 H0 0.3: incident b3, partner b4; modes ['b4', 'b3', 'b2', 'b1', 'b0']; min tracking MAC 0.9953; antisymmetry defect of C 5.9e-08
+   dk(b3,b4) edge 0.1729, min over dip 0.1719 at d = 0.006, max 0.6081; |C| edge 7.864, centre 0.043; local k~ of b3 from 1.1325 (edge) to 1.2533 (centre)
+   predicted oscillation period in s/lambda = 2 pi kt / int_0^1 dk dt = 14.71; edge-endpoint envelope |a|^2 <= (123.63 / (s/lambda))^2
+   coupling to b2: max |C_b3,b2| 7.101, max |C_b4,b2| 0.628
+   coupling to b1: max |C_b3,b1| 1.226, max |C_b4,b1| 0.899
+   coupling to b0: max |C_b3,b0| 0.087, max |C_b4,b0| 0.073
+liu075 H0 0.3: incident b1, partner b2; modes ['b2', 'b1', 'b0']; min tracking MAC 0.9986; antisymmetry defect of C 1.3e-08
+   dk(b1,b2) edge 0.4873, min over dip 0.2549 at d = 0.234, max 0.4873; |C| edge 1.088, centre 2.600; local k~ of b1 from 0.7500 (edge) to 0.7779 (centre)
+   predicted oscillation period in s/lambda = 2 pi kt / int_0^1 dk dt = 15.79; edge-endpoint envelope |a|^2 <= (4.02 / (s/lambda))^2
+   coupling to b0: max |C_b1,b0| 0.226, max |C_b2,b0| 0.298
+liu10 H0 0.3: incident b2, partner b1; modes ['b3', 'b2', 'b1', 'b0']; min tracking MAC 0.9954; antisymmetry defect of C 9.1e-08
+   dk(b2,b1) edge 0.4233, min over dip 0.4233 at d = 0.000, max 0.8345; |C| edge 2.513, centre 0.457; local k~ of b2 from 1.0000 (edge) to 1.0116 (centre)
+   predicted oscillation period in s/lambda = 2 pi kt / int_0^1 dk dt = 8.85; edge-endpoint envelope |a|^2 <= (14.25 / (s/lambda))^2
+   coupling to b3: max |C_b2,b3| 0.673, max |C_b1,b3| 0.872
+   coupling to b0: max |C_b2,b0| 0.124, max |C_b1,b0| 0.299
+iso05 H0 0.3: incident b1, partner b0; modes ['b1', 'b0']; min tracking MAC 1.0000; antisymmetry defect of C 4.2e-09
+   dk(b1,b0) edge 0.7695, min over dip 0.7695 at d = 0.000, max 0.8258; |C| edge 0.043, centre 0.064; local k~ of b1 from 0.5000 (edge) to 0.5058 (centre)
+   predicted oscillation period in s/lambda = 2 pi kt / int_0^1 dk dt = 3.87; edge-endpoint envelope |a|^2 <= (0.07 / (s/lambda))^2
+x12 H0 0.1: incident b1, partner b2; modes ['b3', 'b2', 'b1', 'b0']; min tracking MAC 0.9998; antisymmetry defect of C 1.7e-06
+   dk(b1,b2) edge 0.3122, min over dip 0.3091 at d = 0.018, max 0.3594; |C| edge 4.042, centre 2.576; local k~ of b1 from 0.9275 (edge) to 0.9505 (centre)
+   predicted oscillation period in s/lambda = 2 pi kt / int_0^1 dk dt = 17.42; edge-endpoint envelope |a|^2 <= (9.61 / (s/lambda))^2
+   coupling to b3: max |C_b1,b3| 0.318, max |C_b2,b3| 0.216
+   coupling to b0: max |C_b1,b0| 0.274, max |C_b2,b0| 0.243
+x34 H0 0.1: incident b3, partner b4; modes ['b4', 'b3', 'b2', 'b1', 'b0']; min tracking MAC 0.9992; antisymmetry defect of C 5.9e-08
+   dk(b3,b4) edge 0.1729, min over dip 0.1719 at d = 0.007, max 0.3068; |C| edge 7.864, centre 2.566; local k~ of b3 from 1.1325 (edge) to 1.1801 (centre)
+   predicted oscillation period in s/lambda = 2 pi kt / int_0^1 dk dt = 28.93; edge-endpoint envelope |a|^2 <= (41.21 / (s/lambda))^2
+   coupling to b2: max |C_b3,b2| 1.555, max |C_b4,b2| 0.628
+   coupling to b1: max |C_b3,b1| 1.221, max |C_b4,b1| 0.899
+   coupling to b0: max |C_b3,b0| 0.087, max |C_b4,b0| 0.073
+liu075 H0 0.1: incident b1, partner b2; modes ['b2', 'b1', 'b0']; min tracking MAC 0.9999; antisymmetry defect of C 1.0e-08
+   dk(b1,b2) edge 0.4873, min over dip 0.3466 at d = 0.100, max 0.4873; |C| edge 1.088, centre 2.065; local k~ of b1 from 0.7500 (edge) to 0.7547 (centre)
+   predicted oscillation period in s/lambda = 2 pi kt / int_0^1 dk dt = 12.03; edge-endpoint envelope |a|^2 <= (1.34 / (s/lambda))^2
+   coupling to b0: max |C_b1,b0| 0.155, max |C_b2,b0| 0.298
+liu10 H0 0.1: incident b2, partner b1; modes ['b3', 'b2', 'b1', 'b0']; min tracking MAC 0.9999; antisymmetry defect of C 9.1e-08
+   dk(b2,b1) edge 0.4233, min over dip 0.4233 at d = 0.000, max 0.5782; |C| edge 2.513, centre 1.114; local k~ of b2 from 1.0000 (edge) to 1.0062 (centre)
+   predicted oscillation period in s/lambda = 2 pi kt / int_0^1 dk dt = 11.94; edge-endpoint envelope |a|^2 <= (4.75 / (s/lambda))^2
+   coupling to b3: max |C_b2,b3| 0.046, max |C_b1,b3| 0.242
+   coupling to b0: max |C_b2,b0| 0.124, max |C_b1,b0| 0.299
+iso05 H0 0.1: incident b1, partner b0; modes ['b1', 'b0']; min tracking MAC 1.0000; antisymmetry defect of C 4.6e-09
+   dk(b1,b0) edge 0.7695, min over dip 0.7695 at d = 0.000, max 0.7977; |C| edge 0.043, centre 0.049; local k~ of b1 from 0.5000 (edge) to 0.5022 (centre)
+   predicted oscillation period in s/lambda = 2 pi kt / int_0^1 dk dt = 3.98; edge-endpoint envelope |a|^2 <= (0.02 / (s/lambda))^2

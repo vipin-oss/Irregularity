@@ -1,0 +1,1 @@
+1400 widths; max reciprocity defect 7.8e-06; min radiated -6.4e-06; max reflected 4.8e-05
