@@ -50,3 +50,8 @@
   (energy 1e-12, reciprocity 1e-12, refinement 3e-5). Near crossings the dip converts up to 92 % of a mode into its partner and
   single-mode WKB fails; away from them WKB holds. A mode-direction bug near cut-off was found and fixed; runs repeated.
   Thermal results are trends only. Waiting for independent review.
+- 2026-12-14: WP4 done (docs/14_WP4_report.md). Fine width scans (s/lambda 2-100): conversion oscillates strongly; largest verified
+  partner-mode conversion 0.884 (liu075, s/lambda 12). Derived coupled-mode model matches the 2D solution (x34 needs three modes).
+  Wide-dip conversion is caused by the slope jumps of the truncated parabola (vanishes with rounded edges). Independent FEM agrees
+  to <= 0.008 in power. Some WP3 statements corrected (section 7.5). No thermal coupling, no manuscript change. Waiting for GPT review
+  and the author's approval.

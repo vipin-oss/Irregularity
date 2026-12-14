@@ -18,6 +18,7 @@ Research workspace of Dr. Vipin Gupta (Department of Mathematics, Gurugram Unive
 | Reproduction benchmark: Liu et al. 2008 JSV ([code and results](code/benchmark_liu2008/README.md)) | Done: Figs. 2, 4, 5 reproduced | [docs/07_reproduction_benchmark.md](docs/07_reproduction_benchmark.md) |
 | Extended model (Liu 2008 + heat + parabolic irregularity), outline | Draft, waiting for the author's OK | [docs/08_extended_model_thermal.md](docs/08_extended_model_thermal.md) |
 | Full derivation, numerics, figures, manuscript | Not started | [docs/06_next_steps.md](docs/06_next_steps.md) |
+| WP4: dip-width scans, conversion mechanism, independent check (branch `wp1-solver-validation`) | Done, waiting for review | [docs/14_WP4_report.md](docs/14_WP4_report.md) |
 | BibTeX of all papers cited here | Done | [references.bib](references.bib) |
 
 ## Chosen problem (working title)
@@ -36,3 +37,4 @@ Copyrighted PDFs are **not** stored here; papers are referenced by DOI only.
 - docs/09_open_doubts_prompt.md: prompt listing all open doubts, to ask a second AI (13 Dec 2026)
 - docs/10_WP1_report.md (branch `wp1-solver-validation`): WP1 solver check, mode tracking and reruns; approved with conditions, cleanup in its section 16
 - docs/11_WP2_report.md (same branch): WP2 material-property sources and heat-law admissibility (MGT K*); waiting for review
+- docs/14_WP4_report.md (same branch): WP4 fine width scans, coupled-mode mechanism, edge effect, independent FEM; waiting for review
