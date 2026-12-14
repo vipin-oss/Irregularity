@@ -1,0 +1,8 @@
+set A: electric short E=0  | magnetic short H=0  | sigma11 = +80.18 MPa (dT +100 K)
+set A: electric open D2=0 | magnetic short H=0  | sigma11 = +101.09 MPa (dT +100 K)
+set A: electric short E=0  | magnetic open B2=0 | sigma11 = +80.74 MPa (dT +100 K)
+set A: electric open D2=0 | magnetic open B2=0 | sigma11 = +102.02 MPa (dT +100 K)
+set B: electric short E=0  | magnetic short H=0  | sigma11 = +80.18 MPa (dT +100 K)
+set B: electric open D2=0 | magnetic short H=0  | sigma11 = +121.51 MPa (dT +100 K)
+set B: electric short E=0  | magnetic open B2=0 | sigma11 = +80.74 MPa (dT +100 K)
+set B: electric open D2=0 | magnetic open B2=0 | sigma11 = +122.44 MPa (dT +100 K)

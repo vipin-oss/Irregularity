@@ -1,0 +1,16 @@
+DATASET PZT4_CLEVITE / CoFe2O4, gamma 45, H0 0.3, x34, dT +100 K; constants ASSUMED (set A); uniform WP5 s0 +80.18 MPa, coupled flat +102.02 MPa
+ max1 uniform80 : ds/s +4.448e-03, dP at optimum +3.467e-03, dP at fixed width +3.503e-03
+ max1 uniformC  : ds/s +5.665e-03, dP at optimum +4.381e-03, dP at fixed width +4.399e-03
+ max1 field     : ds/s +5.252e-03, dP at optimum +4.582e-03, dP at fixed width +4.607e-03
+   (heat-off optimum s/l 6.7629, P 0.817476; 32 s)
+ min1 uniform80 : ds/s +6.624e-03, dP at optimum +4.979e-04, dP at fixed width +5.455e-04
+ min1 uniformC  : ds/s +8.411e-03, dP at optimum +6.332e-04, dP at fixed width +7.821e-04
+ min1 field     : ds/s +8.174e-03, dP at optimum +6.364e-04, dP at fixed width +7.696e-04
+   (heat-off optimum s/l 12.9179, P 0.043191; 44 s)
+ max2 uniform80 : ds/s +7.330e-03, dP at optimum -1.543e-03, dP at fixed width -1.692e-03
+ max2 uniformC  : ds/s +9.305e-03, dP at optimum -1.962e-03, dP at fixed width -2.277e-03
+ max2 field     : ds/s +9.113e-03, dP at optimum -1.838e-03, dP at fixed width -2.134e-03
+   (heat-off optimum s/l 18.2551, P 0.339248; 55 s)
+ mid uniform80 : dP +1.216e-02, phase same -3.503e-03, partner -1.102e-02 rad
+ mid uniformC  : dP +1.547e-02, phase same -4.354e-03, partner -1.405e-02 rad
+ mid field     : dP +1.503e-02, phase same -2.071e-03, partner -1.276e-02 rad

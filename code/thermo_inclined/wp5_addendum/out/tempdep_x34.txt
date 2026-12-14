@@ -1,0 +1,9 @@
+x34: heat off, s/l 6.7629, partner power 0.817421 (5 trapped modes)
+  PZT4 T&C (20->120 C): partner at fixed width 0.8174 -> 0.4759 (change -0.3415); max near the old optimum 0.6191 at s/l 10.036 (shift +4.84e-01)
+  per +1 % layer all C     : fixed width +4.00e-02; maximum +4.01e-02; position ds/s +2.68e-02
+  per +1 % layer c44       : fixed width -1.44e-03; maximum -1.39e-03; position ds/s -4.92e-03
+  per +1 % layer e         : fixed width -3.52e-02; maximum -3.52e-02; position ds/s -2.25e-02
+  per +1 % layer eps       : fixed width +1.72e-02; maximum +1.72e-02; position ds/s +1.11e-02
+  per +1 % substrate all C : fixed width +2.99e-03; maximum +2.99e-03; position ds/s -1.18e-03
+  per +1 % substrate h     : fixed width -1.04e-03; maximum -1.04e-03; position ds/s -1.84e-04
+  per +1 % substrate mu    : fixed width +5.15e-04; maximum +5.15e-04; position ds/s +9.07e-05

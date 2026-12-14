@@ -1,0 +1,10 @@
+x12 s/l 6.66 margin 3: field - off +0.003492; field - uniform coupled +0.000097
+x12 s/l 6.66 margin 7: field - off +0.003564; field - uniform coupled +0.000170
+x12 s/l 6.66 margin 12: field - off +0.003567; field - uniform coupled +0.000171
+x12 s/l 6.66 margin 18: field - off +0.003546; field - uniform coupled +0.000150
+x12 s/l 6.66 margin 25: field - off +0.003553; field - uniform coupled +0.000158
+x34 s/l 6.76 margin 3: field - off +0.004448; field - uniform coupled +0.000218
+x34 s/l 6.76 margin 7: field - off +0.004466; field - uniform coupled +0.000245
+x34 s/l 6.76 margin 12: field - off +0.004469; field - uniform coupled +0.000254
+x34 s/l 6.76 margin 18: field - off +0.004477; field - uniform coupled +0.000256
+x34 s/l 6.76 margin 25: field - off +0.004494; field - uniform coupled +0.000254

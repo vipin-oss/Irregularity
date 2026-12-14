@@ -1,0 +1,35 @@
+set A: flat layer sigma11 +102.020, sigma33 +102.573, sigma13 +0.000 MPa (coupled, D2=B2=0); WP5 value used (E=H=0 formula) +80.180 MPa; ratio 1.2724
+set B: flat layer sigma11 +122.442, sigma33 +123.830, sigma13 +0.000 MPa (coupled, D2=B2=0); WP5 value used (E=H=0 formula) +80.180 MPa; ratio 1.5271
+H0 = 0 test: layer s11/s0 - 1 = 1.8e-14; substrate max |sigma|/s0 = 2.3e-14
+x12 max1: s/h 7.181; traction jump of uniform s0 on the curved interface, max |s0 d'|/sqrt(1+d'^2) / s0 = 0.165  (7 s)
+   layer mid-thickness      |s11-ref|/s0 max 0.074 (away from dip edges 0.074), rms 0.045; |s12|/s0 0.033; |s22|/s0 0.012
+   layer at interface       |s11-ref|/s0 max 0.108 (away from dip edges 0.062), rms 0.040; |s12|/s0 0.079; |s22|/s0 0.173
+   substrate at interface   |s11-ref|/s0 max 0.204 (away from dip edges 0.105), rms 0.067; |s12|/s0 0.082; |s22|/s0 0.177
+   surface                  |s11-ref|/s0 max 0.102 (away from dip edges 0.102), rms 0.062; |s12|/s0 0.000; |s22|/s0 0.000
+   traction jump of the computed field (away from edges) max /s0 1.1e-05
+   finer mesh at the dip edges (h0 0.008): max change of stress at mid-thickness /s0 6.7e-10
+   smaller domain (Ls 7, margin 7): max change of stress at mid-thickness /s0 2.7e-03
+x12 max2: s/h 21.402; traction jump of uniform s0 on the curved interface, max |s0 d'|/sqrt(1+d'^2) / s0 = 0.056  (10 s)
+   layer mid-thickness      |s11-ref|/s0 max 0.032 (away from dip edges 0.032), rms 0.024; |s12|/s0 0.010; |s22|/s0 0.004
+   layer at interface       |s11-ref|/s0 max 0.059 (away from dip edges 0.029), rms 0.021; |s12|/s0 0.019; |s22|/s0 0.068
+   substrate at interface   |s11-ref|/s0 max 0.113 (away from dip edges 0.049), rms 0.035; |s12|/s0 0.036; |s22|/s0 0.069
+   surface                  |s11-ref|/s0 max 0.042 (away from dip edges 0.042), rms 0.028; |s12|/s0 0.000; |s22|/s0 0.000
+   traction jump of the computed field (away from edges) max /s0 1.9e-06
+x34 max1: s/h 5.969; traction jump of uniform s0 on the curved interface, max |s0 d'|/sqrt(1+d'^2) / s0 = 0.197  (6 s)
+   layer mid-thickness      |s11-ref|/s0 max 0.080 (away from dip edges 0.080), rms 0.047; |s12|/s0 0.040; |s22|/s0 0.013
+   layer at interface       |s11-ref|/s0 max 0.090 (away from dip edges 0.068), rms 0.043; |s12|/s0 0.103; |s22|/s0 0.153
+   substrate at interface   |s11-ref|/s0 max 0.187 (away from dip edges 0.116), rms 0.072; |s12|/s0 0.094; |s22|/s0 0.171
+   surface                  |s11-ref|/s0 max 0.115 (away from dip edges 0.115), rms 0.067; |s12|/s0 0.000; |s22|/s0 0.000
+   traction jump of the computed field (away from edges) max /s0 1.1e-05
+liu075 max1: s/h 16.067; traction jump of uniform s0 on the curved interface, max |s0 d'|/sqrt(1+d'^2) / s0 = 0.074  (9 s)
+   layer mid-thickness      |s11-ref|/s0 max 0.042 (away from dip edges 0.042), rms 0.030; |s12|/s0 0.013; |s22|/s0 0.006
+   layer at interface       |s11-ref|/s0 max 0.053 (away from dip edges 0.037), rms 0.026; |s12|/s0 0.028; |s22|/s0 0.055
+   substrate at interface   |s11-ref|/s0 max 0.101 (away from dip edges 0.061), rms 0.044; |s12|/s0 0.045; |s22|/s0 0.061
+   surface                  |s11-ref|/s0 max 0.049 (away from dip edges 0.049), rms 0.036; |s12|/s0 0.000; |s22|/s0 0.000
+   traction jump of the computed field (away from edges) max /s0 5.2e-06
+strongest: s/h 10.690; traction jump of uniform s0 on the curved interface, max |s0 d'|/sqrt(1+d'^2) / s0 = 0.112  (6 s)
+   layer mid-thickness      |s11-ref|/s0 max 0.059 (away from dip edges 0.059), rms 0.038; |s12|/s0 0.022; |s22|/s0 0.008
+   layer at interface       |s11-ref|/s0 max 0.082 (away from dip edges 0.049), rms 0.033; |s12|/s0 0.049; |s22|/s0 0.115
+   substrate at interface   |s11-ref|/s0 max 0.165 (away from dip edges 0.082), rms 0.056; |s12|/s0 0.062; |s22|/s0 0.122
+   surface                  |s11-ref|/s0 max 0.073 (away from dip edges 0.073), rms 0.050; |s12|/s0 0.000; |s22|/s0 0.000
+   traction jump of the computed field (away from edges) max /s0 9.1e-06

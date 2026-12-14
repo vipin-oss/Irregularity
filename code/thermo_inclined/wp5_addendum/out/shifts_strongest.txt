@@ -1,0 +1,5 @@
+DATASET PZT4_CLEVITE / CoFe2O4, gamma 45, H0 0.3, strongest, dT +100 K; constants ASSUMED (set A); uniform WP5 s0 +80.18 MPa, coupled flat +102.02 MPa
+ max1 uniform80 : ds/s +6.171e-03, dP at optimum -1.000e-04, dP at fixed width -1.771e-04
+ max1 uniformC  : ds/s +7.857e-03, dP at optimum -1.279e-04, dP at fixed width -2.546e-04
+ max1 field     : ds/s +7.621e-03, dP at optimum -8.621e-05, dP at fixed width -2.052e-04
+   (heat-off optimum s/l 9.9126, P 0.987556; 41 s)

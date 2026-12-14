@@ -62,3 +62,7 @@
   moves conversion maxima by 0.4-0.8 % in width, maximum values by <= 0.0037, fixed-width power by <= 0.013; isentropic coupling and heat conduction are smaller. A complex-k
   correction alone is not enough. Full 2D thermal solver not judged necessary for these estimates. Temperature-dependent constants not
   included. Next step: wait for GPT review and author approval; no manuscript change.
+- 2026-12-14: GPT review gave WP5 a CONDITIONAL PASS. Addendum done (docs/18_WP5_addendum.md). Curved-interface correction to the
+  uniform prestress is small; the flat value is 80 or 102 MPa (dT +100 K) depending on the static electric condition. Temperature
+  dependence of PZT-4 constants (published ratios, 20-120 C) changes partner power by up to 0.4, so WP5's "thermal corrections stay
+  small" is withdrawn for real heating. No heat-law discrimination. No manuscript change. Waiting for review and author approval.

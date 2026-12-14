@@ -1,0 +1,18 @@
+h = 1e-06 m, Fourier, set A, x12 frequency, d = 0
+  symmetry: |K11-K11^T| 0.0e+00, |K12-K21^T| 0.0e+00, |K0-K0^T| 1.5e-16
+  biorthogonality, unconjugated: |J(+1,+2)| 1.7e-14, |J(+1,-2)| 5.5e-13 (relative)
+  +inc b1: k h = 5.82752512 + 5.902e-07 i; P +1.6928e-01 (of which heat part +6.4e-15); 2 Im k P = +1.9983e-07, dissipation +1.9983e-07, mismatch 9.8e-11
+  +partner b2: k h = 5.51539628 + 5.991e-07 i; P +1.2772e-01 (of which heat part +5.4e-15); 2 Im k P = +1.5303e-07, dissipation +1.5303e-07, mismatch 1.7e-06
+  +inc b1: reciprocity norm J(-m, m) / (4 i P / Om): magnitude 1.00000000, phase -0.000 rad (depends on the eigenvector phase)
+  +partner b2: reciprocity norm J(-m, m) / (4 i P / Om): magnitude 1.00000000, phase +0.000 rad (depends on the eigenvector phase)
+  conjugated cross flux between the two modes |P_12| / sqrt(P_1 P_2) = 2.82e-06
+h = 1e-07 m, Fourier, set A, x12 frequency, d = 0
+  symmetry: |K11-K11^T| 0.0e+00, |K12-K21^T| 0.0e+00, |K0-K0^T| 1.5e-16
+  biorthogonality, unconjugated: |J(+1,+2)| 3.0e-14, |J(+1,-2)| 2.6e-13 (relative)
+  +inc b1: k h = 5.82752598 + 3.873e-06 i; P +1.6928e-01 (of which heat part +4.2e-13); 2 Im k P = +1.3114e-06, dissipation +1.3114e-06, mismatch 1.0e-10
+  +partner b2: k h = 5.51539730 + 3.248e-06 i; P +1.2772e-01 (of which heat part +2.9e-13); 2 Im k P = +8.2971e-07, dissipation +8.2972e-07, mismatch 3.2e-07
+  +inc b1: reciprocity norm J(-m, m) / (4 i P / Om): magnitude 0.99999995, phase -0.003 rad (depends on the eigenvector phase)
+  +partner b2: reciprocity norm J(-m, m) / (4 i P / Om): magnitude 0.99999996, phase +0.002 rad (depends on the eigenvector phase)
+  conjugated cross flux between the two modes |P_12| / sqrt(P_1 P_2) = 1.36e-05
+heat off (same code, beta = p = m = 0) for reference:
+  |P_12| / sqrt(P_1 P_2) = 1.77e-12

@@ -1,0 +1,5 @@
+uniform field through the field solver vs constant-operator solver: max |t - t_ref| = 1.5e-14
+static 6.3 s
+margin 3, wave mesh p5      : partner off 0.849779; equilibrium minus off +0.003497; equilibrium minus uniform-coupled +0.000102; recip 3.9e-07 (4 s)
+margin 5                    : partner off 0.849790; equilibrium minus off +0.003551; equilibrium minus uniform-coupled +0.000157; recip 3.9e-07 (5 s)
+fine wave mesh p6, Ls 4.5   : partner off 0.849728; equilibrium minus off +0.003499; equilibrium minus uniform-coupled +0.000102; recip 1.2e-07 (16 s)
