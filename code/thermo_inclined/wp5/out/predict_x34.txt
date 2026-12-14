@@ -1,0 +1,72 @@
+DATASET: layer = PZT4_CLEVITE (PZT-4 (Clevite)), substrate = CoFe2O4 (materials.py); gamma 45 deg; thermal perturbation, case x34, H0 0.3; thermal constants ASSUMED; h = 1 um unless stated
+modes ['b4', 'b3', 'b2', 'b1', 'b0'], incident b3, partner b4; heat-off extrema (scan) {'max1': 6.75, 'min1': 13.0, 'max2': 18.5}, mid-slope 9.875
+heat off max1: reduced s/l 6.7228 T 0.866266 | 2-D s/l 6.7642 T 0.817421 | model error: position -0.0414, value +4.9e-02
+heat off min1: reduced s/l 12.9568 T 0.044733 | 2-D s/l 12.9141 T 0.043175 | model error: position +0.0427, value +1.6e-03
+heat off max2: reduced s/l 18.2452 T 0.338914 | 2-D s/l 18.2400 T 0.339266 | model error: position +0.0052, value -3.5e-04
+heat off mid-slope s/l 9.875: partner reduced 0.383907, 2-D 0.355957; model error +2.8e-02
+(P) static initial stress, uniform dT
+ dT +100 K: s0 +80.18 MPa; dk/k of incident at d=0: -8.242e-04; relative change of modal separation over the dip -9.635e-03 .. -3.043e-03; min MAC 0.999959
+  P1 k only, dT +100                 | max1: ds/s +4.362e-03, dT +6.44e-05 | min1: ds/s +5.193e-03, dT +3.09e-04 | max2: ds/s +5.235e-03, dT -1.49e-03 | mid: dT +9.50e-03, phase same -9.57e-03, partner -7.38e-03 rad
+   check: shift of k of this operator vs partial-wave, max relative difference 2.8e-03; max change of |C| 6.30e-02 (max |C| 8.01)
+  P2 rebuilt model, dT +100          | max1: ds/s +4.984e-03, dT +2.10e-03 | min1: ds/s +6.764e-03, dT +4.89e-04 | max2: ds/s +7.595e-03, dT -1.64e-03 | mid: dT +1.29e-02, phase same -2.90e-03, partner -1.02e-02 rad
+  R  2-D solver, dT +100             | max1: ds/s +4.548e-03, dT +3.48e-03 | min1: ds/s +6.648e-03, dT +5.18e-04 | max2: ds/s +7.633e-03, dT -1.61e-03 | mid: dT +1.22e-02, phase same -3.51e-03, partner -1.10e-02 rad
+ dT -100 K: s0 -80.18 MPa; dk/k of incident at d=0: +8.287e-04; relative change of modal separation over the dip +3.037e-03 .. +9.700e-03; min MAC 0.999958
+  P1 k only, dT -100                 | max1: ds/s -4.353e-03, dT -9.10e-05 | min1: ds/s -5.170e-03, dT -2.91e-04 | max2: ds/s -5.217e-03, dT +1.44e-03 | mid: dT -9.53e-03, phase same +9.53e-03, partner +7.20e-03 rad
+   check: shift of k of this operator vs partial-wave, max relative difference 2.8e-03; max change of |C| 6.31e-02 (max |C| 8.01)
+  P2 rebuilt model, dT -100          | max1: ds/s -4.960e-03, dT -2.26e-03 | min1: ds/s -6.694e-03, dT -4.98e-04 | max2: ds/s -7.373e-03, dT +1.69e-03 | mid: dT -1.30e-02, phase same +3.49e-03, partner +1.00e-02 rad
+  R  2-D solver, dT -100             | max1: ds/s -4.611e-03, dT -3.65e-03 | min1: ds/s -6.579e-03, dT -5.27e-04 | max2: ds/s -7.258e-03, dT +1.51e-03 | mid: dT -1.22e-02, phase same +4.09e-03, partner +1.09e-02 rad
+ dT +10 K: s0 +8.02 MPa; dk/k of incident at d=0: -8.262e-05; relative change of modal separation over the dip -9.664e-04 .. -3.040e-04; min MAC 1.000000
+  P1 k only, dT +10                  | max1: ds/s +4.357e-04, dT +7.64e-06 | min1: ds/s +5.183e-04, dT +3.01e-05 | max2: ds/s +5.227e-04, dT -1.47e-04 | mid: dT +9.52e-04, phase same -9.55e-04, partner -7.30e-04 rad
+   check: shift of k of this operator vs partial-wave, max relative difference 2.8e-03; max change of |C| 6.30e-03 (max |C| 8.01)
+  P2 rebuilt model, dT +10           | max1: ds/s +4.972e-04, dT +2.17e-04 | min1: ds/s +6.732e-04, dT +4.93e-05 | max2: ds/s +7.490e-04, dT -1.66e-04 | mid: dT +1.29e-03, phase same -3.17e-04, partner -1.01e-03 rad
+  R  2-D solver, dT +10              | max1: ds/s +4.623e-04, dT +3.56e-04 | min1: ds/s +6.617e-04, dT +5.22e-05 | max2: ds/s +7.523e-04, dT -1.63e-04 | mid: dT +1.22e-03, phase same -3.78e-04, partner -1.10e-03 rad
+(H-ad) isentropic limit of heat conduction: moduli C + T0 c c^T/(rho C) in both media (real part only, no conduction, so no boundary layers and no attenuation).  Compared with the exact Fourier shift of k.
+ set A:
+   check: shift of k of this operator vs partial-wave, max relative difference 1.2e-02; max change of |C| 8.90e-03 (max |C| 8.01)
+  P2 rebuilt model, isentropic A     | max1: ds/s +5.777e-05, dT +3.20e-04 | min1: ds/s +9.698e-05, dT +6.72e-06 | max2: ds/s +1.564e-04, dT +2.71e-04 | mid: dT +3.38e-04, phase same +1.98e-03, partner +8.69e-04 rad
+  R  2-D solver, isentropic A        | max1: ds/s +3.311e-05, dT +4.23e-04 | min1: ds/s +8.904e-05, dT +4.44e-06 | max2: ds/s +1.548e-04, dT +2.78e-04 | mid: dT +2.99e-04, phase same +1.96e-03, partner +7.92e-04 rad
+ set B:
+   check: shift of k of this operator vs partial-wave, max relative difference 2.0e-02; max change of |C| 9.46e-03 (max |C| 8.01)
+  P2 rebuilt model, isentropic B     | max1: ds/s +8.725e-05, dT +3.33e-04 | min1: ds/s +1.503e-04, dT +2.94e-05 | max2: ds/s +2.000e-04, dT +1.88e-04 | mid: dT +4.39e-04, phase same +1.97e-03, partner +8.26e-04 rad
+  R  2-D solver, isentropic B        | max1: ds/s +5.494e-05, dT +4.62e-04 | min1: ds/s +1.378e-04, dT +2.56e-05 | max2: ds/s +1.990e-04, dT +1.99e-04 | mid: dT +3.81e-04, phase same +1.96e-03, partner +7.25e-04 rad
+(H) heat conduction, dT = 0 (complex k only)
+ A h=1e-06 Fourier: incident d=0 dk/k -2.132e-05 +1.496e-07i; partner -3.539e-05 +3.476e-07i; rel. change of separation -4.80e-04..+5.44e-04; min MAC 0.999999
+  A h=1e-06 Fourier                  | max1: ds/s +6.584e-05, dT +1.59e-05 | min1: ds/s +1.206e-04, dT +9.13e-06 | max2: ds/s +1.255e-04, dT -4.30e-05 | mid: dT +2.30e-04, phase same +3.72e-04, partner +9.33e-04 rad
+ A h=1e-06 LS wt=0.1: incident d=0 dk/k -2.133e-05 +1.534e-07i; partner -3.541e-05 +3.594e-07i; rel. change of separation -4.81e-04..+5.44e-04; min MAC 0.999999
+  A h=1e-06 LS wt=0.1                | max1: ds/s +6.587e-05, dT +1.57e-05 | min1: ds/s +1.207e-04, dT +9.17e-06 | max2: ds/s +1.255e-04, dT -4.32e-05 | mid: dT +2.30e-04, phase same +3.72e-04, partner +9.34e-04 rad
+ A h=1e-06 LS wt=1.0: incident d=0 dk/k -2.140e-05 +1.304e-07i; partner -3.558e-05 +3.348e-07i; rel. change of separation -4.83e-04..+5.48e-04; min MAC 0.999999
+  A h=1e-06 LS wt=1.0                | max1: ds/s +6.634e-05, dT +1.68e-05 | min1: ds/s +1.213e-04, dT +9.20e-06 | max2: ds/s +1.261e-04, dT -4.28e-05 | mid: dT +2.32e-04, phase same +3.73e-04, partner +9.39e-04 rad
+ A h=1e-06 DPL wt=1.0: incident d=0 dk/k -2.135e-05 +1.374e-07i; partner -3.548e-05 +3.335e-07i; rel. change of separation -4.82e-04..+5.46e-04; min MAC 0.999999
+  A h=1e-06 DPL wt=1.0               | max1: ds/s +6.610e-05, dT +1.65e-05 | min1: ds/s +1.209e-04, dT +9.15e-06 | max2: ds/s +1.258e-04, dT -4.28e-05 | mid: dT +2.31e-04, phase same +3.72e-04, partner +9.36e-04 rad
+ A h=1e-06 MGT wt=1.0 r=0.0: incident d=0 dk/k -2.140e-05 +1.304e-07i; partner -3.558e-05 +3.348e-07i; rel. change of separation -4.83e-04..+5.48e-04; min MAC 0.999999
+  A h=1e-06 MGT wt=1.0 r=0.0         | max1: ds/s +6.634e-05, dT +1.68e-05 | min1: ds/s +1.213e-04, dT +9.20e-06 | max2: ds/s +1.261e-04, dT -4.28e-05 | mid: dT +2.32e-04, phase same +3.73e-04, partner +9.39e-04 rad
+ A h=1e-06 MGT wt=1.0 r=0.5: incident d=0 dk/k -2.143e-05 +1.291e-07i; partner -3.567e-05 +3.528e-07i; rel. change of separation -4.84e-04..+5.50e-04; min MAC 0.999999
+  A h=1e-06 MGT wt=1.0 r=0.5         | max1: ds/s +6.654e-05, dT +1.70e-05 | min1: ds/s +1.216e-04, dT +9.27e-06 | max2: ds/s +1.263e-04, dT -4.29e-05 | mid: dT +2.33e-04, phase same +3.74e-04, partner +9.42e-04 rad
+ A h=1e-06 MGT wt=1.0 r=0.9: incident d=0 dk/k -2.146e-05 +1.301e-07i; partner -3.573e-05 +3.734e-07i; rel. change of separation -4.85e-04..+5.51e-04; min MAC 0.999999
+  A h=1e-06 MGT wt=1.0 r=0.9         | max1: ds/s +6.668e-05, dT +1.70e-05 | min1: ds/s +1.218e-04, dT +9.33e-06 | max2: ds/s +1.265e-04, dT -4.30e-05 | mid: dT +2.33e-04, phase same +3.75e-04, partner +9.43e-04 rad
+ A h=1e-07 Fourier: incident d=0 dk/k -2.107e-05 +8.393e-07i; partner -3.474e-05 +1.606e-06i; rel. change of separation -4.71e-04..+5.28e-04; min MAC 0.999999
+  A h=1e-07 Fourier                  | max1: ds/s +6.046e-05, dT -1.65e-05 | min1: ds/s +1.175e-04, dT +1.17e-05 | max2: ds/s +1.218e-04, dT -6.75e-05 | mid: dT +2.07e-04, phase same +3.82e-04, partner +9.00e-04 rad
+ A h=1e-07 LS wt=1.0: incident d=0 dk/k -2.154e-05 +6.362e-07i; partner -3.564e-05 +1.373e-06i; rel. change of separation -4.86e-04..+5.45e-04; min MAC 0.999999
+  A h=1e-07 LS wt=1.0                | max1: ds/s +6.414e-05, dT -6.27e-06 | min1: ds/s +1.217e-04, dT +1.16e-05 | max2: ds/s +1.260e-04, dT -6.12e-05 | mid: dT +2.21e-04, phase same +3.87e-04, partner +9.29e-04 rad
+ A h=1e-07 MGT wt=1.0 r=0.9: incident d=0 dk/k -2.196e-05 +4.781e-07i; partner -3.647e-05 +1.303e-06i; rel. change of separation -5.01e-04..+5.61e-04; min MAC 0.999999
+  A h=1e-07 MGT wt=1.0 r=0.9         | max1: ds/s +6.728e-05, dT +1.16e-06 | min1: ds/s +1.254e-04, dT +1.17e-05 | max2: ds/s +1.296e-04, dT -5.67e-05 | mid: dT +2.32e-04, phase same +3.92e-04, partner +9.55e-04 rad
+ B h=1e-06 Fourier: incident d=0 dk/k -1.403e-05 +3.572e-07i; partner -3.475e-05 +4.077e-07i; rel. change of separation -4.98e-04..+8.18e-04; min MAC 0.999999
+  B h=1e-06 Fourier                  | max1: ds/s +8.502e-05, dT +6.64e-07 | min1: ds/s +1.472e-04, dT +2.26e-05 | max2: ds/s +1.399e-04, dT -9.45e-05 | mid: dT +2.75e-04, phase same +1.77e-04, partner +9.23e-04 rad
+ B h=1e-06 LS wt=0.1: incident d=0 dk/k -1.405e-05 +3.728e-07i; partner -3.478e-05 +4.219e-07i; rel. change of separation -4.98e-04..+8.18e-04; min MAC 0.999999
+  B h=1e-06 LS wt=0.1                | max1: ds/s +8.505e-05, dT +3.14e-07 | min1: ds/s +1.473e-04, dT +2.27e-05 | max2: ds/s +1.399e-04, dT -9.48e-05 | mid: dT +2.75e-04, phase same +1.78e-04, partner +9.23e-04 rad
+ B h=1e-06 LS wt=1.0: incident d=0 dk/k -1.423e-05 +3.820e-07i; partner -3.497e-05 +3.964e-07i; rel. change of separation -5.04e-04..+8.19e-04; min MAC 0.999999
+  B h=1e-06 LS wt=1.0                | max1: ds/s +8.566e-05, dT +7.71e-07 | min1: ds/s +1.483e-04, dT +2.29e-05 | max2: ds/s +1.407e-04, dT -9.55e-05 | mid: dT +2.77e-04, phase same +1.84e-04, partner +9.31e-04 rad
+ B h=1e-06 DPL wt=1.0: incident d=0 dk/k -1.413e-05 +3.598e-07i; partner -3.486e-05 +3.929e-07i; rel. change of separation -5.01e-04..+8.19e-04; min MAC 0.999999
+  B h=1e-06 DPL wt=1.0               | max1: ds/s +8.536e-05, dT +9.37e-07 | min1: ds/s +1.478e-04, dT +2.28e-05 | max2: ds/s +1.403e-04, dT -9.48e-05 | mid: dT +2.77e-04, phase same +1.80e-04, partner +9.27e-04 rad
+ B h=1e-06 MGT wt=1.0 r=0.0: incident d=0 dk/k -1.423e-05 +3.820e-07i; partner -3.497e-05 +3.964e-07i; rel. change of separation -5.04e-04..+8.19e-04; min MAC 0.999999
+  B h=1e-06 MGT wt=1.0 r=0.0         | max1: ds/s +8.566e-05, dT +7.71e-07 | min1: ds/s +1.483e-04, dT +2.29e-05 | max2: ds/s +1.407e-04, dT -9.55e-05 | mid: dT +2.77e-04, phase same +1.84e-04, partner +9.31e-04 rad
+ B h=1e-06 MGT wt=1.0 r=0.5: incident d=0 dk/k -1.432e-05 +4.258e-07i; partner -3.508e-05 +4.200e-07i; rel. change of separation -5.08e-04..+8.19e-04; min MAC 0.999999
+  B h=1e-06 MGT wt=1.0 r=0.5         | max1: ds/s +8.587e-05, dT +1.37e-07 | min1: ds/s +1.487e-04, dT +2.32e-05 | max2: ds/s +1.410e-04, dT -9.65e-05 | mid: dT +2.78e-04, phase same +1.87e-04, partner +9.35e-04 rad
+ B h=1e-06 MGT wt=1.0 r=0.9: incident d=0 dk/k -1.438e-05 +4.688e-07i; partner -3.515e-05 +4.464e-07i; rel. change of separation -5.10e-04..+8.20e-04; min MAC 0.999999
+  B h=1e-06 MGT wt=1.0 r=0.9         | max1: ds/s +8.598e-05, dT -5.32e-07 | min1: ds/s +1.490e-04, dT +2.33e-05 | max2: ds/s +1.411e-04, dT -9.73e-05 | mid: dT +2.78e-04, phase same +1.90e-04, partner +9.38e-04 rad
+ B h=1e-07 Fourier: incident d=0 dk/k -1.327e-05 +1.234e-06i; partner -3.398e-05 +1.842e-06i; rel. change of separation -4.71e-04..+8.18e-04; min MAC 0.999999
+  B h=1e-07 Fourier                  | max1: ds/s +7.839e-05, dT -3.26e-05 | min1: ds/s +1.415e-04, dT +2.60e-05 | max2: ds/s +1.341e-04, dT -1.14e-04 | mid: dT +2.48e-04, phase same +1.69e-04, partner +8.72e-04 rad
+ B h=1e-07 LS wt=1.0: incident d=0 dk/k -1.396e-05 +1.288e-06i; partner -3.501e-05 +1.599e-06i; rel. change of separation -4.97e-04..+8.32e-04; min MAC 0.999999
+  B h=1e-07 LS wt=1.0                | max1: ds/s +8.217e-05, dT -2.74e-05 | min1: ds/s +1.468e-04, dT +2.65e-05 | max2: ds/s +1.387e-04, dT -1.14e-04 | mid: dT +2.61e-04, phase same +1.85e-04, partner +9.10e-04 rad
+ B h=1e-07 MGT wt=1.0 r=0.9: incident d=0 dk/k -1.452e-05 +1.465e-06i; partner -3.594e-05 +1.488e-06i; rel. change of separation -5.17e-04..+8.46e-04; min MAC 0.999999
+  B h=1e-07 MGT wt=1.0 r=0.9         | max1: ds/s +8.505e-05, dT -2.66e-05 | min1: ds/s +1.513e-04, dT +2.74e-05 | max2: ds/s +1.424e-04, dT -1.17e-04 | mid: dT +2.70e-04, phase same +1.99e-04, partner +9.40e-04 rad

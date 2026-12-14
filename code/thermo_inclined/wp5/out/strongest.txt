@@ -1,0 +1,6 @@
+DATASET: layer = PZT4_CLEVITE (PZT-4 (Clevite)), substrate = CoFe2O4 (materials.py); gamma 45 deg; x12 at r = 0.9096, s/lambda0 = 9.915, H0 0.3; thermal constants ASSUMED
+heat off: partner 0.987556 at s/l 9.915; max over width 0.987556 at 9.9127
+dT +100 K     : change at fixed width -1.77e-04; change of max over width -9.97e-05; width shift ds/s +6.17e-03
+dT -100 K     : change at fixed width +4.48e-06; change of max over width +9.60e-05; width shift ds/s -6.15e-03
+isentropic A  : change at fixed width +5.25e-05; change of max over width +5.24e-05; width shift ds/s +1.39e-04
+isentropic B  : change at fixed width +3.29e-05; change of max over width +3.28e-05; width shift ds/s +1.15e-04

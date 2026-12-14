@@ -1,0 +1,9 @@
+DATASET: layer = PZT4_CLEVITE (PZT-4 (Clevite)), substrate = CoFe2O4 (materials.py); gamma 45 deg; heat off; x12 continuation below 0.90 Omega0, H0 0.3
+r 0.900 (Omega 4.9042): max partner 0.98722 at s/lambda0 10.43 (s/h 11.24); same 2.79e-03, radiated 0.00907, reflected 6.0e-08, recip 7.6e-09; modes b2 0.7612 (c/cL 1.0254), b1 0.8232 (c/cL 0.9481), b0 1.0344 (c/cL 0.7545)
+r 0.875 (Omega 4.7680): max partner 0.98156 at s/lambda0 11.88 (s/h 12.81); same 7.62e-03, radiated 0.01076, reflected 8.9e-08, recip 4.9e-08; modes b2 0.7315 (c/cL 1.0374), b1 0.7987 (c/cL 0.9501), b0 1.0049 (c/cL 0.7551)
+r 0.850 (Omega 4.6317): max partner 0.95682 at s/lambda0 13.46 (s/h 14.51); same 3.15e-02, radiated 0.01122, reflected 9.9e-08, recip 2.0e-07; modes b2 0.7020 (c/cL 1.0501), b1 0.7744 (c/cL 0.9519), b0 0.9753 (c/cL 0.7558)
+r 0.825 (Omega 4.4955): max partner 0.88598 at s/lambda0 14.88 (s/h 16.05); same 1.01e-01, radiated 0.01221, reflected 2.2e-08, recip 2.9e-07; modes b2 0.6730 (c/cL 1.0632), b1 0.7504 (c/cL 0.9534), b0 0.9456 (c/cL 0.7566)
+r 0.800 (Omega 4.3593): max partner 0.74629 at s/lambda0 15.71 (s/h 16.94); same 2.38e-01, radiated 0.01529, reflected 9.4e-08, recip 2.4e-06; modes b2 0.6445 (c/cL 1.0765), b1 0.7266 (c/cL 0.9549), b0 0.9159 (c/cL 0.7575)
+r 0.775 (Omega 4.2231): max partner 0.55688 at s/lambda0 15.65 (s/h 16.88); same 4.22e-01, radiated 0.02044, reflected 1.0e-07, recip 1.9e-05; modes b2 0.6168 (c/cL 1.0897), b1 0.7029 (c/cL 0.9563), b0 0.8860 (c/cL 0.7586)
+r 0.750 (Omega 4.0868): max partner 0.37373 at s/lambda0 14.48 (s/h 15.61); same 6.00e-01, radiated 0.02603, reflected 8.8e-08, recip 6.4e-05; modes b2 0.5898 (c/cL 1.1027), b1 0.6792 (c/cL 0.9576), b0 0.8561 (c/cL 0.7598)
+r 0.700 (Omega 3.8144): max partner 0.15050 at s/lambda0 11.62 (s/h 12.52); same 8.29e-01, radiated 0.02049, reflected 2.5e-07, recip 2.9e-04; modes b2 0.5386 (c/cL 1.1272), b1 0.6321 (c/cL 0.9604), b0 0.7958 (c/cL 0.7628)

@@ -20,6 +20,7 @@ Research workspace of Dr. Vipin Gupta (Department of Mathematics, Gurugram Unive
 | Full derivation, numerics, figures, manuscript | Not started | [docs/06_next_steps.md](docs/06_next_steps.md) |
 | WP4: dip-width scans, conversion mechanism, independent check (branch `wp1-solver-validation`) | Done, waiting for review | [docs/14_WP4_report.md](docs/14_WP4_report.md) |
 | WP4 verification addendum after GPT conditional pass (audit, edge asymptotics, frequency scan) | Done, waiting for review | [docs/16_WP4_addendum.md](docs/16_WP4_addendum.md) |
+| WP5: perturbative thermal sensitivity (assumed constants; not full thermal scattering) | Done, waiting for review | [docs/17_WP5_report.md](docs/17_WP5_report.md) |
 | BibTeX of all papers cited here | Done | [references.bib](references.bib) |
 
 ## Chosen problem (working title)

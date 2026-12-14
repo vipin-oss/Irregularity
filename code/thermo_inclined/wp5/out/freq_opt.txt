@@ -1,0 +1,7 @@
+DATASET: layer = PZT4_CLEVITE (PZT-4 (Clevite)), substrate = CoFe2O4 (materials.py); gamma 45 deg; heat off; x12, H0 0.3: local two-parameter optimum
+local optimum: r = 0.9096 (Omega 4.9563), s/lambda0 = 9.915 (s/h 10.690); 51 evaluations
+  scan p5       : partner 0.987556, same 0.002942, radiated 0.008163, recip 3.3e-09, modes ['b2', 'b1', 'b0']
+  fine p6       : partner 0.987553, same 0.002944, radiated 0.008164, recip 4.2e-09, modes ['b2', 'b1', 'b0']
+  p7 Ls4.5 Lp3  : partner 0.987553, same 0.002944, radiated 0.008164, recip 8.8e-13, modes ['b2', 'b1', 'b0']
+  independent   : partner 0.987301, same 0.002944
+  neighbourhood (scan p5): r+0.010 s/l+0.00: 0.98089; r-0.010 s/l+0.00: 0.98135; r+0.000 s/l+0.30: 0.98551; r+0.000 s/l-0.30: 0.98552

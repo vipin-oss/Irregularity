@@ -58,3 +58,7 @@
 - 2026-12-14: GPT review gave WP4 a CONDITIONAL PASS. Verification addendum done (docs/16_WP4_addendum.md). Sharp parabola stays the
   primary geometry. 0.884 is the maximum at the five chosen frequencies only; x12 reaches 0.987 at 0.90 of the crossing frequency.
   Edge estimate is asymptotic, not a bound. Thermal stage not started. Waiting for review.
+- 2026-12-14: WP4 addendum conditionally approved; WP5 done (docs/17_WP5_report.md). Perturbative thermal sensitivity: prestress (+-100 K)
+  moves conversion maxima by 0.4-0.8 % in width, maximum values by <= 0.0037, fixed-width power by <= 0.013; isentropic coupling and heat conduction are smaller. A complex-k
+  correction alone is not enough. Full 2D thermal solver not judged necessary for these estimates. Temperature-dependent constants not
+  included. Next step: wait for GPT review and author approval; no manuscript change.
