@@ -95,3 +95,4 @@
 - 2026-12-15: map colour map softened (jet pulled 35% towards white, SOFTJET in style.py). Styling only.
 - 2026-12-15: map colour map made pastel on user request (SOFTJET, 58% towards white). Styling only.
 - 2026-12-15: map colour map changed to light yellow-green-blue (YlGnBu) on user request. Styling only.
+- 2026-12-15: figure export resolution raised to 400 dpi (save() in make_figs.py); regenerated maps only. Styling only.

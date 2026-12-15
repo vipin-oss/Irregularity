@@ -4,7 +4,7 @@ from pcommon import *
 from style import *
 PDIR = os.path.dirname(os.path.abspath(__file__)); FIG = os.path.join(PDIR, "..", "figures"); T = os.path.join(ROOT, "code", "thermo_inclined")
 opt = json.load(open(os.path.join(DATA, "optima.json")))
-def save(f, n): f.savefig(os.path.join(FIG, n + ".pdf")); f.savefig(os.path.join(FIG, n + ".png"), dpi=170); plt.close(f)
+def save(f, n): f.savefig(os.path.join(FIG, n + ".pdf"), dpi=400); f.savefig(os.path.join(FIG, n + ".png"), dpi=400); plt.close(f)
 def D(n): return np.load(os.path.join(DATA, n))
 
 def scan(case, H):
