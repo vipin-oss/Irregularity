@@ -35,3 +35,8 @@
 
 ## Figures v2 (q1-figures-v2)
 - fig01 rendered by render_geometry.py (z-buffer point splatting, procedural grain and brushed-metal textures) plus a 2D cross-section; style.py palette set to the MATLAB default order; zoom_inset helper; insets in fig03 (b,c) and fig08 (a); fig13 insets tried and dropped because the stored width grid is 0.5 wide; figure placement macro [!htbp] with placeins; captions of Figs. 1, 3 and 8 updated.
+
+## 2026-12-15 (q1-figures-v3)
+- Fig. 1 redrawn: dip depth exaggerated x2.6 in the 3D view (stated in caption), schematic wave pattern on the top face, callouts outside the object; panel (b) is to scale.
+- Figs 7 and 8: pure bright MATLAB line colours, thicker lines; Fig. 8(a) inset moved to the window of largest model-vs-full difference (s/lambda0 3.25-4.15), where the lines visibly separate.
+- No numerical data changed; verify_numbers.py all OK.

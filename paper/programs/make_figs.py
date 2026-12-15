@@ -18,36 +18,31 @@ def geometry():
     import render_geometry as R
     import matplotlib.patheffects as pe
     from matplotlib.gridspec import GridSpec
-    img, (u0, u1, w0, w1) = R.render(S_px=190, ss=2)
-    f = plt.figure(figsize=(W, 5.0)); gs = GridSpec(2, 1, height_ratios=[1.25, 1], figure=f, hspace=0.12)
-    a = f.add_subplot(gs[0]); a.imshow(img, extent=(u0, u1, w0, w1), interpolation="lanczos"); a.set_axis_off(); a.set_title("(a)", loc="left", pad=2)
+    img, (u0, u1, w0, w1) = R.render(S_px=230, ss=2)
+    f = plt.figure(figsize=(W, 5.4)); gs = GridSpec(2, 1, height_ratios=[1.45, 1], figure=f, hspace=0.12)
+    a = f.add_subplot(gs[0]); a.imshow(img, extent=(u0, u1, w0, w1), interpolation="lanczos", zorder=0); a.set_axis_off(); a.set_title("(a)", loc="left", pad=2)
     halo = [pe.withStroke(linewidth=2.2, foreground="white")]; dark = [pe.withStroke(linewidth=2.0, foreground="#10203a")]
     def P(x, y, z): u, w, _ = R.proj([x, y, z]); return float(u), float(w)
-    # wave trains on the top face: schematic incident and transmitted modes
-    xs = np.linspace(-4.9, -1.2, 400); ya = 2.25
-    env = lambda x, a0: a0
-    for x_, k, amp, col in ((xs, 2*np.pi/1.55, 0.17, "#0072BD"), (np.linspace(1.2, 4.9, 400), 2*np.pi/0.95, 0.12, "#D95319")):
-        pts = np.array([P(x, ya, 1.03 + amp*np.sin(k*x)) for x in x_]); a.plot(pts[:, 0], pts[:, 1], color=col, lw=1.7, solid_capstyle="round", path_effects=[pe.withStroke(linewidth=3.2, foreground="white")])
-    a.annotate("", P(-1.0, ya, 1.03), P(-1.9, ya, 1.03), arrowprops=dict(arrowstyle="-|>", color="#0072BD", lw=1.4, mutation_scale=9)); a.annotate("", P(5.05, ya, 1.03), P(4.3, ya, 1.03), arrowprops=dict(arrowstyle="<|-", color="#D95319", lw=1.4, mutation_scale=9)) if False else None
-    a.text(*P(-3.1, 1.55, 1.75), "incident mode", color="#0072BD", fontsize=8, ha="center", path_effects=halo)
-    a.text(*P(3.1, 1.55, 1.75), "transmitted modes", color="#D95319", fontsize=8, ha="center", path_effects=halo)
-    # layer, substrate, PML labels
-    a.text(*P(-3.7, R.YC, 0.52), "PZT-4 layer", color="white", fontsize=9, ha="center", va="center", path_effects=dark)
-    a.text(*P(-2.6, 0, -0.95), "CoFe$_2$O$_4$ substrate", color="white", fontsize=9, ha="center", va="center", path_effects=dark)
-    a.text(*P(-5.7, 2.35, 1.35), "PML", fontsize=8, ha="center", color="#3a3f4a", path_effects=halo); a.text(*P(5.9, 2.0, 1.45), "PML", fontsize=8, ha="center", color="#3a3f4a", path_effects=halo)
-    # poling axis in the layer (direction (0, -sin g, cos g) in (x1, x2, x3))
-    g = np.deg2rad(45.0); p0 = np.array([-0.55, R.YC, 0.30]); dv = 0.85 * np.array([0.0, np.cos(g), np.sin(g)])
-    a.annotate("", P(*(p0 + dv)), P(*p0), arrowprops=dict(arrowstyle="-|>", color="#4A1020", lw=2.0, mutation_scale=11, path_effects=[pe.withStroke(linewidth=3.8, foreground="white")]))
-    a.text(*P(-0.15, R.YC + 0.98, 1.25), r"poling axis, $\gamma=45^\circ$", fontsize=8, color="#4A1020", ha="left", path_effects=halo)
-    # dip labels
-    a.annotate(r"dip, depth $H_0$, width $s$", xy=P(0, 0.0, -R.H0), xytext=P(0.2, -0.85, -1.6), fontsize=8, color="white", ha="center", path_effects=dark, arrowprops=dict(arrowstyle="-|>", color="white", lw=1.1, mutation_scale=8, path_effects=dark))
+    A = lambda xy, xytext, col, **kw: a.annotate("", xy, xytext, arrowprops=dict(arrowstyle="-|>", color=col, lw=1.3, mutation_scale=9, shrinkA=0, shrinkB=0, **kw))
+    box = dict(boxstyle="round,pad=0.25", fc="white", ec="0.75", lw=0.6)
+    # propagation arrows above the structure
+    A(P(-1.6, 1.9, 2.0), P(-4.9, 1.9, 2.0), "#0033CC"); a.text(*P(-3.25, 1.9, 2.25), "incident mode", color="#0033CC", fontsize=8.5, ha="center", fontweight="bold")
+    A(P(4.9, 1.9, 2.0), P(1.6, 1.9, 2.0), "#CC2200"); a.text(*P(3.25, 1.9, 2.25), "transmitted modes", color="#CC2200", fontsize=8.5, ha="center", fontweight="bold")
+    # callouts outside the object
+    a.annotate("PZT-4 layer,\npoled at 45°", xy=P(-1.6, 2.2, 1.0), xytext=(0.3, 4.2), fontsize=8.5, ha="center", va="center", bbox=box, arrowprops=dict(arrowstyle="-|>", color="0.25", lw=0.9, mutation_scale=8))
+    a.annotate("CoFe$_2$O$_4$ substrate\n(half-space)", xy=P(-4.6, 0.0, -1.0), xytext=P(-6.9, -0.6, -2.0), fontsize=8.5, ha="center", va="center", bbox=box, arrowprops=dict(arrowstyle="-|>", color="0.25", lw=0.9, mutation_scale=8))
+    a.annotate("parabolic dip\n(depth exaggerated)", xy=P(0.0, 0.4, -R.dip(np.array(0.0))), xytext=P(0.4, -1.0, -2.35), fontsize=8.5, ha="center", va="center", bbox=box, arrowprops=dict(arrowstyle="-|>", color="0.25", lw=0.9, mutation_scale=8))
+    a.annotate("PML", xy=P(R.LX - 0.4, 1.5, 1.0), xytext=P(R.LX + 0.1, 2.9, 2.2), fontsize=8.5, ha="center", va="center", bbox=box, arrowprops=dict(arrowstyle="-|>", color="0.25", lw=0.9, mutation_scale=8))
+    a.annotate("PML", xy=P(-R.LX + 0.4, 2.0, 1.0), xytext=(-5.4, 4.2), fontsize=8.5, ha="center", va="center", bbox=box, arrowprops=dict(arrowstyle="-|>", color="0.25", lw=0.9, mutation_scale=8))
+    # poling axis on the cut face of the layer, direction (0, -sin g, cos g) in (x1, x2, x3)
+    g = np.deg2rad(45.0); p0 = np.array([-0.9, R.YC, 0.12]); dv = 0.95 * np.array([0.0, np.cos(g), np.sin(g)])
+    a.annotate("", P(*(p0 + dv)), P(*p0), arrowprops=dict(arrowstyle="-|>", color="#2A0A14", lw=2.2, mutation_scale=12, path_effects=[pe.withStroke(linewidth=4.0, foreground="white")]))
+    a.text(*P(-0.9, R.YC - 0.05, 1.25), r"poling axis", fontsize=8, color="#2A0A14", ha="center", path_effects=halo)
     # coordinate triad
-    o = np.array([u0 + 0.9, w0 + 1.45])
-    for vec, name, off in ((R.RGT, "$x_1$", (0.12, -0.12)), (np.array([R.RGT[1]*0 + (R.proj([0, 1, 0])[0]), R.proj([0, 1, 0])[1], 0]), "$x_3$", (0.10, 0.04)), (np.array([R.proj([0, 0, -1])[0], R.proj([0, 0, -1])[1], 0]), "$x_2$", (0.12, -0.06))):
-        pass
+    o = np.array([u0 + 0.9, w0 + 1.2])
     for pt, name, off in ((np.array(R.proj([1, 0, 0])[:2]), "$x_1$", (0.12, -0.22)), (np.array(R.proj([0, 1, 0])[:2]), "$x_3$", (0.08, 0.02)), (np.array(R.proj([0, 0, -1])[:2]), "$x_2$", (0.10, -0.20))):
         a.annotate("", o + 0.9*pt, o, arrowprops=dict(arrowstyle="-|>", color="k", lw=1.2, mutation_scale=9)); a.text(*(o + 0.9*pt + np.array(off)), name, fontsize=9, ha="center")
-    a.set_xlim(u0 + 0.25, u1 - 0.3); a.set_ylim(w0 + 0.25, w1 - 0.1)
+    a.set_xlim(u0 - 1.7, u1 + 0.5); a.set_ylim(w0 - 0.3, w1 + 0.9)
     b = f.add_subplot(gs[1]); x = np.linspace(-5, 5, 801); s, H0 = 6.0, 0.3; d = np.where(abs(x) <= s/2, H0*(1-4*x**2/s**2), 0)
     LAY, SUB = "#F7A850", "#5B8FCF"
     b.fill_between(x, -1, d, color=LAY, alpha=0.95, lw=0); b.fill_between(x, d, 2.2, color=SUB, alpha=0.9, lw=0); b.fill_between(x, 2.2, 3.0, color="#C9CCD3", lw=0)
@@ -154,13 +149,13 @@ def f6():
 def mech(case): return np.load(os.path.join(T, "wp4", "out", "mech", f"{case}_H0.3.npz"))
 def f7():
     f, ax = grid(2, 2, 4.6, sharex=True)
-    col5 = [NAVY, BRICK, SAGE, OCHRE, PURPLE]; ls5 = ["-", "--", "-.", ":", (0, (5, 1, 1, 1, 1, 1))]
+    BR = ["#0000FF", "#FF0000", "#00C000", "#FF00FF", "#00C8E8"]; col5 = BR; ls5 = ["-", "--", "-.", ":", (0, (5, 1, 1, 1, 1, 1))]
     for col, case in enumerate(("x12", "x34")):
         z = mech(case); m = [str(x) for x in z["modes"]]; d = z["d"]; i = m.index(INC[case])
         for b in sorted(m):
             n = m.index(b); q = int(b[1:])
-            ax[0, col].plot(d, z["k"][:, n], color=col5[q], ls=ls5[q], lw=1.8, label=lab(b))
-            if n != i: ax[1, col].plot(d, np.abs(z["C"][:, i, n]), color=col5[q], ls=ls5[q], lw=1.8)
+            ax[0, col].plot(d, z["k"][:, n], color=col5[q], ls=ls5[q], lw=2.3, label=lab(b))
+            if n != i: ax[1, col].plot(d, np.abs(z["C"][:, i, n]), color=col5[q], ls=ls5[q], lw=2.3)
         ax[1, col].set_xlabel("local depth $d/h$")
     ax[0, 0].set_ylabel("local $kh$"); ax[1, 0].set_ylabel(r"$|C_{\mathrm{inc},n}|$")
     ax[0, 0].set_title(r"(a) $M_1$ incident", loc="left"); ax[0, 1].set_title(r"(b) $M_3$ incident", loc="left"); ax[1, 0].set_title(r"(c) $M_1$ incident", loc="left"); ax[1, 1].set_title(r"(d) $M_3$ incident", loc="left")
@@ -173,16 +168,20 @@ def f8():
         d = scan(case, 0.3); d = d[(d.incident == INC[case]) & (d.kind == "T") & (d.outgoing == m[k]) & (d.s_over_lambda <= 60)].sort_values("s_over_lambda")
         sl = z["sl"]; sel = sl <= 60
         if col != "err":
-            a.plot(d.s_over_lambda, d.power, color=NAVY, label="full two-dimensional solution")
-            a.plot(sl[sel], z["all"][sel, k], color=BRICK, ls="--", label="all trapped local modes")
-            a.plot(sl[sel], z["two"][sel, k], color=SAGE, ls=":", label="two local modes")
+            a.plot(d.s_over_lambda, d.power, color="#0000FF", lw=2.4, label="full two-dimensional solution")
+            a.plot(sl[sel], z["all"][sel, k], color="#FF0000", ls="--", lw=2.2, label="all trapped local modes")
+            a.plot(sl[sel], z["two"][sel, k], color="#00C000", ls=":", lw=2.6, label="two local modes")
+            if case == "x12":
+                fu = np.interp(sl, d.s_over_lambda, d.power); dd = np.abs(z["two"][:, k] - fu); dd[sl > 30] = 0; s_pk = sl[int(np.argmax(dd))]
+                w = (sl > s_pk - 0.45) & (sl < s_pk + 0.45); ys = np.concatenate([fu[w], z["all"][w, k], z["two"][w, k]]); pad = 0.25 * np.ptp(ys)
+                ins = (s_pk - 0.45, s_pk + 0.45, ys.min() - pad, ys.max() + pad)
             a.set_ylabel(lab(m[k]) + " power"); a.set_ylim(0, 1.02)
         else:
-            for key, c, ls in (("all", BRICK, "--"), ("two", SAGE, ":")):
-                a.semilogy(d.s_over_lambda, np.abs(np.interp(d.s_over_lambda, sl, z[key][:, k]) - d.power) + 1e-7, color=c, ls=ls)
+            for key, c, ls in (("all", "#FF0000", "--"), ("two", "#00C000", ":")):
+                a.semilogy(d.s_over_lambda, np.abs(np.interp(d.s_over_lambda, sl, z[key][:, k]) - d.power) + 1e-7, color=c, ls=ls, lw=2.2)
             a.set_ylabel("absolute difference"); a.set_xlabel(r"$s/\lambda_0$")
     for a, t in zip(ax.flat, (r"(a) $M_1\to M_2$", r"(b) $M_3\to M_4$", r"(c) $M_1\to M_2$, error", r"(d) $M_3\to M_4$, error")): a.set_title(t, loc="left")
-    zoom_inset(ax[0, 0], [0.40, 0.56, 0.52, 0.40], (4.5, 9.5), (0.78, 0.87))
+    zoom_inset(ax[0, 0], [0.50, 0.60, 0.46, 0.36], (ins[0], ins[1]), (ins[2], ins[3]))
     top_legend(f, ax[0, 0], 3); save(f, "fig08_reduced")
 
 def f9():

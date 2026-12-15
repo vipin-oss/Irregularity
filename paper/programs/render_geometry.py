@@ -15,7 +15,17 @@ LX = LPHYS + LPML
 
 def proj(P):
     P = np.asarray(P, float); return P @ RGT, P @ UPV, P @ CAM
-def dip(x): return np.where(np.abs(x) <= S / 2, H0 * (1 - 4 * x**2 / S**2), 0.0)
+DIPSCALE = 2.6   # the depth of the dip is drawn this many times larger than in the model (stated in the caption)
+def dip(x): return DIPSCALE * np.where(np.abs(x) <= S / 2, H0 * (1 - 4 * x**2 / S**2), 0.0)
+
+def wavefield(x):
+    """schematic guided-wave pattern on the top face: long wavelength before the dip, shorter after it, decaying in the PML"""
+    a = np.clip((np.abs(x) - LPHYS) / LPML, 0, 1)
+    sm = np.clip((x + S / 2) / S, 0, 1); sm = sm * sm * (3 - 2 * sm)
+    k = 2 * np.pi * ((1 - sm) / 1.75 + sm / 1.05)
+    phase = np.where(x < 0, 2 * np.pi / 1.75 * x, 2 * np.pi / 1.05 * x + 0.0)
+    amp = (1 - sm) * 1.0 + sm * 0.82
+    return amp * np.sin(phase) * np.exp(-3.2 * a)
 
 def grains(shape, density, rng, contrast=0.22, edge=0.55):
     """polycrystalline grain texture: random brightness per Voronoi grain plus dark boundaries"""
@@ -57,6 +67,8 @@ def face(res, fn, ur, vr, rng, kind, size):
         tex = grains(sh, 0.0025, rng) + speckle(sh, rng); base = (0.95, 0.60, 0.26); rgb = shade(base, tex, N, spec=0.10)
     elif kind == "layer_top":
         tex = grains(sh, 0.0035, rng, 0.18) + speckle(sh, rng); base = (0.97, 0.69, 0.35); rgb = shade(base, tex, N, spec=0.18)
+        wv = wavefield(P[..., 0]); col = np.where(wv[..., None] > 0, np.array([0.90, 0.12, 0.10]), np.array([0.08, 0.28, 0.92])); al = (0.62 * np.abs(wv) ** 0.9)[..., None]
+        rgb = rgb * (1 - al) + col * al * (0.55 + 0.6 * (rgb.mean(-1, keepdims=True)))
     elif kind == "sub_top":
         tex = streaks(sh, rng, (0.6, 10.0), 0.07) + speckle(sh, rng, 0.02); base = (0.30, 0.50, 0.76); rgb = shade(base, tex, N, spec=0.55)
     else:
