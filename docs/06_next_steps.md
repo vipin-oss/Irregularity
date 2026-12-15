@@ -81,3 +81,5 @@
 - 2026-12-15 (presentation review): prior interim FEM and compilation notes describe historical checkpoints. The final numerical baseline is commit `0ef39c6`. The figure and wording review uses that commit's raw evidence.
 
 - 2026-12-15 (q1-presentation-polish, editorial release): introduction, abstract, conclusions rewritten; Section 4 condensed with supplementary Tables S1-S3; Section 5 reordered; figures regenerated (Figs. 1, 3, 7, 8, 13, 16); numbers rechecked against raw data. No new physical computations. Not merged, not submitted.
+
+- 2026-12-15 (q1-audit-corrections, from a2b2cfa): independent numbers audit re-checked against raw data; 11 statements corrected (MAC bound 0.9999 to 0.99, model bounds 4e-3 and 0.005, radiated 0.07, cut-off 0.89, set A 0.8494, set B 0.50, grid 0.936 to 0.968, wavenumber 6.2635, Appendix B 11.6, map wording, scan ranges, Table S3 display floor); four values recomputed and stored in paper/data; no calculation or figure changed. Details in paper/verification/audit_corrections.md.

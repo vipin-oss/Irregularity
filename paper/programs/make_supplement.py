@@ -22,7 +22,7 @@ fl = lambda k: pc[k]
 r = [r"\begin{table}[tbp]\centering\footnotesize", r"\caption{Checks of the port operators for the long-dip operating point. (a) Flat guide ($H_0=0$), incident mode $M_3$ (upper pair) or $M_1$ (lower pair) transmitted without conversion. (b) Partner power and phase for three distances of the ports from the dip. (c) Complex partner amplitude of the independent finite-element program (FEM) compared with the spectral-element solver (SEM, scan settings), with the same reference plane.}\label{tab:S3}",
      r"\begin{tabular}{lccccc}\toprule", r"(a) Flat guide & $|T-1|$ & Reflection & Conversion & Radiated & Phase (rad)\\\midrule"]
 for k, l in (("flat_x34_s58.6", r"$M_3$, $s/\lambda_0=58.6$"), ("flat_x34_s10.0", r"$M_3$, $s/\lambda_0=10$"), ("flat_x12_s58.6", r"$M_1$, $s/\lambda_0=58.6$"), ("flat_x12_s10.0", r"$M_1$, $s/\lambda_0=10$")):
-    v = pc[k]; r.append(f"{l} & {f(abs(v['T_same_minus_1']))} & {f(v['reflected'])} & {f(max(v['conv_other_max'],1e-12))} & {f(max(v['radiated'],1e-12))} & {v['phase_t_same']:.1e}\\\\")
+    v = pc[k]; r.append(f"{l} & {f(abs(v['T_same_minus_1']))} & {f(v['reflected'])} & {f(v['conv_other_max'])} & {f(v['radiated'])} & {v['phase_t_same']:.1e}\\\\")
 r += [r"\midrule (b) Port distance & Partner power & Phase (rad) & Radiated & & \\\midrule"]
 for k, l in (("margin_0.5", "$0.5h$"), ("margin_1.0", "$h$"), ("margin_2.0", "$2h$")):
     v = pc[k]; r.append(f"{l} & {v['partner']:.6f} & {v['phase_partner']:.4f} & {v['radiated']:.5f} & & \\\\")

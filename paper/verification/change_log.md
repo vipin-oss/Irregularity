@@ -23,3 +23,6 @@
 
 ## Editorial and presentation release (q1-presentation-polish)
 - Rewrote introduction, abstract and conclusions; condensed Section 4 (supplement.tex, Tables S1-S3); reordered Section 5; rewrote the detuned-frequency paragraph; regenerated Figs. 1, 3, 7, 8, 13, 16; shortened captions. 32 pages. Scientific content and numbers unchanged apart from presentation.
+
+## Audit corrections (q1-audit-corrections)
+- Eleven statements corrected where the stored data disagreed with the text (see audit_corrections.md); four previously unstored values recomputed (chk18, chk19, chk20) and added to verify_numbers.py (31 checks). Table S3 display floor removed. Figures, tables other than S3, and all calculations unchanged.
