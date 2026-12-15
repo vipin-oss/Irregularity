@@ -96,3 +96,4 @@
 - 2026-12-15: map colour map made pastel on user request (SOFTJET, 58% towards white). Styling only.
 - 2026-12-15: map colour map changed to light yellow-green-blue (YlGnBu) on user request. Styling only.
 - 2026-12-15: figure export resolution raised to 400 dpi (save() in make_figs.py); regenerated maps only. Styling only.
+- 2026-12-15: Fig. 1 replaced by the author's supplied 2D drawing (fig01_geometry.pdf; caption rewritten, dip depth stated as exaggerated). New single self-contained package paper/Gupta_multimode_reproducible_package.zip (LaTeX sources, refs.bib, PDF figures only, data, all programs, solver code; tested: compiles to 35 pp, verify_numbers 31/31 ok, all figures regenerate). Older Overleaf_submission_source.zip and Reproducibility_package.zip kept in the repo but superseded.

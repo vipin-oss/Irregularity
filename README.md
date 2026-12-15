@@ -45,3 +45,6 @@ Copyrighted PDFs are **not** stored here; papers are referenced by DOI only.
 - docs/10_WP1_report.md (branch `wp1-solver-validation`): WP1 solver check, mode tracking and reruns; approved with conditions, cleanup in its section 16
 - docs/11_WP2_report.md (same branch): WP2 material-property sources and heat-law admissibility (MGT K*); waiting for review
 - docs/14_WP4_report.md (same branch): WP4 fine width scans, coupled-mode mechanism, edge effect, independent FEM; waiting for review
+
+
+**Release package (2026-12-15, branch q1-figures-v3):** `paper/Gupta_multimode_reproducible_package.zip` is the single self-contained zip (manuscript sources, refs.bib, PDF figures, data, all scripts, solver code). It supersedes `Overleaf_submission_source.zip` and `Reproducibility_package.zip`.
