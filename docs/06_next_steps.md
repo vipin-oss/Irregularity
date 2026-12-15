@@ -81,3 +81,5 @@
 - 2026-12-15 (presentation review): prior interim FEM and compilation notes describe historical checkpoints. The final numerical baseline is commit `0ef39c6`. The figure and wording review uses that commit's raw evidence.
 
 - 2026-12-15 (q1-presentation-polish, editorial release): introduction, abstract, conclusions rewritten; Section 4 condensed with supplementary Tables S1-S3; Section 5 reordered; figures regenerated (Figs. 1, 3, 7, 8, 13, 16); numbers rechecked against raw data. No new physical computations. Not merged, not submitted.
+
+- 2026-12-15 (phased Q1 audit, Phase 00): full-package intake on commit `a2b2cfac`. Baseline frozen (release manifest 4/4 OK; verify_numbers.py 14/14 OK; VALUE_LEDGER seeded with 60 entries in INTERNAL_QC/). Checkpoint checkpoints/Gupta_multimode_conversion_CHECKPOINT_PHASE_00.zip. Mode M3+M4. Open items: target journal (AUTHOR_DECISIONS AD-001), LaTeX toolchain not yet installed (needed for final compilation). No manuscript change in Phase 00.
