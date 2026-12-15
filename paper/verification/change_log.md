@@ -29,3 +29,6 @@
 
 ## Applied Mathematical Modelling format (q1-amm-format)
 - main.tex converted from article to elsarticle (review, sort&compress, elsarticle-num); front matter, abstract and keywords moved into frontmatter; eq. (scat) and (map) split with aligned, Table longfem set in footnotesize; AI declaration added before the data availability statement; Highlights.txt and AMM_author_items.md added. Text, numbers, figures and tables unchanged. PDF is now 66 pages because the review option sets double spacing and line numbers.
+
+## Single-file layout (q1-amm-single-file)
+- Preprint class option, 11 pt, A4, 25.4 mm margins; footer shows page number only; affiliation without label; supplementary Tables S1-S3 moved into Appendix D (numbered S1-S3 locally); supplement removed from the Overleaf ZIP and the manifest. 34 pages.
