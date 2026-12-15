@@ -19,3 +19,7 @@ Every panel was inspected in the rendered PNG/PDF at manuscript size by the assi
 | 14 | fig13_materials | set A vs set B | data/materials.npz | figdata2.py materials |
 (File names carry the creation order; printed numbers follow the order of appearance in the text.)
 13 substantive figures plus geometry. Known limits: Fig. 9 reciprocity panel for M1 is at the 1e-9 storage precision of the CSV; maps are limited to s/lambda0 <= 40 (the 0.971 point is outside, stated in the text); Fig. 4 shows Im u1 because u1 is in quadrature with u2, u3.
+
+## Presentation pass 2026-12-15 (q1-figures-v3)
+| fig01_geometry | 2D schematic: scattering geometry, material axes, truncation (PML below the physical substrate, modal radiation ports at x1 = +-L, as in Section 3) | none (schematic) | programs/make_fig01.py |
+| fig08_peak_3D (optional, not in the manuscript) | 3D view of the long-dip power ridge, M3->M4, set A; faceted surface through the 7 x 7 computed nodes, nodes and refined SEM optimum marked | data/map_x34_peak_zoom.npz, data/reopt_long.json | programs/make_fig08_3d.py |
