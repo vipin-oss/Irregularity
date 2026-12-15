@@ -1,0 +1,230 @@
+"""All manuscript figures from stored data.  python3 make_figs.py [f2 f3 ...]; no argument = all available."""
+import sys, json, numpy as np, pandas as pd
+from pcommon import *
+from style import *
+PDIR = os.path.dirname(os.path.abspath(__file__)); FIG = os.path.join(PDIR, "..", "figures"); T = os.path.join(ROOT, "code", "thermo_inclined")
+opt = json.load(open(os.path.join(DATA, "optima.json")))
+def save(f, n): f.savefig(os.path.join(FIG, n + ".pdf")); f.savefig(os.path.join(FIG, n + ".png"), dpi=170); plt.close(f)
+def D(n): return np.load(os.path.join(DATA, n))
+
+def scan(case, H):
+    d = pd.read_csv(os.path.join(T, "wp4", "out", "scan", f"{case}_H{H}.csv"), comment="#")
+    return d
+
+INC = {"x12": "b1", "x34": "b3"}; OUT = {"x12": "b2", "x34": "b4"}
+def lab(b): return f"$M_{b[1:]}$"
+
+def geometry():
+    from matplotlib.patches import FancyArrowPatch
+    f = plt.figure(figsize=(W, 2.6)); a = f.add_subplot(121, projection="3d"); b = f.add_subplot(122)
+    s, H0 = 6.0, 0.3; x = np.linspace(-5, 5, 201); d = np.where(abs(x) <= s/2, H0*(1-4*x**2/s**2), 0)
+    X, Z = np.meshgrid(x, [-1.2, 1.2]); D2 = np.array([d, d])
+    a.plot_surface(X, Z, D2, color=OCHRE, alpha=0.85, lw=0); a.plot_surface(X, Z, -np.ones_like(D2), color=NAVY, alpha=0.55, lw=0)
+    for z in (-1.2, 1.2):
+        a.plot_surface(np.array([x, x]), np.full((2, x.size), z), np.array([-np.ones_like(x), d]), color=NAVY, alpha=0.25, lw=0)
+        a.plot_surface(np.array([x, x]), np.full((2, x.size), z), np.array([d, np.full_like(x, 2.0)]), color=SAGE, alpha=0.3, lw=0)
+    a.set_zlim(2.0, -1.2); a.set_xlabel("$x_1/h$", labelpad=-6); a.set_ylabel("$x_3/h$", labelpad=-10); a.set_yticks([]); a.set_zticks([-1, 0, 1, 2]); a.set_zlabel("$x_2/h$", labelpad=-8)
+    a.tick_params(pad=-3); a.view_init(18, -62); a.set_box_aspect((2.2, 1, 1)); a.set_title("(a)", loc="left")
+    b.fill_between(x, -1, d, color=NAVY, alpha=0.3); b.fill_between(x, d, 2.2, color=SAGE, alpha=0.3); b.fill_between(x, 2.2, 3.0, color=GREY, alpha=0.35)
+    b.plot(x, d, "k", lw=1); b.axhline(-1, color="k", lw=1)
+    b.annotate("", (0, H0), (0, 0), arrowprops=dict(arrowstyle="<->", lw=0.8)); b.text(0.15, 0.22, "$H_0$")
+    b.annotate("", (s/2, -0.25), (-s/2, -0.25), arrowprops=dict(arrowstyle="<->", lw=0.8)); b.text(0, -0.35, "$s$", ha="center")
+    b.text(-4.8, -0.35, "PZT-4 layer,\npoled at 45°"); b.text(-4.8, 1.3, "CoFe$_2$O$_4$ substrate"); b.text(0, 2.75, "PML", ha="center")
+    for x0, t in ((-4.8, "incident mode"), (2.4, "transmitted")):
+        b.annotate("", (x0+1.9, -1.2), (x0, -1.2), arrowprops=dict(arrowstyle="->", color=BRICK)); b.text(x0, -1.3, t, color=BRICK, fontsize=8)
+    b.set_xlim(-5, 5); b.set_ylim(3.0, -1.6); b.set_xlabel("$x_1/h$"); b.set_ylabel("$x_2/h$"); b.set_title("(b)", loc="left")
+    f.subplots_adjust(wspace=0.3); save(f, "fig01_geometry")
+
+def f2():
+    r = np.loadtxt(os.path.join(DATA, "bench.csv"), delimiter=",", skiprows=1)
+    f, ax = grid(2, 2, 4.6)
+    a = ax[0, 0]; a.plot(r[:, 1], r[:, 3], "o", ms=3.5, mfc="none", color=BRICK, label="closed form [Liu et al.]")
+    a.plot(r[:, 1], r[:, 2], ".", ms=3, color=NAVY, label="present"); a.set_xlabel("$kh$"); a.set_ylabel("$c/c_L$"); a.legend()
+    a = ax[0, 1]; a.semilogy(r[:, 1], np.abs(r[:, 2]/r[:, 3]-1)+1e-16, "o", ms=3, color=NAVY); a.set_xlabel("$kh$"); a.set_ylabel("relative difference in $c$")
+    a = ax[1, 0]; cv = json.load(open(os.path.join(DATA, "conv.json")))
+    for q, (tag, v) in enumerate(cv.items()):
+        p = [x["p"] for x in v[:-1]]; a.semilogy(p, [abs(x["partner"]-v[-1]["partner"]) for x in v[:-1]], "os"[q]+LS[q], color=C[q],
+                                                 label="$M_1\\to M_2$, set A" if tag.startswith("x12") else "$M_3\\to M_4$, set B")
+    a.set_xlabel("polynomial order $p$"); a.set_ylabel("$|T_p-T_7|$"); a.set_xticks([3, 4, 5, 6]); a.legend()
+    a = ax[1, 1]; d = pd.read_csv(os.path.join(T, "wp4", "out", "independent.csv"), comment="#")
+    a.plot([0, 1], [0, 1], color=GREY, lw=0.8); a.plot(d.T_ref, d.T_indep, "o", ms=3.5, mfc="none", color=NAVY, label="width scans")
+    ind = json.load(open(os.path.join(DATA, "indep.json")))
+    best = {}
+    for k, v in ind.items():
+        t = k.rsplit("_", 1)[0]
+        if t not in best or v["ndof"] > best[t]["ndof"]: best[t] = v
+    a.plot([v["sem_partner"] for v in best.values()], [v["partner"] for v in best.values()], "D", ms=5, color=BRICK, label="optima")
+    a.set_xlabel("spectral-element power fraction"); a.set_ylabel("finite-element power fraction"); a.legend()
+    save(f, "fig02_verification")
+
+def f3():
+    z = D("disp.npz"); Om, K, P = z["Om"], z["K_CLEVITE"], z["P_CLEVITE"]
+    f, ax = grid(2, 2, 4.8)
+    a = ax[0, 0]
+    for n in range(5): a.plot(Om, K[:, n], color=C[n % 4], ls=LS[n % 4], label=f"$M_{n}$")
+    a.set_ylabel("$kh$"); a.legend(ncol=2)
+    for a, (i, j, om) in zip([ax[0, 1], ax[1, 0]], [(1, 2, float(z["Om_x12"])), (3, 4, float(z["Om_x34"]))]):
+        m = (Om > om-0.8) & (Om < om+0.8)
+        for n in (i, j): a.plot(Om[m], K[m, n], color=C[n % 4], ls=LS[n % 4])
+        a.axvline(om, color=GREY, lw=0.7, ls=":"); a.set_ylabel("$kh$")
+    a = ax[1, 1]; m = (Om > 4) & (Om < 7)
+    for q, n in enumerate((1, 2)):
+        for comp, ls in ((2, "-"), (1, "--")):
+            a.plot(Om[m], P[m, n, comp], color=C[n], ls=ls, label=f"$M_{n}$, $u_{comp+1}$")
+    a.axvline(float(z["Om_x12"]), color=GREY, lw=0.7, ls=":"); a.set_ylabel("displacement energy share"); a.legend(ncol=2, fontsize=7); a.set_ylim(0, 1.25)
+    for a in ax.flat: a.set_xlabel(r"$\Omega=\omega h/c_L$")
+    save(f, "fig03_dispersion")
+
+def f4():
+    z = D("disp.npz"); om = float(z["Om_x12"])
+    f, ax = grid(2, 3, 4.4, sharey=True)
+    mesh = RS.mesh_of(FINE); x = mesh.x[:-1]
+    for col, r in enumerate((0.85, 1.0, 1.15)):
+        md = F.Modes(F.safe_matrices(mesh, QM), om*r); tr = RS.trapped(md); tr = sorted(tr, key=lambda i: -md.k[i].real)
+        for row, n in enumerate((1, 2)):
+            W = md.W[:, tr[n]].reshape(-1, NF)[:, :3]
+            ref = W.flat[np.argmax(np.abs(W))]; W = W / ref; W = np.column_stack([W[:, 0].imag, W[:, 1].real, W[:, 2].real]); a = ax[row, col]
+            for q in range(3): a.plot(W[:, q], x, color=C[q], ls=LS[q], label=("Im $u_1$", "Re $u_2$", "Re $u_3$")[q])
+            a.axhline(0, color="k", lw=0.6); a.set_ylim(1.5, -1); a.set_xlim(-1.15, 1.15)
+            if row == 1: a.set_xlabel("normalised displacement")
+            a.text(0.97, 0.04, f"$M_{n}$, $\\Omega/\\Omega_c={r:g}$", transform=a.transAxes, ha="right", fontsize=8)
+    for a in ax[:, 0]: a.set_ylabel("$x_2/h$")
+    top_legend(f, ax[0, 0], 3); save(f, "fig04_modes")
+
+def f5():
+    f, ax = grid(2, 2, 4.6, sharex=True)
+    for a, (case, H) in zip(ax.flat, [("x12", 0.3), ("x34", 0.3), ("x12", 0.1), ("x34", 0.1)]):
+        d = scan(case, H); d = d[(d.incident == INC[case]) & (d.s_over_lambda <= 60)]
+        t = d[d.kind == "T"].pivot_table(index="s_over_lambda", columns="outgoing", values="power")
+        rest = t.drop(columns=[INC[case], OUT[case]]).sum(axis=1)
+        rad = 1 - d[d.kind.isin(["T", "R"])].groupby("s_over_lambda").power.sum()
+        for q, (v, l) in enumerate([(t[OUT[case]], "partner"), (t[INC[case]], "incident mode"), (rest, "other trapped"), (rad, "radiated")]):
+            a.plot(v.index, v.values, color=C[q], ls=LS[q], label=l)
+        a.set_ylim(0, 1.02); a.set_title(a.get_title(loc="left") + (" $M_1$ incident" if case == "x12" else " $M_3$ incident") + f", $H_0/h={H}$", loc="left", fontsize=9)
+    for a in ax[1]: a.set_xlabel(r"$s/\lambda_0$")
+    for a in ax[:, 0]: a.set_ylabel("power fraction")
+    top_legend(f, ax[0, 0]); save(f, "fig05_width")
+
+def f6():
+    f, ax = grid(2, 2, 4.8, sharex=True, sharey=True)
+    for a, (case, name) in zip(ax.flat, [("x12", "CLEVITE"), ("x12", "TC20"), ("x34", "CLEVITE"), ("x34", "TC20")]):
+        z = D(f"map_{case}_{name}.npz"); assert z["done"].all() if z["done"].ndim else True
+        im = a.pcolormesh(z["s"], z["r"], z["T"][:, :, 0], cmap="cividis", vmin=0, vmax=1, shading="gouraud", rasterized=True)
+        key = f"{case}_{name}" if f"{case}_{name}" in opt else f"{case}_{name}_w40"; o = opt[key]
+        a.plot(o["s"], o["r"], "o", mfc="none", mec="white", ms=7)
+        a.set_title(("(%s) " % "abcd"[list(ax.flat).index(a)]) + ("$M_1\\to M_2$" if case == "x12" else "$M_3\\to M_4$") + (", set A" if name == "CLEVITE" else ", set B"), loc="left", fontsize=9)
+    for a in ax[1]: a.set_xlabel(r"$s/\lambda_0$")
+    for a in ax[:, 0]: a.set_ylabel(r"$\Omega/\Omega_0$")
+    f.colorbar(im, ax=ax, label="partner power", shrink=0.8); save(f, "fig06_maps")
+
+def mech(case): return np.load(os.path.join(T, "wp4", "out", "mech", f"{case}_H0.3.npz"))
+def f7():
+    f, ax = grid(2, 2, 4.6, sharex=True)
+    col5 = [NAVY, BRICK, SAGE, OCHRE, GREY]; ls5 = ["-", "--", "-.", ":", (0, (5, 1, 1, 1, 1, 1))]
+    for col, case in enumerate(("x12", "x34")):
+        z = mech(case); m = [str(x) for x in z["modes"]]; d = z["d"]; i = m.index(INC[case])
+        for b in sorted(m):
+            n = m.index(b); q = int(b[1:])
+            ax[0, col].plot(d, z["k"][:, n], color=col5[q], ls=ls5[q], label=lab(b))
+            if n != i: ax[1, col].plot(d, np.abs(z["C"][:, i, n]), color=col5[q], ls=ls5[q])
+        ax[1, col].set_xlabel("local depth $d/h$")
+    ax[0, 0].set_ylabel("local $kh$"); ax[1, 0].set_ylabel(r"$|C_{\mathrm{inc},n}|$")
+    top_legend(f, ax[0, 1], 5); save(f, "fig07_local")
+
+def f8():
+    f, ax = grid(2, 2, 4.4, sharex=True)
+    for a, (case, col) in zip(ax.flat, [("x12", "partner"), ("x34", "same"), ("x12", "err"), ("x34", "err")]):
+        z = mech(case); m = [str(x) for x in z["modes"]]; k = m.index(OUT[case] if col == "partner" else INC[case]) if col != "err" else m.index(OUT[case])
+        d = scan(case, 0.3); d = d[(d.incident == INC[case]) & (d.kind == "T") & (d.outgoing == m[k]) & (d.s_over_lambda <= 60)].sort_values("s_over_lambda")
+        sl = z["sl"]; sel = sl <= 60
+        if col != "err":
+            a.plot(d.s_over_lambda, d.power, color=NAVY, label="full two-dimensional solution")
+            a.plot(sl[sel], z["all"][sel, k], color=BRICK, ls="--", label="all trapped local modes")
+            a.plot(sl[sel], z["two"][sel, k], color=SAGE, ls=":", label="two local modes")
+            a.set_ylabel(lab(m[k]) + " power"); a.set_ylim(0, 1.02)
+        else:
+            for key, c, ls in (("all", BRICK, "--"), ("two", SAGE, ":")):
+                a.semilogy(d.s_over_lambda, np.abs(np.interp(d.s_over_lambda, sl, z[key][:, k]) - d.power) + 1e-7, color=c, ls=ls)
+            a.set_ylabel("absolute difference"); a.set_xlabel(r"$s/\lambda_0$")
+    top_legend(f, ax[0, 0], 3); save(f, "fig08_reduced")
+
+def f9():
+    f, ax = grid(2, 2, 4.4, sharex=True)
+    for col, case in enumerate(("x12", "x34")):
+        d = scan(case, 0.3); e = d[(d.incident == INC[case]) & (d.s_over_lambda <= 60)]
+        g = e.groupby(["s_over_lambda", "kind"]).power.sum().unstack()
+        rad = 1 - g[["T", "R"]].sum(axis=1)
+        ax[0, col].semilogy(g.index, g["T"], color=NAVY, label="trapped, transmitted")
+        ax[0, col].semilogy(g.index, np.maximum(g["R"], 1e-10), color=BRICK, ls="--", label="trapped, reflected")
+        ax[0, col].semilogy(g.index, np.maximum(rad, 1e-10), color=SAGE, ls="-.", label="radiated")
+        t = d[d.kind == "T"]; t = t.pivot_table(index="s_over_lambda", columns=["incident", "outgoing"], values="power"); t = t[t.index <= 60]
+        a_, b_ = INC[case], OUT[case]
+        ax[1, col].semilogy(t.index, np.abs(t[(a_, b_)] - t[(b_, a_)]) + 1e-12, color=NAVY)
+        ax[1, col].set_xlabel(r"$s/\lambda_0$")
+    ax[0, 0].set_ylabel("power fraction"); ax[1, 0].set_ylabel(r"$|T_{mn}-T_{nm}|$")
+    top_legend(f, ax[0, 0], 3); save(f, "fig09_balance")
+
+def f10():
+    z = D("field.npz"); f, ax = grid(4, 2, 6.2, sharex="row")
+    tags = ["x12_max", "x12_cross", "x12_node", "x34_max"]
+    for row, t in enumerate(tags):
+        U = z[t + "_U"]; X, Y = z[t + "_X1"], z[t + "_X2"]; r, sl, s, Tp = z[t + "_meta"]
+        for col, comp in enumerate((0, 2)):
+            a = ax[row, col]; v = np.real(U[:, :, comp]); vm = np.abs(np.real(U[:, :, :3])).max()
+            im = a.pcolormesh(X, Y, v / vm, cmap="RdBu_r", vmin=-1, vmax=1, shading="gouraud", rasterized=True)
+            a.set_ylim(1.2, -1); a.plot(X[:, 0], np.where(abs(X[:, 0]) <= s/2, 0.3*(1-4*X[:, 0]**2/s**2), 0), "k", lw=0.6)
+            a.set_title(f"({'abcdefgh'[2*row+col]}) $u_{comp+1}$, $s/\\lambda_0={sl:.1f}$, $T={Tp:.2f}$", loc="left", fontsize=8)
+    for a in ax[-1]: a.set_xlabel("$x_1/h$")
+    for a in ax[:, 0]: a.set_ylabel("$x_2/h$")
+    f.colorbar(im, ax=ax, label="normalised real part", shrink=0.6); save(f, "fig10_fields")
+
+def f11():
+    z = D("edge.npz"); s = z["s"]; f, ax = grid(2, 2, 4.4, sharex=True)
+    for col, case in enumerate(("x12", "x34")):
+        for q, fr in enumerate((0.0, 0.15, 0.3, 0.5)):
+            v = z[f"{case}_{fr}"]; l = "sharp" if fr == 0 else f"$f={fr}$"
+            ax[0, col].plot(s, v, color=C[q], ls=LS[q], label=l)
+            m = s >= 20; ax[1, col].semilogy(s[m], v[m] + 1e-7, color=C[q], ls=LS[q])
+        ax[1, col].set_xlabel(r"$s/\lambda_0$")
+    ax[0, 0].set_ylabel("partner power"); ax[1, 0].set_ylabel("partner power ($s/\\lambda_0\\geq20$)")
+    top_legend(f, ax[0, 0]); save(f, "fig11_edges")
+
+def f12():
+    d = pd.read_csv(os.path.join(T, "wp4_addendum", "out", "edge_asym.csv")); f, ax = grid(2, 2, 4.4, sharex=True)
+    for a, (c, H) in zip(ax.flat, [("x12", 0.3), ("x12", 0.1), ("x34", 0.3), ("x34", 0.1)]):
+        e = d[(d.case == c) & (d.H0 == H)].sort_values("s_over_lambda")
+        a.loglog(e.s_over_lambda, e.estimate, "k--", lw=1, label="leading-order estimate")
+        a.loglog(e.s_over_lambda, e.reduced_max, "o-", color=NAVY, ms=3.5, label="coupled modes, period maximum")
+        m = e.fe_max.notna(); a.loglog(e.s_over_lambda[m], e.fe_max[m], "D", color=BRICK, mfc="none", ms=6, label="two-dimensional solution")
+        a.set_title(a.get_title(loc="left") + (" $M_1\\to M_2$" if c == "x12" else " $M_3\\to M_4$") + f", $H_0/h={H}$", loc="left", fontsize=9)
+    for a in ax[1]: a.set_xlabel(r"$s/\lambda_0$")
+    for a in ax[:, 0]: a.set_ylabel("partner power")
+    top_legend(f, ax[0, 0], 3); save(f, "fig12_asymptotics")
+
+def f13():
+    z = D("materials.npz"); s = z["s"]; f, ax = grid(2, 2, 4.4, sharex=True, sharey=True)
+    for col, case in enumerate(("x12", "x34")):
+        for row, name in enumerate(("CLEVITE", "TC20")):
+            a = ax[row, col]
+            for q, (tag, l) in enumerate((("same", r"$\Omega=\Omega_0$"), ("own", "set's own crossing"), ("opt", "local optimum frequency"))):
+                a.plot(s, z[f"{case}_{name}_{tag}"], color=C[q], ls=LS[q], label=l)
+            a.set_title(a.get_title(loc="left") + (" $M_1\\to M_2$" if case == "x12" else " $M_3\\to M_4$") + (", set A" if name == "CLEVITE" else ", set B"), loc="left", fontsize=9)
+            a.set_ylim(0, 1.05)
+    for a in ax[1]: a.set_xlabel(r"$s/\lambda_0$")
+    for a in ax[:, 0]: a.set_ylabel("partner power")
+    top_legend(f, ax[0, 0], 3); save(f, "fig13_materials")
+
+def f14():
+    f, ax = grid(2, 2, 4.4, sharex=True)
+    for col, case in enumerate(("x12", "x34")):
+        d = pd.read_csv(os.path.join(T, "wp4_addendum", "out", f"freq_{case}.csv"))
+        for q, st in enumerate(("peak1", "node1", "peak2")):
+            e = d[d["set"] == st].sort_values("r"); l = f"$s/\\lambda_0={e.s_over_lambda0.iloc[0]:g}$"
+            ax[0, col].plot(e.r, e.partner, color=C[q % 4], ls=LS[q % 4], label=l); ax[1, col].semilogy(e.r, np.maximum(e.radiated, 1e-6), color=C[q % 4], ls=LS[q % 4])
+        ax[0, col].legend(fontsize=7); ax[1, col].set_xlabel(r"$\Omega/\Omega_0$")
+    ax[0, 0].set_ylabel("partner power"); ax[1, 0].set_ylabel("radiated power"); save(f, "fig14_frequency")
+
+if __name__ == "__main__":
+    for n in (sys.argv[1:] or ["geometry", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9", "f10", "f11", "f12", "f13", "f14"]):
+        try: globals()[n](); print(n, "ok")
+        except Exception as e: print(n, "FAIL", type(e).__name__, e)

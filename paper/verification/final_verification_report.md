@@ -1,0 +1,44 @@
+# Final scientific verification report (manuscript stage)
+Date 2026-12-15. Branch `wp1-solver-validation`. Heat off. All values numerical, for the stated data sets; nothing is experimentally validated.
+"EXECUTED" = run in this session; "STORED" = taken from earlier stored outputs (WP1-WP5), not re-run now.
+
+## 1. Targeted checks requested by the GPT review
+| item | result | status |
+|---|---|---|
+| Tang-Cao Table I against the erratum (10.1063/1.4921128) | Erratum page re-read at the publisher: corrected Table I columns and the switched eps11^T/eps33^T labels confirmed; sample values c11 13.910, c12 7.544, c33 12.644 at 20 C match our table. The full 20-120 C table was read in the closure session (docs/19); **this session re-confirmed only the 20 C sample values**. | partly EXECUTED, rest STORED |
+| Mode identity, 120/20 scenario (4 -> 3 trapped modes) | Lost mode is b3 (lowest k, disappears at continuation lambda 0.775, near cut-off). b0,b1,b2 keep identity, min MAC 0.99998. `data/mode_identity_TC120.json` | EXECUTED |
+| TC20 x34 (0.954) independent check | Independent FEM 0.9505 (coarse) -> 0.9537 (fine); SEM 0.9538 | EXECUTED |
+| x34 set A continuation beyond s/lambda0 = 40 | Sampled r = 0.895-0.930, s/lambda0 2-120 (step 2): best sampled 0.9370@66 (r .905), 0.9547@64 (.910), 0.9553@62 (.915), 0.9586@58 (.920), 0.9585@56 (.925), 0.9471@54 (.930). Nelder-Mead refinement: **0.9706 at r 0.9206, s/lambda0 58.6** (radiated 0.020). The earlier 0.887 (s=39.4) is a different local maximum. No global-optimality claim. | EXECUTED |
+| Independent FEM at that point | coarse 0.9327, intermediate 0.9675 (SEM 0.9706, difference 3e-3); finer mesh exceeds 7 GB RAM, not run. For s/lambda0 = 39.4: coarse 0.8814, intermediate 0.8883 (SEM 0.8869). | EXECUTED (not converged to better than 3e-3) |
+| SEM sensitivity at the long point | order 5/6/7: 0.97057/0.97051/0.97051; Ls 4.5: 0.9711; PML beta 6: 0.9719; 3 el/unit: 0.9705. Reciprocity defect 2e-4 (larger than short dips). Uncertainty about +-0.001. `data/sem_conv_long.json` | EXECUTED |
+| Optimiser bounds and termination | All Nelder-Mead runs "terminated successfully", optima interior (r in [0.8,1.5], s in [2,40] or [2,120]). `data/optima.json` | EXECUTED |
+| Historical results and superseded temperature numbers | WP1-WP5 files untouched (only new files under `paper/`); docs/19 lists docs/18 temperature numbers as superseded; the manuscript uses no thermal result. | EXECUTED (git status) |
+
+## 2. Model checks
+| check | evidence | status |
+|---|---|---|
+| Constitutive, balance, surface and interface conditions (Eqs. 2-6) | match the solver (`wp3/fe2d.py`: Q blocks, J2=0 at surface, conforming interface) by reading; sign conventions of D, B and the power expression (Eq. 8) agree with `Modes.P` | EXECUTED (read) |
+| Flat-guide benchmark gamma = 0 vs Liu et al. closed determinant (own 9x9 code, itself checked against classical Love limit) | 55 points, max relative difference of c: 8e-5 | EXECUTED |
+| Liu 2008 published figures 2, 4, 5 | reproduced to figure-reading accuracy; three inconsistencies in the paper noted (code/benchmark_liu2008/README.md) | STORED |
+| Energy conservation | passive; radiated = 1 - guided, minimum over 1400 scan points -6e-6 (truncation artefact of a near-cut-off mode, docs/16) | STORED |
+| Reciprocity |T_mn - T_nm| | <= 1e-7 in the scans used for Fig. 10 (EXECUTED on stored CSV); 7.8e-6 maximum over all WP4 scans | EXECUTED / STORED |
+| Order convergence at two optima | p 5 -> 7 changes partner power by <= 5e-5 | EXECUTED |
+| Coupled-mode model vs 2D | two modes fail for x34 (0.71), all trapped modes <= 0.004 for s/lambda0 >= 14; no rigorous bound | STORED |
+| Edge asymptotics | ratio computed/estimate 1.00-1.03 at s/lambda0 = 1600 (x34 H0 0.3 needs ~1600) | STORED |
+| Mode tracking | MAC continuation in material and depth; min MAC 0.99998 (this session), earlier WP4/WP5 values | EXECUTED / STORED |
+
+## 3. Manuscript claims against sources
+Every number in the abstract, Sections 4.1-4.6 and the conclusions was compared with the stored data (tables in `data/`, wp4, wp4_addendum, wp5_closure). One text error found and corrected (order-convergence statement quoted 4 -> 7; the data support 5 -> 7). The 98.8 % value is stated as a local numerical optimum for set A only.
+
+## 4. Not done / limits
+- No experimental validation; no commercial-code comparison; independent FEM shares the model equations.
+- Independent FEM at the long x34 point is converging, not converged.
+- Maps are limited to s/lambda0 <= 40 (x34 set A has a higher ridge outside).
+- Corner singularity exponent at the dip edges not derived.
+- Reduced-model remainder not attributed to radiation alone.
+- Reference list has 34 entries (the Research-Skills plan asks ~50-60); only entries with metadata checked in Crossref or the publisher are used. The focused literature search was limited to the sources below; no claim that nothing similar exists.
+- Fonts: STIXGeneral/Nimbus Roman instead of Times New Roman (not installed).
+- The journal class (elsarticle) is not installed; the manuscript uses `article`. No target journal was invented. Author name/affiliation were taken from the repository's CLAUDE.md; affiliation wording needs the author's confirmation.
+
+## 5. Literature and novelty (what was searched)
+Searched (2026-12): guided-wave mode conversion in thickness-varying plates (Pagneux-Maurel 2002/2006, Folguera-Harris 1999, El-Kettani 2004, Charau et al. 2025/2026; a 2026 Ultrasonics paper by Yu et al. on arbitrarily varying thickness was seen in listings but not read, so not cited), magneto-electro-elastic layered waves (Liu 2008, Chen 2007, Kong 2018, Nie 2012, Akshaya 2025), irregular-interface SH studies (Chattopadhyay 2008 and the author's papers), veering/coupled-mode/Landau-Zener references. In this material none computes a full two-dimensional multimode scattering matrix for an inclined-poled PE/PM layer with a dipped interface, with edge asymptotics and dataset re-optimisation. That is a statement about the sources read, not about all literature. A high conversion percentage is not itself claimed as novelty.

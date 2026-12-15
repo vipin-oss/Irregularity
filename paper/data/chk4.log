@@ -1,0 +1,4 @@
+r 0.920: 0.9586 at 58
+r 0.925: 0.9585 at 56
+r 0.930: 0.9471 at 54
+{'set': 'CLEVITE', 'case': 'x34', 'x0': [np.float64(0.92), np.float64(58.0)], 'r': 0.9205899379132929, 's': 58.59023385770698, 'partner': 0.970573135035998, 'same': 0.0004146970032662854, 'radiated': 0.019886586511161868, 'r_bounds': [0.8, 1.5], 's_bounds': [2, 120], 'success': True, 'message': 'Optimization terminated successfully.', 'nit': 29, 'nfev': 58, 'interior': True}

@@ -1,0 +1,158 @@
+{
+ "x12_CLEVITE": {
+  "set": "CLEVITE",
+  "case": "x12",
+  "x0": [
+   0.9096,
+   9.914
+  ],
+  "r": 0.9095608441747841,
+  "s": 9.914454793701648,
+  "partner": 0.9875557998625993,
+  "same": 0.002941966533462985,
+  "radiated": 0.008162294582045796,
+  "r_bounds": [
+   0.8,
+   1.5
+  ],
+  "s_bounds": [
+   2.0,
+   40
+  ],
+  "success": true,
+  "message": "Optimization terminated successfully.",
+  "nit": 21,
+  "nfev": 41,
+  "interior": true
+ },
+ "x12_TC20": {
+  "set": "TC20",
+  "case": "x12",
+  "x0": [
+   1.0847,
+   9.707
+  ],
+  "r": 1.0847413612742434,
+  "s": 9.707564375491742,
+  "partner": 0.9089145822682625,
+  "same": 0.08626619164413835,
+  "radiated": 0.0022391175788930885,
+  "r_bounds": [
+   0.8,
+   1.5
+  ],
+  "s_bounds": [
+   2.0,
+   40
+  ],
+  "success": true,
+  "message": "Optimization terminated successfully.",
+  "nit": 25,
+  "nfev": 48,
+  "interior": true
+ },
+ "x34_TC20": {
+  "set": "TC20",
+  "case": "x34",
+  "x0": [
+   1.0294,
+   17.875
+  ],
+  "r": 1.0294185651471113,
+  "s": 17.874340327760002,
+  "partner": 0.9538099517513783,
+  "same": 0.0005736519602790973,
+  "radiated": 0.02805838391082989,
+  "r_bounds": [
+   0.8,
+   1.5
+  ],
+  "s_bounds": [
+   2.0,
+   40
+  ],
+  "success": true,
+  "message": "Optimization terminated successfully.",
+  "nit": 22,
+  "nfev": 43,
+  "interior": true
+ },
+ "x34_CLEVITE_w40": {
+  "set": "CLEVITE",
+  "case": "x34",
+  "x0": [
+   0.9046,
+   39.4
+  ],
+  "r": 0.9045765194426744,
+  "s": 39.41497817139056,
+  "partner": 0.8869479075502626,
+  "same": 0.04125192550125876,
+  "radiated": 0.05696283285790979,
+  "r_bounds": [
+   0.8,
+   1.5
+  ],
+  "s_bounds": [
+   2.0,
+   40
+  ],
+  "success": true,
+  "message": "Optimization terminated successfully.",
+  "nit": 27,
+  "nfev": 52,
+  "interior": true
+ },
+ "x34_CLEVITE_w120": {
+  "set": "CLEVITE",
+  "case": "x34",
+  "x0": [
+   0.9046,
+   40.5
+  ],
+  "r": 0.9045760717488541,
+  "s": 39.41508565488417,
+  "partner": 0.8869479073762715,
+  "same": 0.041251006023431964,
+  "radiated": 0.05696427825239423,
+  "r_bounds": [
+   0.8,
+   1.5
+  ],
+  "s_bounds": [
+   2.0,
+   120
+  ],
+  "success": true,
+  "message": "Optimization terminated successfully.",
+  "nit": 36,
+  "nfev": 69,
+  "interior": true
+ },
+ "x34_CLEVITE_long": {
+  "set": "CLEVITE",
+  "case": "x34",
+  "x0": [
+   0.92,
+   58.0
+  ],
+  "r": 0.9205899379132929,
+  "s": 58.59023385770698,
+  "partner": 0.970573135035998,
+  "same": 0.0004146970032662854,
+  "radiated": 0.019886586511161868,
+  "r_bounds": [
+   0.8,
+   1.5
+  ],
+  "s_bounds": [
+   2,
+   120
+  ],
+  "success": true,
+  "message": "Optimization terminated successfully.",
+  "nit": 29,
+  "nfev": 58,
+  "interior": true
+ }
+}
