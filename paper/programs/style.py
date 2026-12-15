@@ -1,8 +1,8 @@
-"""One shared figure style (navy, brick, sage, ochre; STIX as the Times-compatible fallback)."""
+"""One shared figure style: the MATLAB default colour order (blue, orange, yellow, purple, green, cyan, maroon); STIX as the Times-compatible fallback."""
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-NAVY, BRICK, SAGE, OCHRE, GREY = "#2B4162", "#B0523C", "#5E8C6A", "#C29B4B", "#7A7A7A"
+NAVY, BRICK, SAGE, OCHRE, GREY = "#0072BD", "#D95319", "#77AC30", "#EDB120", "#7F7F7F"; PURPLE, CYAN, MAROON = "#7E2F8E", "#4DBEEE", "#A2142F"
 C = [NAVY, BRICK, SAGE, OCHRE]; LS = ["-", "--", "-.", ":"]
 plt.rcParams.update({"font.family": "STIXGeneral", "mathtext.fontset": "stix", "font.size": 9, "axes.labelsize": 9,
     "legend.fontsize": 8, "xtick.labelsize": 8, "ytick.labelsize": 8, "lines.linewidth": 1.3, "axes.linewidth": 0.7,
@@ -16,3 +16,15 @@ def grid(r, c, h, **kw):
     return f, ax
 def top_legend(f, a, ncol=4):
     h, l = a.get_legend_handles_labels(); f.legend(h, l, loc="outside upper center", ncol=ncol)
+
+def zoom_inset(ax, rect, xlim, ylim, lw=None, ticks=None):
+    """enlarged copy of the curves of ax inside an inset (no data altered); the zoomed window is outlined on the parent"""
+    ins = ax.inset_axes(rect)
+    for ln in ax.get_lines():
+        x, y = ln.get_xdata(), ln.get_ydata()
+        ins.plot(x, y, color=ln.get_color(), ls=ln.get_linestyle(), lw=lw or ln.get_linewidth())
+    ins.set_xlim(*xlim); ins.set_ylim(*ylim); ins.tick_params(labelsize=6, length=2, pad=1.5)
+    if ticks: ins.set_xticks(ticks[0]); ins.set_yticks(ticks[1])
+    for sp in ins.spines.values(): sp.set_linewidth(0.8)
+    ax.indicate_inset_zoom(ins, edgecolor="0.25", lw=0.8, alpha=1.0)
+    return ins

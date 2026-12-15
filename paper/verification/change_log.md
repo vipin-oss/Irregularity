@@ -32,3 +32,6 @@
 
 ## Single-file layout (q1-amm-single-file)
 - Preprint class option, 11 pt, A4, 25.4 mm margins; footer shows page number only; affiliation without label; supplementary Tables S1-S3 moved into Appendix D (numbered S1-S3 locally); supplement removed from the Overleaf ZIP and the manifest. 34 pages.
+
+## Figures v2 (q1-figures-v2)
+- fig01 rendered by render_geometry.py (z-buffer point splatting, procedural grain and brushed-metal textures) plus a 2D cross-section; style.py palette set to the MATLAB default order; zoom_inset helper; insets in fig03 (b,c) and fig08 (a); fig13 insets tried and dropped because the stored width grid is 0.5 wide; figure placement macro [!htbp] with placeins; captions of Figs. 1, 3 and 8 updated.

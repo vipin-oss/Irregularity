@@ -3,6 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{mathptmx}
 \usepackage{amsmath,amssymb,bm,graphicx,booktabs,siunitx}
+\usepackage[section]{placeins}
 \providecommand{\llbracket}{[\![}\providecommand{\rrbracket}{]\!]}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage[hidelinks]{hyperref}
@@ -12,7 +13,7 @@
 \makeatletter\setlength{\@fptop}{0pt}\setlength{\@fpsep}{14pt plus 1fil}\setlength{\@fpbot}{0pt plus 1fil}\makeatother
 \renewcommand{\topfraction}{0.9}\renewcommand{\floatpagefraction}{0.75}
 \graphicspath{{../figures/}}
-\newcommand{\fig}[2]{\begin{figure}[tbp]\centering\includegraphics[width=\linewidth]{#1}\caption{#2}\label{#1}\end{figure}}
+\newcommand{\fig}[2]{\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{#1}\caption{#2}\label{#1}\end{figure}}
 
 \begin{document}
 \date{}
