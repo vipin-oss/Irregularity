@@ -212,7 +212,7 @@ def f13():
             for q, (tag, l) in enumerate((("same", r"$\Omega=\Omega_0$"), ("own", "set's own crossing"), ("opt", "local optimum frequency"))):
                 a.plot(s, z[f"{case}_{name}_{tag}"], color=C[q], ls=LS[q], label=l)
             a.set_title(a.get_title(loc="left") + (" $M_1\\to M_2$" if case == "x12" else " $M_3\\to M_4$") + (", set A" if name == "CLEVITE" else ", set B"), loc="left", fontsize=9)
-            a.set_ylim(0, 1.05)
+            a.set_ylim(bottom=0)
     for a in ax[1]: a.set_xlabel(r"$s/\lambda_0$")
     for a in ax[:, 0]: a.set_ylabel("partner power")
     top_legend(f, ax[0, 0], 3); save(f, "fig13_materials")
@@ -260,9 +260,9 @@ def f17():
         d = ld(tag); m = d["s"] >= smin
         a.plot(d["s"][m], abs(d["ex"][m])**2, color=NAVY, label="coupled modes")
         a.plot(d["s"][m], abs(d["born"][m])**2, color=BRICK, ls="--", label="first order")
-        a.plot(d["s"][m], np.minimum(abs(d["E"][m])**2, 1.2), color=SAGE, ls="-.", label="edge term")
-        a.set_title(ttl, loc="left", fontsize=9); a.set_xlabel(r"$s/\lambda_0$"); a.set_ylim(0, 1.05)
-    ax[0, 0].set_ylabel("partner power"); ax[0, 0].legend(fontsize=7)
+        a.plot(d["s"][m], abs(d["E"][m])**2, color=SAGE, ls="-.", label="leading edge term")
+        a.set_title(ttl, loc="left", fontsize=9); a.set_xlabel(r"$s/\lambda_0$"); a.set_ylim(bottom=0)
+    ax[0, 0].set_ylabel(r"$|t|^2$"); top_legend(f, ax[0, 0], ncol=3)
     from scipy.signal import argrelextrema
     for tag, c, l, lab in (("x12_r1.0", NAVY, "-", r"$M_1\to M_2$, $\Omega_0$"), ("x34_r1.0", BRICK, "--", r"$M_3\to M_4$, $\Omega_0$"), ("x34_r0.9206", SAGE, "-.", r"$M_3\to M_4$, $0.9206\,\Omega_0$")):
         d = ld(tag); pk = argrelextrema(abs(d["ex"])**2, np.greater)[0]; pk = pk[d["s"][pk] >= 14]
@@ -272,9 +272,16 @@ def f17():
     ax[1, 0].axhline(0, color="k", lw=0.6); ax[1, 0].set_ylabel(r"offset of the maximum from $2\pi N$ ($\pi$)"); ax[1, 0].set_title("(c)", loc="left", fontsize=9)
     ax[1, 1].axhline(1, color="k", lw=0.6); ax[1, 1].set_ylabel("remainder / edge term"); ax[1, 1].set_title("(d)", loc="left", fontsize=9)
     for a in ax[1]: a.set_xlabel(r"$s/\lambda_0$")
-    ax[1, 0].legend(fontsize=7, loc="lower right"); save(f, "fig17_edge_phase")
+    handles, labels = ax[1, 0].get_legend_handles_labels()
+    f.legend(handles, labels, loc="outside lower center", ncol=3, fontsize=7)
+    save(f, "fig17_edge_phase")
 
 if __name__ == "__main__":
-    for n in (sys.argv[1:] or ["geometry", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9", "f10", "f11", "f12", "f13", "f14"]):
+    failures = []
+    for n in (sys.argv[1:] or ["geometry", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9", "f10", "f11", "f12", "f13", "f14", "f16", "f17"]):
         try: globals()[n](); print(n, "ok")
-        except Exception as e: print(n, "FAIL", type(e).__name__, e)
+        except Exception as e:
+            print(n, "FAIL", type(e).__name__, e)
+            failures.append(n)
+    if failures:
+        sys.exit(1)
