@@ -26,3 +26,6 @@
 
 ## Audit corrections (q1-audit-corrections)
 - Eleven statements corrected where the stored data disagreed with the text (see audit_corrections.md); four previously unstored values recomputed (chk18, chk19, chk20) and added to verify_numbers.py (31 checks). Table S3 display floor removed. Figures, tables other than S3, and all calculations unchanged.
+
+## Applied Mathematical Modelling format (q1-amm-format)
+- main.tex converted from article to elsarticle (review, sort&compress, elsarticle-num); front matter, abstract and keywords moved into frontmatter; eq. (scat) and (map) split with aligned, Table longfem set in footnotesize; AI declaration added before the data availability statement; Highlights.txt and AMM_author_items.md added. Text, numbers, figures and tables unchanged. PDF is now 66 pages because the review option sets double spacing and line numbers.

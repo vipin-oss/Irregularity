@@ -11,7 +11,10 @@ The domain is divided into quadrilateral elements. In each element the five unkn
 \subsection{Mesh that follows the interface}
 The mesh is built from columns in $x_1$ whose edges are placed at $x_1=\pm s/2$, so that the slope discontinuities of the profile coincide with element boundaries. In each column the vertical coordinate is mapped onto the reference coordinate $\xi$ of the flat structure ($-1\le\xi\le0$ in the layer, $0\le\xi\le L_s$ in the substrate) by
 \begin{equation}
-x_2=-1+(\xi+1)\,[1+d(x_1)]\quad(\xi\le0),\qquad x_2=d(x_1)+\xi\,\frac{L_s-d(x_1)}{L_s}\quad(0\le\xi\le L_s),\label{eq:map}
+\begin{aligned}
+x_2&=-1+(\xi+1)\,[1+d(x_1)]&&(\xi\le0),\\
+x_2&=d(x_1)+\xi\,\frac{L_s-d(x_1)}{L_s}&&(0\le\xi\le L_s),
+\end{aligned}\label{eq:map}
 \end{equation}
 so that the interface $\xi=0$ always lies on $x_2=d(x_1)$, and the nodes below $x_2=L_s$ are not moved. In the physical coordinates the derivatives follow from the chain rule,
 \begin{equation}

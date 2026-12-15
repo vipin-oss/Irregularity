@@ -1,0 +1,5 @@
+Mode-resolved scattering by a parabolic interface dip in a PZT-4/CoFe2O4 guide
+Local maxima of partner power: 0.988 for the lower pair, about 0.97 for the upper
+Conversion oscillates with dip width through interference of the dip parts
+The upper pair needs a third mode at the reference frequency
+Independent finite-element solutions agree with the long-dip result to about 1e-3
