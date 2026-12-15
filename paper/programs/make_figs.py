@@ -133,7 +133,7 @@ def f7():
 
 def f8():
     f, ax = grid(2, 2, 4.4, sharex=True)
-    for a, (case, col) in zip(ax.flat, [("x12", "partner"), ("x34", "same"), ("x12", "err"), ("x34", "err")]):
+    for a, (case, col) in zip(ax.flat, [("x12", "partner"), ("x34", "partner"), ("x12", "err"), ("x34", "err")]):
         z = mech(case); m = [str(x) for x in z["modes"]]; k = m.index(OUT[case] if col == "partner" else INC[case]) if col != "err" else m.index(OUT[case])
         d = scan(case, 0.3); d = d[(d.incident == INC[case]) & (d.kind == "T") & (d.outgoing == m[k]) & (d.s_over_lambda <= 60)].sort_values("s_over_lambda")
         sl = z["sl"]; sel = sl <= 60
