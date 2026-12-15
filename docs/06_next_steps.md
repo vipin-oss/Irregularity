@@ -1,6 +1,6 @@
 # Next steps and decision log
 
-## Next steps
+## Historical next steps for the original flexomagnetic plan
 - [x] Code the Liu 2008 flat model and check it on the classical Love limit (code/benchmark_liu2008).
 - [x] Liu 2008 PDF checked; Figs. 2, 4, 5 reproduced (code/benchmark_liu2008/README.md).
 - [ ] Benchmark 2: Nie et al. 2013 (imperfect bond); needs its PDF.
@@ -77,3 +77,5 @@
 - 2026-12-15 (revision stage, completed): Manuscript rewritten in the author's style: 6 sections + 3 appendices, 31 pages, ~9.7k words of text (excluding equations and references), 13 figures (fig09 balance and fig12 asymptotics kept as supplementary files only), 57 cited references (all checked; unverifiable DOIs omitted). Decisions: (a) the finest independent-FEM mesh at the long x34 point is not retried (memory); the intermediate value 0.9675 is kept with a stated convergence limit of a few 1e-3; (b) the asymptotic 1/s^2 law is presented only as a leading-order envelope of interference maxima, with the edge amplitude formula |t| = (4 H0 |C| /(s |dk|)) |1 + exp(i dphi)|; maxima sit near odd multiples of pi with a slowly decreasing offset; (c) extended long map finished: highest sampled value 0.9586 (r 0.92, s/lambda0 58), local search 0.9706; branch absent at r 0.88, 0.89 and 0.96 (NaN/zero); (d) audit language removed from the manuscript; (e) old 17-page version kept as main_stage1.tex / *_stage1.pdf. Not submitted, not merged; author details/funding/declarations left as placeholders.
 
 - 2026-12-15 (q1-manuscript-revision, final technical revision): long-dip FEM refined on five meshes via column-condensed solver (finest 0.9711, SEM 0.9706 / refined 0.9711); peak re-optimised under refined settings (shift 3e-4 in r, 0.1 in s/lambda0); direct radiation accounting extended to long-dip and near-cut-off cases (closure <= 5e-13); flat-guide/margin/complex SEM-vs-FEM checks; detuned-frequency mechanism comparison (pair, M2-M3-M4, all modes); edge-term vs interior remainder reconciled; 0.82/0.80 values traced; metallised-surface sensitivity run. 'Approximately 97 %' kept. Not merged, not submitted.
+
+- 2026-12-15 (presentation review): prior interim FEM and compilation notes describe historical checkpoints. The final numerical baseline is commit `0ef39c6`. The figure and wording review uses that commit's raw evidence.
