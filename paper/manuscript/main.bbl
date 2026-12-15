@@ -1,418 +1,370 @@
-\begin{thebibliography}{57}
-\providecommand{\natexlab}[1]{#1}
-\providecommand{\url}[1]{\texttt{#1}}
-\expandafter\ifx\csname urlstyle\endcsname\relax
-  \providecommand{\doi}[1]{doi: #1}\else
-  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
 
-\bibitem[Rose(2014)]{Rose2014}
-Joseph~L. Rose.
-\newblock \emph{Ultrasonic Guided Waves in Solid Media}.
-\newblock Cambridge University Press, 2014.
+\bibitem{Rose2014}
+J.~L. Rose, Ultrasonic Guided Waves in Solid Media, Cambridge University Press,
+  2014.
 
-\bibitem[Bleustein(1968)]{Bleustein1968}
-J.~L. Bleustein.
-\newblock A new surface wave in piezoelectric materials.
-\newblock \emph{Appl. Phys. Lett.}, 13:\penalty0 412--413, 1968.
-\newblock \doi{10.1063/1.1652495}.
+\bibitem{Bleustein1968}
+J.~L. Bleustein, A new surface wave in piezoelectric materials, Appl. Phys.
+  Lett. 13 (1968) 412--413.
+\newblock \href {https://doi.org/10.1063/1.1652495}
+  {\path{doi:10.1063/1.1652495}}.
 
-\bibitem[Eerenstein et~al.(2006)Eerenstein, Mathur, and Scott]{Eerenstein2006}
-W.~Eerenstein, N.~D. Mathur, and J.~F. Scott.
-\newblock Multiferroic and magnetoelectric materials.
-\newblock \emph{Nature}, 442\penalty0 (7104):\penalty0 759--765, 2006.
-\newblock \doi{10.1038/nature05023}.
+\bibitem{Eerenstein2006}
+W.~Eerenstein, N.~D. Mathur, J.~F. Scott, Multiferroic and magnetoelectric
+  materials, Nature 442~(7104) (2006) 759--765.
+\newblock \href {https://doi.org/10.1038/nature05023}
+  {\path{doi:10.1038/nature05023}}.
 
-\bibitem[Nan et~al.(2008)Nan, Bichurin, Dong, Viehland, and
-  Srinivasan]{Nan2008}
-C.-W. Nan, M.~I. Bichurin, S.~Dong, D.~Viehland, and G.~Srinivasan.
-\newblock Multiferroic magnetoelectric composites: historical perspective,
-  status, and future directions.
-\newblock \emph{J. Appl. Phys.}, 103:\penalty0 031101, 2008.
-\newblock \doi{10.1063/1.2836410}.
+\bibitem{Nan2008}
+C.-W. Nan, M.~I. Bichurin, S.~Dong, D.~Viehland, G.~Srinivasan, Multiferroic
+  magnetoelectric composites: historical perspective, status, and future
+  directions, J. Appl. Phys. 103 (2008) 031101.
+\newblock \href {https://doi.org/10.1063/1.2836410}
+  {\path{doi:10.1063/1.2836410}}.
 
-\bibitem[Liu et~al.(2008)Liu, Fang, Wei, and Zhao]{Liu2008}
-Jinxi Liu, Daining Fang, Weiyi Wei, and Xiaofang Zhao.
-\newblock Love waves in layered piezoelectric/piezomagnetic structures.
-\newblock \emph{J. Sound Vib.}, 315:\penalty0 146--156, 2008.
-\newblock \doi{10.1016/j.jsv.2008.01.055}.
+\bibitem{Liu2008}
+J.~Liu, D.~Fang, W.~Wei, X.~Zhao, Love waves in layered
+  piezoelectric/piezomagnetic structures, J. Sound Vib. 315 (2008) 146--156.
+\newblock \href {https://doi.org/10.1016/j.jsv.2008.01.055}
+  {\path{doi:10.1016/j.jsv.2008.01.055}}.
 
-\bibitem[Ezzin et~al.(2016)Ezzin, {Ben Amor}, and {Ben Ghozlen}]{Ezzin2016}
-Hamdi Ezzin, Morched {Ben Amor}, and Mohamed~Hedi {Ben Ghozlen}.
-\newblock Love waves propagation in a transversely isotropic piezoelectric
-  layer on a piezomagnetic half-space.
-\newblock \emph{Ultrasonics}, 69, 2016.
+\bibitem{Ezzin2016}
+H.~Ezzin, M.~{Ben Amor}, M.~H. {Ben Ghozlen}, Love waves propagation in a
+  transversely isotropic piezoelectric layer on a piezomagnetic half-space,
+  Ultrasonics 69 (2016).
 
-\bibitem[Du et~al.(2007)Du, Jin, and Wang]{Du2007}
-J.~Du, X.~Jin, and J.~Wang.
-\newblock Love wave propagation in layered magneto-electro-elastic structures
-  with initial stress.
-\newblock \emph{Acta Mechanica}, 192\penalty0 (1--4):\penalty0 169--189, 2007.
-\newblock \doi{10.1007/s00707-006-0435-3}.
+\bibitem{Du2007}
+J.~Du, X.~Jin, J.~Wang, Love wave propagation in layered
+  magneto-electro-elastic structures with initial stress, Acta Mechanica
+  192~(1--4) (2007) 169--189.
+\newblock \href {https://doi.org/10.1007/s00707-006-0435-3}
+  {\path{doi:10.1007/s00707-006-0435-3}}.
 
-\bibitem[Zhang et~al.(2008)Zhang, Shen, and Du]{Zhang2008}
-J.~Zhang, Y.~P. Shen, and J.~K. Du.
-\newblock The effect of inhomogeneous initial stress on {Love} wave propagation
-  in layered magneto-electro-elastic structures.
-\newblock \emph{Smart Materials and Structures}, 17\penalty0 (2):\penalty0
-  025026, 2008.
+\bibitem{Zhang2008}
+J.~Zhang, Y.~P. Shen, J.~K. Du, The effect of inhomogeneous initial stress on
+  {Love} wave propagation in layered magneto-electro-elastic structures, Smart
+  Materials and Structures 17~(2) (2008) 025026.
 
-\bibitem[Calas et~al.(2008)Calas, Otero, Rodr{\'\i}guez-Ramos,
-  et~al.]{Calas2008}
-H.~Calas, J.~A. Otero, R.~Rodr{\'\i}guez-Ramos, et~al.
-\newblock Dispersion relations for {SH} wave in magneto-electro-elastic
-  heterostructures.
-\newblock \emph{International Journal of Solids and Structures}, 45\penalty0
-  (20):\penalty0 5356--5367, 2008.
-\newblock \doi{10.1016/j.ijsolstr.2008.05.017}.
+\bibitem{Calas2008}
+H.~Calas, J.~A. Otero, R.~Rodr{\'\i}guez-Ramos, et~al., Dispersion relations
+  for {SH} wave in magneto-electro-elastic heterostructures, International
+  Journal of Solids and Structures 45~(20) (2008) 5356--5367.
+\newblock \href {https://doi.org/10.1016/j.ijsolstr.2008.05.017}
+  {\path{doi:10.1016/j.ijsolstr.2008.05.017}}.
 
-\bibitem[Chen et~al.(2007)Chen, Pan, and Chen]{Chen2007}
-Jiangyi Chen, Ernian Pan, and Hualing Chen.
-\newblock Wave propagation in magneto-electro-elastic multilayered plates.
-\newblock \emph{Int. J. Solids Struct.}, 44:\penalty0 1073--1085, 2007.
-\newblock \doi{10.1016/j.ijsolstr.2006.06.003}.
+\bibitem{Chen2007}
+J.~Chen, E.~Pan, H.~Chen, Wave propagation in magneto-electro-elastic
+  multilayered plates, Int. J. Solids Struct. 44 (2007) 1073--1085.
+\newblock \href {https://doi.org/10.1016/j.ijsolstr.2006.06.003}
+  {\path{doi:10.1016/j.ijsolstr.2006.06.003}}.
 
-\bibitem[Kong et~al.(2018)Kong, Tian, Xu, and Liu]{Kong2018}
-Yanping Kong, Ruomeng Tian, Jie Xu, and Jinxi Liu.
-\newblock Propagation behavior of {SH} waves in a piezomagnetic substrate with
-  an orthorhombic piezoelectric layer.
-\newblock \emph{Appl. Math. Mech. (Engl. Ed.)}, 39:\penalty0 207--218, 2018.
-\newblock \doi{10.1007/s10483-018-2295-6}.
+\bibitem{Kong2018}
+Y.~Kong, R.~Tian, J.~Xu, J.~Liu, Propagation behavior of {SH} waves in a
+  piezomagnetic substrate with an orthorhombic piezoelectric layer, Appl. Math.
+  Mech. (Engl. Ed.) 39 (2018) 207--218.
+\newblock \href {https://doi.org/10.1007/s10483-018-2295-6}
+  {\path{doi:10.1007/s10483-018-2295-6}}.
 
-\bibitem[Jin et~al.(2001)Jin, Wang, and Wang]{Jin2001}
-F.~Jin, Z.~K. Wang, and T.~J. Wang.
-\newblock The {Bleustein--Gulyaev} ({B--G}) wave in a piezoelectric layered
-  half-space.
-\newblock \emph{International Journal of Engineering Science}, 39\penalty0
-  (11):\penalty0 1271--1285, 2001.
+\bibitem{Jin2001}
+F.~Jin, Z.~K. Wang, T.~J. Wang, The {Bleustein--Gulyaev} ({B--G}) wave in a
+  piezoelectric layered half-space, International Journal of Engineering
+  Science 39~(11) (2001) 1271--1285.
 
-\bibitem[Liu et~al.(2010)Liu, Wang, and Wang]{Liu2010}
-J.~Liu, Y.~Wang, and B.~Wang.
-\newblock Propagation of shear horizontal surface waves in a layered
-  piezoelectric half-space with an imperfect interface.
-\newblock \emph{IEEE Transactions on Ultrasonics, Ferroelectrics, and Frequency
-  Control}, 57\penalty0 (8):\penalty0 1875--1879, 2010.
+\bibitem{Liu2010}
+J.~Liu, Y.~Wang, B.~Wang, Propagation of shear horizontal surface waves in a
+  layered piezoelectric half-space with an imperfect interface, IEEE
+  Transactions on Ultrasonics, Ferroelectrics, and Frequency Control 57~(8)
+  (2010) 1875--1879.
 
-\bibitem[Nie et~al.(2012)Nie, Liu, Fang, and An]{Nie2012}
-Guoquan Nie, Jinxi Liu, Xueqian Fang, and Zijun An.
-\newblock Shear horizontal ({SH}) waves propagating in
-  piezoelectric--piezomagnetic bilayer system with an imperfect interface.
-\newblock \emph{Acta Mech.}, 223:\penalty0 1999--2009, 2012.
-\newblock \doi{10.1007/s00707-012-0680-6}.
+\bibitem{Nie2012}
+G.~Nie, J.~Liu, X.~Fang, Z.~An, Shear horizontal ({SH}) waves propagating in
+  piezoelectric--piezomagnetic bilayer system with an imperfect interface, Acta
+  Mech. 223 (2012) 1999--2009.
+\newblock \href {https://doi.org/10.1007/s00707-012-0680-6}
+  {\path{doi:10.1007/s00707-012-0680-6}}.
 
-\bibitem[Akshaya et~al.(2025)Akshaya, Kumar, and Hemalatha]{Akshaya2025}
-Anandakrishnan Akshaya, Santosh Kumar, and Kulandhaivel Hemalatha.
-\newblock Propagation of shear horizontal wave at magneto-electro-elastic
-  structure subjected to mechanically imperfect interface.
-\newblock \emph{Mech. Adv. Compos. Struct.}, 12:\penalty0 97--114, 2025.
-\newblock \doi{10.22075/macs.2024.32653.1596}.
+\bibitem{Akshaya2025}
+A.~Akshaya, S.~Kumar, K.~Hemalatha, Propagation of shear horizontal wave at
+  magneto-electro-elastic structure subjected to mechanically imperfect
+  interface, Mech. Adv. Compos. Struct. 12 (2025) 97--114.
+\newblock \href {https://doi.org/10.22075/macs.2024.32653.1596}
+  {\path{doi:10.22075/macs.2024.32653.1596}}.
 
-\bibitem[Mace and Manconi(2012)]{MaceManconi2012}
-B.~R. Mace and E.~Manconi.
-\newblock Wave motion and dispersion phenomena: veering, locking and strong
-  coupling effects.
-\newblock \emph{J. Acoust. Soc. Am.}, 131:\penalty0 1015--1028, 2012.
-\newblock \doi{10.1121/1.3672647}.
+\bibitem{MaceManconi2012}
+B.~R. Mace, E.~Manconi, Wave motion and dispersion phenomena: veering, locking
+  and strong coupling effects, J. Acoust. Soc. Am. 131 (2012) 1015--1028.
+\newblock \href {https://doi.org/10.1121/1.3672647}
+  {\path{doi:10.1121/1.3672647}}.
 
-\bibitem[Chattopadhyay et~al.(2008)Chattopadhyay, Gupta, Sharma, and
-  Kumari]{Chattopadhyay2008}
-A.~Chattopadhyay, S.~Gupta, V.~K. Sharma, and Pato Kumari.
-\newblock Propagation of {SH} waves in an irregular monoclinic crustal layer.
-\newblock \emph{Arch. Appl. Mech.}, 78:\penalty0 989--999, 2008.
-\newblock \doi{10.1007/s00419-008-0209-6}.
+\bibitem{Chattopadhyay2008}
+A.~Chattopadhyay, S.~Gupta, V.~K. Sharma, P.~Kumari, Propagation of {SH} waves
+  in an irregular monoclinic crustal layer, Arch. Appl. Mech. 78 (2008)
+  989--999.
+\newblock \href {https://doi.org/10.1007/s00419-008-0209-6}
+  {\path{doi:10.1007/s00419-008-0209-6}}.
 
-\bibitem[Gupta et~al.(2026)Gupta, Das, Marin, Almohsen, and
-  Dutta]{Gupta2026AMM}
-Vipin Gupta, Soumik Das, Marin Marin, Bandar Almohsen, and Rachaita Dutta.
-\newblock Modeling {SH}-wave dynamics in a size-dependent
-  poroelastic-flexomagnetic layered waveguide structure with parabolic
-  interfacial discontinuity.
-\newblock \emph{Appl. Math. Model.}, 150:\penalty0 116393, 2026.
-\newblock \doi{10.1016/j.apm.2025.116393}.
+\bibitem{Gupta2026AMM}
+V.~Gupta, S.~Das, M.~Marin, B.~Almohsen, R.~Dutta, Modeling {SH}-wave dynamics
+  in a size-dependent poroelastic-flexomagnetic layered waveguide structure
+  with parabolic interfacial discontinuity, Appl. Math. Model. 150 (2026)
+  116393.
+\newblock \href {https://doi.org/10.1016/j.apm.2025.116393}
+  {\path{doi:10.1016/j.apm.2025.116393}}.
 
-\bibitem[Meghana et~al.(2025{\natexlab{a}})Meghana, Dutta, Gupta, Das, Singhal,
-  Sur, and Almohsen]{Meghana2025EJMA}
-A.~R. Meghana, Rachaita Dutta, Vipin Gupta, Soumik Das, Abhinav Singhal, Abhik
-  Sur, and Bandar Almohsen.
-\newblock Shear waves induced vibration in a size-dependent loosely-bonded
+\bibitem{Meghana2025EJMA}
+A.~R. Meghana, R.~Dutta, V.~Gupta, S.~Das, A.~Singhal, A.~Sur, B.~Almohsen,
+  Shear waves induced vibration in a size-dependent loosely-bonded
   viscoelastic--flexoelectric material structure subjected to fractional
-  derivative.
-\newblock \emph{Eur. J. Mech. A/Solids}, 112:\penalty0 105666,
-  2025{\natexlab{a}}.
-\newblock \doi{10.1016/j.euromechsol.2025.105666}.
+  derivative, Eur. J. Mech. A/Solids 112 (2025) 105666.
+\newblock \href {https://doi.org/10.1016/j.euromechsol.2025.105666}
+  {\path{doi:10.1016/j.euromechsol.2025.105666}}.
 
-\bibitem[Meghana et~al.(2025{\natexlab{b}})Meghana, Dutta, Gupta, Singhal,
-  Craciun, and Das]{Meghana2025MAMS}
-A.~R. Meghana, Rachaita Dutta, Vipin Gupta, Abhinav Singhal, Eduard-Marius
-  Craciun, and Soumik Das.
-\newblock Size-dependent analysis of surface wave in irregular fractured porous
-  seabed subjected to fractional-order derivative.
-\newblock \emph{Mech. Adv. Mater. Struct.}, 2025{\natexlab{b}}.
-\newblock \doi{10.1080/15376494.2024.2440131}.
+\bibitem{Meghana2025MAMS}
+A.~R. Meghana, R.~Dutta, V.~Gupta, A.~Singhal, E.-M. Craciun, S.~Das,
+  Size-dependent analysis of surface wave in irregular fractured porous seabed
+  subjected to fractional-order derivative, Mech. Adv. Mater. Struct. (2025).
+\newblock \href {https://doi.org/10.1080/15376494.2024.2440131}
+  {\path{doi:10.1080/15376494.2024.2440131}}.
 
-\bibitem[Meghana et~al.(2026)Meghana, Das, Dutta, Gupta, Yaylac{\i}, Almalki,
-  Ghatasheh, and Flah]{Meghana2026SciRep}
-A.~R. Meghana, Soumik Das, Rachaita Dutta, Vipin Gupta, Murat Yaylac{\i},
-  Faisal Muteb~K. Almalki, Mohammad Ghatasheh, and Aymen Flah.
-\newblock Frictional moving load-induced dynamic response of a porous
-  piezoelectric micro/nano plate with superficial parabolic discontinuity.
-\newblock \emph{Sci. Rep.}, 16:\penalty0 4259, 2026.
-\newblock \doi{10.1038/s41598-025-34351-2}.
+\bibitem{Meghana2026SciRep}
+A.~R. Meghana, S.~Das, R.~Dutta, V.~Gupta, M.~Yaylac{\i}, F.~M.~K. Almalki,
+  M.~Ghatasheh, A.~Flah, Frictional moving load-induced dynamic response of a
+  porous piezoelectric micro/nano plate with superficial parabolic
+  discontinuity, Sci. Rep. 16 (2026) 4259.
+\newblock \href {https://doi.org/10.1038/s41598-025-34351-2}
+  {\path{doi:10.1038/s41598-025-34351-2}}.
 
-\bibitem[Castaings et~al.(2002)Castaings, Le~Cl{\'e}zio, and
-  Hosten]{Castaings2002}
-M.~Castaings, E.~Le~Cl{\'e}zio, and B.~Hosten.
-\newblock Modal decomposition method for modeling the interaction of {Lamb}
-  waves with cracks.
-\newblock \emph{J. Acoust. Soc. Am.}, 112:\penalty0 2567--2582, 2002.
-\newblock \doi{10.1121/1.1500756}.
+\bibitem{Castaings2002}
+M.~Castaings, E.~Le~Cl{\'e}zio, B.~Hosten, Modal decomposition method for
+  modeling the interaction of {Lamb} waves with cracks, J. Acoust. Soc. Am. 112
+  (2002) 2567--2582.
+\newblock \href {https://doi.org/10.1121/1.1500756}
+  {\path{doi:10.1121/1.1500756}}.
 
-\bibitem[Lowe et~al.(1998)Lowe, Alleyne, and Cawley]{Lowe1998}
-M.~J.~S. Lowe, D.~N. Alleyne, and P.~Cawley.
-\newblock Defect detection in pipes using guided waves.
-\newblock \emph{Ultrasonics}, 36:\penalty0 147--154, 1998.
-\newblock \doi{10.1016/S0041-624X(97)00038-3}.
+\bibitem{Lowe1998}
+M.~J.~S. Lowe, D.~N. Alleyne, P.~Cawley, Defect detection in pipes using guided
+  waves, Ultrasonics 36 (1998) 147--154.
+\newblock \href {https://doi.org/10.1016/S0041-624X(97)00038-3}
+  {\path{doi:10.1016/S0041-624X(97)00038-3}}.
 
-\bibitem[Cho and Rose(1996)]{ChoRose1996}
-Younho Cho and Joseph~L. Rose.
-\newblock A boundary element solution for a mode conversion study on the edge
-  reflection of lamb waves.
-\newblock \emph{Journal of the Acoustical Society of America}, 99\penalty0
-  (4):\penalty0 2097--2109, 1996.
+\bibitem{ChoRose1996}
+Y.~Cho, J.~L. Rose, A boundary element solution for a mode conversion study on
+  the edge reflection of lamb waves, Journal of the Acoustical Society of
+  America 99~(4) (1996) 2097--2109.
 
-\bibitem[Cho(2000)]{Cho2000}
-Younho Cho.
-\newblock Estimation of ultrasonic guided wave mode conversion in a plate with
-  thickness variation.
-\newblock \emph{IEEE Transactions on Ultrasonics, Ferroelectrics, and Frequency
-  Control}, 47\penalty0 (3):\penalty0 591--603, 2000.
-\newblock \doi{10.1109/58.842046}.
+\bibitem{Cho2000}
+Y.~Cho, Estimation of ultrasonic guided wave mode conversion in a plate with
+  thickness variation, IEEE Transactions on Ultrasonics, Ferroelectrics, and
+  Frequency Control 47~(3) (2000) 591--603.
+\newblock \href {https://doi.org/10.1109/58.842046}
+  {\path{doi:10.1109/58.842046}}.
 
-\bibitem[Marical et~al.(2007)Marical, Ech-Cherif El-Kettani, and
-  Predoi]{Marical2007}
-P.~Marical, M.~Ech-Cherif El-Kettani, and M.~V. Predoi.
-\newblock Guided waves in elastic plates with {Gaussian} section variation:
-  experimental and numerical results.
-\newblock \emph{Ultrasonics}, 47\penalty0 (1), 2007.
+\bibitem{Marical2007}
+P.~Marical, M.~Ech-Cherif El-Kettani, M.~V. Predoi, Guided waves in elastic
+  plates with {Gaussian} section variation: experimental and numerical results,
+  Ultrasonics 47~(1) (2007).
 
-\bibitem[Ech-Cherif El-Kettani et~al.(2004)Ech-Cherif El-Kettani, Lupp{\'e},
-  and Guillet]{ElKettani2004}
-M.~Ech-Cherif El-Kettani, F.~Lupp{\'e}, and A.~Guillet.
-\newblock Guided waves in a plate with linearly varying thickness: experimental
-  and numerical results.
-\newblock \emph{Ultrasonics}, 42:\penalty0 807--812, 2004.
-\newblock \doi{10.1016/j.ultras.2004.01.071}.
+\bibitem{ElKettani2004}
+M.~Ech-Cherif El-Kettani, F.~Lupp{\'e}, A.~Guillet, Guided waves in a plate
+  with linearly varying thickness: experimental and numerical results,
+  Ultrasonics 42 (2004) 807--812.
+\newblock \href {https://doi.org/10.1016/j.ultras.2004.01.071}
+  {\path{doi:10.1016/j.ultras.2004.01.071}}.
 
-\bibitem[Kubrusly et~al.(2019{\natexlab{a}})Kubrusly, Freitas, {von der Weid},
-  and Dixon]{Kubrusly2019a}
-Alan~C. Kubrusly, Miguel~A. Freitas, Jean~Pierre {von der Weid}, and Steve
-  Dixon.
-\newblock Interaction of {SH} guided waves with wall thinning.
-\newblock \emph{NDT \& E International}, 101:\penalty0 94--103,
-  2019{\natexlab{a}}.
-\newblock \doi{10.1016/j.ndteint.2018.10.007}.
+\bibitem{Kubrusly2019a}
+A.~C. Kubrusly, M.~A. Freitas, J.~P. {von der Weid}, S.~Dixon, Interaction of
+  {SH} guided waves with wall thinning, NDT \& E International 101 (2019)
+  94--103.
+\newblock \href {https://doi.org/10.1016/j.ndteint.2018.10.007}
+  {\path{doi:10.1016/j.ndteint.2018.10.007}}.
 
-\bibitem[Kubrusly et~al.(2019{\natexlab{b}})Kubrusly, {von der Weid}, and
-  Dixon]{Kubrusly2019b}
-Alan~C. Kubrusly, Jean~Pierre {von der Weid}, and Steve~M. Dixon.
-\newblock Experimental and numerical investigation of the interaction of the
-  first four {SH} guided wave modes with symmetric and non-symmetric
-  discontinuities in plates.
-\newblock \emph{NDT \& E International}, 108:\penalty0 102175,
-  2019{\natexlab{b}}.
-\newblock \doi{10.1016/j.ndteint.2019.102175}.
+\bibitem{Kubrusly2019b}
+A.~C. Kubrusly, J.~P. {von der Weid}, S.~M. Dixon, Experimental and numerical
+  investigation of the interaction of the first four {SH} guided wave modes
+  with symmetric and non-symmetric discontinuities in plates, NDT \& E
+  International 108 (2019) 102175.
+\newblock \href {https://doi.org/10.1016/j.ndteint.2019.102175}
+  {\path{doi:10.1016/j.ndteint.2019.102175}}.
 
-\bibitem[Pau and Achillopoulou(2017)]{Pau2017}
-Annamaria Pau and Dimitra~V. Achillopoulou.
-\newblock Interaction of shear and {Rayleigh--Lamb} waves with notches and
-  voids in plate waveguides.
-\newblock \emph{Materials}, 10\penalty0 (7):\penalty0 841, 2017.
-\newblock \doi{10.3390/ma10070841}.
+\bibitem{Pau2017}
+A.~Pau, D.~V. Achillopoulou, Interaction of shear and {Rayleigh--Lamb} waves
+  with notches and voids in plate waveguides, Materials 10~(7) (2017) 841.
+\newblock \href {https://doi.org/10.3390/ma10070841}
+  {\path{doi:10.3390/ma10070841}}.
 
-\bibitem[Bramhavar et~al.(2011)Bramhavar, Prada, Maznev, Every, Norris, and
-  Murray]{Bramhavar2011}
-Suraj Bramhavar, Claire Prada, Alexei~A. Maznev, Arthur~G. Every, Theodore~B.
-  Norris, and Todd~W. Murray.
-\newblock Negative refraction and focusing of elastic {Lamb} waves at an
-  interface.
-\newblock \emph{Physical Review B}, 83:\penalty0 014106, 2011.
-\newblock \doi{10.1103/PhysRevB.83.014106}.
+\bibitem{Bramhavar2011}
+S.~Bramhavar, C.~Prada, A.~A. Maznev, A.~G. Every, T.~B. Norris, T.~W. Murray,
+  Negative refraction and focusing of elastic {Lamb} waves at an interface,
+  Physical Review B 83 (2011) 014106.
+\newblock \href {https://doi.org/10.1103/PhysRevB.83.014106}
+  {\path{doi:10.1103/PhysRevB.83.014106}}.
 
-\bibitem[Philippe et~al.(2015)Philippe, Murray, and Prada]{Philippe2015}
-Franck~D. Philippe, Todd~W. Murray, and Claire Prada.
-\newblock Focusing on plates: controlling guided waves using negative
-  refraction.
-\newblock \emph{Scientific Reports}, 5:\penalty0 11112, 2015.
-\newblock \doi{10.1038/srep11112}.
+\bibitem{Philippe2015}
+F.~D. Philippe, T.~W. Murray, C.~Prada, Focusing on plates: controlling guided
+  waves using negative refraction, Scientific Reports 5 (2015) 11112.
+\newblock \href {https://doi.org/10.1038/srep11112}
+  {\path{doi:10.1038/srep11112}}.
 
-\bibitem[Pagneux and Maurel(2002)]{PagneuxMaurel2002}
-V.~Pagneux and A.~Maurel.
-\newblock Lamb wave propagation in inhomogeneous elastic waveguides.
-\newblock \emph{Proc. R. Soc. Lond. A}, 458:\penalty0 1913--1930, 2002.
-\newblock \doi{10.1098/rspa.2001.0950}.
+\bibitem{PagneuxMaurel2002}
+V.~Pagneux, A.~Maurel, Lamb wave propagation in inhomogeneous elastic
+  waveguides, Proc. R. Soc. Lond. A 458 (2002) 1913--1930.
+\newblock \href {https://doi.org/10.1098/rspa.2001.0950}
+  {\path{doi:10.1098/rspa.2001.0950}}.
 
-\bibitem[Pagneux and Maurel(2006)]{PagneuxMaurel2006}
-V.~Pagneux and A.~Maurel.
-\newblock Lamb wave propagation in elastic waveguides with variable thickness.
-\newblock \emph{Proc. R. Soc. A}, 462:\penalty0 1315--1339, 2006.
-\newblock \doi{10.1098/rspa.2005.1612}.
+\bibitem{PagneuxMaurel2006}
+V.~Pagneux, A.~Maurel, Lamb wave propagation in elastic waveguides with
+  variable thickness, Proc. R. Soc. A 462 (2006) 1315--1339.
+\newblock \href {https://doi.org/10.1098/rspa.2005.1612}
+  {\path{doi:10.1098/rspa.2005.1612}}.
 
-\bibitem[Folguera and Harris(1999)]{Folguera1999}
-A.~Folguera and J.~G. Harris.
-\newblock Coupled {Rayleigh} surface waves in a slowly varying elastic
-  waveguide.
-\newblock \emph{Proc. R. Soc. Lond. A}, 455:\penalty0 917--931, 1999.
-\newblock \doi{10.1098/rspa.1999.0341}.
+\bibitem{Folguera1999}
+A.~Folguera, J.~G. Harris, Coupled {Rayleigh} surface waves in a slowly varying
+  elastic waveguide, Proc. R. Soc. Lond. A 455 (1999) 917--931.
+\newblock \href {https://doi.org/10.1098/rspa.1999.0341}
+  {\path{doi:10.1098/rspa.1999.0341}}.
 
-\bibitem[Charau et~al.(2025)Charau, Laurent, and Valier-Brasier]{Charau2025}
-A.~Y. Charau, J.~Laurent, and T.~Valier-Brasier.
-\newblock Adiabatic {Lamb} modes in {3D} tapered waveguides: cut-off effects
-  and {ZGV} resonances.
-\newblock \emph{Ultrasonics}, 155:\penalty0 107733, 2025.
-\newblock \doi{10.1016/j.ultras.2025.107733}.
+\bibitem{Charau2025}
+A.~Y. Charau, J.~Laurent, T.~Valier-Brasier, Adiabatic {Lamb} modes in {3D}
+  tapered waveguides: cut-off effects and {ZGV} resonances, Ultrasonics 155
+  (2025) 107733.
+\newblock \href {https://doi.org/10.1016/j.ultras.2025.107733}
+  {\path{doi:10.1016/j.ultras.2025.107733}}.
 
-\bibitem[Charau et~al.(2026)Charau, Laurent, and Valier-Brasier]{Charau2026}
-A.~Y. Charau, J.~Laurent, and T.~Valier-Brasier.
-\newblock Tunneling of elastic waves in a tapered waveguide.
-\newblock \emph{Phys. Rev. Lett.}, 136:\penalty0 017202, 2026.
-\newblock \doi{10.1103/18p2-8qtp}.
+\bibitem{Charau2026}
+A.~Y. Charau, J.~Laurent, T.~Valier-Brasier, Tunneling of elastic waves in a
+  tapered waveguide, Phys. Rev. Lett. 136 (2026) 017202.
+\newblock \href {https://doi.org/10.1103/18p2-8qtp}
+  {\path{doi:10.1103/18p2-8qtp}}.
 
-\bibitem[Yariv(1973)]{Yariv1973}
-A.~Yariv.
-\newblock Coupled-mode theory for guided-wave optics.
-\newblock \emph{IEEE J. Quantum Electron.}, 9:\penalty0 919--933, 1973.
-\newblock \doi{10.1109/JQE.1973.1077767}.
+\bibitem{Yariv1973}
+A.~Yariv, Coupled-mode theory for guided-wave optics, IEEE J. Quantum Electron.
+  9 (1973) 919--933.
+\newblock \href {https://doi.org/10.1109/JQE.1973.1077767}
+  {\path{doi:10.1109/JQE.1973.1077767}}.
 
-\bibitem[Haus and Huang(1991)]{HausHuang1991}
-H.~A. Haus and W.~Huang.
-\newblock Coupled-mode theory.
-\newblock \emph{Proc. IEEE}, 79:\penalty0 1505--1518, 1991.
-\newblock \doi{10.1109/5.104225}.
+\bibitem{HausHuang1991}
+H.~A. Haus, W.~Huang, Coupled-mode theory, Proc. IEEE 79 (1991) 1505--1518.
+\newblock \href {https://doi.org/10.1109/5.104225}
+  {\path{doi:10.1109/5.104225}}.
 
-\bibitem[Snyder and Love(1983)]{SnyderLove1983}
-Allan~W. Snyder and John~D. Love.
-\newblock \emph{Optical Waveguide Theory}.
-\newblock Chapman and Hall, London, 1983.
+\bibitem{SnyderLove1983}
+A.~W. Snyder, J.~D. Love, Optical Waveguide Theory, Chapman and Hall, London,
+  1983.
 
-\bibitem[Zener(1932)]{Zener1932}
-C.~Zener.
-\newblock Non-adiabatic crossing of energy levels.
-\newblock \emph{Proc. R. Soc. Lond. A}, 137:\penalty0 696--702, 1932.
-\newblock \doi{10.1098/rspa.1932.0165}.
+\bibitem{Zener1932}
+C.~Zener, Non-adiabatic crossing of energy levels, Proc. R. Soc. Lond. A 137
+  (1932) 696--702.
+\newblock \href {https://doi.org/10.1098/rspa.1932.0165}
+  {\path{doi:10.1098/rspa.1932.0165}}.
 
-\bibitem[Shevchenko et~al.(2010)Shevchenko, Ashhab, and Nori]{Shevchenko2010}
-S.~N. Shevchenko, S.~Ashhab, and F.~Nori.
-\newblock {Landau--Zener--St{\"u}ckelberg} interferometry.
-\newblock \emph{Phys. Rep.}, 492:\penalty0 1--30, 2010.
-\newblock \doi{10.1016/j.physrep.2010.03.002}.
+\bibitem{Shevchenko2010}
+S.~N. Shevchenko, S.~Ashhab, F.~Nori, {Landau--Zener--St{\"u}ckelberg}
+  interferometry, Phys. Rep. 492 (2010) 1--30.
+\newblock \href {https://doi.org/10.1016/j.physrep.2010.03.002}
+  {\path{doi:10.1016/j.physrep.2010.03.002}}.
 
-\bibitem[Gavri{\'c}(1995)]{Gavric1995}
-L.~Gavri{\'c}.
-\newblock Computation of propagative waves in free rail using a finite element
-  technique.
-\newblock \emph{J. Sound Vib.}, 185:\penalty0 531--543, 1995.
-\newblock \doi{10.1006/jsvi.1995.0398}.
+\bibitem{Gavric1995}
+L.~Gavri{\'c}, Computation of propagative waves in free rail using a finite
+  element technique, J. Sound Vib. 185 (1995) 531--543.
+\newblock \href {https://doi.org/10.1006/jsvi.1995.0398}
+  {\path{doi:10.1006/jsvi.1995.0398}}.
 
-\bibitem[Hayashi et~al.(2003)Hayashi, Song, and Rose]{Hayashi2003}
-T.~Hayashi, W.-J. Song, and J.~L. Rose.
-\newblock Guided wave dispersion curves for a bar with an arbitrary
-  cross-section, a rod and rail example.
-\newblock \emph{Ultrasonics}, 41:\penalty0 175--183, 2003.
-\newblock \doi{10.1016/S0041-624X(03)00097-0}.
+\bibitem{Hayashi2003}
+T.~Hayashi, W.-J. Song, J.~L. Rose, Guided wave dispersion curves for a bar
+  with an arbitrary cross-section, a rod and rail example, Ultrasonics 41
+  (2003) 175--183.
+\newblock \href {https://doi.org/10.1016/S0041-624X(03)00097-0}
+  {\path{doi:10.1016/S0041-624X(03)00097-0}}.
 
-\bibitem[Bartoli et~al.(2006)Bartoli, Marzani, {Lanza di Scalea}, and
-  Viola]{Bartoli2006}
-Ivan Bartoli, Alessandro Marzani, Francesco {Lanza di Scalea}, and Erasmo
-  Viola.
-\newblock Modeling wave propagation in damped waveguides of arbitrary
-  cross-section.
-\newblock \emph{Journal of Sound and Vibration}, 295\penalty0 (3--5):\penalty0
-  685--707, 2006.
-\newblock \doi{10.1016/j.jsv.2006.01.021}.
+\bibitem{Bartoli2006}
+I.~Bartoli, A.~Marzani, F.~{Lanza di Scalea}, E.~Viola, Modeling wave
+  propagation in damped waveguides of arbitrary cross-section, Journal of Sound
+  and Vibration 295~(3--5) (2006) 685--707.
+\newblock \href {https://doi.org/10.1016/j.jsv.2006.01.021}
+  {\path{doi:10.1016/j.jsv.2006.01.021}}.
 
-\bibitem[B{\'e}renger(1994)]{Berenger1994}
-J.-P. B{\'e}renger.
-\newblock A perfectly matched layer for the absorption of electromagnetic
-  waves.
-\newblock \emph{J. Comput. Phys.}, 114:\penalty0 185--200, 1994.
-\newblock \doi{10.1006/jcph.1994.1159}.
+\bibitem{Berenger1994}
+J.-P. B{\'e}renger, A perfectly matched layer for the absorption of
+  electromagnetic waves, J. Comput. Phys. 114 (1994) 185--200.
+\newblock \href {https://doi.org/10.1006/jcph.1994.1159}
+  {\path{doi:10.1006/jcph.1994.1159}}.
 
-\bibitem[Collino and Tsogka(2001)]{CollinoTsogka2001}
-Francis Collino and Chrysoula Tsogka.
-\newblock Application of the perfectly matched absorbing layer model to the
-  linear elastodynamic problem in anisotropic heterogeneous media.
-\newblock \emph{Geophysics}, 66\penalty0 (1):\penalty0 294--307, 2001.
-\newblock \doi{10.1190/1.1444908}.
+\bibitem{CollinoTsogka2001}
+F.~Collino, C.~Tsogka, Application of the perfectly matched absorbing layer
+  model to the linear elastodynamic problem in anisotropic heterogeneous media,
+  Geophysics 66~(1) (2001) 294--307.
+\newblock \href {https://doi.org/10.1190/1.1444908}
+  {\path{doi:10.1190/1.1444908}}.
 
-\bibitem[Nguyen et~al.(2015)Nguyen, Treyss{\`e}de, and Hazard]{Nguyen2015}
-Khac-Long Nguyen, Fabien Treyss{\`e}de, and Christophe Hazard.
-\newblock Numerical modeling of three-dimensional open elastic waveguides
-  combining semi-analytical finite element and perfectly matched layer methods.
-\newblock \emph{Journal of Sound and Vibration}, 344:\penalty0 158--178, 2015.
-\newblock \doi{10.1016/j.jsv.2014.12.032}.
+\bibitem{Nguyen2015}
+K.-L. Nguyen, F.~Treyss{\`e}de, C.~Hazard, Numerical modeling of
+  three-dimensional open elastic waveguides combining semi-analytical finite
+  element and perfectly matched layer methods, Journal of Sound and Vibration
+  344 (2015) 158--178.
+\newblock \href {https://doi.org/10.1016/j.jsv.2014.12.032}
+  {\path{doi:10.1016/j.jsv.2014.12.032}}.
 
-\bibitem[Treyss{\`e}de et~al.(2014)Treyss{\`e}de, Nguyen, Bonnet-BenDhia, and
-  Hazard]{Treyssede2014}
-F.~Treyss{\`e}de, K.~L. Nguyen, A.-S. Bonnet-BenDhia, and C.~Hazard.
-\newblock Finite element computation of trapped and leaky elastic waves in open
-  stratified waveguides.
-\newblock \emph{Wave Motion}, 51:\penalty0 1093--1107, 2014.
-\newblock \doi{10.1016/j.wavemoti.2014.05.003}.
+\bibitem{Treyssede2014}
+F.~Treyss{\`e}de, K.~L. Nguyen, A.-S. Bonnet-BenDhia, C.~Hazard, Finite element
+  computation of trapped and leaky elastic waves in open stratified waveguides,
+  Wave Motion 51 (2014) 1093--1107.
+\newblock \href {https://doi.org/10.1016/j.wavemoti.2014.05.003}
+  {\path{doi:10.1016/j.wavemoti.2014.05.003}}.
 
-\bibitem[Keller and Givoli(1989)]{Keller1989}
-J.~B. Keller and D.~Givoli.
-\newblock Exact non-reflecting boundary conditions.
-\newblock \emph{J. Comput. Phys.}, 82:\penalty0 172--192, 1989.
-\newblock \doi{10.1016/0021-9991(89)90041-7}.
+\bibitem{Keller1989}
+J.~B. Keller, D.~Givoli, Exact non-reflecting boundary conditions, J. Comput.
+  Phys. 82 (1989) 172--192.
+\newblock \href {https://doi.org/10.1016/0021-9991(89)90041-7}
+  {\path{doi:10.1016/0021-9991(89)90041-7}}.
 
-\bibitem[Patera(1984)]{Patera1984}
-A.~T. Patera.
-\newblock A spectral element method for fluid dynamics: laminar flow in a
-  channel expansion.
-\newblock \emph{J. Comput. Phys.}, 54:\penalty0 468--488, 1984.
-\newblock \doi{10.1016/0021-9991(84)90128-1}.
+\bibitem{Patera1984}
+A.~T. Patera, A spectral element method for fluid dynamics: laminar flow in a
+  channel expansion, J. Comput. Phys. 54 (1984) 468--488.
+\newblock \href {https://doi.org/10.1016/0021-9991(84)90128-1}
+  {\path{doi:10.1016/0021-9991(84)90128-1}}.
 
-\bibitem[Komatitsch and Vilotte(1998)]{KomatitschVilotte1998}
-Dimitri Komatitsch and Jean-Pierre Vilotte.
-\newblock The spectral-element method: an efficient tool to simulate the
-  seismic response of {2D} and {3D} geological structures.
-\newblock \emph{Bulletin of the Seismological Society of America}, 88\penalty0
-  (2):\penalty0 368--392, 1998.
+\bibitem{KomatitschVilotte1998}
+D.~Komatitsch, J.-P. Vilotte, The spectral-element method: an efficient tool to
+  simulate the seismic response of {2D} and {3D} geological structures,
+  Bulletin of the Seismological Society of America 88~(2) (1998) 368--392.
 
-\bibitem[Komatitsch et~al.(1999)Komatitsch, Vilotte, Vai, Castillo-Covarrubias,
-  and S{\'a}nchez-Sesma]{Komatitsch1999}
-Dimitri Komatitsch, Jean-Pierre Vilotte, Rossana Vai, Jos{\'e}~M.
-  Castillo-Covarrubias, and Francisco~J. S{\'a}nchez-Sesma.
-\newblock The spectral element method for elastic wave equations ---
-  application to {2-D} and {3-D} seismic problems.
-\newblock \emph{International Journal for Numerical Methods in Engineering},
-  45\penalty0 (9):\penalty0 1139--1164, 1999.
+\bibitem{Komatitsch1999}
+D.~Komatitsch, J.-P. Vilotte, R.~Vai, J.~M. Castillo-Covarrubias, F.~J.
+  S{\'a}nchez-Sesma, The spectral element method for elastic wave equations ---
+  application to {2-D} and {3-D} seismic problems, International Journal for
+  Numerical Methods in Engineering 45~(9) (1999) 1139--1164.
 
-\bibitem[Komatitsch and Tromp(2003)]{KomatitschTromp2003}
-Dimitri Komatitsch and Jeroen Tromp.
-\newblock A perfectly matched layer absorbing boundary condition for the
-  second-order seismic wave equation.
-\newblock \emph{Geophysical Journal International}, 154\penalty0 (1):\penalty0
-  146--153, 2003.
-\newblock \doi{10.1046/j.1365-246X.2003.01950.x}.
+\bibitem{KomatitschTromp2003}
+D.~Komatitsch, J.~Tromp, A perfectly matched layer absorbing boundary condition
+  for the second-order seismic wave equation, Geophysical Journal International
+  154~(1) (2003) 146--153.
+\newblock \href {https://doi.org/10.1046/j.1365-246X.2003.01950.x}
+  {\path{doi:10.1046/j.1365-246X.2003.01950.x}}.
 
-\bibitem[Tang and Cao(2015{\natexlab{a}})]{TangCao2015}
-Liguo Tang and Wenwu Cao.
-\newblock Temperature dependence of self-consistent full matrix material
-  constants of lead zirconate titanate ceramics.
-\newblock \emph{Appl. Phys. Lett.}, 106:\penalty0 052902, 2015{\natexlab{a}}.
-\newblock \doi{10.1063/1.4907412}.
+\bibitem{TangCao2015}
+L.~Tang, W.~Cao, Temperature dependence of self-consistent full matrix material
+  constants of lead zirconate titanate ceramics, Appl. Phys. Lett. 106 (2015)
+  052902.
+\newblock \href {https://doi.org/10.1063/1.4907412}
+  {\path{doi:10.1063/1.4907412}}.
 
-\bibitem[Tang and Cao(2015{\natexlab{b}})]{TangCao2015Erratum}
-Liguo Tang and Wenwu Cao.
-\newblock Erratum: ``{Temperature} dependence of self-consistent full matrix
-  material constants of lead zirconate titanate ceramics''.
-\newblock \emph{Appl. Phys. Lett.}, 106:\penalty0 199901, 2015{\natexlab{b}}.
-\newblock \doi{10.1063/1.4921128}.
+\bibitem{TangCao2015Erratum}
+L.~Tang, W.~Cao, Erratum: ``{Temperature} dependence of self-consistent full
+  matrix material constants of lead zirconate titanate ceramics'', Appl. Phys.
+  Lett. 106 (2015) 199901.
+\newblock \href {https://doi.org/10.1063/1.4921128}
+  {\path{doi:10.1063/1.4921128}}.
 
-\bibitem[Gustafsson and McBain(2020)]{Gustafsson2020}
-T.~Gustafsson and G.~D. McBain.
-\newblock scikit-fem: a {Python} package for finite element assembly.
-\newblock \emph{J. Open Source Softw.}, 5:\penalty0 2369, 2020.
-\newblock \doi{10.21105/joss.02369}.
+\bibitem{Gustafsson2020}
+T.~Gustafsson, G.~D. McBain, scikit-fem: a {Python} package for finite element
+  assembly, J. Open Source Softw. 5 (2020) 2369.
+\newblock \href {https://doi.org/10.21105/joss.02369}
+  {\path{doi:10.21105/joss.02369}}.
 
 \end{thebibliography}
