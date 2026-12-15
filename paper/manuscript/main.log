@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.3)  15 DEC 2026 22:12
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.3)  15 DEC 2026 22:20
 entering extended mode
 **main.tex
 (./main.tex
@@ -685,11 +685,11 @@ File: ../figures/fig06_maps.pdf Graphic file (type pdf)
 Package pdftex.def Info: ../figures/fig06_maps.pdf  used on input line 34.
 (pdftex.def)             Requested size: 452.96793pt x 348.54765pt.
  (./table_opt.tex)
-<../figures/fig16_longmap.pdf, id=641, 466.19765pt x 257.03983pt>
+<../figures/fig16_longmap.pdf, id=641, 466.84404pt x 258.23233pt>
 File: ../figures/fig16_longmap.pdf Graphic file (type pdf)
 <use ../figures/fig16_longmap.pdf>
 Package pdftex.def Info: ../figures/fig16_longmap.pdf  used on input line 39.
-(pdftex.def)             Requested size: 452.96793pt x 249.74799pt.
+(pdftex.def)             Requested size: 452.96793pt x 250.57173pt.
  [17 <../figures/fig14_frequency.pdf>] [18 <../figures/fig06_maps.pdf>]
 <../figures/fig07_local.pdf, id=713, 466.62282pt x 328.30632pt>
 File: ../figures/fig07_local.pdf Graphic file (type pdf)
@@ -711,7 +711,7 @@ Package pdftex.def Info: ../figures/fig17_edge_phase.pdf  used on input line 58
 .
 (pdftex.def)             Requested size: 452.96793pt x 304.19841pt.
  [21 <../figures/fig08_reduced.pdf>]
-<../figures/fig10_fields.pdf, id=823, 465.55075pt x 517.21184pt>
+<../figures/fig10_fields.pdf, id=823, 465.55247pt x 517.21184pt>
 File: ../figures/fig10_fields.pdf Graphic file (type pdf)
 <use ../figures/fig10_fields.pdf>
 Package pdftex.def Info: ../figures/fig10_fields.pdf  used on input line 62.
@@ -723,7 +723,7 @@ File: ../figures/fig11_edges.pdf Graphic file (type pdf)
 Package pdftex.def Info: ../figures/fig11_edges.pdf  used on input line 70.
 (pdftex.def)             Requested size: 452.96793pt x 305.6596pt.
  [23] [24 <../figures/fig10_fields.pdf>] [25 <../figures/fig11_edges.pdf>]
-<../figures/fig13_materials.pdf, id=983, 466.62282pt x 313.8523pt>
+<../figures/fig13_materials.pdf, id=969, 466.62282pt x 313.8523pt>
 File: ../figures/fig13_materials.pdf Graphic file (type pdf)
 <use ../figures/fig13_materials.pdf>
 Package pdftex.def Info: ../figures/fig13_materials.pdf  used on input line 82.
@@ -771,10 +771,10 @@ yr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/sha
 re/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texm
 f-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/ty
 pe1/urw/times/utmri8a.pfb>
-Output written on main.pdf (36 pages, 1675245 bytes).
+Output written on main.pdf (36 pages, 1665797 bytes).
 PDF statistics:
- 1332 PDF objects out of 1440 (max. 8388607)
- 1006 compressed objects within 11 object streams
+ 1317 PDF objects out of 1440 (max. 8388607)
+ 998 compressed objects within 10 object streams
  218 named destinations out of 1000 (max. 500000)
  415 words of extra memory for PDF output out of 10000 (max. 10000000)
 

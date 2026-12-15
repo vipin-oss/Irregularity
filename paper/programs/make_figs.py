@@ -89,8 +89,8 @@ def f3():
         for n in (i, j): a.plot(Om[m], K[m, n], color=CC[n], ls=LL[n], label=f"$M_{n}$")
         a.legend(loc="upper left")
         a.axvline(om, color=GREY, lw=0.7, ls=":"); a.set_ylabel("$kh$")
-        ins = a.inset_axes([0.52, 0.09, 0.44, 0.34]); ins.plot(Om[m], K[m, i] - K[m, j], color=PURPLE, lw=1.4); ins.axvline(om, color=GREY, lw=0.7, ls=":")
-        ins.set_title(r"$(k_%d-k_%d)\,h$" % (i, j), fontsize=8, pad=1); ins.tick_params(labelsize=7.5, length=2.5, pad=1.5); ins.locator_params(nbins=3)
+        ins = a.inset_axes([0.50, 0.10, 0.46, 0.36]); ins.plot(Om[m], K[m, i] - K[m, j], color=PURPLE, lw=1.4); ins.axvline(om, color=GREY, lw=0.7, ls=":")
+        ins.set_title(r"$(k_%d-k_%d)\,h$" % (i, j), fontsize=8, pad=1); ins.tick_params(labelsize=9, length=3, pad=1.5); ins.locator_params(nbins=3)
     a = ax[1, 1]; m = (Om > 4) & (Om < 7)
     for q, n in enumerate((1, 2)):
         for comp, ls in ((2, "-"), (1, "--")):
@@ -172,8 +172,8 @@ def f8():
             a.plot(sl[sel], z["two"][sel, k], color=TEAL, ls="-.", lw=1.7, label="two local modes")
             if case == "x12":
                 fu = np.interp(sl, d.s_over_lambda, d.power); dd = np.abs(z["two"][:, k] - fu); dd[sl > 30] = 0; s_pk = sl[int(np.argmax(dd))]
-                w = (sl > s_pk - 0.45) & (sl < s_pk + 0.45); ys = np.concatenate([fu[w], z["all"][w, k], z["two"][w, k]]); pad = 0.25 * np.ptp(ys)
-                ins = (s_pk - 0.45, s_pk + 0.45, ys.min() - pad, ys.max() + pad)
+                w = (sl > s_pk - 0.3) & (sl < s_pk + 0.3); ys = np.concatenate([fu[w], z["all"][w, k], z["two"][w, k]]); pad = 0.25 * np.ptp(ys)
+                ins = (s_pk - 0.3, s_pk + 0.3, ys.min() - pad, ys.max() + pad)
             a.set_ylabel(lab(m[k]) + " power"); a.set_ylim(0, 1.02)
         else:
             for key, c, ls in (("all", BRICK, "--"), ("two", TEAL, "-.")):
@@ -209,10 +209,10 @@ def f10():
             a = ax[row, col]; v = np.real(U[:, :, comp]); vm = np.abs(np.real(U[:, :, :3])).max()
             im = a.pcolormesh(X, Y, v / vm, cmap="RdBu_r", vmin=-1, vmax=1, shading="nearest", rasterized=True)
             a.set_ylim(1.2, -1); a.plot(X[:, 0], np.where(abs(X[:, 0]) <= s/2, 0.3*(1-4*X[:, 0]**2/s**2), 0), "k", lw=0.6)
-            a.text(0.015, 0.06, f"({'abcdefgh'[2*row+col]}) $u_{comp+1}$", transform=a.transAxes, fontsize=8.5, va="bottom", ha="left", bbox=dict(fc="white", ec="none", alpha=0.85, pad=1.2))
+            a.text(0.015, 0.06, (ROWN[t] if col == 0 else ""), transform=a.transAxes, fontsize=8.5, va="bottom", ha="left", bbox=dict(fc="white", ec="none", alpha=0.85, pad=1.2))
+            if row == 0: a.set_title(f"$u_{comp+1}$", fontsize=10, fontweight="bold")
         pair = "$M_1\\to M_2$, set A" if t.startswith("x12") else "$M_3\\to M_4$, set B"
-        ax[row, 0].set_title(ROWN[t] + ":  " + pair, loc="left", fontsize=8.5, fontweight="bold")
-        ax[row, 1].set_title(f"$\\Omega/\\Omega_0={r:.2f}$, $s/\\lambda_0={sl:.1f}$, $T={Tp:.2f}$", loc="left", fontsize=8.5)
+
     for a in ax[-1]: a.set_xlabel("$x_1/h$")
     for a in ax[:, 0]: a.set_ylabel("$x_2/h$")
     f.colorbar(im, ax=ax, label="real part, divided by the largest $|\\mathrm{Re}\\,u|$ of its row", shrink=0.6); save(f, "fig10_fields")
@@ -259,7 +259,7 @@ def f14():
     ax[0, 0].set_ylabel("partner power"); ax[1, 0].set_ylabel("radiated power"); save(f, "fig14_frequency")
 
 def f16():
-    f, ax = plt.subplots(1, 2, figsize=(W, 3.6), layout="constrained", gridspec_kw=dict(width_ratios=[1, 1])); b, c = ax
+    f, ax = plt.subplots(1, 2, figsize=(W, 3.6), layout="constrained", gridspec_kw=dict(width_ratios=[1, 1.2])); b, c = ax
     w = D("map_x34_CLEVITE_long.npz"); T2 = np.array(w["T"], float); T2[T2 <= 0] = np.nan; ok = ~np.all(np.isnan(T2), axis=1)
     im = b.pcolormesh(w["s"], w["r"][ok], T2[ok], cmap="YlGnBu", vmin=0, vmax=1, shading="nearest", rasterized=True)
     o = opt["x34_CLEVITE_long"]; b.plot(o["s"], o["r"], "*", ms=9, mfc="white", mec="black", mew=0.6)
@@ -274,9 +274,9 @@ def f16():
     c.plot(o["s"], o["r"], "*", ms=14, mfc="white", mec="black", mew=0.9, label="scan optimum", zorder=5)
     c.plot(ro["s_over_lambda0"], ro["r"], "D", ms=8, mfc="magenta", mec="black", mew=0.9, label="refined optimum", zorder=6)
     ds = ro["s_over_lambda0"] - o["s"]; dr = ro["r"] - o["r"]
-    c.annotate(r"$\Delta(s/\lambda_0)=%+.2f$" "\n" r"$\Delta(\Omega/\Omega_0)=%+.4f$" % (ds, dr), xy=(ro["s_over_lambda0"], ro["r"]), xytext=(0.04, 0.96), textcoords="axes fraction", fontsize=7.5, va="top", ha="left", bbox=dict(fc="white", ec="0.6", alpha=0.9, boxstyle="round,pad=0.25"), arrowprops=dict(arrowstyle="-", color="0.3", lw=0.7))
-    c.set_xlabel(r"$s/\lambda_0$"); c.set_ylabel(r"$\Omega/\Omega_0$"); c.set_title("(b) neighbourhood of the maximum (7 × 7 nodes)", loc="left", fontsize=9)
-    f.colorbar(im2, ax=c, label="partner power (zoom scale 0.6–1)", ticks=[0.6, 0.8, 1.0]); c.legend(loc="lower left", fontsize=7.5, frameon=True, framealpha=0.9)
+    c.set_xlim(56.4, 60.9); c.set_ylim(0.9180, 0.9234)
+    c.set_xlabel(r"$s/\lambda_0$"); c.set_ylabel(r"$\Omega/\Omega_0$"); c.set_title("(b) enlarged neighbourhood of the maximum", loc="left", fontsize=9)
+    f.colorbar(im2, ax=c, label="partner power (zoom scale 0.6–1)", ticks=[0.6, 0.8, 1.0]); c.legend(loc="upper center", bbox_to_anchor=(0.5, -0.20), ncol=2, fontsize=8, frameon=False, title=r"refined $-$ scan: $\Delta(s/\lambda_0)=%+.2f$, $\Delta(\Omega/\Omega_0)=%+.4f$" % (ds, dr), title_fontsize=8)
     save(f, "fig16_longmap")
 
 def f17():

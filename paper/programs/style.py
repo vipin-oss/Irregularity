@@ -23,7 +23,7 @@ def zoom_inset(ax, rect, xlim, ylim, lw=None, ticks=None):
     for ln in ax.get_lines():
         x, y = ln.get_xdata(), ln.get_ydata()
         ins.plot(x, y, color=ln.get_color(), ls=ln.get_linestyle(), lw=lw or ln.get_linewidth())
-    ins.set_xlim(*xlim); ins.set_ylim(*ylim); ins.tick_params(labelsize=6, length=2, pad=1.5)
+    ins.set_xlim(*xlim); ins.set_ylim(*ylim); ins.tick_params(labelsize=8, length=2.5, pad=1.5); ins.locator_params(nbins=3)
     if ticks: ins.set_xticks(ticks[0]); ins.set_yticks(ticks[1])
     for sp in ins.spines.values(): sp.set_linewidth(0.8)
     ax.indicate_inset_zoom(ins, edgecolor="0.25", lw=0.8, alpha=1.0)
