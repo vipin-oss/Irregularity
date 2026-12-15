@@ -29,8 +29,8 @@ def zoom_inset(ax, rect, xlim, ylim, lw=None, ticks=None):
     ax.indicate_inset_zoom(ins, edgecolor="0.25", lw=0.8, alpha=1.0)
     return ins
 
-# softened MATLAB-jet colour map: same hue order, pulled 35 % towards white so it is bright but not glaring
+# softened MATLAB-jet colour map: same hue order, pulled 58 % towards white (pastel) so it is bright but not glaring
 import numpy as _np
 from matplotlib.colors import ListedColormap as _LC
 _j = matplotlib.colormaps["jet"](_np.linspace(0.06, 0.95, 256))[:, :3]
-SOFTJET = _LC(_np.clip(0.65 * _j + 0.35, 0, 1), name="softjet")
+SOFTJET = _LC(_np.clip(0.42 * _j + 0.58, 0, 1), name="softjet")
