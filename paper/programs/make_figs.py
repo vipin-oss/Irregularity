@@ -135,7 +135,7 @@ def f6():
     for a, (case, name) in zip(ax.flat, [("x12", "CLEVITE"), ("x12", "TC20"), ("x34", "CLEVITE"), ("x34", "TC20")]):
         z = D(f"map_{case}_{name}.npz"); assert z["done"].all() if z["done"].ndim else True
         Tm = z["T"][:, :, 0]
-        im = a.contourf(z["s"], z["r"], Tm, levels=lev, cmap="jet", extend="neither")
+        im = a.contourf(z["s"], z["r"], Tm, levels=lev, cmap=SOFTJET, extend="neither")
         cs = a.contour(z["s"], z["r"], Tm, levels=[0.5, 0.9], colors=["black", "black"], linewidths=[0.7, 1.1], linestyles=["--", "-"])
         a.clabel(cs, levels=[0.5], fmt="%.1f", fontsize=6.5, inline=True)
         key = f"{case}_{name}" if f"{case}_{name}" in opt else f"{case}_{name}_w40"; o = opt[key]
@@ -259,13 +259,13 @@ def f14():
 def f16():
     f, ax = plt.subplots(1, 2, figsize=(W, 2.9), layout="constrained", gridspec_kw=dict(width_ratios=[1.15, 1])); b, c = ax
     w = D("map_x34_CLEVITE_long.npz"); T2 = np.array(w["T"], float); T2[T2 <= 0] = np.nan; ok = ~np.all(np.isnan(T2), axis=1)
-    im = b.pcolormesh(w["s"], w["r"][ok], T2[ok], cmap="jet", vmin=0, vmax=1, shading="nearest", rasterized=True)
+    im = b.pcolormesh(w["s"], w["r"][ok], T2[ok], cmap=SOFTJET, vmin=0, vmax=1, shading="nearest", rasterized=True)
     o = opt["x34_CLEVITE_long"]; b.plot(o["s"], o["r"], "*", ms=9, mfc="white", mec="black", mew=0.6)
     b.set_xlabel(r"$s/\lambda_0$"); b.set_ylabel(r"$\Omega/\Omega_0$"); b.set_title(r"(a) $M_3\to M_4$, set A, sampled values", loc="left", fontsize=9)
     b.add_patch(plt.Rectangle((54, 0.915), 9.0, 0.012, fill=False, ec="black", lw=1.0))
     f.colorbar(im, ax=b, label="partner power", ticks=np.linspace(0, 1, 6))
     q = np.load(os.path.join(DATA, "map_x34_peak_zoom.npz")); Tq = q["T"]; S, R = np.meshgrid(q["s"], q["r"])
-    im2 = c.contourf(q["s"], q["r"], Tq, levels=np.linspace(0.6, 1.0, 17), cmap="jet", extend="min")
+    im2 = c.contourf(q["s"], q["r"], Tq, levels=np.linspace(0.6, 1.0, 17), cmap=SOFTJET, extend="min")
     cs = c.contour(q["s"], q["r"], Tq, levels=[0.95], colors="black", linewidths=0.8); c.clabel(cs, fmt="%.2f", fontsize=6.5)
     c.plot(S.ravel(), R.ravel(), ".", ms=1.5, color="black", alpha=0.5)
     ro = json.load(open(os.path.join(DATA, "reopt_long.json")))["refined_A"]

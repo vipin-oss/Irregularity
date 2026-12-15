@@ -92,3 +92,4 @@
 
 - 2026-12-15 (q1-figures-v3): Fig. 1 redesigned (exaggerated dip, stated in caption); Figs 7/8 recoloured; Fig. 8(a) inset retargeted to the visible-difference window. Figures only, no numbers changed. Not merged, not submitted.
 - 2026-12-15: contour maps (paper Figs 7 and 16 files fig06_maps, fig16_longmap) recoloured to MATLAB jet; contour lines/box now black. Figure styling only.
+- 2026-12-15: map colour map softened (jet pulled 35% towards white, SOFTJET in style.py). Styling only.
