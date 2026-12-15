@@ -34,3 +34,5 @@ import numpy as _np
 from matplotlib.colors import ListedColormap as _LC
 _j = matplotlib.colormaps["jet"](_np.linspace(0.06, 0.95, 256))[:, :3]
 SOFTJET = _LC(_np.clip(0.42 * _j + 0.58, 0, 1), name="softjet")
+
+TEAL = "#0F766E"
