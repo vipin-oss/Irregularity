@@ -32,7 +32,10 @@ Every number in the abstract, Sections 4.1-4.6 and the conclusions was compared 
 
 ## 4. Not done / limits
 - No experimental validation; no commercial-code comparison; independent FEM shares the model equations.
-- Independent FEM at the long x34 point is converging, not converged.
+- Independent FEM at the long x34 point: five meshes (214 200 to 627 000 DOF), 0.9327 / 0.9675 / 0.9686 / 0.9709 / 0.9711, non-monotone; agreement with SEM 5e-4 (not an error bound). See q1_revision_checks.md.
+- Radiation: direct flux accounting for 8 cases only (closure <= 5e-13, internal consistency); all other radiated values inferred from the deficit.
+- Surface condition D2 = B2 = 0 is idealised; metallised (phi = 0) test moves the optimum strongly (T at open optimum 0.15 / 0.12); exterior field not modelled.
+- Inverse-square envelope only for the isolated lower pair at Omega0; detuned upper pair interior remainder 3.6-5.6 x edge term.
 - Maps are limited to s/lambda0 <= 40 except the extended x34 set-A map (20-100, r 0.88-0.96, finished; branch absent at r 0.88, 0.89, 0.96).
 - Corner singularity exponent at the dip edges not derived.
 - Reduced-model remainder not attributed to radiation alone.
@@ -47,3 +50,6 @@ Searched (2026-12): guided-wave mode conversion in thickness-varying plates (Pag
 - Short-dip reciprocity, radiated-power sign, reduced-model qualification, PML sensitivity, Appendix B phase offsets, 'compact' qualification, duplicate title/author/date: corrected in the manuscript (see change_log.md).
 - All 30 pages inspected individually at 80 dpi (two per image); one overfull equation (Q-matrix entries) split into two lines. Fig. 1(a) axis labels are slightly crowded but legible.
 - Figure-by-figure consistency: numbers in captions and text compared with data (Table 3, Fig. 7 map maxima 0.9586 sampled / 0.9706 search).
+
+## 7. Final technical revision (q1-manuscript-revision)
+See `q1_revision_checks.md`, section 'Second pass', for the item-by-item result, evidence path and remaining limitation. Manuscript now 37 pages; no undefined references; no overfull boxes; every page inspected at 80 dpi (pairs) with enlarged views of Figs. 6, 16, 17.

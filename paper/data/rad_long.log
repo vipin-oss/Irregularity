@@ -1,0 +1,17 @@
+Can't expand MemType 1: jcol 72036
+Traceback (most recent call last):
+  File "/home/claude/irregularity/paper/programs/rad_ext.py", line 37, in <module>
+    res = run(case, r, sl); print(json.dumps(res, indent=1))
+  File "/home/claude/irregularity/paper/programs/rad_ext.py", line 15, in run
+    out, info = F.scatter(dip, md, Om, inc_left=[inc]); w = out[0]["w"]
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/irregularity/code/thermo_inclined/wp4/../wp3/fe2d.py", line 219, in scatter
+    lu = spla.splu(Atot)
+  File "/usr/local/lib/python3.13/site-packages/scipy/sparse/linalg/_dsolve/linsolve.py", line 444, in splu
+    return _superlu.gstrf(N, A.nnz, A.data, indices, indptr,
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          csc_construct_func=csc_construct_func,
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          ilu=False, options=_options)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SystemError: gstrf was called with invalid arguments

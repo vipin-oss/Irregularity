@@ -108,17 +108,21 @@ def f5():
     top_legend(f, ax[0, 0]); save(f, "fig05_width")
 
 def f6():
-    f, ax = grid(2, 2, 4.8, sharex=True, sharey=True)
+    f, ax = grid(2, 2, 5.0, sharex=True, sharey=True)
+    lev = np.linspace(0, 1, 11)
     for a, (case, name) in zip(ax.flat, [("x12", "CLEVITE"), ("x12", "TC20"), ("x34", "CLEVITE"), ("x34", "TC20")]):
         z = D(f"map_{case}_{name}.npz"); assert z["done"].all() if z["done"].ndim else True
-        im = a.pcolormesh(z["s"], z["r"], z["T"][:, :, 0], cmap="cividis", vmin=0, vmax=1, shading="nearest", rasterized=True)
-        a.contour(z["s"], z["r"], z["T"][:, :, 0], levels=[0.5, 0.9], colors="white", linewidths=0.6, linestyles=["--", "-"])
+        Tm = z["T"][:, :, 0]
+        im = a.contourf(z["s"], z["r"], Tm, levels=lev, cmap="cividis", extend="neither")
+        cs = a.contour(z["s"], z["r"], Tm, levels=[0.5, 0.9], colors=["white", "white"], linewidths=[0.7, 1.1], linestyles=["--", "-"])
+        a.clabel(cs, levels=[0.5], fmt="%.1f", fontsize=6.5, inline=True)
         key = f"{case}_{name}" if f"{case}_{name}" in opt else f"{case}_{name}_w40"; o = opt[key]
-        a.plot(o["s"], o["r"], "o", mfc="none", mec="white", ms=7)
+        a.plot(o["s"], o["r"], "*", ms=9, mfc="white", mec="black", mew=0.6)
+        a.annotate("%.3f" % o["partner"], (o["s"], o["r"]), xytext=(8, -12), textcoords="offset points", color="white", fontsize=7, fontweight="bold")
         a.set_title(("(%s) " % "abcd"[list(ax.flat).index(a)]) + ("$M_1\\to M_2$" if case == "x12" else "$M_3\\to M_4$") + (", set A" if name == "CLEVITE" else ", set B"), loc="left", fontsize=9)
     for a in ax[1]: a.set_xlabel(r"$s/\lambda_0$")
     for a in ax[:, 0]: a.set_ylabel(r"$\Omega/\Omega_0$")
-    f.colorbar(im, ax=ax, label="partner power", shrink=0.8); save(f, "fig06_maps")
+    f.colorbar(im, ax=ax, label="partner power", shrink=0.85, ticks=np.linspace(0, 1, 6)); save(f, "fig06_maps")
 
 def mech(case): return np.load(os.path.join(T, "wp4", "out", "mech", f"{case}_H0.3.npz"))
 def f7():
@@ -224,19 +228,51 @@ def f14():
     ax[0, 0].set_ylabel("partner power"); ax[1, 0].set_ylabel("radiated power"); save(f, "fig14_frequency")
 
 def f16():
-    from matplotlib import cm
-    f = plt.figure(figsize=(W, 3.0)); a = f.add_subplot(121, projection="3d"); b = f.add_subplot(122)
+    from matplotlib.gridspec import GridSpec
+    f = plt.figure(figsize=(W, 3.6)); gs = GridSpec(2, 2, figure=f, width_ratios=[1.05, 1], hspace=0.55, wspace=0.32)
+    a = f.add_subplot(gs[:, 0], projection="3d"); b = f.add_subplot(gs[0, 1]); c = f.add_subplot(gs[1, 1])
     z = D("map_x12_CLEVITE.npz"); S, R = np.meshgrid(z["s"], z["r"]); T = z["T"][:, :, 0]
     a.plot_surface(S, R, T, cmap="cividis", vmin=0, vmax=1, rstride=1, cstride=1, lw=0, antialiased=True)
     a.set_xlabel(r"$s/\lambda_0$", labelpad=-4); a.set_ylabel(r"$\Omega/\Omega_0$", labelpad=-4); a.set_zlabel("partner power", labelpad=-4)
     a.set_zlim(0, 1); a.tick_params(pad=-2); a.view_init(28, -125); a.set_title(r"(a) $M_1\to M_2$, set A", loc="left", fontsize=9)
-    w = D("map_x34_CLEVITE_long.npz"); T2 = np.array(w["T"], float); T2[T2 <= 0] = np.nan
-    ok = ~np.all(np.isnan(T2), axis=1)
+    w = D("map_x34_CLEVITE_long.npz"); T2 = np.array(w["T"], float); T2[T2 <= 0] = np.nan; ok = ~np.all(np.isnan(T2), axis=1)
+    lev = np.linspace(0, 1, 11)
     im = b.pcolormesh(w["s"], w["r"][ok], T2[ok], cmap="cividis", vmin=0, vmax=1, shading="nearest", rasterized=True)
-    o = opt["x34_CLEVITE_long"] if "x34_CLEVITE_long" in opt else None
-    if o: b.plot(o["s"], o["r"], "o", mfc="none", mec="white", ms=7)
+    o = opt["x34_CLEVITE_long"]; b.plot(o["s"], o["r"], "*", ms=9, mfc="white", mec="black", mew=0.6)
     b.set_xlabel(r"$s/\lambda_0$"); b.set_ylabel(r"$\Omega/\Omega_0$"); b.set_title(r"(b) $M_3\to M_4$, set A, long dips", loc="left", fontsize=9)
-    f.colorbar(im, ax=b, label="partner power"); f.subplots_adjust(wspace=0.35); save(f, "fig16_longmap")
+    f.colorbar(im, ax=b, label="partner power", ticks=np.linspace(0, 1, 6))
+    zf = os.path.join(DATA, "map_x34_peak_zoom.npz")
+    if os.path.exists(zf):
+        q = np.load(zf); Tq = q["T"]
+        im2 = c.contourf(q["s"], q["r"], Tq, levels=np.linspace(0.6, 1.0, 17), cmap="cividis", extend="min")
+        cs = c.contour(q["s"], q["r"], Tq, levels=[0.95, 0.97], colors="white", linewidths=[0.7, 1.0]); c.clabel(cs, fmt="%.2f", fontsize=6.5)
+        c.plot(o["s"], o["r"], "*", ms=9, mfc="white", mec="black", mew=0.6)
+        c.set_xlabel(r"$s/\lambda_0$"); c.set_ylabel(r"$\Omega/\Omega_0$"); c.set_title("(c) neighbourhood of the maximum", loc="left", fontsize=9)
+        f.colorbar(im2, ax=c, label="partner power", ticks=[0.6, 0.8, 1.0])
+    save(f, "fig16_longmap")
+
+def f17():
+    f, ax = grid(2, 2, 4.4)
+    def ld(tag):
+        d = np.loadtxt(os.path.join(DATA, f"edge_decomp_{tag}.csv"), delimiter=",", skiprows=1)
+        return dict(s=d[:, 0], ex=d[:, 1] + 1j*d[:, 2], born=d[:, 3] + 1j*d[:, 4], E=d[:, 5] + 1j*d[:, 6], R=d[:, 7] + 1j*d[:, 8], dphi=d[:, 9])
+    for a, tag, ttl, smin in ((ax[0, 0], "x12_r1.0", r"(a) $M_1\to M_2$, $\Omega=\Omega_0$", 14), (ax[0, 1], "x34_r0.9206", r"(b) $M_3\to M_4$, $\Omega=0.9206\,\Omega_0$", 14)):
+        d = ld(tag); m = d["s"] >= smin
+        a.plot(d["s"][m], abs(d["ex"][m])**2, color=NAVY, label="coupled modes")
+        a.plot(d["s"][m], abs(d["born"][m])**2, color=BRICK, ls="--", label="first order")
+        a.plot(d["s"][m], np.minimum(abs(d["E"][m])**2, 1.2), color=SAGE, ls="-.", label="edge term")
+        a.set_title(ttl, loc="left", fontsize=9); a.set_xlabel(r"$s/\lambda_0$"); a.set_ylim(0, 1.05)
+    ax[0, 0].set_ylabel("partner power"); ax[0, 0].legend(fontsize=7)
+    from scipy.signal import argrelextrema
+    for tag, c, l, lab in (("x12_r1.0", NAVY, "-", r"$M_1\to M_2$, $\Omega_0$"), ("x34_r1.0", BRICK, "--", r"$M_3\to M_4$, $\Omega_0$"), ("x34_r0.9206", SAGE, "-.", r"$M_3\to M_4$, $0.9206\,\Omega_0$")):
+        d = ld(tag); pk = argrelextrema(abs(d["ex"])**2, np.greater)[0]; pk = pk[d["s"][pk] >= 14]
+        off = d["dphi"][pk] / np.pi - 2 * np.round(d["dphi"][pk] / (2 * np.pi))
+        ax[1, 0].plot(d["s"][pk], off, color=c, ls=l, marker="o", ms=3, label=lab)
+        ax[1, 1].semilogy(d["s"][pk], abs(d["R"][pk]) / abs(d["E"][pk]), color=c, ls=l, marker="o", ms=3, label=lab)
+    ax[1, 0].axhline(0, color="k", lw=0.6); ax[1, 0].set_ylabel(r"offset of the maximum from $2\pi N$ ($\pi$)"); ax[1, 0].set_title("(c)", loc="left", fontsize=9)
+    ax[1, 1].axhline(1, color="k", lw=0.6); ax[1, 1].set_ylabel("remainder / edge term"); ax[1, 1].set_title("(d)", loc="left", fontsize=9)
+    for a in ax[1]: a.set_xlabel(r"$s/\lambda_0$")
+    ax[1, 0].legend(fontsize=7, loc="lower right"); save(f, "fig17_edge_phase")
 
 if __name__ == "__main__":
     for n in (sys.argv[1:] or ["geometry", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9", "f10", "f11", "f12", "f13", "f14"]):

@@ -14,3 +14,9 @@
 - Conclusions: reduced-model accuracy split by pair; 'compact' replaced by explicit lengths (about 10 and 60 wavelengths).
 - Appendix B: reconciled 2*pi*N boundary-term maxima with observed odd-pi maxima; derivation unchanged.
 - Duplicate title/author/date removed; Q-matrix equation split to avoid overfull line.
+
+## Final technical revision (branch q1-manuscript-revision)
+- Sec. 3.10: column-condensed independent FEM described. Sec. 4.2: local re-optimisation of the long-dip peak under refined discretisations (r = 0.92028 / 0.92035, s/lambda0 = 58.72 / 58.70, T = 0.9711). Sec. 4.3: direct radiation accounting for 8 cases, flat-guide and port-margin checks, Table 4 (direct, deficit, closure reported separately). Sec. 4.4: five-mesh FEM table (Table 3), complex-amplitude comparison, complex reciprocity. Sec. 4.5: scope.
+- Sec. 5.4: enlarged map (Fig. 7c), re-optimisation. Sec. 5.6: detuned-frequency mechanism table (Table 6), edge/interior decomposition (new Fig. 13), corrected offset statement (maxima lie below 2 pi N). Sec. 5.9: exact values behind 0.82 / 0.80, fixed geometry vs retuning vs width redesign, metallised-surface sensitivity. Conclusions: items 4-5 and closing paragraph qualified.
+- Appendix B: phase-offset paragraph replaced (common phase factor i exp(i dphi/2), remainder fractions); inline integration-by-parts display to remove an overfull box.
+- Figures 6 and 16 redrawn (filled contours, star markers, zoom panel). Preserved: data-availability statement, declaration of competing interests, abstract and conclusions value 'approximately 0.97'.
