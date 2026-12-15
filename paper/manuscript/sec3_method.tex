@@ -42,7 +42,7 @@ Here $\bm N$ is the matrix of shape functions, and $\partial_{(1)}$ acts as the 
 \begin{equation}
 \bm F=\left(\lambda\bm K_{11}+\bm K_{12}\right)\bm W.\label{eq:F}
 \end{equation}
-Equation~\eqref{eq:safe} is linearised to a standard problem of size $2N$. Its $2N$ solutions divide into $N$ modes that carry energy towards $+x_1$ or decay in that direction, and $N$ modes that do the reverse. A mode with a negligibly small imaginary wavenumber is classified by the sign of its power \eqref{eq:power}, and any other mode by the sign of $\mathrm{Im}\,k$. Modes are called trapped when $|\mathrm{Im}\,k|<10^{-4}|\mathrm{Re}\,k|$ and when less than 5\,\% of $|\bm W|^{2}$ lies in the absorbing layer. Because the structure is symmetric with respect to $x_1\to-x_1$, each forward mode has a backward partner of wavenumber $-k$.
+The power \eqref{eq:power} of a mode is $P=(\Omega/2)\,\mathrm{Im}(\bm W^{\dagger}\bm F)$, and the group velocity equals the energy velocity, $\mathrm d\Omega/\mathrm dk=P/E$ with $E=\tfrac12\Omega^{2}\bm W^{\dagger}\bm M_h\bm W$ (\ref{app:energy}). Equation~\eqref{eq:safe} is linearised to a standard problem of size $2N$. Its $2N$ solutions divide into $N$ modes that carry energy towards $+x_1$ or decay in that direction, and $N$ modes that do the reverse. A mode with a negligibly small imaginary wavenumber is classified by the sign of its power \eqref{eq:power}, and any other mode by the sign of $\mathrm{Im}\,k$. Modes are called trapped when $|\mathrm{Im}\,k|<10^{-4}|\mathrm{Re}\,k|$ and when less than 5\,\% of $|\bm W|^{2}$ lies in the absorbing layer. Because the structure is symmetric with respect to $x_1\to-x_1$, each forward mode has a backward partner of wavenumber $-k$.
 
 \subsection{Radiation condition at the ends}\label{sec:dtn}
 At $x_1=\pm L$, where the interface is flat, the discretised field is a combination of all modes of the uniform structure that leave the computational domain. For the right-hand end these are the $N$ forward modes, so that, with $\bm W_f$ and $\bm F_f$ collecting their profiles and fluxes columnwise,
@@ -91,6 +91,19 @@ Equation~\eqref{eq:scale} is exact for the continuous problem and is satisfied b
 \Delta\varphi=\int_{-s/2}^{s/2}\left(k_m-k_n\right)\mathrm dx_1=\bar\kappa\,s,\qquad\bar\kappa=\frac12\int_{-1}^{1}\Delta k\big(d(t)\big)\,\mathrm dt.\label{eq:phase}
 \end{equation}
 The phase is therefore linear in the width, with the slope $\bar\kappa$ set by the flat dispersion curves alone. For $M_1,M_2$ of set A at $\Omega_0$, Eq.~\eqref{eq:scale} with the curves of Fig.~\ref{fig03_dispersion} gives $\Delta k\,h=0.312$ at $d=0$ and $0.600$ at $d=0.3h$. The integral \eqref{eq:phase} gives $\bar\kappa h=0.4848$, that is $\bar\kappa\lambda_0=0.5227$ with $\lambda_0=1.078h$. The coupled-mode integration (Section~\ref{sec:local}) gives the same $0.5227$.
+
+\subsection{Coupling near an avoided crossing}\label{sec:twolevel}
+Near an avoided crossing the coupling of two local modes can be estimated with a two-level model. Let $\delta(d)$ be the difference of the wavenumbers of the two diabatic branches, with $\delta=a\,(d-d_c)$ near the depth $d_c$ of the crossing, and let $g=\Delta k_{\min}$ be the gap. The local wavenumber difference and the mixing angle $\theta$ of the local modes are
+\begin{equation}
+\Delta k(d)=\sqrt{\delta^{2}+g^{2}},\qquad\tan2\theta=\frac{g}{\delta}.\label{eq:twolevel}
+\end{equation}
+The local modes are $(\cos\theta,\pm\sin\theta)$ in the diabatic basis, so that the coupling is the rate of rotation, $|C|=|\mathrm d\theta/\mathrm dd|$, with the term $\bm H_1$ of Eq.~\eqref{eq:cm} neglected,
+\begin{equation}
+|C(d)|=\frac{g\,a}{2\left(\delta^{2}+g^{2}\right)},\qquad |C|_{\max}=\frac{a}{2g}\ \text{at}\ d=d_c,\label{eq:Clor}
+\end{equation}
+with a half-width $g/a$ in $d$. The slope $a$ follows from $\Delta k$ at any depth, $a=\sqrt{\Delta k^{2}-g^{2}}/|d-d_c|$, and the gap from the flat dispersion curves through Eq.~\eqref{eq:scale}. The coupling is therefore inversely proportional to the gap, and a narrow gap makes a strong but local coupling.
+
+For $M_3,M_4$ at $\Omega_0$ the data are $g\,h=0.172$ at $d_c\approx0$ and $\Delta k\,h=0.608$ at $d=0.3h$. Then $a\,h=1.98$, and Eq.~\eqref{eq:Clor} gives $|C|_{\max}h=5.7$ with a half-width of $0.087h$, against $7.9$ from the local modes. At $\Omega=0.9206\,\Omega_0$ the data are $g\,h=0.158$ at $d_c=0.095h$ and $\Delta k\,h=0.476$ at $0.3h$. Then $a\,h=2.19$ and $|C|_{\max}h=6.9$, against $7.4$. For $M_1,M_2$ at $\Omega_0$, $g\,h=0.312$ and $\Delta k\,h=0.600$ at $0.3h$ give $a\,h=1.71$ and $|C|_{\max}h=2.7$, against $4.0$. The estimate reproduces the order of the coupling and its inverse dependence on the gap. The gap of the second pair is $0.55$ of that of the first, and the couplings are in the ratio $2.0$. The estimate is lowest where the crossing lies at the edge of the range $d\ge0$, because the linear form of $\delta(d)$ is then not accurate. It is an interpretation of the couplings and not a replacement for the local-mode calculation.
 
 \subsection{Estimate for wide dips}\label{sec:asym}
 The coupling term in Eq.~\eqref{eq:cm} is proportional to $d'$, and $d'$ jumps at the edges of the profile \eqref{eq:dip} from zero to $\mp4H_0/s$. For wide dips the contribution of the interior varies slowly and the main contribution to the conversion between two modes $m$ and $n$ comes from the two edges. Integrating the coupled equations once by parts gives (\ref{app:asym}), for weak coupling, the amplitude

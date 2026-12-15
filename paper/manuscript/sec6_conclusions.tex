@@ -81,6 +81,31 @@ d_0+g_0\left(|x_1|-x_0\right)-\dfrac{g_0}{2w}\left(|x_1|-x_0\right)^{2}, & x_0<|
 \end{equation}
 which has continuous value and slope. The half-width of the support, $x_0+w$, is larger than $a$, so that rounding makes the dip wider by an amount that depends on $f$ and which shifts the interference phase.
 
+\section{Energy velocity, power conservation and reciprocity}\label{app:energy}
+The quadratic problem \eqref{eq:safe} is written $\bm L(k,\Omega)\bm W=\bm 0$ with $\bm L=-k^{2}\bm K_{11}+\mathrm i k\bm B-\bm K_{22}+\Omega^{2}\bm M_h$ and $\bm B=\bm K_{12}-\bm K_{12}^{T}$. The matrices $\bm K_{11}$, $\bm K_{22}$ and $\bm M_h$ are real and symmetric and $\bm B$ is real and antisymmetric, so that $\mathrm i\bm B$ is Hermitian. For a trapped mode, the real wavenumber $k$ and the profile $\bm W$ satisfy two identities.
+
+\emph{Power and the derivative of $\bm L$.} From Eq.~\eqref{eq:F}, with $\lambda=\mathrm ik$ and $(\bm W^{\dagger}\bm K_{12}\bm W)^{*}=\bm W^{\dagger}\bm K_{12}^{T}\bm W$,
+\begin{equation}
+\mathrm{Im}\left(\bm W^{\dagger}\bm F\right)=k\,\bm W^{\dagger}\bm K_{11}\bm W+\frac1{2\mathrm i}\bm W^{\dagger}\bm B\bm W=-\frac12\,\bm W^{\dagger}\frac{\partial\bm L}{\partial k}\bm W,\qquad \frac{\partial\bm L}{\partial k}=-2k\bm K_{11}+\mathrm i\bm B.\label{eq:E1}
+\end{equation}
+\emph{Energy velocity.} Differentiating $\bm L\bm W=\bm 0$ along the branch and multiplying by $\bm W^{\dagger}$ gives $\bm W^{\dagger}(\partial_k\bm L)\bm W\,\mathrm dk+\bm W^{\dagger}(\partial_\Omega\bm L)\bm W\,\mathrm d\Omega=0$, because the terms with $\mathrm d\bm W$ vanish with $\bm W^{\dagger}\bm L=\bm 0$ for the Hermitian $\bm L$. With $\partial_\Omega\bm L=2\Omega\bm M_h$ and Eq.~\eqref{eq:E1},
+\begin{equation}
+\frac{\mathrm d\Omega}{\mathrm dk}=\frac{\mathrm{Im}(\bm W^{\dagger}\bm F)}{\Omega\,\bm W^{\dagger}\bm M_h\bm W}=\frac{P}{E},\qquad P=\frac\Omega2\,\mathrm{Im}(\bm W^{\dagger}\bm F),\quad E=\frac{\Omega^{2}}{2}\,\bm W^{\dagger}\bm M_h\bm W.\label{eq:E2}
+\end{equation}
+Here $E$ is twice the time-averaged kinetic energy per unit length, which equals the time-averaged total energy for a mode of the lossless structure. For set A at $\Omega_0=5.449$ the four trapped modes have $k h=7.2385,\ 5.8276,\ 5.5155$ and $4.8063$. The ratio $P/E$ is $0.7396,\ 0.7808,\ 0.7774$ and $0.9924$ in units of the longitudinal wave speed. A central difference of the computed branches in $\Omega$ gives $0.7396,\ 0.7808,\ 0.7774$ and $0.9925$. The identity \eqref{eq:E2} therefore holds in the discrete model to five digits.
+
+\emph{Power conservation.} Let $\bm y=(\bm w,\bm F)^{T}$ and $\bm y'=\bm A\bm y$ as in Eq.~\eqref{eq:A1}, with $\bm A$ real and $\bm A^{T}\bm\Lambda+\bm\Lambda\bm A=\bm 0$ (Appendix~\ref{app:cmt}). Then
+\begin{equation}
+\frac{\mathrm d}{\mathrm dx_1}\left[\mathrm i\,\bm y^{\dagger}\bm\Lambda\bm y\right]=\mathrm i\,\bm y^{\dagger}\left(\bm A^{T}\bm\Lambda+\bm\Lambda\bm A\right)\bm y=0,\qquad \mathrm i\,\bm y^{\dagger}\bm\Lambda\bm y=\mathrm i\left(\bm w^{\dagger}\bm F-\bm F^{\dagger}\bm w\right)=-2\,\mathrm{Im}\left(\bm w^{\dagger}\bm F\right).\label{eq:E3}
+\end{equation}
+The power through every cross-section is therefore constant along a lossless guide with a slowly varying interface. In the modal expansion $\bm y=\sum_na_n\bm\Phi_n$ with unit-power modes, the cross terms between propagating forward modes vanish by Eq.~\eqref{eq:orth}, so that $\sum_n|a_n|^{2}$ is the power. The derivative of this sum for Eq.~\eqref{eq:cm} is
+\begin{equation}
+\frac{\mathrm d}{\mathrm dx_1}\sum_n|a_n|^{2}=d'\sum_{n,m}a_n^{*}\left(C_{nm}+C_{mn}^{*}\right)a_m,\label{eq:E4}
+\end{equation}
+which vanishes for all amplitudes if and only if $C_{nm}=-C_{mn}^{*}$. A truncated model with real couplings thus conserves power if and only if $C_{nm}=-C_{mn}$. For a pair this is one number, $C_{12}$, and the first-order conversion in Eq.~\eqref{eq:B2} is then $|t_{12}|=|\int d'C_{12}e^{i\varphi}\mathrm dx_1|$. In the full structure the power that is not carried by the retained modes is exchanged with the omitted modes and with the radiation.
+
+\emph{Reciprocity.} For two solutions $\bm w^{(1)}$ and $\bm w^{(2)}$ of the lossless problem with the same $\bm Q_{ab}=\bm Q_{ba}^{T}$, the weak form gives $\oint\left(\bm w^{(1)T}\bm J_n^{(2)}-\bm J_n^{(1)T}\bm w^{(2)}\right)\mathrm ds=0$ over the boundary of the domain, since the interior terms cancel by the symmetry. The free surface carries no flux and the substrate contribution vanishes for the absorbed field. Only the two end planes remain. Take for $\bm w^{(1)}$ the solution for incident mode $m$ and for $\bm w^{(2)}$ the solution for incident mode $n$ from the right, which is the mirror image of the solution from the left. The orthogonality \eqref{eq:orth} reduces the surface integral to the difference $t_{mn}-t_{nm}$ of the unit-power amplitudes, so that $t_{mn}=t_{nm}$ and $T_{mn}=T_{nm}$ in Eq.~\eqref{eq:recip}. The computed asymmetry $\max|T-T^{T}|$ is $2\times10^{-4}$ on the scan mesh and $2.8\times10^{-5}$ with the refined settings for the long dip. It measures the discretisation error of the numerical solution and not a property of the model.
+
 \section{Supplementary tables}\label{app:supp}
 This appendix gives the tables referred to in Section~\ref{sec:verif}. Notation is that of the main text.
 \begingroup\renewcommand{\thetable}{S\arabic{table}}\setcounter{table}{0}

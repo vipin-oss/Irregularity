@@ -34,3 +34,11 @@ Not changed: figures, tables, constants, numerical results, both declarations.
 | 21 | sec1, sec3, sec4 | long sentences split | wording only |
 
 Language rules applied from vipin-oss/research-skills (AUTHOR_LANGUAGE_PROTOCOL.md, PRESENTATION_STANDARD.md, 09-author-style-edit/SKILL.md): direct subject-first sentences, no watchlist words, conclusion format with findings and a short limits paragraph. The academic-writing-guide.md was only searched for abstract and section patterns, not read in full.
+
+## Round 4: more theory (author: paper should not read as only numerical)
+
+| # | Where | Addition | Check |
+|---|-------|----------|-------|
+| 22 | sec3 new subsection "Coupling near an avoided crossing" (Eqs. twolevel, Clor) | two-level mixing angle, C=dtheta/dd, C_max=a/(2g), half-width g/a | couplings_detuned.json: dk_min 0.17195/0.15825, dk(0.3) 0.60809/0.47562, C_max 8.0/7.4; estimates 5.75/6.91; M1M2 0.312, 0.600 -> 2.74 vs 4.0 (stated as underestimate at d_c=0) |
+| 23 | Appendix D (new), Eqs. E1-E4 | proof P=-1/2 W^H dL/dk W; energy velocity dOmega/dk=P/E; power conservation y^H(iLambda)y; condition C_nm=-C_mn^*; reciprocity t_mn=t_nm | numerical: wp4 Problem("x12"), P/E vs central difference of k(Omega): 0.73963, 0.78080, 0.77739, 0.99242 vs 0.73963, 0.78080, 0.77739, 0.99250 (first-branch differs 8e-5) |
+| 24 | sec3 modes | group velocity = energy velocity sentence with reference to Appendix D | as above |
