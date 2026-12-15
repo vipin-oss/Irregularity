@@ -8,6 +8,8 @@
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage[hidelinks]{hyperref}
 \setlength{\emergencystretch}{2em}
+\makeatletter\setlength{\@fptop}{0pt}\setlength{\@fpsep}{14pt plus 1fil}\setlength{\@fpbot}{0pt plus 1fil}\makeatother
+\renewcommand{\topfraction}{0.9}\renewcommand{\floatpagefraction}{0.75}
 \graphicspath{{../figures/}}
 \newcommand{\fig}[2]{\begin{figure}[tbp]\centering\includegraphics[width=\linewidth]{#1}\caption{#2}\label{#1}\end{figure}}
 
@@ -18,7 +20,7 @@
 \maketitle
 
 \begin{abstract}
-A parabolic interface dip redistributes guided-wave power in a PZT-4 layer poled at $45^\circ$ on a CoFe$_2$O$_4$ half-space. Spectral-element scattering calculations, checked with a separate finite-element discretisation, resolve transmission between trapped modes, reflection and substrate radiation. At a dip depth of $0.3h$, local maxima for one set of material constants reach $0.988$ for the lower mode pair and approximately $0.97$ for the upper pair. Conversion oscillates with dip width because contributions from different parts of the dip interfere. Two local modes capture the lower-pair response. For the upper pair, inclusion of $M_2$ substantially improves the reduced model near the flat-guide reference frequency. At the detuned long-dip optimum, the three-mode model gives $0.991$ against $0.971$ from the full scattering solution. For wide sharp-edged dips, the maxima of the isolated lower pair approach an inverse-square envelope. A second set of PZT-4 constants shifts the operating point, with high conversion recovered after adjusting frequency and width.
+A parabolic dip in the interface between a PZT-4 layer, poled at $45^\circ$, and a CoFe$_2$O$_4$ half-space converts power between trapped guided modes. The two-dimensional scattering problem is solved with spectral elements and a modal radiation condition, and the results are checked against a separate finite-element discretisation. For a dip of depth $0.3h$ and one published set of PZT-4 constants, local maxima of the partner power are $0.988$ for the lower mode pair and approximately $0.97$ for the upper pair. The conversion oscillates with the dip width because contributions from different parts of the dip interfere. A coupled local-mode model describes the lower pair with two modes. The upper pair needs a third mode at the reference frequency, and at the detuned long-dip optimum the two-mode and three-mode models give $0.999$ and $0.991$ against $0.971$ from the full solution. For wide dips with sharp edges the maxima of the isolated lower pair approach an inverse-square envelope. A second set of PZT-4 constants shifts the operating point, and high conversion is recovered when the frequency and width are adjusted. The values are predictions of the model for the stated data and surface condition.
 \end{abstract}
 \noindent\textbf{Keywords:} guided waves; mode conversion; piezoelectric--piezomagnetic structure; interface irregularity; avoided crossing; spectral element method
 

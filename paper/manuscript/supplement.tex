@@ -1,0 +1,27 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,bm,booktabs}
+\usepackage[font=small,labelfont=bf]{caption}
+\renewcommand{\thetable}{S\arabic{table}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\title{Supplementary material to ``Multimode conversion of guided waves by a parabolic interface dip in an inclined-poled piezoelectric layer on a piezomagnetic substrate''}
+\author{Vipin Gupta\\ \small Department of Mathematics, Gurugram University, Gurugram, India}
+\date{}
+\maketitle
+This document gives the tables referred to in Section~4 of the manuscript. Notation is that of the manuscript.
+
+\section*{S1. Sensitivity of the long-dip result to the discretisation}
+Table~S1 lists the spectral-element results at the operating point of the long dip for the variations of discretisation quoted in Section~4.2.
+\input{table_S1.tex}
+
+\section*{S2. Direct accounting of the radiated power}
+Table~S2 compares the radiated power obtained from the flux accounting with the power deficit of the trapped channels. The direct value is the sum of the power absorbed in the perfectly matched layer and the non-guided flux through the two end planes, and the deficit is $1-\sum T-\sum R$. They agree to $5\times10^{-13}$ or better in all rows. This is a check of the internal consistency of the discrete accounting. The first four rows are for set A on the production mesh ($\Omega=\Omega_0$) and the last four are for the scan mesh. All other radiated fractions in the manuscript are inferred from the deficit.
+\input{table_rad.tex}
+
+\section*{S3. Port operators and complex amplitudes}
+Table~S3(a) shows that the port operators transmit the incident mode of a flat guide without measurable reflection, conversion or radiation. The phase of the transmitted amplitude measures the mismatch of the longitudinal reference planes of the two ports. Table~S3(b) shows that the partner power and its phase do not depend on the distance of the ports from the dip at the level of the other uncertainties. Table~S3(c) compares the complex partner amplitude of the independent finite-element program, which uses fully discrete lead modes, with that of the spectral-element solver. The finite-element program fixes the phase of each mode by its largest interface component. The amplitudes are referred to the centre of the dip.
+\input{table_S3.tex}
+\end{document}

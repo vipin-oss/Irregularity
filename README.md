@@ -23,7 +23,7 @@ Research workspace of Dr. Vipin Gupta (Department of Mathematics, Gurugram Unive
 | WP5: perturbative thermal sensitivity (assumed constants; not full thermal scattering) | Done, waiting for review | [docs/17_WP5_report.md](docs/17_WP5_report.md) |
 | WP5 addendum: equilibrium prestress, temperature-dependent constants, formulation audit (limits WP5 conclusions) | Done, waiting for review | [docs/18_WP5_addendum.md](docs/18_WP5_addendum.md) |
 | WP5 closure: erratum correction (supersedes temperature numbers in docs/18), second PZT-4 data set | Done, waiting for review | [docs/19_closure.md](docs/19_closure.md) |
-| Manuscript stage (final technical revision on q1-manuscript-revision: 37 pp, 14 figures + geometry, 57 refs, 3 appendices) | Done, waiting for author review (not merged, not submitted) | [docs/20_manuscript_handoff.md](docs/20_manuscript_handoff.md) |
+| Manuscript stage (editorial and presentation revision on q1-presentation-polish: 32 pp + supplement, 57 refs, 3 appendices) | Done, waiting for author review (not merged, not submitted) | [docs/20_manuscript_handoff.md](docs/20_manuscript_handoff.md) |
 | BibTeX of all papers cited here | Done | [references.bib](references.bib) |
 
 ## Historical project plan

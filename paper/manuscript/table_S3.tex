@@ -1,0 +1,17 @@
+\begin{table}[tbp]\centering\footnotesize
+\caption{Checks of the port operators for the long-dip operating point. (a) Flat guide ($H_0=0$), incident mode $M_3$ (upper pair) or $M_1$ (lower pair) transmitted without conversion. (b) Partner power and phase for three distances of the ports from the dip. (c) Complex partner amplitude of the independent finite-element program (FEM) compared with the spectral-element solver (SEM, scan settings), with the same reference plane.}\label{tab:S3}
+\begin{tabular}{lccccc}\toprule
+(a) Flat guide & $|T-1|$ & Reflection & Conversion & Radiated & Phase (rad)\\\midrule
+$M_3$, $s/\lambda_0=58.6$ & $3.9\times10^{-7}$ & $3.8\times10^{-7}$ & $6.1\times10^{-9}$ & $4.3\times10^{-10}$ & -3.9e-04\\
+$M_3$, $s/\lambda_0=10$ & $1.7\times10^{-7}$ & $1.6\times10^{-7}$ & $3.4\times10^{-9}$ & $1.7\times10^{-10}$ & -7.2e-05\\
+$M_1$, $s/\lambda_0=58.6$ & $8.5\times10^{-9}$ & $7.6\times10^{-9}$ & $6.2\times10^{-10}$ & $1.0\times10^{-12}$ & -3.7e-04\\
+$M_1$, $s/\lambda_0=10$ & $1.3\times10^{-8}$ & $1.2\times10^{-8}$ & $3.2\times10^{-10}$ & $4.2\times10^{-12}$ & -6.9e-05\\
+\midrule (b) Port distance & Partner power & Phase (rad) & Radiated & & \\\midrule
+$0.5h$ & 0.970574 & 2.7060 & 0.01989 & & \\
+$h$ & 0.970573 & 2.7060 & 0.01989 & & \\
+$2h$ & 0.970571 & 2.7060 & 0.01989 & & \\
+\midrule (c) FEM mesh $h_x/h$ & $|t_{\rm FEM}-t_{\rm SEM}|$ & Phase difference & $|t_{\rm FEM}|^2$ & $|t_{mn}-t_{nm}|$ & \\\midrule
+0.140 & 0.0399 & $-2.32^\circ$ & -- & $2.1\times10^{-3}$ & \\
+0.100 & 0.0091 & $-0.53^\circ$ & 0.97088 & $2.5\times10^{-4}$ & \\
+0.085 & 0.0022 & $-0.13^\circ$ & 0.97112 & $6.3\times10^{-5}$ & \\
+\bottomrule\end{tabular}\end{table}

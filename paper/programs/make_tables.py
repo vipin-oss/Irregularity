@@ -23,7 +23,7 @@ for ln in open(os.path.join(OLD, "wp4", "out", "radiation.txt")):
     m = re.match(r"(x12|x34) H0 0.3 s/l (\d+): inferred radiated ([\d.]+) \| direct: PML absorption ([\d.]+) \+ non-guided end flux ([+\-\d.]+) = ([\d.]+) \| flux balance .*?([+\-][\d.e\-]+)$", ln.strip())
     if m and (m.group(1), m.group(2)) in (("x12", "5"), ("x12", "8"), ("x34", "5"), ("x34", "8")):
         stored.append((m.group(1), 1.0, float(m.group(2)), float(m.group(4)), float(m.group(5)), float(m.group(6)), float(m.group(3)), float(m.group(7))))
-t = ["\\begin{table}[tbp]\\centering\\small", "\\caption{Radiated power from the flux accounting compared with the power deficit of the trapped channels. The direct value is the power absorbed in the perfectly matched layer plus the non-guided flux through the two end planes. The deficit is $1-\\sum T-\\sum R$ of the trapped channels; the closure of the two, listed in the text, is at most $5\\times10^{-13}$ (a test of the discrete accounting, not of the radiation condition). The first four rows are for set A on the production mesh ($\\Omega=\\Omega_0$), the last four are for the scan mesh.}\\label{tab:rad}",
+t = ["\\begin{table}[tbp]\\centering\\small", "\\caption{Direct radiated power (PML absorption plus non-guided end flux) and trapped-channel power deficit for the cases checked directly.}\\label{tab:S2}",
      "\\begin{tabular}{llccccc}\\toprule", "Pair & $\\Omega/\\Omega_0$ & $s/\\lambda_0$ & PML absorption & Non-guided flux & Direct & Deficit \\\\\\midrule"]
 for c, r, s, pa, ng, di, de, bal in stored:
     t.append(f"{'$M_1\\to M_2$' if c=='x12' else '$M_3\\to M_4$'} & {r:.4f} & {s:g} & {pa:.5f} & {ng:+.5f} & {di:.5f} & {de:.5f}\\\\")

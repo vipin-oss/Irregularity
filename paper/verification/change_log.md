@@ -20,3 +20,6 @@
 - Sec. 5.4: enlarged map (Fig. 7c), re-optimisation. Sec. 5.6: detuned-frequency mechanism table (Table 6), edge/interior decomposition (new Fig. 13), corrected offset statement (maxima lie below 2 pi N). Sec. 5.9: exact values behind 0.82 / 0.80, fixed geometry vs retuning vs width redesign, metallised-surface sensitivity. Conclusions: items 4-5 and closing paragraph qualified.
 - Appendix B: phase-offset paragraph replaced (common phase factor i exp(i dphi/2), remainder fractions); inline integration-by-parts display to remove an overfull box.
 - Figures 6 and 16 redrawn (filled contours, star markers, zoom panel). Preserved: data-availability statement, declaration of competing interests, abstract and conclusions value 'approximately 0.97'.
+
+## Editorial and presentation release (q1-presentation-polish)
+- Rewrote introduction, abstract and conclusions; condensed Section 4 (supplement.tex, Tables S1-S3); reordered Section 5; rewrote the detuned-frequency paragraph; regenerated Figs. 1, 3, 7, 8, 13, 16; shortened captions. 32 pages. Scientific content and numbers unchanged apart from presentation.

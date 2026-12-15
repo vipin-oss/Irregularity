@@ -33,7 +33,7 @@ def geometry():
     for x0, t in ((-4.8, "incident mode"), (2.4, "transmitted")):
         b.annotate("", (x0+1.9, -1.2), (x0, -1.2), arrowprops=dict(arrowstyle="->", color=BRICK)); b.text(x0, -1.3, t, color=BRICK, fontsize=8)
     b.set_xlim(-5, 5); b.set_ylim(3.0, -1.6); b.set_xlabel("$x_1/h$"); b.set_ylabel("$x_2/h$"); b.set_title("(b)", loc="left")
-    f.subplots_adjust(wspace=0.3); save(f, "fig01_geometry")
+    f.subplots_adjust(wspace=0.45); save(f, "fig01_geometry")
 
 def f2():
     r = np.loadtxt(os.path.join(DATA, "bench.csv"), delimiter=",", skiprows=1)
@@ -73,7 +73,7 @@ def f3():
     for q, n in enumerate((1, 2)):
         for comp, ls in ((2, "-"), (1, "--")):
             a.plot(Om[m], P[m, n, comp], color=C[n], ls=ls, label=f"$M_{n}$, $u_{comp+1}$")
-    a.axvline(float(z["Om_x12"]), color=GREY, lw=0.7, ls=":"); a.set_ylabel("displacement energy share"); a.legend(ncol=2, fontsize=7); a.set_ylim(0, 1.25)
+    a.axvline(float(z["Om_x12"]), color=GREY, lw=0.7, ls=":"); a.set_ylabel("displacement energy share"); a.legend(ncol=2, fontsize=7, loc="upper center"); a.set_ylim(0, 1.0)
     for a in ax.flat: a.set_xlabel(r"$\Omega=\omega h/c_L$")
     save(f, "fig03_dispersion")
 
@@ -127,7 +127,7 @@ def f6():
 def mech(case): return np.load(os.path.join(T, "wp4", "out", "mech", f"{case}_H0.3.npz"))
 def f7():
     f, ax = grid(2, 2, 4.6, sharex=True)
-    col5 = [NAVY, BRICK, SAGE, OCHRE, GREY]; ls5 = ["-", "--", "-.", ":", (0, (5, 1, 1, 1, 1, 1))]
+    col5 = [NAVY, BRICK, SAGE, OCHRE, "#6D5A8C"]; ls5 = ["-", "--", "-.", ":", (0, (5, 1, 1, 1, 1, 1))]
     for col, case in enumerate(("x12", "x34")):
         z = mech(case); m = [str(x) for x in z["modes"]]; d = z["d"]; i = m.index(INC[case])
         for b in sorted(m):
@@ -136,6 +136,7 @@ def f7():
             if n != i: ax[1, col].plot(d, np.abs(z["C"][:, i, n]), color=col5[q], ls=ls5[q])
         ax[1, col].set_xlabel("local depth $d/h$")
     ax[0, 0].set_ylabel("local $kh$"); ax[1, 0].set_ylabel(r"$|C_{\mathrm{inc},n}|$")
+    ax[0, 0].set_title(r"(a) $M_1$ incident", loc="left"); ax[0, 1].set_title(r"(b) $M_3$ incident", loc="left"); ax[1, 0].set_title(r"(c) $M_1$ incident", loc="left"); ax[1, 1].set_title(r"(d) $M_3$ incident", loc="left")
     top_legend(f, ax[0, 1], 5); save(f, "fig07_local")
 
 def f8():
@@ -153,6 +154,7 @@ def f8():
             for key, c, ls in (("all", BRICK, "--"), ("two", SAGE, ":")):
                 a.semilogy(d.s_over_lambda, np.abs(np.interp(d.s_over_lambda, sl, z[key][:, k]) - d.power) + 1e-7, color=c, ls=ls)
             a.set_ylabel("absolute difference"); a.set_xlabel(r"$s/\lambda_0$")
+    for a, t in zip(ax.flat, (r"(a) $M_1\to M_2$", r"(b) $M_3\to M_4$", r"(c) $M_1\to M_2$, error", r"(d) $M_3\to M_4$, error")): a.set_title(t, loc="left")
     top_legend(f, ax[0, 0], 3); save(f, "fig08_reduced")
 
 def f9():
@@ -228,27 +230,22 @@ def f14():
     ax[0, 0].set_ylabel("partner power"); ax[1, 0].set_ylabel("radiated power"); save(f, "fig14_frequency")
 
 def f16():
-    from matplotlib.gridspec import GridSpec
-    f = plt.figure(figsize=(W, 3.6)); gs = GridSpec(2, 2, figure=f, width_ratios=[1.05, 1], hspace=0.55, wspace=0.32)
-    a = f.add_subplot(gs[:, 0], projection="3d"); b = f.add_subplot(gs[0, 1]); c = f.add_subplot(gs[1, 1])
-    z = D("map_x12_CLEVITE.npz"); S, R = np.meshgrid(z["s"], z["r"]); T = z["T"][:, :, 0]
-    a.plot_surface(S, R, T, cmap="cividis", vmin=0, vmax=1, rstride=1, cstride=1, lw=0, antialiased=True)
-    a.set_xlabel(r"$s/\lambda_0$", labelpad=-4); a.set_ylabel(r"$\Omega/\Omega_0$", labelpad=-4); a.set_zlabel("partner power", labelpad=-4)
-    a.set_zlim(0, 1); a.tick_params(pad=-2); a.view_init(28, -125); a.set_title(r"(a) $M_1\to M_2$, set A", loc="left", fontsize=9)
+    f, ax = plt.subplots(1, 2, figsize=(W, 2.9), layout="constrained", gridspec_kw=dict(width_ratios=[1.15, 1])); b, c = ax
     w = D("map_x34_CLEVITE_long.npz"); T2 = np.array(w["T"], float); T2[T2 <= 0] = np.nan; ok = ~np.all(np.isnan(T2), axis=1)
-    lev = np.linspace(0, 1, 11)
     im = b.pcolormesh(w["s"], w["r"][ok], T2[ok], cmap="cividis", vmin=0, vmax=1, shading="nearest", rasterized=True)
     o = opt["x34_CLEVITE_long"]; b.plot(o["s"], o["r"], "*", ms=9, mfc="white", mec="black", mew=0.6)
-    b.set_xlabel(r"$s/\lambda_0$"); b.set_ylabel(r"$\Omega/\Omega_0$"); b.set_title(r"(b) $M_3\to M_4$, set A, long dips", loc="left", fontsize=9)
+    b.set_xlabel(r"$s/\lambda_0$"); b.set_ylabel(r"$\Omega/\Omega_0$"); b.set_title(r"(a) $M_3\to M_4$, set A, sampled values", loc="left", fontsize=9)
+    b.add_patch(plt.Rectangle((54, 0.915), 9.0, 0.012, fill=False, ec="white", lw=0.8))
     f.colorbar(im, ax=b, label="partner power", ticks=np.linspace(0, 1, 6))
-    zf = os.path.join(DATA, "map_x34_peak_zoom.npz")
-    if os.path.exists(zf):
-        q = np.load(zf); Tq = q["T"]
-        im2 = c.contourf(q["s"], q["r"], Tq, levels=np.linspace(0.6, 1.0, 17), cmap="cividis", extend="min")
-        cs = c.contour(q["s"], q["r"], Tq, levels=[0.95, 0.97], colors="white", linewidths=[0.7, 1.0]); c.clabel(cs, fmt="%.2f", fontsize=6.5)
-        c.plot(o["s"], o["r"], "*", ms=9, mfc="white", mec="black", mew=0.6)
-        c.set_xlabel(r"$s/\lambda_0$"); c.set_ylabel(r"$\Omega/\Omega_0$"); c.set_title("(c) neighbourhood of the maximum", loc="left", fontsize=9)
-        f.colorbar(im2, ax=c, label="partner power", ticks=[0.6, 0.8, 1.0])
+    q = np.load(os.path.join(DATA, "map_x34_peak_zoom.npz")); Tq = q["T"]; S, R = np.meshgrid(q["s"], q["r"])
+    im2 = c.contourf(q["s"], q["r"], Tq, levels=np.linspace(0.6, 1.0, 17), cmap="cividis", extend="min")
+    cs = c.contour(q["s"], q["r"], Tq, levels=[0.95], colors="white", linewidths=0.8); c.clabel(cs, fmt="%.2f", fontsize=6.5)
+    c.plot(S.ravel(), R.ravel(), ".", ms=1.5, color="black", alpha=0.5)
+    ro = json.load(open(os.path.join(DATA, "reopt_long.json")))["refined_A"]
+    c.plot(o["s"], o["r"], "*", ms=9, mfc="white", mec="black", mew=0.6, label="scan optimum")
+    c.plot(ro["s_over_lambda0"], ro["r"], "D", ms=4.5, mfc=BRICK, mec="white", mew=0.5, label="refined optimum")
+    c.set_xlabel(r"$s/\lambda_0$"); c.set_ylabel(r"$\Omega/\Omega_0$"); c.set_title("(b) neighbourhood of the maximum", loc="left", fontsize=9)
+    f.colorbar(im2, ax=c, label="partner power", ticks=[0.6, 0.8, 1.0]); c.legend(loc="lower left", fontsize=7, frameon=True, framealpha=0.85)
     save(f, "fig16_longmap")
 
 def f17():
@@ -261,7 +258,7 @@ def f17():
         a.plot(d["s"][m], abs(d["ex"][m])**2, color=NAVY, label="coupled modes")
         a.plot(d["s"][m], abs(d["born"][m])**2, color=BRICK, ls="--", label="first order")
         a.plot(d["s"][m], abs(d["E"][m])**2, color=SAGE, ls="-.", label="leading edge term")
-        a.set_title(ttl, loc="left", fontsize=9); a.set_xlabel(r"$s/\lambda_0$"); a.set_ylim(bottom=0)
+        a.set_title(ttl, loc="left", fontsize=9); a.set_xlabel(r"$s/\lambda_0$"); a.set_ylim(bottom=0); a.axhline(1, color=GREY, lw=0.7, ls=":")
     ax[0, 0].set_ylabel(r"$|t|^2$"); top_legend(f, ax[0, 0], ncol=3)
     from scipy.signal import argrelextrema
     for tag, c, l, lab in (("x12_r1.0", NAVY, "-", r"$M_1\to M_2$, $\Omega_0$"), ("x34_r1.0", BRICK, "--", r"$M_3\to M_4$, $\Omega_0$"), ("x34_r0.9206", SAGE, "-.", r"$M_3\to M_4$, $0.9206\,\Omega_0$")):
@@ -270,7 +267,9 @@ def f17():
         ax[1, 0].plot(d["s"][pk], off, color=c, ls=l, marker="o", ms=3, label=lab)
         ax[1, 1].semilogy(d["s"][pk], abs(d["R"][pk]) / abs(d["E"][pk]), color=c, ls=l, marker="o", ms=3, label=lab)
     ax[1, 0].axhline(0, color="k", lw=0.6); ax[1, 0].set_ylabel(r"offset of the maximum from $2\pi N$ ($\pi$)"); ax[1, 0].set_title("(c)", loc="left", fontsize=9)
-    ax[1, 1].axhline(1, color="k", lw=0.6); ax[1, 1].set_ylabel("remainder / edge term"); ax[1, 1].set_title("(d)", loc="left", fontsize=9)
+    ax[1, 1].axhline(1, color="k", lw=0.6); ax[1, 1].set_ylabel("remainder / edge term")
+    from matplotlib.ticker import NullFormatter, FixedLocator, FixedFormatter
+    ax[1, 1].yaxis.set_major_locator(FixedLocator([0.2, 0.5, 1, 2, 5])); ax[1, 1].yaxis.set_major_formatter(FixedFormatter(["0.2", "0.5", "1", "2", "5"])); ax[1, 1].yaxis.set_minor_formatter(NullFormatter()); ax[1, 1].set_title("(d)", loc="left", fontsize=9)
     for a in ax[1]: a.set_xlabel(r"$s/\lambda_0$")
     handles, labels = ax[1, 0].get_legend_handles_labels()
     f.legend(handles, labels, loc="outside lower center", ncol=3, fontsize=7)

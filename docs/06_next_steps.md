@@ -79,3 +79,5 @@
 - 2026-12-15 (q1-manuscript-revision, final technical revision): long-dip FEM refined on five meshes via column-condensed solver (finest 0.9711, SEM 0.9706 / refined 0.9711); peak re-optimised under refined settings (shift 3e-4 in r, 0.1 in s/lambda0); direct radiation accounting extended to long-dip and near-cut-off cases (closure <= 5e-13); flat-guide/margin/complex SEM-vs-FEM checks; detuned-frequency mechanism comparison (pair, M2-M3-M4, all modes); edge-term vs interior remainder reconciled; 0.82/0.80 values traced; metallised-surface sensitivity run. 'Approximately 97 %' kept. Not merged, not submitted.
 
 - 2026-12-15 (presentation review): prior interim FEM and compilation notes describe historical checkpoints. The final numerical baseline is commit `0ef39c6`. The figure and wording review uses that commit's raw evidence.
+
+- 2026-12-15 (q1-presentation-polish, editorial release): introduction, abstract, conclusions rewritten; Section 4 condensed with supplementary Tables S1-S3; Section 5 reordered; figures regenerated (Figs. 1, 3, 7, 8, 13, 16); numbers rechecked against raw data. No new physical computations. Not merged, not submitted.
