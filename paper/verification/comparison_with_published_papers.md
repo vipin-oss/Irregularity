@@ -4,8 +4,8 @@ Sources actually read: (1) Gupta, Das, Marin, Almohsen, Dutta, *Appl. Math. Mode
 | item | AMM 2026 | FEAD 2027 | current draft (6a12605) |
 |---|---|---|---|
 | pages (journal layout) | 18 | 23 | 17 (own `article` layout) |
-| words incl. references (pdftotext) | ~10 800 | ~10 900 | ~8 000 |
-| words excluding references | ~9 600 | ~9 300 | ~7 000 |
+| words incl. references (pdftotext) | ~10 800 | ~10 900 | ~6 100 |
+| words excluding references | ~9 600 | ~9 300 | ~5 200 |
 | abstract | ~170 words, one paragraph, 8 keywords | ~150 words, one paragraph, 8 keywords | ~190 words, 6 keywords |
 | introduction | ~1 460 words (≈2.3 pp.), organised by theme | ~1 340 words | ~900 words |
 | sections | 8 + Appendix A | 9, with 2.1–8.6 subsections | 5, 6 subsections in results |

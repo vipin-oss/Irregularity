@@ -1,0 +1,1 @@
+chk6 (hx=0.115, nl5 ns7 npml4) killed by OOM at 8 GB; no result. Mid-mesh 0.9675 stays the finest independent value.

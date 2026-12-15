@@ -34,3 +34,8 @@ Do not cite until the DOI is confirmed on the publisher page. Both use a flat in
 
 ## D. Citations of AMM 2026
 None found on 13 Dec 2026. Google Scholar "cited by" could not be read by the AI; check manually.
+
+## Additions 2026-12-15 (manuscript revision)
+Checked against Crossref (title/authors/volume/pages): Collino–Tsogka 2001 (10.1190/1.1444908); Bartoli et al. 2006 (10.1016/j.jsv.2006.01.021); Du–Jin–Wang 2007 (10.1007/s00707-006-0435-3).
+Checked only against a publisher/indexing listing, not Crossref directly: Cho 2000 (10.1109/58.842046); Predoi et al. 2007 (10.1121/1.2534256); Pau–Achillopoulou 2017 (10.3390/ma10070841, PMC record); Stobbe et al. 2019 (10.1038/s41598-019-51187-9, PMC record). Article number 15170 of Stobbe et al. is NOT confirmed — verify before submission.
+No DOI given (not verified): Cho–Rose 1996 JASA 99(4):2097; Komatitsch–Vilotte 1998 BSSA 88(2):368 (HAL record only).

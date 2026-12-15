@@ -1,0 +1,1144 @@
+    Multimode conversion of guided waves by a parabolic interface
+    dip in an inclined-poled piezoelectric layer on a piezomagnetic
+                                substrate
+                                                  Vipin Gupta
+                      Department of Mathematics, Gurugram University, Gurugram, India
+
+
+                                                     Abstract
+          A localised dip of the interface between a piezoelectric layer and a piezomagnetic substrate can
+      move guided-wave power from one trapped mode into another. We study this for a PZT-4 layer poled
+      at 45◦ on CoFe2 O4 , where the inclined poling couples the three displacement components with the
+      electric and magnetic potentials. The two-dimensional problem is solved with a spectral-element
+      discretisation closed by modal radiation conditions and a perfectly matched layer, and is compared
+      with a separate finite-element program. At isolated frequencies and widths of a dip of depth 0.3h
+      the conversion between neighbouring trapped modes reaches 98.8 % for one material data set, a local
+      optimum and not a material-independent efficiency. The width dependence shows maxima and near-
+      complete cancellation that a coupled local-mode model reproduces as interference between conversion
+      at different parts of the dip. At large widths the conversion decays as the inverse square of the width,
+      with an amplitude fixed by the slope jump at the two ends of the dip. A second PZT-4 data set changes
+      the conversion strongly at a fixed operating point, although high values are recovered after frequency
+      and width are optimised again.
+
+Keywords: guided waves; mode conversion; piezoelectric–piezomagnetic layered structure; interface
+irregularity; avoided crossing; spectral element method
+
+
+1    Introduction
+Guided waves in layered piezoelectric and piezomagnetic solids carry energy along interfaces and sur-
+faces, and they underlie acoustic-wave devices, sensors and the non-destructive evaluation of smart com-
+posites. Magnetoelectric composites combine the two constituents to obtain couplings that neither has
+alone [1]. Piezoelectricity already changes the surface-wave spectrum qualitatively, as the Bleustein–
+Gulyaev wave shows [2]. For layered magneto-electro-elastic media, dispersion has been analysed for
+plates [3] and for Love-type waves in a layer on a half-space [4]. Extensions include orthorhombic cuts
+[5] and imperfectly bonded interfaces [6, 7].
+    Real interfaces are seldom perfectly flat. A parabolic irregularity is a common idealisation in the
+analysis of shear-horizontal and Love-type waves in layered media [8]. It has recently been combined
+with size-dependent, porous, viscoelastic and flexoelectric or flexomagnetic effects [9–12]. Such studies
+usually obtain an approximate dispersion relation in which the irregularity enters as a perturbation of the
+phase velocity. That description cannot say how much of the power of an incident mode leaves in another
+mode, is reflected, or is radiated into the substrate. These quantities require the solution of a scattering
+problem.
+    Scattering and mode conversion in elastic waveguides have been treated by modal expansion for cracks
+[13] and by combined analytical, numerical and experimental work for defect detection in pipes [14].
+Varying thickness is the closest geometrical analogue of the present problem. Multimodal methods give
+stable solutions for Lamb waves in plates with non-uniform sections [15, 16]. Coupled-wave descriptions
+exist for slowly varying guides [17], and guided waves in plates of linearly varying thickness have been
+measured [18]. Recent work on tapered plates has examined adiabatic Lamb modes near cut-off and the
+tunnelling of elastic waves [19, 20].
+
+                                                         1
+     Where two dispersion branches approach and repel, the modes exchange their character. This veering
+is a general feature of coupled wave systems [21]. Coupled-mode theory describes the power exchange
+between such waves [22, 23], and its two-level form is related to non-adiabatic transitions [24] and to
+interference between successive transitions [25]. These ideas are well established. What is not avail-
+able, to the extent of the literature examined here, is their quantitative use for a multimode piezoelectric–
+piezomagnetic guide with inclined poling and an interface irregularity, with the full scattering solution as
+the reference.
+     A converter of guided modes is of practical interest because a transducer usually excites one mode
+efficiently, while a sensing or inspection task may call for another with a different depth distribution or
+polarisation. A shaped interface could provide the change without electrodes or added masses. Judging
+such a device requires more than the value of one peak. One needs to know how the converted power
+varies with frequency and size, where the rest of the power goes, how sensitive the result is to the shape
+of the profile, and how far it depends on material constants that differ between published sources. The last
+point is seldom examined, although complete and mutually consistent constant sets for poled ceramics are
+difficult to obtain [26].
+     The numerical tools are also established: semi-analytical finite elements for the cross-section [27, 28],
+their extension to open waveguides with perfectly matched layers [29, 30], exact non-reflecting boundary
+conditions [31] and spectral elements [32]. They are combined here into a solver that follows the curved
+interface and keeps every mode of the discretised cross-section in the radiation condition, so that reflection
+and leakage into the substrate are obtained together with the conversion.
+     The contribution of this work lies in the physics of the particular structure. (i) The full two-dimensional
+scattering matrix of the trapped modes is computed for a parabolic interface dip, with reflection and
+radiation included. (ii) Conversion between neighbouring modes near their avoided crossings is mapped
+over frequency and dip width. (iii) The maxima and cancellations are explained with local modes and
+couplings computed from the field equations without fitting. (iv) The large-width limit is related to the
+slope discontinuity of the profile and tested against rounded profiles. (v) The sensitivity to the choice of
+PZT-4 constants is quantified with and without re-optimisation of the operating point.
+
+
+2    Mathematical formulation
+A piezoelectric layer occupies −h < x2 < d(x1 ) above a piezomagnetic half-space x2 > d(x1 ) (Fig. 1),
+where                                   (
+                                         H0 1 − 4x12 /s2 , |x1 | ≤ s/2,
+                                                        
+                               d(x1 ) =                                                            (1)
+                                         0,                |x1 | > s/2.
+The dip depth is H0 and its width is s. All fields are independent of x3 and depend on time through e−iωt .
+The poling axis of the layer is obtained by rotating the x3 axis through γ = 45◦ about x1 . The substrate is
+poled along x3 .
+    With displacement ui , electric potential φ and magnetic potential ψ, the constitutive relations of each
+material are
+
+                               σi j = Ci jkl uk,l + eki j φ,k + hki j ψ,k ,                                     (2)
+                                Di = eikl uk,l − εik φ,k ,         Bi = hikl uk,l − µik ψ,k ,                   (3)
+
+and the balance equations under the quasi-static electric and magnetic approximation are
+
+                                σi j, j + ρω 2 ui = 0,            Di,i = 0,      Bi,i = 0.                      (4)
+
+Here Ci jkl , eki j , hki j , εik , µik and ρ are the elastic, piezoelectric, piezomagnetic, dielectric and magnetic
+constants and the density, all referred to the global axes. Magnetoelectric coupling is absent in both
+constituents. The layer has hki j = 0 and the substrate eki j = 0. For γ = 45◦ the anti-plane displacement u3
+is coupled to u1 and u2 in the layer, so that the guided waves are not pure shear-horizontal waves.
+
+
+                                                              2
+(a)                                                                      (b)
+                                                                         incident mode                                transmitted
+                                                                    −1 PZT-4 layer,
+
+                                                                         poled at 45°                    s
+                                                     −1              0                                       H0
+                                                     0
+
+
+
+
+                                                          x2 /h
+                                                          x2 /h
+                                                     1               1
+                                                                         CoFe2 O4 substrate
+                                                     2
+      −4   −2                                                        2
+                x1 /0h    2      4                x3
+                                                    /h
+                                                                                                     PML
+                                                                     3
+                                                                            −4            −2             0        2          4
+                                                                                                      x1 /h
+
+                    Figure 1: Geometry: (a) the dipped interface, (b) cross-section with notation.
+
+
+    The surface x2 = −h is free of traction with vanishing normal electric displacement and magnetic
+induction,
+                                     σi2 = 0, D2 = 0, B2 = 0.                                    (5)
+At the perfectly bonded interface, with unit normal n ,
+
+                         [[ui ]] = [[φ ]] = [[ψ]] = 0,      [[σi j n j ]] = [[D j n j ]] = [[B j n j ]] = 0,                     (6)
+
+and all fields radiate or decay as x2 → ∞.
+   Collecting w = (u1 , u2 , u3 , φ , ψ)T , equations (2)–(4) take the form
+
+                       Qab ∂b w ) + ω 2 M w = 0,
+                   ∂a (Q                                   a, b ∈ {1, 2},        M = diag(ρ, ρ, ρ, 0, 0),                        (7)
+
+where Q Tab = Q ba and J a = Q ab ∂b w = (σia , Da , Ba )T . Lengths are scaled by h, the frequency is Ω = ωh/cL ,
+and cL is the stiffened shear speed of the unrotated layer, c2L = (c44 + e215 /ε11 )/ρ.
+     In the flat parts |x1 | > s/2 the field is a sum of modes W n (x2 )eikn x1 . A mode is trapped when kn is real
+and its field decays into the substrate. The trapped modes are numbered M0 , M1 , . . . in order of decreasing
+kn . The time-averaged power carried along x1 is
+                                          ω     ∞Z
+                                     P=     Im    (u∗i σi1 + φ ∗ D1 + ψ ∗ B1 ) dx2 .                                             (8)
+                                          2    −h
+
+For an incident trapped mode m, the transmitted and reflected fractions Tmn and Rmn are the powers of the
+outgoing modes divided by the incident power. The radiated fraction is
+
+                                              Rm = 1 − ∑ (Tmn + Rmn ) .                                                          (9)
+                                                            n
+
+The system is lossless and reciprocal, so that Rm ≥ 0 and Tmn = Tnm for the mirror-symmetric profile (1).
+The conversion Tmn with n ̸= m is called the partner power.
+    Two PZT-4 data sets are used for the layer (Table 1). Set A combines the inverted compliances of the
+Clevite tables with the shear, piezoelectric and dielectric values of Ref. [4]. Set B is the complete matrix
+measured at 20 ◦ C by Tang and Cao [26], with the dielectric labels corrected according to the published
+erratum [33]. The substrate is common to both.
+
+
+                                                                3
+                       Table 1: Material constants (GPa, C m−2 , N A−1 m−1 ; ρ in kg m−3 ).
+
+                                        PZT-4, set A               PZT-4, set B          CoFe2 O4
+              c11 , c12 , c13        139.0, 77.84, 74.28        139.1, 75.44, 77.61    286, 173, 170.5
+              c33 , c44 , c66         115.4, 25.6, 30.58        126.4, 27.84, 31.83   269.5, 45.3, 56.5
+              e31 , e33 , e15          −5.2, 15.1, 12.7        −5.496, 15.08, 11.33           0
+              h31 , h33 , h15                  0                         0            580.3, 699.7, 550
+              ε11 , ε33 (nF m−1 )        6.46, 5.62                 7.71, 6.62           0.08, 0.093
+              µ11 = µ33 (µN A−2 )              5                         5                   157
+              ρ                              7500                      7609                 5300
+
+
+3     Solution method
+3.1   Scattering solver
+The cross-section is discretised with spectral elements on Gauss–Lobatto–Legendre points. In the sub-
+strate the coordinate is stretched by ζ (x2 ) = 1 + iβ (x2 − Ls )2 /L2p for x2 > Ls , which forms a perfectly
+matched layer of thickness L p with a clamped and grounded end. For a uniform section this gives the
+quadratic eigenvalue problem
+                      2
+                      λ K 11 + λ K 12 − K T12 − K 22 − Ω2 M h W = 0,
+                                                                
+                                                                                 λ = ik,                 (10)
+whose solutions split into N forward and N backward modes. The nodal flux of a mode is F = (λ K 11 +
+      W . With the modal matrices of the outgoing sets, the exact semi-discrete radiation conditions at the
+K 12 )W
+two ends of the computational domain are
+                          F L = F bW −1
+                                     b w L + incident terms,            F R = F f W −1
+                                                                                    f wR.                      (11)
+All 2N modes are retained. The dipped region is meshed by mapped spectral elements that follow the
+interface, with element edges at x1 = ±s/2. The production mesh uses polynomial order 5, a substrate
+depth Ls = 3h, L p = 2h and β = 3. Long dips are assembled from column Schur complements, and mirror
+symmetry halves the work.
+
+3.2   Coupled local modes
+In coordinates that keep the interface fixed, the semi-discrete equations are exactly
+                         y ′ = H (d) + d ′ H 1 (d) + d ′2 H 2 (d) y ,      w, F )T ,
+                                                                
+                                                                      y = (w                                   (12)
+where H (d) belongs to the flat guide with interface depth d. Expanding y = ∑n an Φ n (d) in forward trapped
+local modes and projecting with the reciprocity form J (uu, v ) = w Tu F v − F Tu w v gives, to first order in d ′ ,
+                                                                J
+                                                                                              
+                                                                    Φ
+                                                                    Φ̃ n , H 1 Φ m −  ∂ d Φ m
+                a′n = ikn (d) an + d ′ ∑ Cnm (d) am ,    Cnm =                                  ,             (13)
+                                                                       J Φ̃
+                                                                                      
+                                       m                                     Φn , Φ n
+
+where Φ̃
+       Φn is the mirror partner of mode n. The wavenumbers and couplings are computed from the flat-
+guide eigenproblem and contain no adjustable constant. Backward modes, the continuum and terms in d ′2
+are omitted, so (13) is an approximation without a rigorous error bound.
+    The model also gives the large-width limit. For two modes with ∆k = km − kn , weak coupling and
+large s, the integral of (13) is dominated by the jumps of d ′ at x1 = ±s/2, where d ′ = ∓4H0 /s. The two
+end contributions interfere, and the largest value over one interference period is
+                                               2
+                                   max       E                 8H0 |Cnm (0)|
+                                  Tmn ≃            ,     E=                  ,                       (14)
+                                           s/λ0                 λ0 |∆k(0)|
+where λ0 is the wavelength of the incident mode at the reference frequency. It is a leading-order value and
+not an upper bound.
+
+                                                           4
+                       (a)                                                                                                         (b)
+             1.150                                                                                               10−4
+
+             1.125
+
+
+
+
+                                                                              relative difference in c
+                                                                                                                 10−6
+             1.100
+                             closed form [Liu et al.]
+c/cL
+
+
+
+
+             1.075                                                                                               10−8
+                             present
+
+             1.050
+                                                                                                             10−10
+             1.025
+
+                                                                                                             10−12
+                         2         4           6        8           10                                                               2         4              6              8         10
+                                                   kh                                                                                                             kh
+                       (c)                                                                                                         (d)
+             10   −1
+                                                            M1 → M2 , set A                                                  1.0
+                                                                                                                                          width scans
+
+
+
+
+                                                                                             finite-element power fraction
+             10   −2                                        M3 → M4 , set B                                                               optima
+                                                                                                                             0.8
+             10−3
+                                                                                                                             0.6
+|Tp − T7 |
+
+
+
+
+             10−4
+                                                                                                                             0.4
+             10−5
+
+             10−6                                                                                                            0.2
+
+             10−7
+                                                                                                                             0.0
+                         3              4               5                6                                                          0.0     0.2         0.4            0.6       0.8        1.0
+                                       polynomial order p                                                                                   spectral-element power fraction
+
+Figure 2: Verification: (a) flat-guide dispersion for γ = 0, (b) difference from the closed relation, (c) order conver-
+gence, (d) comparison of the two programs.
+
+
+3.3               Verification
+For γ = 0 the shear-horizontal problem decouples and has a closed dispersion relation [4]. The spectral-
+element wavenumbers agree with a direct evaluation of that relation to within 10−4 (largest relative dif-
+ference 8 × 10−5 ) in phase speed (Fig. 2a,b). The partner power at two optima changes by less than 10−4
+on raising the order from 5 to 7 (Fig. 2c). A second program, written separately with cubic triangular
+elements [34], Floquet-type ports and its own material constants and weak form, was used for comparison
+(Fig. 2d). At the three optima with short dips the two programs agree to within 6 × 10−4 on their finest
+meshes. For the long dips of the upper pair the independent program converges more slowly: its difference
+from the spectral-element value falls from 5.6 × 10−3 to 1.4 × 10−3 at s/λ0 = 39 and from 3.8 × 10−2 to
+3.1 × 10−3 at s/λ0 = 58.6 between its coarse and intermediate meshes (Table 2); a finer mesh was not
+run. The spectral-element result at the latter point changes by at most 10−3 under changes of order, mesh
+density, substrate depth and absorbing layer. Both programs share the model equations, so this is a check
+of the numerical implementation and not of the physical model. No experimental or commercial-code
+comparison has been made.
+
+
+4             Results and discussion
+4.1               Dispersion and exchange of polarisation
+Figure 3 shows the trapped branches of set A. Two pairs approach without crossing: M1 , M2 near Ωc = 5.45
+with a gap of 0.31 in kh, and M3 , M4 near 7.59 with a gap of 0.17. Through the first region the share of
+u3 passes from M1 to M2 (Fig. 3d), and the profiles exchange their character accordingly (Fig. 4). A dip
+of depth H0 is locally a thicker layer, so that the local dimensionless frequency rises from Ω to about
+
+
+                                                                              5
+           (a)                                                                                     (b)
+                                                                                             7.0
+      14          M0               M3
+                  M1               M4
+                                                                                             6.5
+      12          M2
+
+      10                                                                                     6.0
+kh
+
+
+
+
+                                                                 kh
+      8                                                                                      5.5
+
+      6
+                                                                                             5.0
+      4
+                                                                                             4.5
+      2
+                        4          6           8          10                                             4.75     5.00     5.25    5.50      5.75    6.00       6.25
+                                   Ω = ωh/cL                                                                                   Ω = ωh/cL
+           (c)                                                                                     (d)
+                                                                                             1.2                                           M1 , u3          M2 , u3
+     8.0                                                                                                                                   M1 , u2          M2 , u2
+
+
+
+
+                                                                 displacement energy share
+                                                                                             1.0
+
+     7.5
+                                                                                             0.8
+kh
+
+
+
+
+     7.0                                                                                     0.6
+
+                                                                                             0.4
+     6.5
+                                                                                             0.2
+     6.0
+                                                                                             0.0
+       6.75      7.00       7.25    7.50   7.75    8.00   8.25                                     4.0          4.5      5.0      5.5       6.0      6.5        7.0
+                                   Ω = ωh/cL                                                                                   Ω = ωh/cL
+
+  Figure 3: Set A: (a) trapped branches, (b,c) the two avoided crossings, (d) displacement shares of M1 and M2 .
+
+
+Ω(1 + H0 /h). A wave that starts near a crossing therefore experiences a rapidly changing modal structure
+inside the dip.
+
+4.2        Dependence on the dip width
+Figure 5 gives the distribution of transmitted power against s/λ0 , at the reference frequencies Ω0 = 5.45
+for M1 incidence and 7.59 for M3 incidence. For H0 /h = 0.3 the conversion M1 → M2 reaches 0.85 at
+s/λ0 = 6.75 and returns almost to zero between successive maxima, which fall to 0.60, 0.43 and 0.32.
+The exchange involves essentially two modes. The case M3 incidence is different: after a maximum of
+0.82, part of the power goes to a third mode and the minima are not zeros. A shallower dip, H0 /h = 0.1,
+moves the maxima to larger widths. Radiation is appreciable only for short dips.
+
+4.3        Frequency–width maps and local optima
+Figure 6 shows the partner power over frequency and width. The high values lieRon a band that moves to
+smaller widths as the frequency rises, since the accumulated phase difference s ∆k dt grows with both.
+For set A the M1 → M2 band is centred below the crossing frequency, and the largest map value, 0.984 at
+Ω/Ω0 = 0.90 and s/λ0 = 10, lies near the local optimum found by direct search (Table 2). In set B the
+avoided crossing is at a higher frequency (1.21 Ω0 against 1.00 Ω0 ) and with a larger gap, and the band is
+displaced accordingly. White regions mark frequencies at which the incident or partner mode no longer
+propagates. The map for M3 → M4 is limited to s/λ0 ≤ 40; for set A a higher ridge exists at larger widths,
+which a longer search located (Table 2). Table 2 lists the local optima. The first and second rows are the
+strongest conversions in the lower pair, 98.8 % for set A and 0.909 for set B. For the upper pair the result
+depends on the width window. Within s/λ0 ≤ 40 set A gives 0.887 at the edge of the map, but sampling
+
+
+                                                                 6
+                                                                     Im u1               Re u2                  Re u3
+                           (a)                                       (b)                                                   (c)
+                 −1.0
+
+                 −0.5
+
+                  0.0
+x2 /h
+
+
+
+
+                  0.5
+
+                  1.0
+                                                  M1 , Ω/Ωc = 0.85                                      M1 , Ω/Ωc = 1                               M1 , Ω/Ωc = 1.15
+                  1.5
+                           −1.0    −0.5     0.0       0.5      1.0   −1.0        −0.5       0.0          0.5        1.0    −1.0      −0.5     0.0       0.5      1.0
+                           (d)                                       (e)                                                   (f)
+                 −1.0
+
+                 −0.5
+
+                  0.0
+x2 /h
+
+
+
+
+                  0.5
+
+                  1.0
+                                                  M2 , Ω/Ωc = 0.85                                      M2 , Ω/Ωc = 1                               M2 , Ω/Ωc = 1.15
+                  1.5
+                           −1.0    −0.5     0.0       0.5      1.0   −1.0        −0.5       0.0          0.5        1.0    −1.0      −0.5     0.0       0.5      1.0
+                                  normalised displacement                       normalised displacement                            normalised displacement
+
+                            Figure 4: Profiles of M1 (a–c) and M2 (d–f) below, at and above the first crossing frequency Ωc .
+
+
+                                                  partner            incident mode                    other trapped               radiated
+                       (a) M1 incident, H0 /h = 0.3                                               (b) M3 incident, H0 /h = 0.3
+                 1.0                                                                        1.0
+
+                 0.8                                                                        0.8
+power fraction
+
+
+
+
+                 0.6                                                                        0.6
+
+                 0.4                                                                        0.4
+
+                 0.2                                                                        0.2
+
+                 0.0                                                                        0.0
+                       (c) M1 incident, H0 /h = 0.1                                               (d) M3 incident, H0 /h = 0.1
+                 1.0                                                                        1.0
+
+                 0.8                                                                        0.8
+power fraction
+
+
+
+
+                 0.6                                                                        0.6
+
+                 0.4                                                                        0.4
+
+                 0.2                                                                        0.2
+
+                 0.0                                                                        0.0
+                       0          10      20        30        40           50       60            0            10         20        30       40        50        60
+                                                     s/λ0                                                                           s/λ0
+
+                        Figure 5: Transmitted and radiated power against dip width for two incident modes and two depths.
+
+
+                                                                                        7
+             (a) M1 → M2 , set A                                   (b) M1 → M2 , set B
+
+       1.3
+
+                                                                                                                         1.0
+       1.2
+Ω/Ω0
+
+
+
+
+       1.1
+                                                                                                                         0.8
+
+       1.0
+
+
+       0.9                                                                                                               0.6
+
+
+
+
+                                                                                                                               partner power
+             (c) M3 → M4 , set A                                   (d) M3 → M4 , set B
+
+       1.3                                                                                                               0.4
+
+
+       1.2
+
+                                                                                                                         0.2
+Ω/Ω0
+
+
+
+
+       1.1
+
+
+       1.0
+                                                                                                                         0.0
+
+       0.9
+
+                      10           20            30           40            10           20          30        40
+                                   s/λ0                                                  s/λ0
+
+                   Figure 6: Partner power over frequency and width; circles mark locally optimised points.
+
+
+
+
+Table 2: Local optima of the partner power (H0 /h = 0.3), from Nelder–Mead searches in Ω/Ω0 ∈ [0.8, 1.5] and
+s/λ0 ∈ [2, smax ]; all searches terminated normally with the optimum inside the bounds. The two M3 → M4 results for
+set A are different local maxima; the table does not claim a global optimum. Last column: finite-element program
+on the finest mesh used.
+
+                            Pair           Set    smax    Ω/Ω0       s/λ0    Partner     Radiated    Indep.
+                            M1 → M2         A      40     0.910      9.91    0.9876      0.0082      0.9881
+                            M1 → M2         B     40      1.085      9.71    0.9089      0.0022      0.9093
+                            M3 → M4         A      40     0.905      39.4    0.8869      0.0570      0.8883∗
+                            M3 → M4         A     120     0.921      58.6    0.9706      0.0199      0.9675∗
+                            M3 → M4         B     40      1.029      17.9    0.9538      0.0281      0.9537
+ ∗ intermediate mesh, the finest that fitted in memory; on the coarse mesh the values are 0.8814 and 0.9327 and the differences
+
+                                          from the spectral-element values shrink with refinement.
+
+
+
+
+                                                                     8
+                            (a)                                                    (b)
+                                                         s/λ0 = 6.75                                           s/λ0 = 6.75
+                                                                             0.8
+                      0.8                                s/λ0 = 13.5                                           s/λ0 = 13
+                                                         s/λ0 = 19.75                                          s/λ0 = 18.5
+                                                                             0.6
+      partner power
+
+
+
+
+                      0.6
+
+                                                                             0.4
+                      0.4
+
+
+                      0.2                                                    0.2
+
+
+                      0.0                                                    0.0
+                            (c)                                                    (d)
+                                                                            10−1
+radiated power
+
+
+
+
+                 10−3
+                                                                            10−2
+
+
+
+
+                 10−4
+
+                            0.90   0.95   1.00    1.05           1.10              0.90   0.95   1.00   1.05          1.10
+                                          Ω/Ω0                                                   Ω/Ω0
+
+ Figure 7: Partner (a,b) and radiated (c,d) power against frequency at three fixed widths, for M1 (left) and M3 (right)
+ incidence.
+
+
+ up to s/λ0 = 120 and refining shows a higher maximum, 0.971 at s/λ0 = 58.6, with the leakage into the
+ substrate reduced to 0.02. This is again a local value. Dips of this length also lie where the edge terms
+ of Eq. (14) are no longer small compared with the interior conversion, and where the result is sensitive to
+ edge rounding (Section 4.5).
+     Figure 7 shows that the maxima and nodes move continuously with frequency. At the fixed widths
+ shown, a change of 1% in frequency changes the partner power by less than 0.08.
+
+ 4.4                    Mechanism: coupling and interference
+ The local wavenumbers and couplings are shown in Fig. 8. For M1 incidence the coupling is strongest
+ at the two ends of the dip, where the local section is at the crossing, and one partner dominates. For M3
+ incidence two couplings are large at different depths: to M4 near the ends and to M2 near d/h ≈ 0.25.
+ The coupled-mode solution with all trapped modes follows the full solution closely for M1 incidence
+ (Fig. 9a,c). For M3 incidence a two-mode truncation fails, with errors of up to 0.7, whereas the model
+ with all trapped modes agrees to within 0.004 for s/λ0 ≥ 14 (Fig. 9b,d). The oscillations  R
+                                                                                               in width are
+ thus interference between amplitudes converted at different places, whose relative phase is (km − kn ) dx1 .
+ The role is that of the Stückelberg phase in two-level problems [25]; the analogy is qualitative, since the
+ coupling here is not confined to two isolated transition points.
+      Figure 10 shows that the conversion is almost entirely forward. Reflected trapped power stays below
+    −4
+ 10 , and radiation falls from a few per cent (or up to 0.26 for M3 incidence on a very short dip) to small
+ values as the dip lengthens. The reciprocity defect |Tmn − Tnm | remains below 10−7 in these scans. The
+ fields in Fig. 11 show the change of dominant displacement pattern through a dip at a maximum and its
+ restoration at a node.
+
+
+
+
+                                                                        9
+                                                 M0           M1           M2              M3        M4
+                    (a)                                                             (b)
+                                                                           10.0
+           7.0
+                                                                            9.5
+           6.5
+                                                                            9.0
+local kh
+
+
+
+
+           6.0                                                              8.5
+
+                                                                            8.0
+           5.5
+                                                                            7.5
+           5.0
+                                                                            7.0
+
+                    (c)                                                             (d)
+                4                                                               8
+
+
+                3                                                               6
+   |Cinc, n |
+
+
+
+
+                2                                                               4
+
+
+                                                                                2
+                1
+
+
+                                                                                0
+                    0.00   0.05   0.10    0.15        0.20   0.25   0.30            0.00   0.05   0.10    0.15     0.20   0.25   0.30
+                                     local depth d/h                                                 local depth d/h
+
+ Figure 8: Local wavenumbers (a,b) and couplings from the incident mode (c,d) against local depth; left M1 , right
+ M3 .
+
+
+
+
+                                                                      10
+                                            full two-dimensional solution             all trapped local modes                         two local modes
+                                 (a)                                                                                 (b)
+                       1.0                                                                                    1.0
+
+                       0.8                                                                                    0.8
+        M2 power
+
+
+
+
+                                                                                               M3 power
+                       0.6                                                                                    0.6
+
+                       0.4                                                                                    0.4
+
+                       0.2                                                                                    0.2
+
+                       0.0                                                                                    0.0
+                                 (c)                                                                                 (d)
+                      10−2                                                                                    100
+absolute difference
+
+
+
+
+                                                                                       absolute difference
+                      10−3                                                                                   10−2
+
+
+                      10−4
+                                                                                                             10−4
+
+                      10−5
+                                                                                                             10−6
+
+                      10−6
+                                 0     10   20       30          40       50     60                                     0   10   20         30      40   50   60
+                                                     s/λ0                                                                                   s/λ0
+
+ Figure 9: Coupled-mode models and the full solution (a,b) and their differences (c,d); left M2 power for M1 inci-
+ dence, right M3 power for M3 incidence.
+
+
+                                                          trapped, transmitted            trapped, reflected                     radiated
+                                 (a)                                                                                (b)
+                       100                                                                                   100
+
+
+                      10−2                                                                            10−2
+   power fraction
+
+
+
+
+                      10−4
+                                                                                                      10−4
+
+                      10−6
+                                                                                                      10−6
+                           −8
+                      10
+                                                                                                      10−8
+                                 (c)                                                                                (d)
+                      10−9
+
+                                                                                                      10−8
+
+                      10−10
+|Tmn − Tnm |
+
+
+
+
+                                                                                                      10−9
+                           −11
+                      10
+
+
+
+                      10−12                                                                         10−10
+                                 0     10   20        30          40        50    60                                0       10   20         30     40    50   60
+                                                      s/λ0                                                                                  s/λ0
+
+ Figure 10: Transmitted, reflected and radiated power (a,b) and reciprocity defect (c,d); left M1 , right M3 . Values in
+ (c) are at the storage precision.
+
+
+                                                                                      11
+             (a) u1 , s/λ0 = 9.9, T = 0.99                                      (b) u3 , s/λ0 = 9.9, T = 0.99
+        −1                                                                 −1
+
+
+
+         0                                                                  0
+x2 /h
+
+
+
+
+         1                                                                  1
+                                                                                                                                              1.00
+             −6       −4          −2         0    2            4       6        −6       −4          −2         0    2            4       6
+             (c) u1 , s/λ0 = 6.7, T = 0.85                                      (d) u3 , s/λ0 = 6.7, T = 0.85
+        −1                                                                 −1                                                                 0.75
+
+
+
+         0                                                                  0                                                                 0.50
+x2 /h
+
+
+
+
+                                                                                                                                                      normalised real part
+                                                                                                                                              0.25
+         1                                                                  1
+               −4            −2              0         2           4              −4            −2              0         2           4
+                                                                                                                                              0.00
+             (e) u1 , s/λ0 = 13.6, T = 0.00                                     (f) u3 , s/λ0 = 13.6, T = 0.00
+        −1                                                                 −1
+                                                                                                                                              −0.25
+
+         0                                                                  0
+x2 /h
+
+
+
+
+                                                                                                                                              −0.50
+
+
+         1                                                                  1
+                                                                                                                                              −0.75
+             −7.5     −5.0     −2.5      0.0     2.5       5.0     7.5          −7.5     −5.0     −2.5      0.0     2.5       5.0     7.5
+             (g) u1 , s/λ0 = 17.9, T = 0.95                                     (h) u3 , s/λ0 = 17.9, T = 0.95
+        −1                                                                 −1                                                                 −1.00
+
+
+
+         0                                                                  0
+x2 /h
+
+
+
+
+         1                                                                  1
+                        −5                   0             5                               −5                   0             5
+                                        x1 /h                                                              x1 /h
+
+Figure 11: Real parts of u1 (left) and u3 (right) for a maximum, a crossing-frequency maximum, a node and a
+second-pair optimum (set B).
+
+
+
+
+                                                                                 12
+                                                          sharp         f = 0.15               f = 0.3        f = 0.5
+                                   (a)                                                         (b)
+                                                                                         0.8
+                             0.8
+
+
+                             0.6                                                         0.6
+            partner power
+
+
+
+
+                             0.4                                                         0.4
+
+
+                             0.2                                                         0.2
+
+
+                             0.0                                                         0.0
+                                   (c)                                                         (d)
+                             100                                                         100
+
+                            10−1
+partner power (s/λ0 ≥ 20)
+
+
+
+
+                            10−2                                                        10−1
+
+                            10−3
+
+                            10−4                                                        10−2
+                            10−5
+
+                            10−6                                                        10−3
+                                   0     10   20   30         40   50          60              0         10   20        30     40   50   60
+                                                   s/λ0                                                                 s/λ0
+
+   Figure 12: Effect of rounding the two dip edges over a half-width f s/2: (a,b) all widths, (c,d) long dips on a
+   logarithmic scale.
+
+
+   4.5                         Edges of the dip and the large-width limit
+   The dip edges carry the slope jump of the parabola. To test their role, the profile was blended into the flat
+   interface over a half-width f s/2 (this also lengthens the support of the dip and so shifts the interference
+   phase, so the test compares different geometries). For M1 → M2 at Ω0 the first maximum is almost
+   unchanged, falling from 0.84 ( f = 0) to 0.80 ( f = 0.5). For widths s/λ0 ≥ 20 the largest value falls
+   from 0.60 to 0.55, 0.36 and 0.04 for f = 0.15, 0.3 and 0.5 (Fig. 12). For M3 → M4 the corresponding
+   values are 0.77, 0.71, 0.49 and 0.24. The conversion of long dips therefore depends on the sharpness
+   of the edges, in line with the picture that the ends supply the conversion once the interior varies slowly.
+   Figure 13 compares the period maxima with the estimate (14). The ratio approaches unity in all cases, but
+   the width needed for agreement within a few per cent ranges from a few hundred to more than a thousand
+   wavelengths. At practical widths the estimate indicates the order of magnitude only.
+
+   4.6                         Sensitivity to the material data
+   The two data sets differ by −11 % to +19 % in individual constants (largest: e15 −11 %, ε11 +19 %, c33
+   +10 %, c44 +9 %). The gaps at the avoided crossings are 0.31 and 0.38 for M1 , M2 , and 0.17 and 0.28
+   for M3 , M4 in sets A and B. At the operating point optimised for set A, set B gives 0.49 instead of 0.85
+   for M1 → M2 , and 0.27 instead of 0.82 for M3 → M4 . Using the same frequency but re-optimising the
+   width recovers 0.81 and 0.89, and re-optimising both gives the values of Table 2. At the own crossing
+   frequency of each set, the best widths give 0.84 and 0.72 for M1 → M2 and 0.80 and 0.62 for M3 → M4
+   (Fig. 14). The conversion is thus not a universal property of the structure, but depends on the constants
+   through the modal spacing, the couplings and the crossing frequency. The result 98.8 % belongs to set A.
+   It is not claimed that an actual PZT-4 specimen reaches it. The M1 → M2 optimum found earlier for a
+   lower reference frequency is the same physical point and is not counted as a separate result.
+
+
+
+                                                                                   13
+                                   leading-order estimate    coupled modes, period maximum                    two-dimensional solution
+                       (a) M1 → M2 , H0 /h = 0.3                                          (b) M1 → M2 , H0 /h = 0.1
+
+
+
+                10−1                                                               10−2
+partner power
+
+
+
+
+                10−2                                                               10−3
+
+
+
+                10−3                                                               10−4
+
+
+                       (c) M3 → M4 , H0 /h = 0.3                                          (d) M3 → M4 , H0 /h = 0.1
+
+
+
+                 100                                                               10−1
+partner power
+
+
+
+
+                10−1                                                               10−2
+
+
+
+                10−2                                                               10−3
+
+                                   102                              103                                 102                              103
+                                                   s/λ0                                                                s/λ0
+
+            Figure 13: Largest partner power over one interference period against width, with the leading-order estimate.
+
+
+
+                                                   Ω = Ω0        set's own crossing            local optimum frequency
+                      (a) M1 → M2 , set A                                             (b) M3 → M4 , set A
+                1.0
+
+                0.8
+partner power
+
+
+
+
+                0.6
+
+                0.4
+
+                0.2
+
+                0.0
+                      (c) M1 → M2 , set B                                             (d) M3 → M4 , set B
+                1.0
+
+                0.8
+partner power
+
+
+
+
+                0.6
+
+                0.4
+
+                0.2
+
+                0.0
+                                  10               20       30                40                   10             20             30            40
+                                                    s/λ0                                                           s/λ0
+
+                            Figure 14: Partner power against width for the two data sets at three choices of frequency.
+
+
+
+                                                                             14
+5    Conclusions
+The scattering of trapped guided waves by a parabolic interface dip between an inclined-poled piezoelec-
+tric layer and a piezomagnetic substrate has been computed as a two-dimensional problem with reflection
+and radiation.
+
+    1. Near their avoided crossings, neighbouring trapped modes exchange a large part of their power in
+       transmission, while the reflected power remains very small.
+
+    2. For set A and H0 /h = 0.3 the largest M1 → M2 conversion found by local optimisation is 98.8 %; it
+       applies to that data set, frequency and width.
+
+    3. The maxima and cancellations in width follow from interference between conversions at different
+       places in the dip.
+
+    4. Two modes suffice for the lower pair, whereas the upper pair requires a third mode.
+
+    5. The large-width conversion decays as (s/λ0 )−2 with an amplitude set by the slope jumps, and round-
+       ing the edges reduces it strongly.
+
+    6. The conversion at a fixed operating point depends strongly on the PZT-4 constants, but high values
+       reappear after the frequency and width are adjusted.
+
+These results suggest that a shallow interface profile could serve as a compact modal converter in layered
+transducers and sensors, provided that the operating point is set from measured constants of the actual
+materials. Experimental confirmation, material damping, three-dimensional effects and the influence of
+temperature remain to be studied.
+
+
+Data availability
+The programs and numerical data that reproduce the figures are available from the author.
+
+
+Declaration of competing interest
+[To be completed by the author.]
+
+
+References
+ [1] C.-W. Nan, M. I. Bichurin, S. Dong, D. Viehland, and G. Srinivasan. Multiferroic magnetoelectric
+     composites: historical perspective, status, and future directions. J. Appl. Phys., 103:031101, 2008.
+     doi: 10.1063/1.2836410.
+
+ [2] J. L. Bleustein. A new surface wave in piezoelectric materials. Appl. Phys. Lett., 13:412–413, 1968.
+     doi: 10.1063/1.1652495.
+
+ [3] Jiangyi Chen, Ernian Pan, and Hualing Chen. Wave propagation in magneto-electro-elastic multi-
+     layered plates. Int. J. Solids Struct., 44:1073–1085, 2007. doi: 10.1016/j.ijsolstr.2006.06.003.
+
+ [4] Jinxi Liu, Daining Fang, Weiyi Wei, and Xiaofang Zhao. Love waves in layered piezoelec-
+     tric/piezomagnetic structures. J. Sound Vib., 315:146–156, 2008. doi: 10.1016/j.jsv.2008.01.055.
+
+ [5] Yanping Kong, Ruomeng Tian, Jie Xu, and Jinxi Liu. Propagation behavior of SH waves in a
+     piezomagnetic substrate with an orthorhombic piezoelectric layer. Appl. Math. Mech. (Engl. Ed.),
+     39:207–218, 2018. doi: 10.1007/s10483-018-2295-6.
+
+
+                                                    15
+ [6] Guoquan Nie, Jinxi Liu, Xueqian Fang, and Zijun An. Shear horizontal (SH) waves propagating
+     in piezoelectric–piezomagnetic bilayer system with an imperfect interface. Acta Mech., 223:1999–
+     2009, 2012. doi: 10.1007/s00707-012-0680-6.
+
+ [7] Anandakrishnan Akshaya, Santosh Kumar, and Kulandhaivel Hemalatha. Propagation of shear
+     horizontal wave at magneto-electro-elastic structure subjected to mechanically imperfect interface.
+     Mech. Adv. Compos. Struct., 12:97–114, 2025. doi: 10.22075/macs.2024.32653.1596.
+
+ [8] A. Chattopadhyay, S. Gupta, V. K. Sharma, and Pato Kumari. Propagation of SH waves in
+     an irregular monoclinic crustal layer. Arch. Appl. Mech., 78:989–999, 2008. doi: 10.1007/
+     s00419-008-0209-6.
+
+ [9] Vipin Gupta, Soumik Das, Marin Marin, Bandar Almohsen, and Rachaita Dutta. Modeling SH-wave
+     dynamics in a size-dependent poroelastic-flexomagnetic layered waveguide structure with parabolic
+     interfacial discontinuity. Appl. Math. Model., 150:116393, 2026. doi: 10.1016/j.apm.2025.116393.
+
+[10] A. R. Meghana, Rachaita Dutta, Vipin Gupta, Soumik Das, Abhinav Singhal, Abhik Sur, and Ban-
+     dar Almohsen. Shear waves induced vibration in a size-dependent loosely-bonded viscoelastic–
+     flexoelectric material structure subjected to fractional derivative. Eur. J. Mech. A/Solids, 112:105666,
+     2025. doi: 10.1016/j.euromechsol.2025.105666.
+
+[11] A. R. Meghana, Rachaita Dutta, Vipin Gupta, Abhinav Singhal, Eduard-Marius Craciun, and Soumik
+     Das. Size-dependent analysis of surface wave in irregular fractured porous seabed subjected to
+     fractional-order derivative. Mech. Adv. Mater. Struct., 2025. doi: 10.1080/15376494.2024.2440131.
+
+[12] A. R. Meghana, Soumik Das, Rachaita Dutta, Vipin Gupta, Murat Yaylacı, Faisal Muteb K. Almalki,
+     Mohammad Ghatasheh, and Aymen Flah. Frictional moving load-induced dynamic response of a
+     porous piezoelectric micro/nano plate with superficial parabolic discontinuity. Sci. Rep., 16:4259,
+     2026. doi: 10.1038/s41598-025-34351-2.
+
+[13] M. Castaings, E. Le Clézio, and B. Hosten. Modal decomposition method for modeling the inter-
+     action of Lamb waves with cracks. J. Acoust. Soc. Am., 112:2567–2582, 2002. doi: 10.1121/1.
+     1500756.
+
+[14] M. J. S. Lowe, D. N. Alleyne, and P. Cawley. Defect detection in pipes using guided waves. Ultra-
+     sonics, 36:147–154, 1998. doi: 10.1016/S0041-624X(97)00038-3.
+
+[15] V. Pagneux and A. Maurel. Lamb wave propagation in inhomogeneous elastic waveguides. Proc. R.
+     Soc. Lond. A, 458:1913–1930, 2002. doi: 10.1098/rspa.2001.0950.
+
+[16] V. Pagneux and A. Maurel. Lamb wave propagation in elastic waveguides with variable thickness.
+     Proc. R. Soc. A, 462:1315–1339, 2006. doi: 10.1098/rspa.2005.1612.
+
+[17] A. Folguera and J. G. Harris. Coupled Rayleigh surface waves in a slowly varying elastic waveguide.
+     Proc. R. Soc. Lond. A, 455:917–931, 1999. doi: 10.1098/rspa.1999.0341.
+
+[18] M. Ech-Cherif El-Kettani, F. Luppé, and A. Guillet. Guided waves in a plate with linearly varying
+     thickness: experimental and numerical results. Ultrasonics, 42:807–812, 2004. doi: 10.1016/j.ultras.
+     2004.01.071.
+
+[19] A. Y. Charau, J. Laurent, and T. Valier-Brasier. Adiabatic Lamb modes in 3D tapered waveguides:
+     cut-off effects and ZGV resonances. Ultrasonics, 155:107733, 2025. doi: 10.1016/j.ultras.2025.
+     107733.
+
+[20] A. Y. Charau, J. Laurent, and T. Valier-Brasier. Tunneling of elastic waves in a tapered waveguide.
+     Phys. Rev. Lett., 136:017202, 2026. doi: 10.1103/18p2-8qtp.
+
+
+
+                                                     16
+[21] B. R. Mace and E. Manconi. Wave motion and dispersion phenomena: veering, locking and strong
+     coupling effects. J. Acoust. Soc. Am., 131:1015–1028, 2012. doi: 10.1121/1.3672647.
+
+[22] A. Yariv. Coupled-mode theory for guided-wave optics. IEEE J. Quantum Electron., 9:919–933,
+     1973. doi: 10.1109/JQE.1973.1077767.
+
+[23] H. A. Haus and W. Huang. Coupled-mode theory. Proc. IEEE, 79:1505–1518, 1991. doi: 10.1109/
+     5.104225.
+
+[24] C. Zener. Non-adiabatic crossing of energy levels. Proc. R. Soc. Lond. A, 137:696–702, 1932. doi:
+     10.1098/rspa.1932.0165.
+
+[25] S. N. Shevchenko, S. Ashhab, and F. Nori. Landau–Zener–Stückelberg interferometry. Phys. Rep.,
+     492:1–30, 2010. doi: 10.1016/j.physrep.2010.03.002.
+
+[26] Liguo Tang and Wenwu Cao. Temperature dependence of self-consistent full matrix material con-
+     stants of lead zirconate titanate ceramics. Appl. Phys. Lett., 106:052902, 2015. doi: 10.1063/1.
+     4907412.
+
+[27] L. Gavrić. Computation of propagative waves in free rail using a finite element technique. J. Sound
+     Vib., 185:531–543, 1995. doi: 10.1006/jsvi.1995.0398.
+
+[28] T. Hayashi, W.-J. Song, and J. L. Rose. Guided wave dispersion curves for a bar with an arbitrary
+     cross-section, a rod and rail example. Ultrasonics, 41:175–183, 2003. doi: 10.1016/S0041-624X(03)
+     00097-0.
+
+[29] J.-P. Bérenger. A perfectly matched layer for the absorption of electromagnetic waves. J. Comput.
+     Phys., 114:185–200, 1994. doi: 10.1006/jcph.1994.1159.
+
+[30] F. Treyssède, K. L. Nguyen, A.-S. Bonnet-BenDhia, and C. Hazard. Finite element computation of
+     trapped and leaky elastic waves in open stratified waveguides. Wave Motion, 51:1093–1107, 2014.
+     doi: 10.1016/j.wavemoti.2014.05.003.
+
+[31] J. B. Keller and D. Givoli. Exact non-reflecting boundary conditions. J. Comput. Phys., 82:172–192,
+     1989. doi: 10.1016/0021-9991(89)90041-7.
+
+[32] A. T. Patera. A spectral element method for fluid dynamics: laminar flow in a channel expansion. J.
+     Comput. Phys., 54:468–488, 1984. doi: 10.1016/0021-9991(84)90128-1.
+
+[33] Liguo Tang and Wenwu Cao. Erratum: “Temperature dependence of self-consistent full matrix
+     material constants of lead zirconate titanate ceramics”. Appl. Phys. Lett., 106:199901, 2015. doi:
+     10.1063/1.4921128.
+
+[34] T. Gustafsson and G. D. McBain. scikit-fem: a Python package for finite element assembly. J. Open
+     Source Softw., 5:2369, 2020. doi: 10.21105/joss.02369.
+
+
+
+
+                                                   17
+
