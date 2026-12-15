@@ -94,3 +94,4 @@
 - 2026-12-15: contour maps (paper Figs 7 and 16 files fig06_maps, fig16_longmap) recoloured to MATLAB jet; contour lines/box now black. Figure styling only.
 - 2026-12-15: map colour map softened (jet pulled 35% towards white, SOFTJET in style.py). Styling only.
 - 2026-12-15: map colour map made pastel on user request (SOFTJET, 58% towards white). Styling only.
+- 2026-12-15: map colour map changed to light yellow-green-blue (YlGnBu) on user request. Styling only.
