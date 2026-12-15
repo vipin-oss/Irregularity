@@ -47,4 +47,6 @@ Copyrighted PDFs are **not** stored here; papers are referenced by DOI only.
 - docs/14_WP4_report.md (same branch): WP4 fine width scans, coupled-mode mechanism, edge effect, independent FEM; waiting for review
 
 
-**Release package (2026-12-15, branch q1-figures-v3):** `paper/Gupta_multimode_reproducible_package.zip` is the single self-contained zip (manuscript sources, refs.bib, PDF figures, data, all scripts, solver code). It supersedes `Overleaf_submission_source.zip` and `Reproducibility_package.zip`.
+**Language and calculation-exposition pass (2026-12-15, branch q1-language-pass):** done; private log in `paper/verification/language_pass_log.md`. Release package below is refreshed with the revised sources.
+
+**Release package (2026-12-15, branch q1-language-pass):** `paper/Gupta_multimode_reproducible_package.zip` is the single self-contained zip (manuscript sources, refs.bib, PDF figures, data, all scripts, solver code). It supersedes `Overleaf_submission_source.zip` and `Reproducibility_package.zip`.
