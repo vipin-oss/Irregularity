@@ -19,3 +19,18 @@ Baseline: commit d638b7c (Gupta_multimode_conversion_manuscript_3.pdf). Work bra
 | 13 | all | "Appendix Appendix B" duplicates removed (\ref already prints "Appendix"); literal "Appendix C" replaced by \ref{app:round} | pdftotext check |
 
 Not changed: figures, tables, constants, numerical results, both declarations.
+
+## Second round (author request: less data in discussion, no material names in abstract, shorter sentences, more calculation)
+
+| # | Where | Change | Evidence |
+|---|-------|--------|----------|
+| 14 | Abstract, Conclusions opening | PZT-4 and CoFe2O4 names removed from the abstract; generic piezoelectric/piezomagnetic wording; materials named once in the Conclusions | wording only |
+| 15 | sec5 | Section 5 rewritten with shorter sentences; 36.9 kB to 23.4 kB; same figures, tables, labels; fewer repeated numbers (grid-step remarks, second decimal places, re-stated table entries removed) | all retained numbers appear in the earlier text and in data/*.json |
+| 16 | sec3 new Eq. (scale), (phase) | exact scaling k_n(d;Omega)=k_n(0;Omega(1+d/h))/(1+d/h) from the absence of a second length scale; accumulated phase = kappa*s | data/disp.npz: Delta k h = 0.3122 (d=0), 0.6005 (d=0.3h) from the flat curves, text values 0.31, 0.60; kappa*h = 0.4848, kappa*lambda0 = 0.52268 against 0.5227 from edge_decomp_x12_r1.0.csv (dphi/s = 4.1816/8) |
+| 17 | sec5 | period of the oscillation 2 pi/kappa = 12.0 lambda0 against 12.4 observed (maxima 20 to 119 in edge_analysis.json), 2.06 pi in phase | edge_analysis.json exact list: (119-20)/8 = 12.375; (19.7992-3.3276)/8 = 2.059 pi |
+| 18 | sec5 | detuned crossing depths d_c = 1/0.9206-1 = 0.086h and 1.25/0.9206-1 = 0.36h | consistent with the stored coupling peaks (d=0.1h) and the text value 0.36h |
+| 19 | sec2 | power-balance argument for Eq. (rad) from the flux integral | text only; Q_ab^T = Q_ba asserted in wp3/fe2d.py qmat |
+| 20 | sec6 | conclusions shortened; item 3 now states the period 2 pi/kappa = 12 lambda0 | as above |
+| 21 | sec1, sec3, sec4 | long sentences split | wording only |
+
+Language rules applied from vipin-oss/research-skills (AUTHOR_LANGUAGE_PROTOCOL.md, PRESENTATION_STANDARD.md, 09-author-style-edit/SKILL.md): direct subject-first sentences, no watchlist words, conclusion format with findings and a short limits paragraph. The academic-writing-guide.md was only searched for abstract and section patterns, not read in full.
