@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.3)  15 DEC 2026 22:40
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.3)  15 DEC 2026 22:48
 entering extended mode
 **main.tex
 (./main.tex
@@ -639,7 +639,7 @@ LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 1
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 ))) (./sec3_method.tex [6] [7] [8] [9] [10]) (./sec4_verification.tex
-<../figures/fig02_verification.pdf, id=474, 466.62282pt x 329.30983pt>
+<../figures/fig02_verification.pdf, id=473, 466.62282pt x 329.30983pt>
 File: ../figures/fig02_verification.pdf Graphic file (type pdf)
 <use ../figures/fig02_verification.pdf>
 Package pdftex.def Info: ../figures/fig02_verification.pdf  used on input line 
@@ -653,54 +653,54 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7> not available
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <5> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 3.
 )) (./sec5_results.tex [13]
-<../figures/fig03_dispersion.pdf, id=540, 466.63461pt x 343.76382pt>
+<../figures/fig03_dispersion.pdf, id=539, 466.63461pt x 343.76382pt>
 File: ../figures/fig03_dispersion.pdf Graphic file (type pdf)
 <use ../figures/fig03_dispersion.pdf>
 Package pdftex.def Info: ../figures/fig03_dispersion.pdf  used on input line 6.
 
 (pdftex.def)             Requested size: 452.96793pt x 333.69702pt.
-<../figures/fig04_modes.pdf, id=542, 466.62282pt x 313.8523pt>
+<../figures/fig04_modes.pdf, id=541, 466.62282pt x 313.8523pt>
 File: ../figures/fig04_modes.pdf Graphic file (type pdf)
 <use ../figures/fig04_modes.pdf>
 Package pdftex.def Info: ../figures/fig04_modes.pdf  used on input line 9.
 (pdftex.def)             Requested size: 452.96793pt x 304.68538pt.
-<../figures/fig05_width.pdf, id=549, 466.62282pt x 328.30632pt>
+<../figures/fig05_width.pdf, id=548, 466.62282pt x 328.30632pt>
 File: ../figures/fig05_width.pdf Graphic file (type pdf)
 <use ../figures/fig05_width.pdf>
 Package pdftex.def Info: ../figures/fig05_width.pdf  used on input line 15.
 (pdftex.def)             Requested size: 452.96793pt x 318.71722pt.
  [14]
-<../figures/fig14_frequency.pdf, id=559, 466.62282pt x 314.85583pt>
+<../figures/fig14_frequency.pdf, id=558, 466.62282pt x 314.85583pt>
 File: ../figures/fig14_frequency.pdf Graphic file (type pdf)
 <use ../figures/fig14_frequency.pdf>
 Package pdftex.def Info: ../figures/fig14_frequency.pdf  used on input line 23.
 
 (pdftex.def)             Requested size: 452.96793pt x 305.6596pt.
  [15 <../figures/fig03_dispersion.pdf>]
-<../figures/fig06_maps.pdf, id=598, 465.55342pt x 358.21782pt>
+<../figures/fig06_maps.pdf, id=597, 465.55342pt x 358.21782pt>
 File: ../figures/fig06_maps.pdf Graphic file (type pdf)
 <use ../figures/fig06_maps.pdf>
 Package pdftex.def Info: ../figures/fig06_maps.pdf  used on input line 29.
 (pdftex.def)             Requested size: 452.96793pt x 348.54765pt.
  (./table_opt.tex)
-<../figures/fig16_longmap.pdf, id=604, 466.84404pt x 258.23233pt>
+<../figures/fig16_longmap.pdf, id=603, 466.84404pt x 258.23233pt>
 File: ../figures/fig16_longmap.pdf Graphic file (type pdf)
 <use ../figures/fig16_longmap.pdf>
 Package pdftex.def Info: ../figures/fig16_longmap.pdf  used on input line 34.
 (pdftex.def)             Requested size: 452.96793pt x 250.57173pt.
  [16 <../figures/fig04_modes.pdf>]
-<../figures/fig07_local.pdf, id=638, 466.62282pt x 328.30632pt>
+<../figures/fig07_local.pdf, id=637, 466.62282pt x 328.30632pt>
 File: ../figures/fig07_local.pdf Graphic file (type pdf)
 <use ../figures/fig07_local.pdf>
 Package pdftex.def Info: ../figures/fig07_local.pdf  used on input line 42.
 (pdftex.def)             Requested size: 452.96793pt x 318.71722pt.
-<../figures/fig08_reduced.pdf, id=641, 466.62282pt x 313.8523pt>
+<../figures/fig08_reduced.pdf, id=640, 466.62282pt x 313.8523pt>
 File: ../figures/fig08_reduced.pdf Graphic file (type pdf)
 <use ../figures/fig08_reduced.pdf>
 Package pdftex.def Info: ../figures/fig08_reduced.pdf  used on input line 45.
 (pdftex.def)             Requested size: 452.96793pt x 304.68538pt.
 [17 <../figures/fig05_width.pdf>] (./table_mech.tex)
-<../figures/fig17_edge_phase.pdf, id=675, 466.62282pt x 313.35066pt>
+<../figures/fig17_edge_phase.pdf, id=674, 466.62282pt x 313.35066pt>
 File: ../figures/fig17_edge_phase.pdf Graphic file (type pdf)
 <use ../figures/fig17_edge_phase.pdf>
 Package pdftex.def Info: ../figures/fig17_edge_phase.pdf  used on input line 55
@@ -708,19 +708,19 @@ Package pdftex.def Info: ../figures/fig17_edge_phase.pdf  used on input line 55
 (pdftex.def)             Requested size: 452.96793pt x 304.19841pt.
  [18 <../figures/fig14_frequency.pdf>] [19 <../figures/fig06_maps.pdf>] [20 <..
 /figures/fig16_longmap.pdf> <../figures/fig07_local.pdf>]
-<../figures/fig10_fields.pdf, id=799, 465.55247pt x 517.21184pt>
+<../figures/fig10_fields.pdf, id=798, 465.55247pt x 517.21184pt>
 File: ../figures/fig10_fields.pdf Graphic file (type pdf)
 <use ../figures/fig10_fields.pdf>
 Package pdftex.def Info: ../figures/fig10_fields.pdf  used on input line 59.
 (pdftex.def)             Requested size: 452.96793pt x 503.2496pt.
  [21 <../figures/fig08_reduced.pdf>]
-<../figures/fig11_edges.pdf, id=838, 466.62282pt x 314.85583pt>
+<../figures/fig11_edges.pdf, id=837, 466.62282pt x 314.85583pt>
 File: ../figures/fig11_edges.pdf Graphic file (type pdf)
 <use ../figures/fig11_edges.pdf>
 Package pdftex.def Info: ../figures/fig11_edges.pdf  used on input line 67.
 (pdftex.def)             Requested size: 452.96793pt x 305.6596pt.
  [22 <../figures/fig17_edge_phase.pdf>] [23 <../figures/fig10_fields.pdf>]
-<../figures/fig13_materials.pdf, id=935, 466.62282pt x 313.8523pt>
+<../figures/fig13_materials.pdf, id=934, 466.62282pt x 313.8523pt>
 File: ../figures/fig13_materials.pdf Graphic file (type pdf)
 <use ../figures/fig13_materials.pdf>
 Package pdftex.def Info: ../figures/fig13_materials.pdf  used on input line 79.
@@ -758,7 +758,7 @@ Here is how much of TeX's memory you used:
  38948 multiletter control sequences out of 15000+600000
  634052 words of font info for 173 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 75i,14n,111p,2847b,1209s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,14n,111p,2836b,1209s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </var/lib/texmf/fonts/pk/ljfour/jknappen/ec/ectt1095.600pk></usr/share/texli
 ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/tex
 mf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dis
@@ -770,10 +770,10 @@ yr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/sha
 re/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texm
 f-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/ty
 pe1/urw/times/utmri8a.pfb>
-Output written on main.pdf (34 pages, 1662686 bytes).
+Output written on main.pdf (34 pages, 1662692 bytes).
 PDF statistics:
- 1320 PDF objects out of 1440 (max. 8388607)
- 1002 compressed objects within 11 object streams
+ 1319 PDF objects out of 1440 (max. 8388607)
+ 1001 compressed objects within 11 object streams
  220 named destinations out of 1000 (max. 500000)
  415 words of extra memory for PDF output out of 10000 (max. 10000000)
 
