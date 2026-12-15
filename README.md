@@ -24,7 +24,7 @@ Research workspace of Dr. Vipin Gupta (Department of Mathematics, Gurugram Unive
 | WP5 addendum: equilibrium prestress, temperature-dependent constants, formulation audit (limits WP5 conclusions) | Done, waiting for review | [docs/18_WP5_addendum.md](docs/18_WP5_addendum.md) |
 | WP5 closure: erratum correction (supersedes temperature numbers in docs/18), second PZT-4 data set | Done, waiting for review | [docs/19_closure.md](docs/19_closure.md) |
 | Manuscript stage (editorial and presentation revision on q1-presentation-polish: 32 pp + supplement, 57 refs, 3 appendices) | Done, waiting for author review (not merged, not submitted) | [docs/20_manuscript_handoff.md](docs/20_manuscript_handoff.md) |
-| Phased Q1 audit — Phase 00 intake & baseline freeze (commit a2b2cfac) | Done | [INTERNAL_QC/PHASE_00_INTAKE.md](INTERNAL_QC/PHASE_00_INTAKE.md) |
+| Phased Q1 audit (Phases 00-01: intake/baseline freeze; gap & novelty) | Done | [INTERNAL_QC/PHASE_01_GAP_NOVELTY.md](INTERNAL_QC/PHASE_01_GAP_NOVELTY.md) |
 | BibTeX of all papers cited here | Done | [references.bib](references.bib) |
 
 ## Historical project plan

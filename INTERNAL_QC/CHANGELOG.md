@@ -11,3 +11,8 @@ Format: phase | location | change | reason | evidence
 - 00 | (no manuscript/source/figure/data file modified) | — | baseline frozen before any intervention | working tree clean at intake
 
 No scientific or textual changes to the manuscript have been made in Phase 00.
+
+## Phase 01 (2026-12-15) — gap & novelty audit, no manuscript edits
+- 01 | `INTERNAL_QC/PHASE_01_GAP_NOVELTY.md` | created phase report (problem/gap/novelty classification, claims audit, two external stress-test searches) | phase output | —
+- 01 | (no manuscript/source/figure/data file modified) | — | positioning already calibrated at baseline; no safe repair needed (report §6) | grep-verified: no "first/novel" claims; hedges intact
+- 01 | `README.md` | audit status row updated to Phase 01 | AGENTS.md status-table rule | —
