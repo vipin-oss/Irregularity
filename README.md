@@ -4,7 +4,7 @@ Research workspace of Dr. Vipin Gupta (Department of Mathematics, Gurugram Unive
 
 > V. Gupta, S. Das, M. Marin, B. Almohsen, R. Dutta, "Modeling SH-wave dynamics in a size-dependent poroelastic-flexomagnetic layered waveguide structure with parabolic interfacial discontinuity", *Applied Mathematical Modelling* 150 (2026) 116393. DOI: [10.1016/j.apm.2025.116393](https://doi.org/10.1016/j.apm.2025.116393)
 
-**Goal:** a new problem for an SCI Q1 journal that (a) is clearly new and (b) recovers the AMM 2026 model as a limiting case, so the old model serves as validation.
+**Current manuscript:** mode-resolved scattering in an inclined-poled piezoelectric layer on a piezomagnetic half-space. Liu et al. (2008) supplies the aligned, flat-guide benchmark. The 2026 AMM paper motivated the study of irregular interfaces.
 
 ## Current status (13 Dec 2026)
 
@@ -26,7 +26,7 @@ Research workspace of Dr. Vipin Gupta (Department of Mathematics, Gurugram Unive
 | Manuscript stage (final technical revision on q1-manuscript-revision: 37 pp, 14 figures + geometry, 57 refs, 3 appendices) | Done, waiting for author review (not merged, not submitted) | [docs/20_manuscript_handoff.md](docs/20_manuscript_handoff.md) |
 | BibTeX of all papers cited here | Done | [references.bib](references.bib) |
 
-## Chosen problem (working title)
+## Historical project plan
 
 *SH waves in a nonlocal strain-gradient fissured porous layer imperfectly bonded to a flexomagnetic substrate across a parabolic interface.*
 
