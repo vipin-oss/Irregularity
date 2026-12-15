@@ -1,10 +1,10 @@
 \begin{table}[tbp]\centering\small
-\caption{Local optima of the partner power ($H_0/h=0.3$), from Nelder--Mead searches in $\Omega/\Omega_0\in[0.8,1.5]$ and $s/\lambda_0\in[2,s_{\max}]$; all searches terminated normally with the optimum inside the bounds. The two $M_3\to M_4$ results for set A are different local maxima; the table does not claim a global optimum. Last column: finite-element program on the finest mesh used.}\label{tab:opt}
-\begin{tabular}{lcccccccc}\toprule
-Pair & Set & $s_{\max}$ & $\Omega/\Omega_0$ & $s/\lambda_0$ & Partner & Radiated & Indep.\\\midrule
-$M_1\to M_2$ & A & 40 & 0.910 & 9.91 & 0.9876 & 0.0082 & 0.9881\\
-$M_1\to M_2$ & B & 40 & 1.085 & 9.71 & 0.9089 & 0.0022 & 0.9093\\
-$M_3\to M_4$ & A & 40 & 0.905 & 39.4 & 0.8869 & 0.0570 & 0.8883$^{\ast}$\\
-$M_3\to M_4$ & A & 120 & 0.921 & 58.6 & 0.9706 & 0.0199 & 0.9675$^{\ast}$\\
-$M_3\to M_4$ & B & 40 & 1.029 & 17.9 & 0.9538 & 0.0281 & 0.9537\\\bottomrule
-\end{tabular}\\[2pt]\footnotesize $^{\ast}$ intermediate mesh, the finest that fitted in memory; on the coarse mesh the values are 0.8814 and 0.9327 and the differences from the spectral-element values shrink with refinement.\end{table}
+\caption{Local maxima of the partner power for $H_0/h=0.3$, found by a direct search started from the largest value of the maps, within $0.8\le\Omega/\Omega_0\le1.5$ and $2\le s/\lambda_0\le s_{\max}$. All maxima lie inside the search region. The two results for $M_3\to M_4$ in set A are different maxima. None of them is claimed to be the global maximum.}\label{tab:opt}
+\begin{tabular}{lcccccc}\toprule
+Pair & Set & $s_{\max}/\lambda_0$ & $\Omega/\Omega_0$ & $s/\lambda_0$ & Partner power & Radiated power\\\midrule
+$M_1\to M_2$ & A & 40 & 0.910 & 9.91 & 0.9876 & 0.0082\\
+$M_1\to M_2$ & B & 40 & 1.085 & 9.71 & 0.9089 & 0.0022\\
+$M_3\to M_4$ & A & 40 & 0.905 & 39.4 & 0.8869 & 0.0570\\
+$M_3\to M_4$ & A & 120 & 0.921 & 58.6 & 0.9706 & 0.0199\\
+$M_3\to M_4$ & B & 40 & 1.029 & 17.9 & 0.9538 & 0.0281\\\bottomrule
+\end{tabular}\end{table}

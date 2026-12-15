@@ -58,14 +58,16 @@ def f2():
     save(f, "fig02_verification")
 
 def f3():
+    CC = C + ["#6D5A8C"]; LL = LS + [(0, (5, 1, 1, 1, 1, 1))]
     z = D("disp.npz"); Om, K, P = z["Om"], z["K_CLEVITE"], z["P_CLEVITE"]
     f, ax = grid(2, 2, 4.8)
     a = ax[0, 0]
-    for n in range(5): a.plot(Om, K[:, n], color=C[n % 4], ls=LS[n % 4], label=f"$M_{n}$")
+    for n in range(5): a.plot(Om, K[:, n], color=CC[n], ls=LL[n], label=f"$M_{n}$")
     a.set_ylabel("$kh$"); a.legend(ncol=2)
     for a, (i, j, om) in zip([ax[0, 1], ax[1, 0]], [(1, 2, float(z["Om_x12"])), (3, 4, float(z["Om_x34"]))]):
         m = (Om > om-0.8) & (Om < om+0.8)
-        for n in (i, j): a.plot(Om[m], K[m, n], color=C[n % 4], ls=LS[n % 4])
+        for n in (i, j): a.plot(Om[m], K[m, n], color=CC[n], ls=LL[n], label=f"$M_{n}$")
+        a.legend(loc="upper left")
         a.axvline(om, color=GREY, lw=0.7, ls=":"); a.set_ylabel("$kh$")
     a = ax[1, 1]; m = (Om > 4) & (Om < 7)
     for q, n in enumerate((1, 2)):
@@ -109,7 +111,8 @@ def f6():
     f, ax = grid(2, 2, 4.8, sharex=True, sharey=True)
     for a, (case, name) in zip(ax.flat, [("x12", "CLEVITE"), ("x12", "TC20"), ("x34", "CLEVITE"), ("x34", "TC20")]):
         z = D(f"map_{case}_{name}.npz"); assert z["done"].all() if z["done"].ndim else True
-        im = a.pcolormesh(z["s"], z["r"], z["T"][:, :, 0], cmap="cividis", vmin=0, vmax=1, shading="gouraud", rasterized=True)
+        im = a.pcolormesh(z["s"], z["r"], z["T"][:, :, 0], cmap="cividis", vmin=0, vmax=1, shading="nearest", rasterized=True)
+        a.contour(z["s"], z["r"], z["T"][:, :, 0], levels=[0.5, 0.9], colors="white", linewidths=0.6, linestyles=["--", "-"])
         key = f"{case}_{name}" if f"{case}_{name}" in opt else f"{case}_{name}_w40"; o = opt[key]
         a.plot(o["s"], o["r"], "o", mfc="none", mec="white", ms=7)
         a.set_title(("(%s) " % "abcd"[list(ax.flat).index(a)]) + ("$M_1\\to M_2$" if case == "x12" else "$M_3\\to M_4$") + (", set A" if name == "CLEVITE" else ", set B"), loc="left", fontsize=9)
@@ -171,35 +174,31 @@ def f10():
         U = z[t + "_U"]; X, Y = z[t + "_X1"], z[t + "_X2"]; r, sl, s, Tp = z[t + "_meta"]
         for col, comp in enumerate((0, 2)):
             a = ax[row, col]; v = np.real(U[:, :, comp]); vm = np.abs(np.real(U[:, :, :3])).max()
-            im = a.pcolormesh(X, Y, v / vm, cmap="RdBu_r", vmin=-1, vmax=1, shading="gouraud", rasterized=True)
+            im = a.pcolormesh(X, Y, v / vm, cmap="RdBu_r", vmin=-1, vmax=1, shading="nearest", rasterized=True)
             a.set_ylim(1.2, -1); a.plot(X[:, 0], np.where(abs(X[:, 0]) <= s/2, 0.3*(1-4*X[:, 0]**2/s**2), 0), "k", lw=0.6)
-            a.set_title(f"({'abcdefgh'[2*row+col]}) $u_{comp+1}$, $s/\\lambda_0={sl:.1f}$, $T={Tp:.2f}$", loc="left", fontsize=8)
+            pair = "$M_1\\to M_2$, set A" if t.startswith("x12") else "$M_3\\to M_4$, set B"
+            a.set_title(f"({'abcdefgh'[2*row+col]}) $u_{comp+1}$" + (f"; {pair}, $\\Omega/\\Omega_0={r:.2f}$, $s/\\lambda_0={sl:.1f}$, $T={Tp:.2f}$" if col == 0 else ""), loc="left", fontsize=7.5)
     for a in ax[-1]: a.set_xlabel("$x_1/h$")
     for a in ax[:, 0]: a.set_ylabel("$x_2/h$")
     f.colorbar(im, ax=ax, label="normalised real part", shrink=0.6); save(f, "fig10_fields")
 
 def f11():
-    z = D("edge.npz"); s = z["s"]; f, ax = grid(2, 2, 4.4, sharex=True)
+    z = D("edge.npz"); s = z["s"]; d = pd.read_csv(os.path.join(T, "wp4_addendum", "out", "edge_asym.csv"))
+    f, ax = grid(2, 2, 4.4)
     for col, case in enumerate(("x12", "x34")):
         for q, fr in enumerate((0.0, 0.15, 0.3, 0.5)):
-            v = z[f"{case}_{fr}"]; l = "sharp" if fr == 0 else f"$f={fr}$"
-            ax[0, col].plot(s, v, color=C[q], ls=LS[q], label=l)
-            m = s >= 20; ax[1, col].semilogy(s[m], v[m] + 1e-7, color=C[q], ls=LS[q])
-        ax[1, col].set_xlabel(r"$s/\lambda_0$")
-    ax[0, 0].set_ylabel("partner power"); ax[1, 0].set_ylabel("partner power ($s/\\lambda_0\\geq20$)")
-    top_legend(f, ax[0, 0]); save(f, "fig11_edges")
-
-def f12():
-    d = pd.read_csv(os.path.join(T, "wp4_addendum", "out", "edge_asym.csv")); f, ax = grid(2, 2, 4.4, sharex=True)
-    for a, (c, H) in zip(ax.flat, [("x12", 0.3), ("x12", 0.1), ("x34", 0.3), ("x34", 0.1)]):
-        e = d[(d.case == c) & (d.H0 == H)].sort_values("s_over_lambda")
+            ax[0, col].plot(s, z[f"{case}_{fr}"], color=C[q], ls=LS[q], label="sharp edges" if fr == 0 else f"rounded, $f={fr}$")
+        ax[0, col].set_xlabel(r"$s/\lambda_0$")
+        e = d[(d.case == case) & (d.H0 == 0.3)].sort_values("s_over_lambda"); a = ax[1, col]
         a.loglog(e.s_over_lambda, e.estimate, "k--", lw=1, label="leading-order estimate")
-        a.loglog(e.s_over_lambda, e.reduced_max, "o-", color=NAVY, ms=3.5, label="coupled modes, period maximum")
+        a.loglog(e.s_over_lambda, e.reduced_max, "o-", color=NAVY, ms=3.5, label="coupled modes")
         m = e.fe_max.notna(); a.loglog(e.s_over_lambda[m], e.fe_max[m], "D", color=BRICK, mfc="none", ms=6, label="two-dimensional solution")
-        a.set_title(a.get_title(loc="left") + (" $M_1\\to M_2$" if c == "x12" else " $M_3\\to M_4$") + f", $H_0/h={H}$", loc="left", fontsize=9)
-    for a in ax[1]: a.set_xlabel(r"$s/\lambda_0$")
-    for a in ax[:, 0]: a.set_ylabel("partner power")
-    top_legend(f, ax[0, 0], 3); save(f, "fig12_asymptotics")
+        a.set_xlabel(r"$s/\lambda_0$")
+    ax[0, 0].set_ylabel("partner power"); ax[1, 0].set_ylabel("maximum over one period")
+    for c_, t in enumerate((r"$M_1\to M_2$", r"$M_3\to M_4$")):
+        ax[0, c_].set_title(ax[0, c_].get_title(loc="left") + " " + t, loc="left", fontsize=9); ax[1, c_].set_title(ax[1, c_].get_title(loc="left") + " " + t, loc="left", fontsize=9)
+    h0, l0 = ax[0, 0].get_legend_handles_labels(); h1, l1 = ax[1, 0].get_legend_handles_labels()
+    ax[0, 0].legend(h0, l0, fontsize=7, loc="upper right"); ax[1, 0].legend(h1, l1, fontsize=7, loc="lower left"); save(f, "fig11_edges")
 
 def f13():
     z = D("materials.npz"); s = z["s"]; f, ax = grid(2, 2, 4.4, sharex=True, sharey=True)
@@ -223,6 +222,21 @@ def f14():
             ax[0, col].plot(e.r, e.partner, color=C[q % 4], ls=LS[q % 4], label=l); ax[1, col].semilogy(e.r, np.maximum(e.radiated, 1e-6), color=C[q % 4], ls=LS[q % 4])
         ax[0, col].legend(fontsize=7); ax[1, col].set_xlabel(r"$\Omega/\Omega_0$")
     ax[0, 0].set_ylabel("partner power"); ax[1, 0].set_ylabel("radiated power"); save(f, "fig14_frequency")
+
+def f16():
+    from matplotlib import cm
+    f = plt.figure(figsize=(W, 3.0)); a = f.add_subplot(121, projection="3d"); b = f.add_subplot(122)
+    z = D("map_x12_CLEVITE.npz"); S, R = np.meshgrid(z["s"], z["r"]); T = z["T"][:, :, 0]
+    a.plot_surface(S, R, T, cmap="cividis", vmin=0, vmax=1, rstride=1, cstride=1, lw=0, antialiased=True)
+    a.set_xlabel(r"$s/\lambda_0$", labelpad=-4); a.set_ylabel(r"$\Omega/\Omega_0$", labelpad=-4); a.set_zlabel("partner power", labelpad=-4)
+    a.set_zlim(0, 1); a.tick_params(pad=-2); a.view_init(28, -125); a.set_title(r"(a) $M_1\to M_2$, set A", loc="left", fontsize=9)
+    w = D("map_x34_CLEVITE_long.npz"); T2 = np.array(w["T"], float); T2[T2 <= 0] = np.nan
+    ok = ~np.all(np.isnan(T2), axis=1)
+    im = b.pcolormesh(w["s"], w["r"][ok], T2[ok], cmap="cividis", vmin=0, vmax=1, shading="nearest", rasterized=True)
+    o = opt["x34_CLEVITE_long"] if "x34_CLEVITE_long" in opt else None
+    if o: b.plot(o["s"], o["r"], "o", mfc="none", mec="white", ms=7)
+    b.set_xlabel(r"$s/\lambda_0$"); b.set_ylabel(r"$\Omega/\Omega_0$"); b.set_title(r"(b) $M_3\to M_4$, set A, long dips", loc="left", fontsize=9)
+    f.colorbar(im, ax=b, label="partner power"); f.subplots_adjust(wspace=0.35); save(f, "fig16_longmap")
 
 if __name__ == "__main__":
     for n in (sys.argv[1:] or ["geometry", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9", "f10", "f11", "f12", "f13", "f14"]):

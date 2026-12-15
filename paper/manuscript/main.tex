@@ -9,172 +9,27 @@
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{../figures/}}
 \newcommand{\fig}[2]{\begin{figure}[tbp]\centering\includegraphics[width=\linewidth]{#1}\caption{#2}\label{#1}\end{figure}}
-\input{numbers.tex}
 \title{Multimode conversion of guided waves by a parabolic interface dip in an inclined-poled piezoelectric layer on a piezomagnetic substrate}
 \author{Vipin Gupta\\ \small Department of Mathematics, Gurugram University, Gurugram, India}
 \date{}
+
 \begin{document}
+\title{Multimode conversion of guided waves by a parabolic interface dip in an inclined-poled piezoelectric layer on a piezomagnetic substrate}
+\author{Vipin Gupta\\ \small Department of Mathematics, Gurugram University, Gurugram, India}
+\date{}
 \maketitle
+
 \begin{abstract}
-A localised dip of the interface between a piezoelectric layer and a piezomagnetic substrate can move guided-wave power from one trapped mode into another. We study this for a PZT-4 layer poled at \ang{45} on CoFe$_2$O$_4$, where the inclined poling couples the three displacement components with the electric and magnetic potentials. The two-dimensional problem is solved with a spectral-element discretisation closed by modal radiation conditions and a perfectly matched layer, and is compared with a separate finite-element program. At isolated frequencies and widths of a dip of depth $0.3h$ the conversion between neighbouring trapped modes reaches \Ttwelve{} for one material data set, a local optimum and not a material-independent efficiency. The width dependence shows maxima and near-complete cancellation that a coupled local-mode model reproduces as interference between conversion at different parts of the dip. At large widths the conversion decays as the inverse square of the width, with an amplitude fixed by the slope jump at the two ends of the dip. A second PZT-4 data set changes the conversion strongly at a fixed operating point, although high values are recovered after frequency and width are optimised again.
+A localised dip of the interface between a piezoelectric layer and a piezomagnetic substrate can transfer the power of a guided wave from one trapped mode to another. This is studied for a PZT-4 layer poled at $45^\circ$ on a CoFe$_2$O$_4$ half-space, in which the inclined poling couples the three displacement components with the electric and magnetic potentials. The two-dimensional scattering problem is solved with spectral elements, a modal radiation condition and a perfectly matched layer, and the results are compared with a separate finite-element program. For a dip of depth $0.3h$, the conversion between neighbouring modes at their avoided crossings reaches $0.988$ for the lower pair and $0.971$ for the upper pair for one data set of the constants, as local maxima of the model. The conversion oscillates with the width of the dip. A coupled local-mode model, with couplings obtained from the field equations, explains this as interference between contributions from different parts of the dip, and gives a leading-order envelope of the maxima for wide dips with sharp edges. The upper pair involves a third mode through a second avoided crossing. A second published data set for PZT-4 changes the conversion strongly at a fixed operating point, while high values are recovered when the frequency and width are chosen again.
 \end{abstract}
-\noindent\textbf{Keywords:} guided waves; mode conversion; piezoelectric--piezomagnetic layered structure; interface irregularity; avoided crossing; spectral element method
+\noindent\textbf{Keywords:} guided waves; mode conversion; piezoelectric--piezomagnetic structure; interface irregularity; avoided crossing; spectral element method
 
-\section{Introduction}
-Guided waves in layered piezoelectric and piezomagnetic solids carry energy along interfaces and surfaces, and they underlie acoustic-wave devices, sensors and the non-destructive evaluation of smart composites. Magnetoelectric composites combine the two constituents to obtain couplings that neither has alone \cite{Nan2008}. Piezoelectricity already changes the surface-wave spectrum qualitatively, as the Bleustein--Gulyaev wave shows \cite{Bleustein1968}. For layered magneto-electro-elastic media, dispersion has been analysed for plates \cite{Chen2007} and for Love-type waves in a layer on a half-space \cite{Liu2008}. Extensions include orthorhombic cuts \cite{Kong2018} and imperfectly bonded interfaces \cite{Nie2012,Akshaya2025}.
-
-Real interfaces are seldom perfectly flat. A parabolic irregularity is a common idealisation in the analysis of shear-horizontal and Love-type waves in layered media \cite{Chattopadhyay2008}. It has recently been combined with size-dependent, porous, viscoelastic and flexoelectric or flexomagnetic effects \cite{Gupta2026AMM,Meghana2025EJMA,Meghana2025MAMS,Meghana2026SciRep}. Such studies usually obtain an approximate dispersion relation in which the irregularity enters as a perturbation of the phase velocity. That description cannot say how much of the power of an incident mode leaves in another mode, is reflected, or is radiated into the substrate. These quantities require the solution of a scattering problem.
-
-Scattering and mode conversion in elastic waveguides have been treated by modal expansion for cracks \cite{Castaings2002} and by combined analytical, numerical and experimental work for defect detection in pipes \cite{Lowe1998}. Varying thickness is the closest geometrical analogue of the present problem. Multimodal methods give stable solutions for Lamb waves in plates with non-uniform sections \cite{PagneuxMaurel2002,PagneuxMaurel2006}. Coupled-wave descriptions exist for slowly varying guides \cite{Folguera1999}, and guided waves in plates of linearly varying thickness have been measured \cite{ElKettani2004}. Recent work on tapered plates has examined adiabatic Lamb modes near cut-off and the tunnelling of elastic waves \cite{Charau2025,Charau2026}.
-
-Where two dispersion branches approach and repel, the modes exchange their character. This veering is a general feature of coupled wave systems \cite{MaceManconi2012}. Coupled-mode theory describes the power exchange between such waves \cite{Yariv1973,HausHuang1991}, and its two-level form is related to non-adiabatic transitions \cite{Zener1932} and to interference between successive transitions \cite{Shevchenko2010}. These ideas are well established. What is not available, to the extent of the literature examined here, is their quantitative use for a multimode piezoelectric--piezomagnetic guide with inclined poling and an interface irregularity, with the full scattering solution as the reference.
-
-A converter of guided modes is of practical interest because a transducer usually excites one mode efficiently, while a sensing or inspection task may call for another with a different depth distribution or polarisation. A shaped interface could provide the change without electrodes or added masses. Judging such a device requires more than the value of one peak. One needs to know how the converted power varies with frequency and size, where the rest of the power goes, how sensitive the result is to the shape of the profile, and how far it depends on material constants that differ between published sources. The last point is seldom examined, although complete and mutually consistent constant sets for poled ceramics are difficult to obtain \cite{TangCao2015}.
-
-The numerical tools are also established: semi-analytical finite elements for the cross-section \cite{Gavric1995,Hayashi2003}, their extension to open waveguides with perfectly matched layers \cite{Berenger1994,Treyssede2014}, exact non-reflecting boundary conditions \cite{Keller1989} and spectral elements \cite{Patera1984}. They are combined here into a solver that follows the curved interface and keeps every mode of the discretised cross-section in the radiation condition, so that reflection and leakage into the substrate are obtained together with the conversion.
-
-The contribution of this work lies in the physics of the particular structure. (i) The full two-dimensional scattering matrix of the trapped modes is computed for a parabolic interface dip, with reflection and radiation included. (ii) Conversion between neighbouring modes near their avoided crossings is mapped over frequency and dip width. (iii) The maxima and cancellations are explained with local modes and couplings computed from the field equations without fitting. (iv) The large-width limit is related to the slope discontinuity of the profile and tested against rounded profiles. (v) The sensitivity to the choice of PZT-4 constants is quantified with and without re-optimisation of the operating point.
-
-\section{Mathematical formulation}
-A piezoelectric layer occupies $-h<x_2<d(x_1)$ above a piezomagnetic half-space $x_2>d(x_1)$ (Fig.~\ref{fig01_geometry}), where
-\begin{equation}
-d(x_1)=\begin{cases}H_0\left(1-4x_1^2/s^2\right), & |x_1|\le s/2,\\ 0, & |x_1|>s/2.\end{cases}\label{eq:dip}
-\end{equation}
-The dip depth is $H_0$ and its width is $s$. All fields are independent of $x_3$ and depend on time through $e^{-i\omega t}$. The poling axis of the layer is obtained by rotating the $x_3$ axis through $\gamma=\ang{45}$ about $x_1$. The substrate is poled along $x_3$.
-\fig{fig01_geometry}{Geometry: (a) the dipped interface, (b) cross-section with notation.}
-
-With displacement $u_i$, electric potential $\phi$ and magnetic potential $\psi$, the constitutive relations of each material are
-\begin{align}
-\sigma_{ij}&=C_{ijkl}u_{k,l}+e_{kij}\phi_{,k}+h_{kij}\psi_{,k},\label{eq:sig}\\
-D_i&=e_{ikl}u_{k,l}-\varepsilon_{ik}\phi_{,k},\qquad B_i=h_{ikl}u_{k,l}-\mu_{ik}\psi_{,k},\label{eq:DB}
-\end{align}
-and the balance equations under the quasi-static electric and magnetic approximation are
-\begin{equation}
-\sigma_{ij,j}+\rho\omega^2u_i=0,\qquad D_{i,i}=0,\qquad B_{i,i}=0.\label{eq:bal}
-\end{equation}
-Here $C_{ijkl}$, $e_{kij}$, $h_{kij}$, $\varepsilon_{ik}$, $\mu_{ik}$ and $\rho$ are the elastic, piezoelectric, piezomagnetic, dielectric and magnetic constants and the density, all referred to the global axes. Magnetoelectric coupling is absent in both constituents. The layer has $h_{kij}=0$ and the substrate $e_{kij}=0$. For $\gamma=\ang{45}$ the anti-plane displacement $u_3$ is coupled to $u_1$ and $u_2$ in the layer, so that the guided waves are not pure shear-horizontal waves.
-
-The surface $x_2=-h$ is free of traction with vanishing normal electric displacement and magnetic induction,
-\begin{equation}
-\sigma_{i2}=0,\quad D_2=0,\quad B_2=0.\label{eq:surf}
-\end{equation}
-At the perfectly bonded interface, with unit normal $\bm n$,
-\begin{equation}
-\llbracket u_i\rrbracket=\llbracket\phi\rrbracket=\llbracket\psi\rrbracket=0,\qquad
-\llbracket\sigma_{ij}n_j\rrbracket=\llbracket D_jn_j\rrbracket=\llbracket B_jn_j\rrbracket=0,\label{eq:int}
-\end{equation}
-and all fields radiate or decay as $x_2\to\infty$.
-
-Collecting $\bm w=(u_1,u_2,u_3,\phi,\psi)^{T}$, equations \eqref{eq:sig}--\eqref{eq:bal} take the form
-\begin{equation}
-\partial_a\!\left(\bm Q_{ab}\,\partial_b\bm w\right)+\omega^2\bm M\bm w=0,\qquad a,b\in\{1,2\},\quad \bm M=\mathrm{diag}(\rho,\rho,\rho,0,0),\label{eq:strong}
-\end{equation}
-where $\bm Q_{ab}^{T}=\bm Q_{ba}$ and $\bm J_a=\bm Q_{ab}\partial_b\bm w=(\sigma_{ia},D_a,B_a)^{T}$. Lengths are scaled by $h$, the frequency is $\Omega=\omega h/c_L$, and $c_L$ is the stiffened shear speed of the unrotated layer, $c_L^2=(c_{44}+e_{15}^2/\varepsilon_{11})/\rho$.
-
-In the flat parts $|x_1|>s/2$ the field is a sum of modes $\bm W_n(x_2)e^{ik_nx_1}$. A mode is trapped when $k_n$ is real and its field decays into the substrate. The trapped modes are numbered $M_0, M_1,\dots$ in order of decreasing $k_n$. The time-averaged power carried along $x_1$ is
-\begin{equation}
-P=\frac{\omega}{2}\,\mathrm{Im}\int_{-h}^{\infty}\left(u_i^{*}\sigma_{i1}+\phi^{*}D_1+\psi^{*}B_1\right)\mathrm dx_2 .\label{eq:power}
-\end{equation}
-For an incident trapped mode $m$, the transmitted and reflected fractions $T_{mn}$ and $R_{mn}$ are the powers of the outgoing modes divided by the incident power. The radiated fraction is
-\begin{equation}
-\mathcal R_m=1-\sum_n\left(T_{mn}+R_{mn}\right).\label{eq:rad}
-\end{equation}
-The system is lossless and reciprocal, so that $\mathcal R_m\ge0$ and $T_{mn}=T_{nm}$ for the mirror-symmetric profile \eqref{eq:dip}. The conversion $T_{mn}$ with $n\ne m$ is called the partner power.
-
-Two PZT-4 data sets are used for the layer (Table~\ref{tab:mat}). Set A combines the inverted compliances of the Clevite tables with the shear, piezoelectric and dielectric values of Ref.~\cite{Liu2008}. Set B is the complete matrix measured at \SI{20}{\celsius} by Tang and Cao \cite{TangCao2015}, with the dielectric labels corrected according to the published erratum \cite{TangCao2015Erratum}. The substrate is common to both.
-
-\input{table_mat.tex}
-
-\section{Solution method}
-\subsection{Scattering solver}
-The cross-section is discretised with spectral elements on Gauss--Lobatto--Legendre points. In the substrate the coordinate is stretched by $\zeta(x_2)=1+i\beta\,(x_2-L_s)^2/L_p^2$ for $x_2>L_s$, which forms a perfectly matched layer of thickness $L_p$ with a clamped and grounded end. For a uniform section this gives the quadratic eigenvalue problem
-\begin{equation}
-\left[\lambda^2\bm K_{11}+\lambda\left(\bm K_{12}-\bm K_{12}^{T}\right)-\left(\bm K_{22}-\Omega^2\bm M_h\right)\right]\bm W=0,\qquad\lambda=ik,\label{eq:safe}
-\end{equation}
-whose solutions split into $N$ forward and $N$ backward modes. The nodal flux of a mode is $\bm F=(\lambda\bm K_{11}+\bm K_{12})\bm W$. With the modal matrices of the outgoing sets, the exact semi-discrete radiation conditions at the two ends of the computational domain are
-\begin{equation}
-\bm F_L=\bm F_b\bm W_b^{-1}\bm w_L+\text{incident terms},\qquad \bm F_R=\bm F_f\bm W_f^{-1}\bm w_R .\label{eq:dtn}
-\end{equation}
-All $2N$ modes are retained. The dipped region is meshed by mapped spectral elements that follow the interface, with element edges at $x_1=\pm s/2$. The production mesh uses polynomial order 5, a substrate depth $L_s=3h$, $L_p=2h$ and $\beta=3$. Long dips are assembled from column Schur complements, and mirror symmetry halves the work.
-
-\subsection{Coupled local modes}
-In coordinates that keep the interface fixed, the semi-discrete equations are exactly
-\begin{equation}
-\bm y'=\left[\bm H(d)+d'\bm H_1(d)+d'^2\bm H_2(d)\right]\bm y,\qquad\bm y=(\bm w,\bm F)^{T},\label{eq:local}
-\end{equation}
-where $\bm H(d)$ belongs to the flat guide with interface depth $d$. Expanding $\bm y=\sum_n a_n\bm\Phi_n(d)$ in forward trapped local modes and projecting with the reciprocity form $\mathcal J(\bm u,\bm v)=\bm w_u^T\bm F_v-\bm F_u^T\bm w_v$ gives, to first order in $d'$,
-\begin{equation}
-a_n'=ik_n(d)\,a_n+d'\sum_m C_{nm}(d)\,a_m,\qquad
-C_{nm}=\frac{\mathcal J\big(\tilde{\bm\Phi}_n,\bm H_1\bm\Phi_m-\partial_d\bm\Phi_m\big)}{\mathcal J\big(\tilde{\bm\Phi}_n,\bm\Phi_n\big)},\label{eq:cm}
-\end{equation}
-where $\tilde{\bm\Phi}_n$ is the mirror partner of mode $n$. The wavenumbers and couplings are computed from the flat-guide eigenproblem and contain no adjustable constant. Backward modes, the continuum and terms in $d'^2$ are omitted, so \eqref{eq:cm} is an approximation without a rigorous error bound.
-
-The model also gives the large-width limit. For two modes with $\Delta k=k_m-k_n$, weak coupling and large $s$, the integral of \eqref{eq:cm} is dominated by the jumps of $d'$ at $x_1=\pm s/2$, where $d'=\mp4H_0/s$. The two end contributions interfere, and the largest value over one interference period is
-\begin{equation}
-T_{mn}^{\max}\simeq\left(\frac{E}{s/\lambda_0}\right)^2,\qquad E=\frac{8H_0\,|C_{nm}(0)|}{\lambda_0\,|\Delta k(0)|},\label{eq:asym}
-\end{equation}
-where $\lambda_0$ is the wavelength of the incident mode at the reference frequency. It is a leading-order value and not an upper bound.
-
-\subsection{Verification}
-For $\gamma=0$ the shear-horizontal problem decouples and has a closed dispersion relation \cite{Liu2008}. The spectral-element wavenumbers agree with a direct evaluation of that relation to within \benchdiff{} in phase speed (Fig.~\ref{fig02_verification}a,b). The partner power at two optima changes by less than $10^{-4}$ on raising the order from 5 to 7 (Fig.~\ref{fig02_verification}c). A second program, written separately with cubic triangular elements \cite{Gustafsson2020}, Floquet-type ports and its own material constants and weak form, was used for comparison (Fig.~\ref{fig02_verification}d). \indeptext
-\fig{fig02_verification}{Verification: (a) flat-guide dispersion for $\gamma=0$, (b) difference from the closed relation, (c) order convergence, (d) comparison of the two programs.}
-
-\section{Results and discussion}
-\subsection{Dispersion and exchange of polarisation}
-Figure~\ref{fig03_dispersion} shows the trapped branches of set A. Two pairs approach without crossing: $M_1,M_2$ near $\Omega_{c}=5.45$ with a gap of $0.31$ in $kh$, and $M_3,M_4$ near $7.59$ with a gap of $0.17$. Through the first region the share of $u_3$ passes from $M_1$ to $M_2$ (Fig.~\ref{fig03_dispersion}d), and the profiles exchange their character accordingly (Fig.~\ref{fig04_modes}). A dip of depth $H_0$ is locally a thicker layer, so that the local dimensionless frequency rises from $\Omega$ to about $\Omega(1+H_0/h)$. A wave that starts near a crossing therefore experiences a rapidly changing modal structure inside the dip.
-\fig{fig03_dispersion}{Set A: (a) trapped branches, (b,c) the two avoided crossings, (d) displacement shares of $M_1$ and $M_2$.}
-\fig{fig04_modes}{Profiles of $M_1$ (a--c) and $M_2$ (d--f) below, at and above the first crossing frequency $\Omega_c$.}
-
-\subsection{Dependence on the dip width}
-Figure~\ref{fig05_width} gives the distribution of transmitted power against $s/\lambda_0$, at the reference frequencies $\Omega_0=5.45$ for $M_1$ incidence and $7.59$ for $M_3$ incidence. For $H_0/h=0.3$ the conversion $M_1\to M_2$ reaches $0.85$ at $s/\lambda_0=6.75$ and returns almost to zero between successive maxima, which fall to $0.60$, $0.43$ and $0.32$. The exchange involves essentially two modes. The case $M_3$ incidence is different: after a maximum of $0.82$, part of the power goes to a third mode and the minima are not zeros. A shallower dip, $H_0/h=0.1$, moves the maxima to larger widths. Radiation is appreciable only for short dips.
-\fig{fig05_width}{Transmitted and radiated power against dip width for two incident modes and two depths.}
-
-\subsection{Frequency--width maps and local optima}
-\maptext
-\fig{fig06_maps}{Partner power over frequency and width; circles mark locally optimised points.}
-\input{table_opt.tex}
-Table~\ref{tab:opt} lists the local optima. The first and second rows are the strongest conversions in the lower pair, \Ttwelve{} for set A and $0.909$ for set B. For the upper pair the result depends on the width window. Within $s/\lambda_0\le40$ set A gives $0.887$ at the edge of the map, but sampling up to $s/\lambda_0=120$ and refining shows a higher maximum, $0.971$ at $s/\lambda_0=58.6$, with the leakage into the substrate reduced to $0.02$. This is again a local value. Dips of this length also lie where the edge terms of Eq.~\eqref{eq:asym} are no longer small compared with the interior conversion, and where the result is sensitive to edge rounding (Section~4.5).
-
-Figure~\ref{fig14_frequency} shows that the maxima and nodes move continuously with frequency. At the fixed widths shown, a change of $1\%$ in frequency changes the partner power by less than $0.08$.
-\fig{fig14_frequency}{Partner (a,b) and radiated (c,d) power against frequency at three fixed widths, for $M_1$ (left) and $M_3$ (right) incidence.}
-
-\subsection{Mechanism: coupling and interference}
-The local wavenumbers and couplings are shown in Fig.~\ref{fig07_local}. For $M_1$ incidence the coupling is strongest at the two ends of the dip, where the local section is at the crossing, and one partner dominates. For $M_3$ incidence two couplings are large at different depths: to $M_4$ near the ends and to $M_2$ near $d/h\approx0.25$. The coupled-mode solution with all trapped modes follows the full solution closely for $M_1$ incidence (Fig.~\ref{fig08_reduced}a,c). For $M_3$ incidence a two-mode truncation fails, with errors of up to $0.7$, whereas the model with all trapped modes agrees to within $0.004$ for $s/\lambda_0\ge14$ (Fig.~\ref{fig08_reduced}b,d). The oscillations in width are thus interference between amplitudes converted at different places, whose relative phase is $\int(k_m-k_n)\,\mathrm dx_1$. The role is that of the St\"uckelberg phase in two-level problems \cite{Shevchenko2010}; the analogy is qualitative, since the coupling here is not confined to two isolated transition points.
-\fig{fig07_local}{Local wavenumbers (a,b) and couplings from the incident mode (c,d) against local depth; left $M_1$, right $M_3$.}
-\fig{fig08_reduced}{Coupled-mode models and the full solution (a,b) and their differences (c,d); left $M_2$ power for $M_1$ incidence, right $M_4$ power for $M_3$ incidence.}
-
-Figure~\ref{fig09_balance} shows that the conversion is almost entirely forward. Reflected trapped power stays below $10^{-4}$, and radiation falls from a few per cent (or up to $0.26$ for $M_3$ incidence on a very short dip) to small values as the dip lengthens. The reciprocity defect $|T_{mn}-T_{nm}|$ remains below $10^{-7}$ in these scans. The fields in Fig.~\ref{fig10_fields} show the change of dominant displacement pattern through a dip at a maximum and its restoration at a node.
-\fig{fig09_balance}{Transmitted, reflected and radiated power (a,b) and reciprocity defect (c,d); left $M_1$, right $M_3$. Values in (c) are at the storage precision.}
-\fig{fig10_fields}{Real parts of $u_1$ (left) and $u_3$ (right) for a maximum, a crossing-frequency maximum, a node and a second-pair optimum (set B).}
-
-\subsection{Edges of the dip and the large-width limit}
-\edgetext
-\fig{fig11_edges}{Effect of rounding the two dip edges over a half-width $fs/2$: (a,b) all widths, (c,d) long dips on a logarithmic scale.}
-Figure~\ref{fig12_asymptotics} compares the period maxima with the estimate \eqref{eq:asym}. The ratio approaches unity in all cases, but the width needed for agreement within a few per cent ranges from a few hundred to more than a thousand wavelengths. At practical widths the estimate indicates the order of magnitude only.
-\fig{fig12_asymptotics}{Largest partner power over one interference period against width, with the leading-order estimate.}
-
-\subsection{Sensitivity to the material data}
-\mattext
-\fig{fig13_materials}{Partner power against width for the two data sets at three choices of frequency.}
-
-\section{Conclusions}
-The scattering of trapped guided waves by a parabolic interface dip between an inclined-poled piezoelectric layer and a piezomagnetic substrate has been computed as a two-dimensional problem with reflection and radiation.
-\begin{enumerate}
-\item Near their avoided crossings, neighbouring trapped modes exchange a large part of their power in transmission, while the reflected power remains very small.
-\item For set A and $H_0/h=0.3$ the largest $M_1\to M_2$ conversion found by local optimisation is \Ttwelve; it applies to that data set, frequency and width.
-\item The maxima and cancellations in width follow from interference between conversions at different places in the dip.
-\item Two modes suffice for the lower pair, whereas the upper pair requires a third mode.
-\item The large-width conversion decays as $(s/\lambda_0)^{-2}$ with an amplitude set by the slope jumps, and rounding the edges reduces it strongly.
-\item The conversion at a fixed operating point depends strongly on the PZT-4 constants, but high values reappear after the frequency and width are adjusted.
-\end{enumerate}
-These results suggest that a shallow interface profile could serve as a compact modal converter in layered transducers and sensors, provided that the operating point is set from measured constants of the actual materials. Experimental confirmation, material damping, three-dimensional effects and the influence of temperature remain to be studied.
-
-\section*{Data availability}
-The programs and numerical data that reproduce the figures are available from the author.
-
-\section*{Declaration of competing interest}
-[To be completed by the author.]
-
+\input{sec1_intro}
+\input{sec2_formulation}
+\input{sec3_method}
+\input{sec4_verification}
+\input{sec5_results}
+\input{sec6_conclusions}
 \bibliographystyle{unsrtnat}
 \bibliography{refs}
 \end{document}

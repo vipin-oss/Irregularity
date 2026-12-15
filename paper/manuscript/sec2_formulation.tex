@@ -1,0 +1,120 @@
+\section{Mathematical formulation}
+\subsection{Geometry}
+A piezoelectric layer of thickness $h$ occupies $-h<x_2<d(x_1)$ and is bonded to a piezomagnetic half-space $x_2>d(x_1)$, as shown in Fig.~\ref{fig01_geometry}. The interface carries a single parabolic dip of depth $H_0$ and width $s$,
+\begin{equation}
+d(x_1)=\begin{cases}H_0\left(1-\dfrac{4x_1^2}{s^2}\right), & |x_1|\le \dfrac{s}{2},\\[2mm] 0, & |x_1|>\dfrac{s}{2}.\end{cases}\label{eq:dip}
+\end{equation}
+Away from the dip the structure is uniform and the interface lies at $x_2=0$. Inside the dip the layer is locally thicker, with thickness $h+d(x_1)$. The surface $x_2=-h$ is free. The fields do not depend on $x_3$, and the time dependence is $e^{-i\omega t}$, where $\omega$ is the angular frequency. Since the profile \eqref{eq:dip} is symmetric, the structure is mirror-symmetric with respect to $x_1=0$.
+\fig{fig01_geometry}{Geometry of the problem: (a) piezoelectric layer on a piezomagnetic substrate with a parabolic dip in the interface, (b) cross-section with the dimensions and the incident and transmitted modes.}
+
+\subsection{Constitutive relations and field equations}
+The displacement is $u_i$, the electric potential is $\phi$ and the magnetic potential is $\psi$, so that the electric field is $E_k=-\phi_{,k}$ and the magnetic field is $H_k=-\psi_{,k}$. Both constituents are linear. The stress $\sigma_{ij}$, the electric displacement $D_i$ and the magnetic induction $B_i$ are
+\begin{align}
+\sigma_{ij}&=C_{ijkl}\,u_{k,l}+e_{kij}\,\phi_{,k}+h_{kij}\,\psi_{,k},\label{eq:sig}\\
+D_i&=e_{ikl}\,u_{k,l}-\varepsilon_{ik}\,\phi_{,k},\label{eq:D}\\
+B_i&=h_{ikl}\,u_{k,l}-\mu_{ik}\,\psi_{,k}.\label{eq:B}
+\end{align}
+Here $C_{ijkl}$, $e_{kij}$, $h_{kij}$, $\varepsilon_{ik}$ and $\mu_{ik}$ are the elastic, piezoelectric, piezomagnetic, dielectric and magnetic permeability tensors, referred to the global axes. A direct magnetoelectric coefficient is neglected in both constituents. The layer is piezoelectric, so $h_{kij}=0$ there, and the substrate is piezomagnetic, so that $e_{kij}=0$ there. For waves whose phase speed is small compared with the speed of light the electric and magnetic fields are quasi-static, and the balance of momentum, of electric displacement and of magnetic induction reads
+\begin{equation}
+\sigma_{ij,j}+\rho\,\omega^{2}u_i=0,\qquad D_{i,i}=0,\qquad B_{i,i}=0,\label{eq:bal}
+\end{equation}
+where $\rho$ is the mass density. In each material $i,j,k,l\in\{1,2,3\}$ and a repeated index is summed. Because nothing depends on $x_3$, the derivatives are taken with respect to $x_1$ and $x_2$ only.
+
+\subsection{Material tensors and inclined poling}\label{sec:tensors}
+Both materials are transversely isotropic about their polar axis. In the frame attached to the polar axis, written in Voigt notation with the order $11,22,33,23,13,12$, the layer has
+\begin{equation}
+\bm c^{0}=\begin{pmatrix}c_{11}&c_{12}&c_{13}&0&0&0\\ c_{12}&c_{11}&c_{13}&0&0&0\\ c_{13}&c_{13}&c_{33}&0&0&0\\ 0&0&0&c_{44}&0&0\\ 0&0&0&0&c_{44}&0\\ 0&0&0&0&0&c_{66}\end{pmatrix},\quad
+\bm e^{0}=\begin{pmatrix}0&0&0&0&e_{15}&0\\ 0&0&0&e_{15}&0&0\\ e_{31}&e_{31}&e_{33}&0&0&0\end{pmatrix},\label{eq:c0}
+\end{equation}
+with $c_{66}=(c_{11}-c_{12})/2$, $\bm\varepsilon^{0}=\mathrm{diag}(\varepsilon_{11},\varepsilon_{11},\varepsilon_{33})$ and $\bm\mu^{0}=\mathrm{diag}(\mu_{11},\mu_{11},\mu_{33})$. The piezomagnetic substrate has the same structure for $\bm c^{0}$, with $\bm h^{0}$ in place of $\bm e^{0}$ and constants $h_{31}$, $h_{33}$ and $h_{15}$.
+
+In the substrate the polar axis is $x_3$. In the layer the polar axis is turned about $x_1$ through the angle $\gamma$ from $x_3$, and it points along $(0,-\sin\gamma,\cos\gamma)$. With the rotation matrix
+\begin{equation}
+\bm R=\begin{pmatrix}1&0&0\\0&\cos\gamma&-\sin\gamma\\0&\sin\gamma&\cos\gamma\end{pmatrix},\label{eq:R}
+\end{equation}
+the tensors of the layer in the global axes follow from
+\begin{equation}
+\begin{aligned}
+C_{ijkl}&=R_{ia}R_{jb}R_{kc}R_{ld}\,C^{0}_{abcd}, &\quad e_{kij}&=R_{ka}R_{ib}R_{jc}\,e^{0}_{abc},\\
+\varepsilon_{ik}&=R_{ia}R_{kb}\,\varepsilon^{0}_{ab}, & \mu_{ik}&=R_{ia}R_{kb}\,\mu^{0}_{ab}.
+\end{aligned}\label{eq:rot}
+\end{equation}
+For $\gamma=0$ the anti-plane displacement $u_3$ is decoupled from $u_1$ and $u_2$ and, with $\phi$ and $\psi$, forms the shear-horizontal system. For $\gamma\neq0$ the rotated layer has non-zero constants that couple $u_3$ with $u_1$, $u_2$ and $\phi$, and the guided waves are no longer shear-horizontal. The substrate is not rotated; in its isotropy plane $x_1x_2$ the anti-plane motion does not couple to the in-plane displacement. The coupling therefore originates in the layer and is carried into the substrate by the continuity conditions at the interface. The angle used in all computations is $\gamma=45^\circ$.
+
+\subsection{Boundary and interface conditions}
+The surface of the layer is free of traction and has no normal electric displacement or magnetic induction,
+\begin{equation}
+\sigma_{i2}=0,\qquad D_2=0,\qquad B_2=0\qquad\text{at }x_2=-h.\label{eq:surf}
+\end{equation}
+At the perfectly bonded interface $x_2=d(x_1)$ with unit normal $\bm n$, the displacement and the two potentials are continuous and so are the normal components of the traction, of the electric displacement and of the magnetic induction,
+\begin{equation}
+\llbracket u_i\rrbracket=\llbracket\phi\rrbracket=\llbracket\psi\rrbracket=0,\qquad
+\llbracket\sigma_{ij}n_j\rrbracket=\llbracket D_jn_j\rrbracket=\llbracket B_jn_j\rrbracket=0,\label{eq:int}
+\end{equation}
+where $\llbracket\cdot\rrbracket$ is the jump across the interface. The potentials are also required to be continuous, which corresponds to a bond that is neither electrically nor magnetically open. In the substrate, as $x_2\to\infty$, the field consists of waves that leave the structure or decay, and, for $|x_1|\to\infty$, of the trapped modes that propagate away from the dip. These conditions are stated precisely in Section~\ref{sec:scat} after the modes of the uniform structure have been introduced.
+
+\subsection{Matrix form and non-dimensional variables}
+The five unknowns are collected in $\bm w=(u_1,u_2,u_3,\phi,\psi)^{T}$. Equations~\eqref{eq:sig}--\eqref{eq:bal} can then be written as
+\begin{equation}
+\partial_a\!\left(\bm Q_{ab}\,\partial_b\bm w\right)+\omega^{2}\bm M\bm w=\bm 0,\qquad a,b\in\{1,2\},\label{eq:strong}
+\end{equation}
+with the mass matrix $\bm M=\mathrm{diag}(\rho,\rho,\rho,0,0)$ and the $5\times5$ matrices $\bm Q_{ab}$, whose non-zero entries for $i,k=1,2,3$ are
+\begin{equation}
+(\bm Q_{ab})_{ik}=C_{iakb},\quad (\bm Q_{ab})_{i4}=e_{bia},\quad (\bm Q_{ab})_{i5}=h_{bia},\quad (\bm Q_{ab})_{4k}=e_{akb},\quad (\bm Q_{ab})_{5k}=h_{akb},\quad (\bm Q_{ab})_{44}=-\varepsilon_{ab},\quad (\bm Q_{ab})_{55}=-\mu_{ab}.\label{eq:Q}
+\end{equation}
+They satisfy $\bm Q_{ab}^{T}=\bm Q_{ba}$, which is the consequence of the symmetry of the constitutive relations \eqref{eq:sig}--\eqref{eq:B}. The generalised flux through a surface with normal along $x_a$ is
+\begin{equation}
+\bm J_a=\bm Q_{ab}\,\partial_b\bm w=(\sigma_{1a},\sigma_{2a},\sigma_{3a},D_a,B_a)^{T},\label{eq:flux}
+\end{equation}
+so that the free surface and the interface conditions state that the flux $\bm J_n=\bm J_an_a$ vanishes or is continuous, respectively.
+
+All lengths are divided by the layer thickness $h$. The frequency is expressed as $\Omega=\omega h/c_L$, where
+\begin{equation}
+c_L=\sqrt{\dfrac{c_{44}+e_{15}^{2}/\varepsilon_{11}}{\rho}}\label{eq:cL}
+\end{equation}
+is the piezoelectrically stiffened shear speed of the unrotated layer of data set A (Section~\ref{sec:data}). It is $c_L=2597\,\mathrm{m\,s^{-1}}$. The same reference speed and the density of set A ($\rho_0=7500\,\mathrm{kg\,m^{-3}}$) are used for set B, so that the two sets share one scale. The dip is therefore specified by $H_0/h$ and $s/h$, and the structure by $\gamma$ and the material data.
+
+\subsection{Guided modes of the uniform structure}\label{sec:modes2}
+For $|x_1|>s/2$ the structure does not depend on $x_1$, and solutions of Eq.~\eqref{eq:strong} of the form
+\begin{equation}
+\bm w(x_1,x_2)=\bm W_n(x_2)\,e^{ik_nx_1}\label{eq:mode}
+\end{equation}
+exist for a discrete set of wavenumbers $k_n(\omega)$. A mode is called trapped if $k_n$ is real and $\bm W_n$ decays as $x_2\to\infty$. Because the substrate is stiffer than the layer, only a finite number of trapped modes exist at a given frequency, and the others are evanescent or leaky. The trapped modes are labelled $M_0,M_1,M_2,\dots$ in order of decreasing $k_n$ at the frequency considered. A mode with a given sign of the power flow, and the mode obtained from it by reflection in $x_1$, form a pair with wavenumbers $k_n$ and $-k_n$.
+
+The time-averaged power flow along $x_1$ of a field $\bm w$ is
+\begin{equation}
+P=\frac{\omega}{2}\,\mathrm{Im}\int_{-h}^{\infty}\left(u_i^{*}\sigma_{i1}+\phi^{*}D_1+\psi^{*}B_1\right)\mathrm dx_2=\frac{\omega}{2}\,\mathrm{Im}\int_{-h}^{\infty}\bm w^{\dagger}\bm J_1\,\mathrm dx_2,\label{eq:power}
+\end{equation}
+where an asterisk and a dagger denote the complex conjugate and the conjugate transpose. It follows from the balance of energy for the system \eqref{eq:bal}, in which the mechanical flux $-\sigma_{ij}\dot u_i$ is supplemented by $\phi\dot D_j$ and $\psi\dot B_j$ in the quasi-static approximation. The modes are normalised to unit power, $P_n=1$. For two different trapped modes $m\neq n$ the cross power vanishes,
+\begin{equation}
+\bm W_m^{\dagger}\bm J_{1,n}-\bm J_{1,m}^{\dagger}\bm W_n=0,\qquad m\neq n,\label{eq:orth}
+\end{equation}
+integrated over $x_2$. A second orthogonality relation involves the bilinear form
+\begin{equation}
+\mathcal J(\bm u,\bm v)=\int_{-h}^{\infty}\left(\bm w_u^{T}\bm J_{1,v}-\bm J_{1,u}^{T}\bm w_v\right)\mathrm dx_2,\label{eq:Jform}
+\end{equation}
+which vanishes for two modes unless their wavenumbers satisfy $k_m+k_n=0$. It is used in Section~\ref{sec:cmt}.
+
+\subsection{Scattering problem and power balance}\label{sec:scat}
+A trapped mode $m$ with unit power is incident on the dip from $x_1\to-\infty$. The field at $x_1<-s/2$ consists of this mode, of reflected trapped modes and of evanescent terms, and the field at $x_1>s/2$ consists of transmitted trapped modes and evanescent terms,
+\begin{equation}
+\bm w=\bm W_m e^{ik_mx_1}+\sum_{n}r_{mn}\,\bm W_{n}^{-}e^{-ik_nx_1}+\dots\ (x_1<-\tfrac s2),\qquad
+\bm w=\sum_{n}t_{mn}\,\bm W_ne^{ik_nx_1}+\dots\ (x_1>\tfrac s2),\label{eq:scat}
+\end{equation}
+where $\bm W_n^{-}$ is the mirror image of $\bm W_n$. With unit-power normalisation, the fractions of the incident power carried by the outgoing modes are
+\begin{equation}
+T_{mn}=|t_{mn}|^{2},\qquad R_{mn}=|r_{mn}|^{2}.\label{eq:TR}
+\end{equation}
+The remaining part of the power leaves through the substrate. It is
+\begin{equation}
+\mathcal R_m=1-\sum_n\left(T_{mn}+R_{mn}\right)\ \ge 0,\label{eq:rad}
+\end{equation}
+because the structure has no dissipation. For the mirror-symmetric profile \eqref{eq:dip} the structure is reciprocal, and
+\begin{equation}
+T_{mn}=T_{nm}.\label{eq:recip}
+\end{equation}
+The power $T_{mn}$ with $n\neq m$ is the conversion of mode $m$ into mode $n$. For a pair of neighbouring modes, $T_{mn}$ is called the partner power. The relations \eqref{eq:rad} and \eqref{eq:recip} are not imposed in the calculation and are used as checks.
+
+\subsection{Material data}\label{sec:data}
+Two data sets are used for the PZT-4 layer (Table~\ref{tab:mat}). Set A combines the compliances of the manufacturer's tables, inverted to stiffnesses, with the shear, piezoelectric and dielectric values of Ref.~\cite{Liu2008}. Set B is the complete matrix measured at $20^\circ$C by Tang and Cao \cite{TangCao2015}, with the dielectric labels corrected according to the published erratum \cite{TangCao2015Erratum}. The substrate, CoFe$_2$O$_4$, is the same in both. The magnetic permeability of the layer is a nominal value, because neither source gives it, and it has almost no influence on the results since the layer has no piezomagnetic coupling. The constants of Table~\ref{tab:mat} are not altered in any computation.
+\input{table_mat.tex}

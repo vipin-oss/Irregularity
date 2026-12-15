@@ -1,0 +1,34 @@
+{
+ "CLEVITE_x12": {
+  "n_trapped": 4,
+  "power_all_positive": true,
+  "diag_J_min": 0.7088029325056282,
+  "offdiag_J_max": 8.598785298570826e-14,
+  "max_cross_power": 4.663977858155676e-07,
+  "pair_err": 7.1881972624023e-14
+ },
+ "CLEVITE_x34": {
+  "n_trapped": 5,
+  "power_all_positive": true,
+  "diag_J_min": 0.952922120671349,
+  "offdiag_J_max": 1.450239017182588e-13,
+  "max_cross_power": 1.100217233229761e-09,
+  "pair_err": 7.714445721017298e-14
+ },
+ "TC20_x12": {
+  "n_trapped": 4,
+  "power_all_positive": true,
+  "diag_J_min": 0.7213373988639917,
+  "offdiag_J_max": 3.777933035242348e-14,
+  "max_cross_power": 2.8901516206290223e-08,
+  "pair_err": 9.581596928503222e-14
+ },
+ "TC20_x34": {
+  "n_trapped": 5,
+  "power_all_positive": true,
+  "diag_J_min": 0.967695653846431,
+  "offdiag_J_max": 7.563680543776583e-14,
+  "max_cross_power": 1.3678439313911553e-09,
+  "pair_err": 7.715207253391584e-14
+ }
+}

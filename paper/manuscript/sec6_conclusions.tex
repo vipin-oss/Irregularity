@@ -1,0 +1,77 @@
+\section{Conclusions}
+The scattering of trapped guided waves by a parabolic dip in the interface between a piezoelectric layer, poled at $45^\circ$, and a piezomagnetic substrate has been computed as a two-dimensional problem, including reflection and radiation into the substrate. The main findings are as follows.
+\begin{enumerate}
+\item The inclined poling makes the trapped modes hybrid, with all three displacement components coupled to the electric and magnetic potentials. Neighbouring modes approach one another without crossing and exchange their polarisation near the closest approach. At such an avoided crossing a dip of depth $0.3h$ converts a large part of the incident power into the neighbouring mode, and the reflected trapped power remains below $10^{-4}$.
+\item For data set A the largest conversion found between $M_1$ and $M_2$ is $0.988$, at a frequency $0.91$ of the crossing frequency of the flat structure and a width of $9.9$ wavelengths. For $M_3$ and $M_4$ the conversion reaches $0.971$ for a dip of $58.6$ wavelengths. These are local maxima of the model for the stated data, and not global maxima.
+\item The conversion oscillates with the width of the dip, with maxima and near-complete cancellations. A coupled local-mode model, in which the couplings are computed from the flat structure without adjustable constants, shows that this is the interference of contributions from different parts of the dip, with a phase set by the accumulated difference of the wavenumbers. It follows the full solution to a few times $10^{-3}$ for all but the shortest dips.
+\item The lower pair of modes behaves as an isolated pair. The upper pair does not: a third mode takes part through a second avoided crossing that is reached inside the dip, and a description with two modes fails.
+\item For wide dips with sharp edges the maxima of an isolated pair follow, to leading order, an envelope that varies with the inverse square of the width, with an amplitude set by the slope jump at the edges. This envelope is not an exact law or a bound, and it is approached slowly. Rounding the edges lowers the conversion of long dips strongly.
+\item The conversion at a fixed operating point depends strongly on which published set of PZT-4 constants is used. High values are recovered in both sets when frequency and width are chosen again, so that the operating point has to be set for the constants of the actual material.
+\end{enumerate}
+The results are numerical. They have been checked against a second, independent finite-element program that solves the same field equations, and the long dips of the upper pair are converged only to a few times $10^{-3}$. No experimental comparison is available. The model is two-dimensional, without material damping, and uses a nominal magnetic permeability for the layer; the depth of the dip was fixed at $0.3h$ except in a few comparisons, and one profile family was considered. The values of the conversion are therefore predictions of the model for the stated data and not measured efficiencies. Within these limits, the results show that a shallow interface profile can act as a compact converter between guided modes in layered piezoelectric--piezomagnetic structures. The effects of damping, of three-dimensional variations of the interface, of other profile shapes and of measured constants remain to be studied.
+
+\section*{Declaration of competing interest}
+[To be completed by the author.]
+
+\section*{Data availability}
+The programs and the numerical data used for the figures are available from the author. [To be completed by the author with the repository or archive reference.]
+
+\appendix
+\section{Derivation of the coupled local-mode equations}\label{app:cmt}
+The semi-discrete system \eqref{eq:local} is obtained from the weak form \eqref{eq:weak} in the coordinates $(x_1,\xi)$. In these coordinates, the elements of $\bm K_{ab}$ depend on $d(x_1)$ and on $d'(x_1)$ through the chain rule \eqref{eq:chain} and the Jacobian, and the unknown vector satisfies a second-order system in $x_1$. With the state $\bm y=(\bm w,\bm F)^{T}$, where $\bm F=\bm K_{11}\bm w'+\bm K_{12}\bm w$ is the nodal flux through a cross-section, the system becomes first order,
+\begin{equation}
+\bm y'=\bm A(x_1)\,\bm y,\qquad\bm A=\bm H(d)+d'\bm H_1(d)+d'^{2}\bm H_2(d).\label{eq:A1}
+\end{equation}
+The matrix $\bm H(d)$ is the matrix of the uniform structure with interface at depth $d$. Its eigenvectors $\bm\Phi_n(d)$ and eigenvalues $ik_n(d)$ are the modes of Section~\ref{sec:modes}, and $\bm H\bm\Phi_n=ik_n\bm\Phi_n$. The matrix $\bm H$ has the Hamiltonian property $\bm H^{T}\bm\Lambda+\bm\Lambda\bm H=\bm 0$ with $\bm\Lambda=\begin{pmatrix}\bm 0&\bm I\\-\bm I&\bm 0\end{pmatrix}$, which follows from the symmetry $\bm Q_{ab}^{T}=\bm Q_{ba}$. Then
+\begin{equation}
+\mathcal J(\bm\Phi_m,\bm\Phi_n)=\bm\Phi_m^{T}\bm\Lambda\bm\Phi_n,\qquad i(k_m+k_n)\,\mathcal J(\bm\Phi_m,\bm\Phi_n)=0,\label{eq:A2}
+\end{equation}
+so that the form vanishes unless $k_m=-k_n$. This is the second orthogonality relation of Section~\ref{sec:modes2}, in which the mode $\tilde{\bm\Phi}_n$ with wavenumber $-k_n$ is the partner of $\bm\Phi_n$.
+
+The solution is written as $\bm y(x_1)=\sum_ma_m(x_1)\bm\Phi_m(d(x_1))$ with the forward trapped modes $\bm\Phi_m$. Differentiation gives
+\begin{equation}
+\bm y'=\sum_m\left[a_m'\bm\Phi_m+a_m\,d'\,\partial_d\bm\Phi_m\right]=\sum_ma_m\left[ik_m\bm\Phi_m+d'\bm H_1\bm\Phi_m+d'^{2}\bm H_2\bm\Phi_m\right],\label{eq:A3}
+\end{equation}
+that is
+\begin{equation}
+\sum_ma_m'\bm\Phi_m=\sum_ma_m\left[ik_m\bm\Phi_m+d'\left(\bm H_1\bm\Phi_m-\partial_d\bm\Phi_m\right)+d'^{2}\bm H_2\bm\Phi_m\right].\label{eq:A4}
+\end{equation}
+Applying $\mathcal J(\tilde{\bm\Phi}_n,\cdot)$ to Eq.~\eqref{eq:A4}, and using \eqref{eq:A2} to remove all terms with $m\ne n$ on the left-hand side, gives
+\begin{equation}
+a_n'=ik_na_n+d'\sum_mC_{nm}a_m+d'^{2}\sum_mD_{nm}a_m,\qquad D_{nm}=\frac{\mathcal J(\tilde{\bm\Phi}_n,\bm H_2\bm\Phi_m)}{\mathcal J(\tilde{\bm\Phi}_n,\bm\Phi_n)},\label{eq:A5}
+\end{equation}
+with $C_{nm}$ as in Eq.~\eqref{eq:cm}. Equation~\eqref{eq:cm} follows by omitting the term with $D_{nm}$, which is of second order in the slope. The expansion in the forward trapped modes is incomplete: the backward modes, the evanescent modes and the absorbed modes are not included, and the omitted modes are the reason for which the result is an approximation, without an error bound. The derivation is exact when the set of modes is complete and the second-order term is kept. In the numerical implementation, $\partial_d\bm\Phi_m$ is obtained by differences in $d$ with a step of $10^{-5}$, the modes being followed along $d$ by their modal assurance criterion, and a grid of 41 depths between zero and $H_0$ is used for the interpolation of $k_n$ and $C_{nm}$.
+
+\section{Derivation of the large-width estimate}\label{app:asym}
+Let $b_n(x_1)=a_n(x_1)\exp\left(-i\int_{-s/2}^{x_1}k_n\,\mathrm dx'\right)$. Equation~\eqref{eq:cm} then reads
+\begin{equation}
+b_n'=d'\sum_mC_{nm}\,e^{i\varphi_{mn}(x_1)}\,b_m,\qquad\varphi_{mn}(x_1)=\int_{-s/2}^{x_1}(k_m-k_n)\,\mathrm dx'.\label{eq:B1}
+\end{equation}
+For weak coupling the amplitude $b_m$ of the incident mode is taken as one, and the amplitude converted into mode $n\ne m$ at $x_1=s/2$ is, to first order,
+\begin{equation}
+t_{mn}=\int_{-s/2}^{s/2}d'(x_1)\,C_{nm}(d)\,e^{i\varphi_{mn}(x_1)}\,\mathrm dx_1.\label{eq:B2}
+\end{equation}
+The phase is non-stationary if $k_m\ne k_n$ throughout the dip. Integration by parts with $e^{i\varphi}=\mathrm d\left(e^{i\varphi}\right)/\left[i(k_m-k_n)\right]$ gives
+\begin{equation}
+t_{mn}=\left[\frac{d'\,C_{nm}\,e^{i\varphi_{mn}}}{i\,(k_m-k_n)}\right]_{-s/2}^{s/2}-\int_{-s/2}^{s/2}\frac{\mathrm d}{\mathrm dx_1}\!\left[\frac{d'\,C_{nm}}{i\,(k_m-k_n)}\right]e^{i\varphi_{mn}}\,\mathrm dx_1.\label{eq:B3}
+\end{equation}
+At the edges $d=0$ and $d'=\pm4H_0/s$ just inside the dip, with $d'=+4H_0/s$ at $x_1=-s/2$ and $-4H_0/s$ at $x_1=s/2$. The boundary term in Eq.~\eqref{eq:B3} is therefore
+\begin{equation}
+-\frac{4H_0\,C_{nm}(0)}{i\,s\,\Delta k(0)}\left(1+e^{i\Delta\varphi}\right),\qquad\Delta\varphi=\varphi_{mn}(s/2),\label{eq:B4}
+\end{equation}
+whose modulus is Eq.~\eqref{eq:asymT}. The integral in Eq.~\eqref{eq:B3} contains $d''=-8H_0/s^{2}$ and the variation of $C_{nm}/\Delta k$ with $d$ multiplied by $d'^{2}$. Both are of order $s^{-2}$ in the integrand, and the integral is again oscillatory, so that it is small compared with the boundary term when $s$ is large and the variation of the coefficients over one beat length $2\pi/\Delta k$ is small. The modulus of the boundary term has its largest value when the two terms add, $\left|1+e^{i\Delta\varphi}\right|=2$, which gives $|t_{mn}|=8H_0|C_{nm}(0)|/\left(s|\Delta k(0)|\right)$. Since $s=(s/\lambda_0)\lambda_0$ this is Eq.~\eqref{eq:asym}. The conditions for validity are weak coupling, a large width, sharp edges and a pair of modes that is isolated from the others. They are not satisfied for the shorter dips considered in the results, where the interior terms contribute and the phase of the oscillation is displaced from that of the edge terms, as discussed in Section~\ref{sec:local}.
+
+\section{Profile with rounded edges}\label{app:round}
+For the tests of Section~\ref{sec:edges} the dip is replaced by a profile that coincides with the parabola for $|x_1|\le x_0=(1-f)\,s/2$ and passes smoothly to the flat interface. With $a=s/2$ and the abbreviations
+\begin{equation}
+d_0=H_0\left(1-\frac{x_0^{2}}{a^{2}}\right),\qquad g_0=-\frac{2H_0x_0}{a^{2}},\qquad w=-\frac{2d_0}{g_0},
+\end{equation}
+the profile is
+\begin{equation}
+d(x_1)=\begin{cases}
+H_0\left(1-x_1^{2}/a^{2}\right), & |x_1|\le x_0,\\
+d_0+g_0\left(|x_1|-x_0\right)-\dfrac{g_0}{2w}\left(|x_1|-x_0\right)^{2}, & x_0<|x_1|<x_0+w,\\
+0, & |x_1|\ge x_0+w,
+\end{cases}
+\end{equation}
+which has continuous value and slope. The half-width of the support, $x_0+w$, is larger than $a$, so that rounding makes the dip wider by an amount that depends on $f$ and which shifts the interference phase.
