@@ -135,12 +135,12 @@ def f6():
     for a, (case, name) in zip(ax.flat, [("x12", "CLEVITE"), ("x12", "TC20"), ("x34", "CLEVITE"), ("x34", "TC20")]):
         z = D(f"map_{case}_{name}.npz"); assert z["done"].all() if z["done"].ndim else True
         Tm = z["T"][:, :, 0]
-        im = a.contourf(z["s"], z["r"], Tm, levels=lev, cmap="cividis", extend="neither")
-        cs = a.contour(z["s"], z["r"], Tm, levels=[0.5, 0.9], colors=["white", "white"], linewidths=[0.7, 1.1], linestyles=["--", "-"])
+        im = a.contourf(z["s"], z["r"], Tm, levels=lev, cmap="jet", extend="neither")
+        cs = a.contour(z["s"], z["r"], Tm, levels=[0.5, 0.9], colors=["black", "black"], linewidths=[0.7, 1.1], linestyles=["--", "-"])
         a.clabel(cs, levels=[0.5], fmt="%.1f", fontsize=6.5, inline=True)
         key = f"{case}_{name}" if f"{case}_{name}" in opt else f"{case}_{name}_w40"; o = opt[key]
         a.plot(o["s"], o["r"], "*", ms=9, mfc="white", mec="black", mew=0.6)
-        a.annotate("%.3f" % o["partner"], (o["s"], o["r"]), xytext=(8, -12), textcoords="offset points", color="white", fontsize=7, fontweight="bold")
+        a.annotate("%.3f" % o["partner"], (o["s"], o["r"]), xytext=((-36, 8) if o["s"] > 36 else (8, -12)), textcoords="offset points", color="black", fontsize=7, fontweight="bold", bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.75))
         a.set_title(("(%s) " % "abcd"[list(ax.flat).index(a)]) + ("$M_1\\to M_2$" if case == "x12" else "$M_3\\to M_4$") + (", set A" if name == "CLEVITE" else ", set B"), loc="left", fontsize=9)
     for a in ax[1]: a.set_xlabel(r"$s/\lambda_0$")
     for a in ax[:, 0]: a.set_ylabel(r"$\Omega/\Omega_0$")
@@ -259,18 +259,18 @@ def f14():
 def f16():
     f, ax = plt.subplots(1, 2, figsize=(W, 2.9), layout="constrained", gridspec_kw=dict(width_ratios=[1.15, 1])); b, c = ax
     w = D("map_x34_CLEVITE_long.npz"); T2 = np.array(w["T"], float); T2[T2 <= 0] = np.nan; ok = ~np.all(np.isnan(T2), axis=1)
-    im = b.pcolormesh(w["s"], w["r"][ok], T2[ok], cmap="cividis", vmin=0, vmax=1, shading="nearest", rasterized=True)
+    im = b.pcolormesh(w["s"], w["r"][ok], T2[ok], cmap="jet", vmin=0, vmax=1, shading="nearest", rasterized=True)
     o = opt["x34_CLEVITE_long"]; b.plot(o["s"], o["r"], "*", ms=9, mfc="white", mec="black", mew=0.6)
     b.set_xlabel(r"$s/\lambda_0$"); b.set_ylabel(r"$\Omega/\Omega_0$"); b.set_title(r"(a) $M_3\to M_4$, set A, sampled values", loc="left", fontsize=9)
-    b.add_patch(plt.Rectangle((54, 0.915), 9.0, 0.012, fill=False, ec="white", lw=0.8))
+    b.add_patch(plt.Rectangle((54, 0.915), 9.0, 0.012, fill=False, ec="black", lw=1.0))
     f.colorbar(im, ax=b, label="partner power", ticks=np.linspace(0, 1, 6))
     q = np.load(os.path.join(DATA, "map_x34_peak_zoom.npz")); Tq = q["T"]; S, R = np.meshgrid(q["s"], q["r"])
-    im2 = c.contourf(q["s"], q["r"], Tq, levels=np.linspace(0.6, 1.0, 17), cmap="cividis", extend="min")
-    cs = c.contour(q["s"], q["r"], Tq, levels=[0.95], colors="white", linewidths=0.8); c.clabel(cs, fmt="%.2f", fontsize=6.5)
+    im2 = c.contourf(q["s"], q["r"], Tq, levels=np.linspace(0.6, 1.0, 17), cmap="jet", extend="min")
+    cs = c.contour(q["s"], q["r"], Tq, levels=[0.95], colors="black", linewidths=0.8); c.clabel(cs, fmt="%.2f", fontsize=6.5)
     c.plot(S.ravel(), R.ravel(), ".", ms=1.5, color="black", alpha=0.5)
     ro = json.load(open(os.path.join(DATA, "reopt_long.json")))["refined_A"]
     c.plot(o["s"], o["r"], "*", ms=9, mfc="white", mec="black", mew=0.6, label="scan optimum")
-    c.plot(ro["s_over_lambda0"], ro["r"], "D", ms=4.5, mfc=BRICK, mec="white", mew=0.5, label="refined optimum")
+    c.plot(ro["s_over_lambda0"], ro["r"], "D", ms=4.5, mfc="magenta", mec="black", mew=0.5, label="refined optimum")
     c.set_xlabel(r"$s/\lambda_0$"); c.set_ylabel(r"$\Omega/\Omega_0$"); c.set_title("(b) neighbourhood of the maximum", loc="left", fontsize=9)
     f.colorbar(im2, ax=c, label="partner power", ticks=[0.6, 0.8, 1.0]); c.legend(loc="lower left", fontsize=7, frameon=True, framealpha=0.85)
     save(f, "fig16_longmap")
