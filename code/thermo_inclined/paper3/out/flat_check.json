@@ -1,0 +1,20 @@
+{
+  "parabolic": {
+    "max_offdiag": 3.572824279398659e-11,
+    "max_transmission_diagonal_error": 1.9836411280227395e-07,
+    "max_reflected": 1.9824970847784632e-07,
+    "max_abs_deficit": 2.903141955385473e-12
+  },
+  "triangular": {
+    "max_offdiag": 3.572824279398659e-11,
+    "max_transmission_diagonal_error": 1.9836411280227395e-07,
+    "max_reflected": 1.9824970847784632e-07,
+    "max_abs_deficit": 2.903141955385473e-12
+  },
+  "elliptic": {
+    "max_offdiag": 3.572824279398659e-11,
+    "max_transmission_diagonal_error": 1.9836411280227395e-07,
+    "max_reflected": 1.9824970847784632e-07,
+    "max_abs_deficit": 2.903141955385473e-12
+  }
+}
