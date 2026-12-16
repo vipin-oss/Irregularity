@@ -232,7 +232,7 @@ New code in `code/thermo_inclined/paper2/` (no existing file changed): `indep_tw
 | c3566d4 | 2026-12-16 18:03:51 | task A prediction and driver (before any independent two-dip run) |
 | 3ca9207 | 2026-12-16 18:15:03 | task B and C predictions and scripts (before their runs) |
 | 605cb01 | 2026-12-16 18:17:06 | outputs of A, B, C; wording change in the driver's check output |
-| (next) | | this report, README status row, Decision log line |
+| eff6376 | 2026-12-16 18:20:08 | this report, README status row, Decision log line |
 
 Run times (4 cores): task A 39–96 s per case pair and mesh (259 s in total), task B 71 s in total, task C 24 s. No run exceeded 20 minutes. Python 3.13, numpy 2.5.3, scipy 1.18.1, scikit-fem 12.0.2 (installed
 with pip, the versions of `wp4/requirements.txt`). No references were added; no DOI was used.
