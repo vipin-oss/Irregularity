@@ -1,0 +1,28 @@
+Task C prediction (docs/24): docs/22 open question 1, written 2026-12-16T18:15:03Z, before any run of step1_g0.py.
+
+Observation (docs/22 section 2.1, out/plate_cascade.txt): free plate, taper 45 deg, g = 0: full-trace cascade against
+direct trapezoid solve differs by 8.9e-7, 9.2e-7, 1.1e-6 (270, 367, 450 kHz) at depth 25 % of h, but 4e-13 at 75 %.
+
+Reasoning.  Both calculations solve the same equations; a physical effect (for example the field singularity at the
+re-entrant V corner that exists only at g = 0) would appear in both and cannot by itself create a difference between
+two representations of the same discrete system.  So either the two discrete systems differ (mesh), or the
+difference is round-off or a tolerance.  Reading shplate.graded(): for a segment with refinement at both ends the
+right-end refinement uses the width of the last element after the left-end nodes were inserted.  The 25 % taper
+(ell = 0.25 h) has a single element of width 0.25 h; its inner-kink refinement is 0.004725, 0.01575, 0.0525 h from the
+kink, while the right taper of the direct mesh has 0.00675, 0.0225, 0.075 h.  The 75 % taper (two elements) gets the
+same refinement at both ends.  The cascade uses the exact mirror image of the edge block.  (These node positions were
+read from the mesh generator before this file was written; no solve was run.)
+
+Hypothesis H-C: the 9e-7 is a numerical mesh effect, namely the direct trapezoid mesh at 25 % depth is not mirror-
+symmetric, while the cascade assumes a mirror-symmetric second edge.  It is not round-off and not a tolerance, and not a
+physical effect.
+
+Test (step1_g0.py, can fail): rebuild the direct trapezoid with its right half generated as the exact mirror image of
+its left half (shplate.py unchanged; graded() wrapped only while that Plate is built) and compare with the same full
+cascade at g = 0, 25 % depth, 270, 367 and 450 kHz.
+  Prediction: |full - direct(mirror-symmetric)| <= 1e-10 at all three frequencies (round-off, as at 75 %), and
+  |direct - direct(mirror-symmetric)| is close to the old 9e-7.
+  Refutation: |full - direct(mirror-symmetric)| > 1e-10 at any of the three frequencies at g = 0, 25 %.
+Control: at 75 % the rebuilt mesh equals the original one, so the difference stays at about 4e-13.
+Also reported, without a pass mark: g = 0.1 h and 1.0 h (there the flat middle segment keeps its own asymmetric
+refinement and the flat section is discretised in x1, so round-off agreement is not expected).

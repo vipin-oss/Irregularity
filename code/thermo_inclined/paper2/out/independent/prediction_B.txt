@@ -1,0 +1,31 @@
+Task B prediction (docs/24): upper pair, substrate depth study, written 2026-12-16T18:15:03Z, before any up run with Ls > 3 h
+(code: followup_upLs.py; the only Ls data for up that exist are those of docs/23 at Ls = 3 h).
+
+Case up: b3 -> b4, Omega 7.592830, s/lambda0 6.75, gaps g = 100.648 and 104.527 lambda0 (the first M3 maximum and
+minimum of docs/23 section 6).  Ls = 3, 6, 9, 12 h, PML 2 Ls / 3, scan element size, as docs/23 section 4.
+P_out = power outside the trapped modes b0..b4.
+
+Question.  Does the part of P_out that is not in the guided modes behave like case low (where a further guided mode,
+b3 of the half-space, close to its cut-off, was cut off by the 3 h substrate and became trapped for Ls >= 6 h)?
+
+Prediction: NO.  Reason (from existing data only, wp2/out/pzt4c_map_g45.csv, exact secular function of the layered
+half-space): at Omega = 7.5928 the half-space has exactly five guided branches, b0..b4 (k h 10.118, 8.885, 7.916,
+7.116, 6.942), all trapped in the Ls = 3 h model already.  The next branch (5) starts at Omega 9.4 to 9.6 (first map
+point k~ 1.325, Omega 9.56), far above 7.59.  b4 has c/cL 1.0937, well below the limiting speed c_lim = 1.14961 c_L,
+so b4 is not near cut-off either.  So there is no guided mode near cut-off that a 3 h substrate could cut off.  The
+slowest-decaying non-trapped mode at Ls = 3 h (k h 6.0201 + 0.0178i, docs/23) has phase speed 1.261 c_L > c_lim.
+
+Refutation tests (each one, if it happens, refutes the prediction):
+  B1. For Ls = 6, 9 or 12 h the code criterion traps a sixth forward mode (any mode besides b0..b4).
+  B2. For Ls >= 6 h there is a non-trapped forward mode with Re k > k_lim = Omega / c_lim = 6.6047 /h (phase speed
+      below c_lim) and |Im k| < 0.05 Re k, other than b0..b4 (a subsonic mode that is guided but not yet trapped).
+  B3. At either gap, the deficit over the code's trapped set at Ls = 12 h is smaller than P_out by more than 1e-3
+      (part of P_out moving into a guided mode, as for case low).
+Expected size (no pass mark): P_out at the two gaps changes by less than 2e-3 between Ls = 3 and 12 h; the partner
+power changes by less than 2e-3.  If the change exceeds 5e-3 this is reported as outside the expectation.
+Expectation without a test value: the share of the deficit absorbed in the PML falls as Ls grows, as it did for the
+lower pair; where the rest goes is reported as found.
+
+Wording rule for the report: "power outside the trapped modes" (or "power not carried by the guided modes of the
+model").  The word "radiation" is not used for any part of it: a deeper-model test within Ls <= 12 h with a PML is not
+a true half-space test.
