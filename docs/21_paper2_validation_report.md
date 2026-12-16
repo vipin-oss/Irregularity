@@ -168,4 +168,7 @@ New files (nothing existing was modified apart from the README status table and 
 - `paper/verification/kubrusly2019/digitisation_scripts/`: digitisation scripts (provenance; figure images not included).
 - `docs/21_paper2_validation_report.md`: this report.
 
-Commits on `paper2-validation`: listed in section 10 after pushing.
+Commits on `paper2-validation` (pushed, not merged):
+
+- `39a9947637c9f317d8b25fc5b041d9dbc127a08c`: solver extension, checks, benchmark, data, plots, this report, README row, decision log line.
+- The next commit: adds this commit list.
