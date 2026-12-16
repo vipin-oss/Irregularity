@@ -1,0 +1,28 @@
+Two-path prediction from one-dip data, written 2026-12-16T15:32:43+00:00 before the two-dip sweep (sweep2.py) was run.  Gaps g in units of lambda0 (= h / kt_ref) and of h.
+
+low: Omega 4.956508, s/lambda0 9.915, modes ['b2', 'b1', 'b0'], incident b1, partner b2, k_m 5.232587, k_n 4.854528
+  one dip: T_mm 0.002944, T_mn 0.987555, T_nn (partner self) 0.003852, other [0.987555, 0.002944, 0.00134], R 1.07e-09, rad 0.008161
+  |D_mm| 0.05426, |D_nn| 0.06207, arg D_nn - arg D_mm = -4.00874 rad; k_n - k_m = -0.378059 /h
+  period 2 pi/|k_n - k_m| = 16.6196 h = 15.4147 lambda0
+  predicted partner power: max 0.013363, min 0.000060 (depth ratio 0.0045; deep cancellation needs |D_mm| = |D_nn|)
+  maxima at g/lambda0 = 5.5799, 20.9946, 36.4092
+  minima at g/lambda0 = 13.2873, 28.7019, 44.1166
+  two-path incident-mode power at the first partner minimum: 0.981085
+
+low_half: Omega 4.956508, s/lambda0 5.0, modes ['b2', 'b1', 'b0'], incident b1, partner b2, k_m 5.232587, k_n 4.854528
+  one dip: T_mm 0.479916, T_mn 0.500625, T_nn (partner self) 0.468268, other [0.500625, 0.479916, 0.005068], R 4.74e-08, rad 0.014390
+  |D_mm| 0.69276, |D_nn| 0.68430, arg D_nn - arg D_mm = +5.72031 rad; k_n - k_m = -0.378059 /h
+  period 2 pi/|k_n - k_m| = 16.6196 h = 15.4147 lambda0
+  predicted partner power: max 0.949334, min 0.000036 (depth ratio 0.0000; deep cancellation needs |D_mm| = |D_nn|)
+  maxima at g/lambda0 = 14.0338, 29.4484, 44.8631
+  minima at g/lambda0 = 6.3264, 21.7411, 37.1557
+  two-path incident-mode power at the first partner minimum: 0.961004
+
+up: Omega 7.592830, s/lambda0 6.75, modes ['b4', 'b3', 'b2', 'b1', 'b0'], incident b3, partner b4, k_m 7.115619, k_n 6.942747
+  one dip: T_mm 0.009875, T_mn 0.817422, T_nn (partner self) 0.034219, other [0.817422, 0.009875, 0.109719, 0.014233, 0.000116], R 7.62e-07, rad 0.048633
+  |D_mm| 0.09938, |D_nn| 0.18498, arg D_nn - arg D_mm = -3.56777 rad; k_n - k_m = -0.172872 /h
+  period 2 pi/|k_n - k_m| = 36.3459 h = 41.1617 lambda0
+  predicted partner power: max 0.066097, min 0.005991 (depth ratio 0.0906; deep cancellation needs |D_mm| = |D_nn|)
+  maxima at g/lambda0 = 17.7890, 58.9507
+  minima at g/lambda0 = 38.3698, 79.5316
+  two-path incident-mode power at the first partner minimum: 0.683796
