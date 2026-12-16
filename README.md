@@ -30,6 +30,8 @@ Research workspace of Dr. Vipin Gupta (Department of Mathematics, Gurugram Unive
 
 | Paper 3: comparison of single-dip shapes (`paper3-shapes`) | Exploratory shape study complete; independent FEM outstanding; not manuscript-ready, not merged | [docs/30_paper3_shapes_report.md](docs/30_paper3_shapes_report.md) |
 
+| Paper 3 follow-up (`paper3-independent`) | First-order ranking and local extrema checks complete; independent FEM blocked by dependency installation; no manuscript-ready claim | [docs/31_paper3_independent_report.md](docs/31_paper3_independent_report.md) |
+
 ## Historical project plan
 
 *SH waves in a nonlocal strain-gradient fissured porous layer imperfectly bonded to a flexomagnetic substrate across a parabolic interface.*
