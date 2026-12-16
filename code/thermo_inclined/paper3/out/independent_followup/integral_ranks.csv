@@ -1,0 +1,34 @@
+cohort,reference_width,sem_rank,first_rank,exact,concordant,discordant,indeterminate
+equal_width,2.0,elliptic > parabolic > triangular,elliptic > parabolic > triangular,1,3,0,0
+equal_width,4.0,elliptic > parabolic > triangular,elliptic > parabolic > triangular,1,3,0,0
+equal_width,6.0,elliptic > parabolic > triangular,elliptic > parabolic > triangular,1,3,0,0
+equal_width,8.0,elliptic > parabolic > triangular,elliptic > parabolic > triangular,1,3,0,0
+equal_width,10.0,parabolic > elliptic > triangular,elliptic > parabolic > triangular,0,2,1,0
+equal_width,12.0,triangular > parabolic > elliptic,parabolic > elliptic > triangular,0,1,2,0
+equal_width,14.0,triangular > parabolic > elliptic,triangular > parabolic > elliptic,1,3,0,0
+equal_width,16.0,triangular > parabolic > elliptic,triangular > parabolic > elliptic,1,3,0,0
+equal_width,18.0,triangular > parabolic > elliptic,triangular > parabolic > elliptic,1,3,0,0
+equal_width,20.0,triangular > elliptic > parabolic,triangular > elliptic > parabolic,1,3,0,0
+equal_width,22.0,elliptic > triangular > parabolic,elliptic > triangular > parabolic,1,3,0,0
+equal_width,24.0,elliptic > parabolic > triangular,elliptic > triangular > parabolic,0,2,1,0
+equal_width,26.0,elliptic > parabolic > triangular,elliptic > parabolic > triangular,1,3,0,0
+equal_width,28.0,elliptic > parabolic > triangular,elliptic > parabolic > triangular,1,3,0,0
+equal_width,30.0,parabolic > elliptic > triangular,parabolic > elliptic > triangular,1,3,0,0
+equal_width,32.0,parabolic > elliptic > triangular,parabolic > elliptic > triangular,1,3,0,0
+equal_width,34.0,parabolic > triangular > elliptic,parabolic > triangular > elliptic,1,3,0,0
+equal_width,36.0,parabolic > triangular > elliptic,parabolic > triangular > elliptic,1,3,0,0
+equal_width,38.0,elliptic > triangular > parabolic,elliptic > parabolic > triangular,0,2,1,0
+equal_width,40.0,elliptic > triangular > parabolic,elliptic > triangular > parabolic,1,3,0,0
+equal_width,42.0,elliptic > parabolic > triangular,elliptic > triangular > parabolic,0,2,1,0
+pilot,4.0,elliptic > parabolic > triangular,elliptic > parabolic > triangular,1,3,0,0
+pilot,9.915,parabolic > elliptic > triangular,elliptic > parabolic > triangular,0,2,1,0
+pilot,24.0,elliptic > parabolic > triangular,elliptic > triangular > parabolic,0,2,1,0
+equal_area,4.0,triangular > parabolic > elliptic,elliptic > parabolic > triangular,0,0,3,0
+equal_phase,4.0,elliptic > parabolic > triangular,elliptic > parabolic > triangular,1,3,0,0
+equal_area,9.915,parabolic > elliptic > triangular,elliptic > parabolic > triangular,0,2,1,0
+equal_phase,9.915,parabolic > elliptic > triangular,elliptic > parabolic > triangular,0,2,1,0
+equal_area,24.0,elliptic > parabolic > triangular,elliptic > parabolic > triangular,1,3,0,0
+equal_phase,24.0,elliptic > parabolic > triangular,elliptic > parabolic > triangular,1,3,0,0
+equal_area,40.0,triangular > elliptic > parabolic,elliptic > parabolic > triangular,0,1,2,0
+equal_phase,40.0,elliptic > triangular > parabolic,elliptic > triangular > parabolic,1,3,0,0
+
