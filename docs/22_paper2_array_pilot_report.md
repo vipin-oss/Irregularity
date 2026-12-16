@@ -395,7 +395,7 @@ Commits on `paper2-array-pilot`:
 | e8d5133 | step 1: `smat.py`, `plate_cascade.py`, `plate_cascade_report.py`, `out/plate_cascade.txt`, `.csv` |
 | b61b0fe | `array2.py`, `predict2.py`, `out/array/prediction.txt`, `.json` (prediction before the sweep) |
 | ad96e9d | steps 2 and 3: `array_compare.py`, `sweep2.py`, `junction_modes.py`, `pmlcheck.py`, `plot_sweep.py`, the sliver-element fix in `array2.py`, all `out/array` results |
-| (next) | this report, README status row, Decision log line in docs/06_next_steps.md |
+| 615aafe | this report, README status row, Decision log line in docs/06_next_steps.md |
 
 References used: Kubrusly, Freitas, von der Weid, Dixon, Data in Brief 21 (2018) 2179–2191,
 doi:10.1016/j.dib.2018.11.053 (checked at Crossref, used in docs/21 only). Kubrusly and Dixon, Ultrasonics 117
