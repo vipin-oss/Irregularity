@@ -1,0 +1,54 @@
+Task A (paper 2 follow-up): written-first hypotheses on the power outside the trapped modes b0, b1, b2.
+Written 2026-12-16T17:27:15Z, before any new computation on branch paper2-array-pilot2.  Inputs used: only numbers already committed
+on paper2-array-pilot (52d4f67): out/array/prediction.json (trapped k), out/array/junction_modes.txt (non-trapped k).
+Notation: P_out(g) = 1 - sum_n T_n - sum_n R_n over b0, b1, b2 (the quantity called "rad_M3" in docs/22; for the
+upper pair over b0..b4).  k in 1/h, lambda0 = 1.078167 h (lower pair), 0.883002 h (upper pair).
+Slowest non-trapped flat-guide mode of the scan model (Ls 3 h, Lp 2 h): k_s h = 4.321 + 0.0028i ("slow mode s").
+
+Wavenumbers: k_b2 = 4.854528, k_b1 = 5.232587, k_b0 = 6.570697 (low and low_half, Omega 4.956508).
+Candidate periods 2 pi / |k_i - Re k_s|:
+  b2 against s: 10.923 lambda0      b1 against s: 6.393 lambda0      b0 against s: 2.590 lambda0
+  (trapped beat b1 against b2: 15.415 lambda0)
+Upper pair (Omega 7.592830), slowest non-trapped modes 6.020+0.0178i and 6.581+0.0230i:
+  b4 against 6.020: 7.711 lambda0; b3 against 6.020: 6.495; b4 against 6.581: 19.67; b3 against 6.581: 13.31.
+
+H1 (period).  The g-dependence of P_out is interference between the non-trapped field that dip 1 launches (dominated
+by the slow mode s, which decays over about 333 lambda0 and so crosses the gap almost unattenuated) and the field that
+dip 2 launches into the same mode from the trapped field arriving in mode i.  The phase difference is
+(k_i - Re k_s) g, so P_out oscillates with period 2 pi/|k_i - Re k_s|.
+  Expected: low (gap field 0.988 in b2, amplitude about 0.05 in b1): one dominant period 10.92 lambda0 (b2 against s);
+  6.39 lambda0 at most weak; 2.59 lambda0 not visible.  low_half (gap field about half b1, half b2): both 10.92 and
+  6.39 lambda0 present with comparable weight, plus a component at the trapped beat 15.41 lambda0.  up (gap field
+  mainly b4): dominant 7.71 lambda0 (b4 against 6.020).
+  Test: periodogram / least-squares sinusoid fit of P_out(g) from the full-trace (M3) sweep over 5-50 lambda0 (low,
+  low_half) and 5-100 lambda0 (up); and a forward-only model D P D over the trapped modes PLUS the slow mode only
+  (one-dip data), compared with M3.
+  Refuted if: (a) for low the strongest spectral peak of P_out is not within 10.92 +- 0.5 lambda0; or (b) for
+  low_half no peak lies within +-0.5 lambda0 of 10.92 or of 6.39; or (c) the trapped + slow-mode forward model
+  misses the peak-to-peak oscillation of P_out by more than 30 % for g > 5 lambda0.
+
+H2 (destination).  In the two-dip domain the deficit 1 - sum T - sum R splits into the power absorbed by the PML
+inside the domain and the non-guided flux through the two end planes.  Expected: the PML absorption inside the domain
+is less than 25 % of the deficit at every tested gap; the non-guided flux through the right end plane carries more
+than 70 %; the slow mode alone (its own flux, cross terms excluded) carries more than half of that right-end flux; and
+the g-oscillation of P_out is carried by the end-plane flux, not by the PML absorption.
+  Refuted if: PML absorption exceeds 50 % of the deficit at any tested gap, or its variation between a maximum and a
+  minimum of P_out is larger than the variation of the end-plane flux.
+
+H3 (truncation).  Ls = 3, 6, 9, 12 h (Lp = 2 Ls/3, same element size).  Expected: Re k_s changes by less than 0.5 %;
+Im k_s falls as Ls grows, so that s counts as trapped by the code criterion for Ls >= 6; P_out(g) changes by less
+than 1e-4 and its period by less than 2 %.
+  Refuted if: the period of P_out changes by more than 5 %, or P_out changes by more than 1e-3, between Ls = 3 and 12.
+
+H4 (nature of s).  s is the continuation of a guided branch of the layered half-space (layer on an unbounded CoFe2O4
+substrate) close to its cut-off at the limiting bulk-wave wavenumber of the substrate; its field reaches several h
+into the substrate, which a 3 h substrate with PML cuts and turns into a weakly leaky mode.  It is a feature of the
+structure, not of the PML.
+  Refuted if: the half-space dispersion data of WP2 (wp2/out/pzt4c_map_g45.csv, exact half-space secular function)
+  show no branch through (k h = 4.32, Omega = 4.9565), or Re k_s moves by more than 1 % with Ls, or the substrate
+  part of its field does not settle (same profile, normalised) as Ls grows.
+
+Consequence for wording (fixed now): if H2 and H4 hold, the power outside b0, b1, b2 is mainly carried by a fourth
+guided mode near cut-off and the word "radiation" is not used for it; the report then says "power outside the
+trapped modes b0, b1, b2" and names the mode.  If H2 fails (most of it absorbed in the PML inside the domain), the
+report may call that part substrate-radiated.  No mechanism is claimed that is not tested above.
