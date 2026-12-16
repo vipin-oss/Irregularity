@@ -1,0 +1,53 @@
+Task A step 2: direct power accounting for N = 2 (full-trace modal cascade, scan mesh Ls 3 h, Lp 2 h).
+All values are fractions of the incident power.  deficit = 1 - sum T - sum R (trapped modes of the code);
+PML = power absorbed in the PML elements of dip 1 + gap + dip 2 (element matrices, independent of the fluxes);
+end L / end R = non-guided flux through the left / right end plane; closure = PML + end L + end R - deficit.
+down(x) = non-guided flux at distance x behind the right end plane (flat guide of the model continued);
+slow(x) = own flux of the slow mode alone at that distance.  Gaps chosen at maxima and minima of P_out(g) of the
+docs/22 sweep (out/array/sweep_<case>.csv, grid 0.02 lambda0); 'one dip' = the same accounting for one dip.
+
+low: Omega 4.956508, s/lambda0 9.915, trapped ['b2', 'b1', 'b0'], incident b1, slow mode k h = 4.32097+0.00278j; mirror check of the unmirrored dip chain 1.7e-14; 6 s
+  one dip : deficit 0.008161 = PML 0.000069 + end L 2.22e-06 + end R 0.008090; closure -6.8e-15; PML share 0.8%
+  kind     g/l0     P_out   deficit  PML dip1   PML gap  PML dip2    end L     end R  closure  PML % endR %
+  min      9.86  0.004816  0.004816  0.000069  0.000836  0.001644  2.5e-06  0.002265 +1.3e-13  52.9%  47.0%
+  max     14.92  0.026725  0.026725  0.000069  0.001459  0.001529  2.5e-06  0.023666 +2.0e-13  11.4%  88.6%
+  min     20.60  0.006273  0.006273  0.000069  0.002148  0.001702  2.1e-06  0.002351 +2.8e-13  62.5%  37.5%
+  max     26.42  0.025082  0.025082  0.000069  0.002755  0.000914  2.4e-06  0.021341 +3.5e-13  14.9%  85.1%
+  non-guided flux downstream of dip 2, down(x) / slow(x), x in lambda0: 0  2  5  20  100  300
+  min      9.86: 0.00226/0.00012  0.00211/0.00012  0.00202/0.00012  0.00055/0.00011  0.00007/0.00007  0.00002/0.00002
+  max     14.92: 0.02367/0.01898  0.02337/0.01875  0.02267/0.01842  0.01881/0.01683  0.01043/0.01042  0.00314/0.00314
+  min     20.60: 0.00235/0.00007  0.00213/0.00007  0.00195/0.00006  0.00060/0.00006  0.00004/0.00004  0.00001/0.00001
+  max     26.42: 0.02134/0.01685  0.02118/0.01665  0.02073/0.01635  0.01689/0.01495  0.00926/0.00925  0.00279/0.00279
+  one dip  : 0.00809  0.00806  0.00793  0.00602  0.00309  0.00093
+  slow mode own decay of power over 100 lambda0: 0.5489
+
+low_half: Omega 4.956508, s/lambda0 5.0, trapped ['b2', 'b1', 'b0'], incident b1, slow mode k h = 4.32097+0.00278j; mirror check of the unmirrored dip chain 1.6e-14; 4 s
+  one dip : deficit 0.014390 = PML 0.000089 + end L 9.34e-06 + end R 0.014292; closure -1.3e-15; PML share 0.6%
+  kind     g/l0     P_out   deficit  PML dip1   PML gap  PML dip2    end L     end R  closure  PML % endR %
+  min      6.10  0.013946  0.013946  0.000093  0.001040  0.003155  9.7e-06  0.009649 +9.5e-14  30.7%  69.2%
+  max      8.44  0.021718  0.021718  0.000095  0.001966  0.002930  9.6e-06  0.016717 +1.2e-13  23.0%  77.0%
+  min      9.88  0.018579  0.018579  0.000091  0.002629  0.002491  1.1e-05  0.013357 +1.2e-13  28.0%  71.9%
+  max     14.46  0.050134  0.050134  0.000088  0.004821  0.001657  1.0e-05  0.043558 +2.3e-13  13.1%  86.9%
+  non-guided flux downstream of dip 2, down(x) / slow(x), x in lambda0: 0  2  5  20  100  300
+  min      6.10: 0.00965/0.00159  0.00853/0.00157  0.00782/0.00155  0.00286/0.00141  0.00088/0.00087  0.00026/0.00026
+  max      8.44: 0.01672/0.01044  0.01515/0.01032  0.01391/0.01013  0.01053/0.00926  0.00574/0.00573  0.00173/0.00173
+  min      9.88: 0.01336/0.00680  0.01220/0.00672  0.01078/0.00660  0.00719/0.00603  0.00374/0.00373  0.00112/0.00112
+  max     14.46: 0.04356/0.02827  0.04272/0.02793  0.04059/0.02743  0.02835/0.02507  0.01552/0.01552  0.00467/0.00467
+  one dip  : 0.01429  0.01416  0.01347  0.00790  0.00372  0.00112
+  slow mode own decay of power over 100 lambda0: 0.5489
+
+up: Omega 7.592830, s/lambda0 6.75, trapped ['b4', 'b3', 'b2', 'b1', 'b0'], incident b3, slow mode k h = 6.02012+0.01776j; mirror check of the unmirrored dip chain 1.6e-14; 3 s
+  one dip : deficit 0.048633 = PML 0.000904 + end L 2.39e-05 + end R 0.047705; closure -7.1e-15; PML share 1.9%
+  kind     g/l0     P_out   deficit  PML dip1   PML gap  PML dip2    end L     end R  closure  PML % endR %
+  max      8.54  0.110703  0.110703  0.000909  0.011835  0.022269  2.4e-05  0.075665 -5.6e-13  31.6%  68.3%
+  min     12.24  0.071425  0.071425  0.000899  0.025527  0.014281  2.3e-05  0.030694 -7.8e-13  57.0%  43.0%
+  max     16.12  0.109773  0.109773  0.000906  0.035571  0.006784  2.4e-05  0.066489 -1.0e-12  39.4%  60.6%
+  min     19.80  0.076394  0.076394  0.000905  0.040224  0.003814  2.4e-05  0.031427 -1.3e-12  58.8%  41.1%
+  non-guided flux downstream of dip 2, down(x) / slow(x), x in lambda0: 0  2  5  20  100  300
+  max      8.54: 0.07566/0.00643  0.07141/0.00604  0.06559/0.00550  0.01206/0.00343  0.00028/0.00028  0.00000/0.00000
+  min     12.24: 0.03069/0.00046  0.02806/0.00044  0.02554/0.00040  0.00055/0.00025  0.00002/0.00002  0.00000/0.00000
+  max     16.12: 0.06649/0.00460  0.06556/0.00432  0.06335/0.00394  0.00780/0.00246  0.00020/0.00020  0.00000/0.00000
+  min     19.80: 0.03143/0.00035  0.03027/0.00032  0.02873/0.00030  0.00107/0.00018  0.00003/0.00002  0.00000/0.00000
+  one dip  : 0.04770  0.04636  0.04290  0.00731  0.00012  0.00000
+  slow mode own decay of power over 100 lambda0: 0.0435
+

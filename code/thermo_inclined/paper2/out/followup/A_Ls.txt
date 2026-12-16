@@ -1,0 +1,55 @@
+Task A step 3: substrate depth Ls (PML 2 Ls / 3, scan element size).  Sensitivity study, not a convergence proof.
+P_out = power outside b0, b1, b2 (forward and reflected), full trace.  g in lambda0.
+
+low_half, Ls 3 h (nS 4, Lp 2.0 h, nP 3): 225 modes; trapped b2 4.85453+3.1e-10i, b1 5.23259-1.7e-14i, b0 6.57070-1.5e-15i
+  slow mode 4.32097+2.78e-03i (trapped by the code criterion: False); slowest non-trapped: 4.3210+0.0028i, 3.9161+0.0230i, 0.0094+0.0478i
+  P_out 5-50 lambda0: 0.013946-0.065654; periods b2-s 10.922, b1-s 6.393; free-scan peaks 15.442 (0.01657); 11.013 (0.01048); 6.378 (0.00686); joint fit b2-s 0.01003, b1-s 0.00722, b1-b2 0.01664
+  g   6.377: P_out 0.014333; deficit (code trapped set) 0.014333; PML 0.004595 (dip1 0.000085, gap 0.001113, dip2 0.003397); end R 0.009725; closure +9.6e-14; T(slow) nan
+  g  14.327: P_out 0.050068; deficit (code trapped set) 0.050068; PML 0.006498 (dip1 0.000089, gap 0.004770, dip2 0.001638); end R 0.043561; closure +2.3e-13; T(slow) nan
+  g  30.000: P_out 0.030566; deficit (code trapped set) 0.030566; PML 0.009118 (dip1 0.000089, gap 0.008006, dip2 0.001023); end R 0.021438; closure +5.0e-13; T(slow) nan
+  (8 s)
+low_half, Ls 6 h (nS 8, Lp 4.0 h, nP 6): 400 modes; trapped b3 4.32181+1.3e-04i, b2 4.85453-1.9e-14i, b1 5.23259-2.6e-14i, b0 6.57070-2.3e-14i
+  slow mode 4.32181+1.32e-04i (trapped by the code criterion: True); slowest non-trapped: 3.9351+0.0062i, 4.2983+0.0147i, 1.7401+0.0192i
+  P_out 5-50 lambda0: 0.013946-0.065524; periods b2-s 10.939, b1-s 6.399; free-scan peaks 15.454 (0.01660); 11.026 (0.01040); 6.378 (0.00680); joint fit b2-s 0.00995, b1-s 0.00715, b1-b2 0.01665
+  max |P_out(Ls) - P_out(Ls 3)| over 5-50 lambda0: 6.73e-04
+  g   6.377: P_out 0.014333; deficit (code trapped set) 0.011767; PML 0.001571 (dip1 0.000051, gap 0.000440, dip2 0.001079); end R 0.010181; closure +2.9e-13; T(slow) 0.002565
+  g  14.327: P_out 0.050067; deficit (code trapped set) 0.025045; PML 0.003376 (dip1 0.000052, gap 0.001935, dip2 0.001390); end R 0.021654; closure +6.7e-13; T(slow) 0.025022
+  g  30.000: P_out 0.030619; deficit (code trapped set) 0.028770; PML 0.006244 (dip1 0.000050, gap 0.005376, dip2 0.000818); end R 0.022513; closure +1.4e-12; T(slow) 0.001849
+  (38 s)
+low_half, Ls 9 h (nS 12, Lp 6.0 h, nP 9): 575 modes; trapped b3 4.32173-8.3e-07i, b2 4.85453+4.0e-15i, b1 5.23259-2.1e-14i, b0 6.57070-4.6e-15i
+  slow mode 4.32173-8.29e-07i (trapped by the code criterion: True); slowest non-trapped: 3.9388+0.0028i, 4.3063+0.0060i, 1.7459+0.0082i
+  P_out 5-50 lambda0: 0.013946-0.065524; periods b2-s 10.938, b1-s 6.398; free-scan peaks 15.454 (0.01660); 11.026 (0.01040); 6.378 (0.00680); joint fit b2-s 0.00995, b1-s 0.00715, b1-b2 0.01665
+  max |P_out(Ls) - P_out(Ls 3)| over 5-50 lambda0: 6.73e-04
+  g   6.377: P_out 0.014333; deficit (code trapped set) 0.011768; PML 0.001070 (dip1 0.000043, gap 0.000211, dip2 0.000816); end R 0.010680; closure +2.2e-13; T(slow) 0.002564
+  g  14.327: P_out 0.050067; deficit (code trapped set) 0.025195; PML 0.002078 (dip1 0.000042, gap 0.001391, dip2 0.000645); end R 0.023100; closure +1.8e-12; T(slow) 0.024872
+  g  30.000: P_out 0.030619; deficit (code trapped set) 0.028760; PML 0.004508 (dip1 0.000042, gap 0.003670, dip2 0.000797); end R 0.024237; closure -3.3e-14; T(slow) 0.001858
+  (101 s)
+low_half, Ls 12 h (nS 16, Lp 8.0 h, nP 12): 750 modes; trapped b3 4.32172-7.2e-07i, b2 4.85453-1.1e-14i, b1 5.23259+2.9e-14i, b0 6.57070+8.7e-15i
+  slow mode 4.32172-7.15e-07i (trapped by the code criterion: True); slowest non-trapped: 3.9401+0.0016i, 4.3088+0.0031i, 1.7484+0.0045i
+  P_out 5-50 lambda0: 0.013946-0.065524; periods b2-s 10.938, b1-s 6.398; free-scan peaks 15.454 (0.01660); 11.026 (0.01040); 6.378 (0.00680); joint fit b2-s 0.00995, b1-s 0.00715, b1-b2 0.01665
+  max |P_out(Ls) - P_out(Ls 3)| over 5-50 lambda0: 6.73e-04
+  g   6.377: P_out 0.014333; deficit (code trapped set) 0.011757; PML 0.000498 (dip1 0.000031, gap 0.000163, dip2 0.000304); end R 0.011239; closure -2.8e-11; T(slow) 0.002574
+  g  14.327: P_out 0.050067; deficit (code trapped set) 0.025103; PML 0.001587 (dip1 0.000032, gap 0.000880, dip2 0.000675); end R 0.023498; closure +2.7e-11; T(slow) 0.024963
+  g  30.000: P_out 0.030619; deficit (code trapped set) 0.028750; PML 0.003263 (dip1 0.000028, gap 0.002589, dip2 0.000646); end R 0.025470; closure +1.2e-11; T(slow) 0.001868
+  (194 s)
+
+low, Ls 3 h (nS 4, Lp 2.0 h, nP 3): 225 modes; trapped b2 4.85453+3.1e-10i, b1 5.23259-1.7e-14i, b0 6.57070-1.5e-15i
+  slow mode 4.32097+2.78e-03i (trapped by the code criterion: False); slowest non-trapped: 4.3210+0.0028i, 3.9161+0.0230i, 0.0094+0.0478i
+  P_out 5-50 lambda0: 0.004821-0.026724; periods b2-s 10.922, b1-s 6.393; free-scan peaks 10.948 (0.00914); 8.137 (0.00228); 16.905 (0.00210); joint fit b2-s 0.00915, b1-s 0.00071, b1-b2 0.00096
+  (9 s)
+low, Ls 6 h (nS 8, Lp 4.0 h, nP 6): 400 modes; trapped b3 4.32181+1.3e-04i, b2 4.85453-1.9e-14i, b1 5.23259-2.6e-14i, b0 6.57070-2.3e-14i
+  slow mode 4.32181+1.32e-04i (trapped by the code criterion: True); slowest non-trapped: 3.9351+0.0062i, 4.2983+0.0147i, 1.7401+0.0192i
+  P_out 5-50 lambda0: 0.004822-0.026718; periods b2-s 10.939, b1-s 6.399; free-scan peaks 10.974 (0.00905); 8.137 (0.00226); 16.931 (0.00206); joint fit b2-s 0.00906, b1-s 0.00069, b1-b2 0.00095
+  max |P_out(Ls) - P_out(Ls 3)| over 5-50 lambda0: 4.24e-04
+  (38 s)
+low, Ls 9 h (nS 12, Lp 6.0 h, nP 9): 575 modes; trapped b3 4.32173-8.3e-07i, b2 4.85453+4.0e-15i, b1 5.23259-2.1e-14i, b0 6.57070-4.6e-15i
+  slow mode 4.32173-8.29e-07i (trapped by the code criterion: True); slowest non-trapped: 3.9388+0.0028i, 4.3063+0.0060i, 1.7459+0.0082i
+  P_out 5-50 lambda0: 0.004822-0.026718; periods b2-s 10.938, b1-s 6.398; free-scan peaks 10.974 (0.00905); 8.137 (0.00226); 16.931 (0.00206); joint fit b2-s 0.00907, b1-s 0.00069, b1-b2 0.00095
+  max |P_out(Ls) - P_out(Ls 3)| over 5-50 lambda0: 4.24e-04
+  (101 s)
+low, Ls 12 h (nS 16, Lp 8.0 h, nP 12): 750 modes; trapped b3 4.32172-7.2e-07i, b2 4.85453-1.1e-14i, b1 5.23259+2.9e-14i, b0 6.57070+8.7e-15i
+  slow mode 4.32172-7.15e-07i (trapped by the code criterion: True); slowest non-trapped: 3.9401+0.0016i, 4.3088+0.0031i, 1.7484+0.0045i
+  P_out 5-50 lambda0: 0.004822-0.026718; periods b2-s 10.938, b1-s 6.398; free-scan peaks 10.974 (0.00905); 8.137 (0.00226); 16.931 (0.00206); joint fit b2-s 0.00907, b1-s 0.00069, b1-b2 0.00095
+  max |P_out(Ls) - P_out(Ls 3)| over 5-50 lambda0: 4.24e-04
+  (204 s)
+

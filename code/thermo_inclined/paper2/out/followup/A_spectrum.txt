@@ -1,0 +1,26 @@
+Task A, H1: periods of P_out(g) (full trace M3) and forward models.  g in lambda0.
+free scan: single sinusoid + constant fitted for each trial period (1.5-40 lambda0), the five largest local peaks
+(period, amplitude).  joint fit: constant + one sinusoid for each candidate period, amplitudes and rms residual.
+M2f = forward D P D over the trapped modes; M2f+s = the same over the trapped modes plus the slow mode s.
+
+low: candidate periods b2-s 10.922, b1-s 6.393, b0-s 2.590, b1-b2 15.415; reproduction of the docs/22 sweep (every 5 lambda0): max diff 4.7e-12
+  P_out range 0.004815-0.026724, rms about the mean 0.006536
+  free scan peaks: 10.961 (0.00915); 8.124 (0.00228); 16.918 (0.00210); 6.776 (0.00171); 28.472 (0.00130)
+  joint fit amplitudes: b2-s 0.00915, b1-s 0.00071, b0-s 0.00002, b1-b2 0.00096; rms residual 0.000455
+  M2f   : peak-to-peak 0.001489 against M3 0.021909 (ratio 0.068); max |P_out - M3| 0.010650; rms 0.006518
+  M2f+s : peak-to-peak 0.020262 against M3 0.021909 (ratio 0.925); max |P_out - M3| 0.001169; rms 0.000455
+
+low_half: candidate periods b2-s 10.922, b1-s 6.393, b0-s 2.590, b1-b2 15.415; reproduction of the docs/22 sweep (every 5 lambda0): max diff 4.7e-12
+  P_out range 0.013946-0.065654, rms about the mean 0.014712
+  free scan peaks: 15.442 (0.01658); 11.013 (0.01048); 6.378 (0.00685); 31.322 (0.00528); 8.381 (0.00282)
+  joint fit amplitudes: b2-s 0.01003, b1-s 0.00722, b0-s 0.00006, b1-b2 0.01664; rms residual 0.000990
+  M2f   : peak-to-peak 0.033815 against M3 0.051707 (ratio 0.654); max |P_out - M3| 0.018036; rms 0.008873
+  M2f+s : peak-to-peak 0.052112 against M3 0.051707 (ratio 1.008); max |P_out - M3| 0.004364; rms 0.001050
+
+up: candidate periods b4-s 7.712, b3-s 6.495, b4-b2 7.313, b3-b2 8.892, b4-b3 41.162; reproduction of the docs/22 sweep (every 5 lambda0): max diff 3.7e-11
+  P_out range 0.047584-0.110702, rms about the mean 0.010798
+  free scan peaks: 7.328 (0.01363); 8.150 (0.00387); 6.622 (0.00364); 8.933 (0.00273); 6.173 (0.00255)
+  joint fit amplitudes: b4-s 0.00289, b3-s 0.00100, b4-b2 0.01403, b3-b2 0.00094, b4-b3 0.00539; rms residual 0.002271
+  M2f   : peak-to-peak 0.034362 against M3 0.063118 (ratio 0.544); max |P_out - M3| 0.024843; rms 0.003215
+  M2f+s : peak-to-peak 0.037011 against M3 0.063118 (ratio 0.586); max |P_out - M3| 0.022412; rms 0.002611
+

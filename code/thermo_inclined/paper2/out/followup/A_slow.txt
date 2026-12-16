@@ -1,0 +1,19 @@
+Task A step 4: the slow mode of the lower pair (Omega 4.956508).  Lengths in h; x2 = 0 is the flat interface,
+x2 = -1 the free surface, substrate 0 < x2 < Ls, PML Ls < x2 < Ls + Lp.  Profiles: |u| = (|u1|^2 + |u2|^2 + |u3|^2)^1/2
+of the unit-norm SAFE eigenvector (u3 = antiplane SH component).
+
+Ls 3: k h = 4.320971 +2.782e-03i, c/cL = 1.147082, trapped by the code criterion False; node share of |u|^2: layer 0.364, substrate 0.559, PML 0.0765; substrate decay rate of |u| (fit) 0.2810 /h (decay length 3.56 h); |u|(Ls)/|u|(0) = 4.401e-01
+Ls 6: k h = 4.321809 +1.324e-04i, c/cL = 1.146860, trapped by the code criterion True; node share of |u|^2: layer 0.333, substrate 0.636, PML 0.0308; substrate decay rate of |u| (fit) 0.2581 /h (decay length 3.87 h); |u|(Ls)/|u|(0) = 2.187e-01
+Ls 9: k h = 4.321727 -8.290e-07i, c/cL = 1.146881, trapped by the code criterion True; node share of |u|^2: layer 0.336, substrate 0.657, PML 0.0071; substrate decay rate of |u| (fit) 0.2635 /h (decay length 3.79 h); |u|(Ls)/|u|(0) = 9.608e-02
+Ls 12: k h = 4.321716 -7.152e-07i, c/cL = 1.146884, trapped by the code criterion True; node share of |u|^2: layer 0.337, substrate 0.662, PML 0.0013; substrate decay rate of |u| (fit) 0.2666 /h (decay length 3.75 h); |u|(Ls)/|u|(0) = 4.172e-02
+
+Half-space dispersion (wp2/out/pzt4c_map_g45.csv, exact secular function of the layered half-space):
+  branch 0: at Omega 4.956508 k h = 6.57070 (c/cL 0.754335); branch starts at k~ 0.050, c/cL 1.075325; limiting speed c_lim/cL 1.149611; layer energy fraction at the nearest map point 0.999
+  branch 1: at Omega 4.956508 k h = 5.23294 (c/cL 0.947175); branch starts at k~ 0.100, c/cL 1.134047; limiting speed c_lim/cL 1.149611; layer energy fraction at the nearest map point 0.980
+  branch 2: at Omega 4.956508 k h = 4.85453 (c/cL 1.021006); branch starts at k~ 0.500, c/cL 1.144013; limiting speed c_lim/cL 1.149611; layer energy fraction at the nearest map point 0.899
+  branch 3: at Omega 4.956508 k h = 4.32173 (c/cL 1.146880); branch starts at k~ 0.675, c/cL 1.148423; limiting speed c_lim/cL 1.149611; layer energy fraction at the nearest map point 0.282
+  branch 4: no point at this frequency (Omega range of the map 6.8262-12.5562)
+  branch 5: no point at this frequency (Omega range of the map 9.5616-12.8777)
+  branch 6: no point at this frequency (Omega range of the map 10.2480-13.5933)
+  branch 7: no point at this frequency (Omega range of the map 13.1351-13.9203)
+  limiting wavenumber of the substrate k_lim h = Omega / (c_lim/cL) = 4.31146; slow mode k - k_lim = 0.00951 /h

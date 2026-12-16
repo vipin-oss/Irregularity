@@ -1,0 +1,5 @@
+Paper 2 follow-up, task A (extra check): one dip at the paper-1 lower-pair point (case low, Omega 4.956508,
+Fractions of the incident power (b1 incident).  deficit = 1 - sum T - sum R over the modes trapped at that Ls.
+Ls  3 h: trapped ['b2', 'b1', 'b0']; T b2 0.987555, b1 0.002944, b0 0.001340; deficit 0.008161 = PML 0.000069 + end R 0.008090 + end L 2.2e-06 (closure -1.7e-15)
+Ls  6 h: trapped ['b3', 'b2', 'b1', 'b0']; T b3 0.004671, b2 0.987555, b1 0.002944, b0 0.001340; deficit 0.003490 = PML 0.000020 + end R 0.003466 + end L 3.5e-06 (closure -1.7e-15)
+Ls 12 h: trapped ['b3', 'b2', 'b1', 'b0']; T b3 0.004660, b2 0.987555, b1 0.002944, b0 0.001340; deficit 0.003501 = PML 0.000010 + end R 0.003485 + end L 5.6e-06 (closure 1.2e-13)

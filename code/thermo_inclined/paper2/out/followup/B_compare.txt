@@ -1,0 +1,48 @@
+Task B comparison (sweepB.py), run after the prediction commit 7511681 (prediction_B.txt written 2026-12-16T17:37:06Z).
+Partner power P_n after two identical dips; g = edge-to-edge gap in lambda0.  Errors are absolute (computed minus predicted).
+All models share the element matrices and the one-dip S-matrix: this tests the cascade algebra and the reduction only.
+
+up: b3 -> b4, Omega 7.592830, s/lambda0 6.75, range 100-140 lambda0
+  M3: 6 maxima, 5 minima; max R_M3 on the swept grid 3.85e-06; rad_M3 0.0469-0.1417
+  max |P_model - P_M3| on the swept grid: M2 4.86e-03, M0 7.03e-02, M2f 4.86e-03, M2f+s 4.44e-03
+  M0    : predicted 1 max / 1 min; |dg| max 0.535 (maxima), 1.586 (minima); |dP| max 7.02e-02 (maxima), 5.98e-03 (minima)
+      max: pred 100.112 (0.0661) -> M3 100.648 (0.1363)
+      min: pred 120.693 (0.0060) -> M3 119.107 (0.0000)
+  M2f   : predicted 6 max / 5 min; |dg| max 0.002 (maxima), 0.002 (minima); |dP| max 1.45e-04 (maxima), 3.64e-05 (minima)
+      max: pred 100.646 (0.1364) -> M3 100.648 (0.1363); pred 108.188 (0.1066) -> M3 108.190 (0.1065); pred 115.570 (0.0542) -> M3 115.571 (0.0541); pred 122.469 (0.0380) -> M3 122.468 (0.0379); pred 129.609 (0.0786) -> M3 129.607 (0.0786); pred 137.096 (0.1266) -> M3 137.094 (0.1266)
+      min: pred 104.525 (0.0253) -> M3 104.527 (0.0253); pred 112.395 (0.0064) -> M3 112.395 (0.0064); pred 119.108 (0.0000) -> M3 119.107 (0.0000); pred 125.310 (0.0005) -> M3 125.311 (0.0005); pred 132.611 (0.0135) -> M3 132.611 (0.0135)
+  M2f+s : predicted 6 max / 5 min; |dg| max 0.000 (maxima), 0.000 (minima); |dP| max 3.18e-05 (maxima), 4.57e-06 (minima)
+      max: pred 100.648 (0.1363) -> M3 100.648 (0.1363); pred 108.190 (0.1065) -> M3 108.190 (0.1065); pred 115.572 (0.0541) -> M3 115.571 (0.0541); pred 122.468 (0.0379) -> M3 122.468 (0.0379); pred 129.607 (0.0786) -> M3 129.607 (0.0786); pred 137.095 (0.1266) -> M3 137.094 (0.1266)
+      min: pred 104.527 (0.0253) -> M3 104.527 (0.0253); pred 112.395 (0.0064) -> M3 112.395 (0.0064); pred 119.107 (0.0000) -> M3 119.107 (0.0000); pred 125.311 (0.0005) -> M3 125.311 (0.0005); pred 132.611 (0.0134) -> M3 132.611 (0.0135)
+  count over 0-100 lambda0: M3 13 maxima, 14 minima; M2f predicted 13, 14 (not blind)
+  verdict (M2f against the written criteria): passed, within the expected accuracy
+
+low_half: b1 -> b2, Omega 4.956508, s/lambda0 5.0, range 50-80 lambda0
+  M3: 2 maxima, 2 minima; max R_M3 on the swept grid 2.57e-07; rad_M3 0.0140-0.0651
+  max |P_model - P_M3| on the swept grid: M2 1.14e-02, M0 1.91e-02, M2f 1.14e-02, M2f+s 4.69e-04
+  M0    : predicted 2 max / 2 min; |dg| max 0.094 (maxima), 0.012 (minima); |dP| max 8.61e-03 (maxima), 2.42e-04 (minima)
+      max: pred 60.278 (0.9493) -> M3 60.184 (0.9499); pred 75.692 (0.9493) -> M3 75.734 (0.9579)
+      min: pred 52.570 (0.0000) -> M3 52.558 (0.0000); pred 67.985 (0.0000) -> M3 67.978 (0.0003)
+  M2f   : predicted 2 max / 2 min; |dg| max 0.116 (maxima), 0.021 (minima); |dP| max 3.17e-03 (maxima), 1.69e-04 (minima)
+      max: pred 60.068 (0.9467) -> M3 60.184 (0.9499); pred 75.823 (0.9566) -> M3 75.734 (0.9579)
+      min: pred 52.579 (0.0000) -> M3 52.558 (0.0000); pred 67.973 (0.0001) -> M3 67.978 (0.0003)
+  M2f+s : predicted 2 max / 2 min; |dg| max 0.005 (maxima), 0.001 (minima); |dP| max 3.36e-04 (maxima), 4.86e-06 (minima)
+      max: pred 60.189 (0.9502) -> M3 60.184 (0.9499); pred 75.731 (0.9577) -> M3 75.734 (0.9579)
+      min: pred 52.558 (0.0000) -> M3 52.558 (0.0000); pred 67.977 (0.0003) -> M3 67.978 (0.0003)
+  verdict (M0 against the written criteria): passed, within the expected accuracy
+
+low_r095: b1 -> b2, Omega 5.176652, s/lambda0 4.195, range 0-50 lambda0
+  M3: 2 maxima, 3 minima; max R_M3 on the swept grid 7.17e-07; rad_M3 0.0280-0.1069
+  max |P_model - P_M3| on the swept grid: M2 2.67e-02, M0 4.06e-02, M2f 2.67e-02, M2f+s 2.62e-02
+  M0    : predicted 2 max / 3 min; |dg| max 0.095 (maxima), 0.062 (minima); |dP| max 1.93e-02 (maxima), 1.29e-04 (minima)
+      max: pred 15.641 (0.9249) -> M3 15.643 (0.9441); pred 33.013 (0.9249) -> M3 32.918 (0.9320)
+      min: pred 6.955 (0.0000) -> M3 7.016 (0.0000); pred 24.327 (0.0000) -> M3 24.345 (0.0001); pred 41.699 (0.0000) -> M3 41.681 (0.0002)
+  M2f   : predicted 2 max / 3 min; |dg| max 0.089 (maxima), 0.048 (minima); |dP| max 7.67e-03 (maxima), 1.53e-04 (minima)
+      max: pred 15.637 (0.9420) -> M3 15.643 (0.9441); pred 32.829 (0.9396) -> M3 32.918 (0.9320)
+      min: pred 6.968 (0.0002) -> M3 7.016 (0.0000); pred 24.312 (0.0002) -> M3 24.345 (0.0001); pred 41.660 (0.0001) -> M3 41.681 (0.0002)
+  M2f+s : predicted 2 max / 3 min; |dg| max 0.063 (maxima), 0.034 (minima); |dP| max 5.38e-03 (maxima), 5.31e-05 (minima)
+      max: pred 15.706 (0.9495) -> M3 15.643 (0.9441); pred 32.919 (0.9352) -> M3 32.918 (0.9320)
+      min: pred 6.982 (0.0001) -> M3 7.016 (0.0000); pred 24.344 (0.0001) -> M3 24.345 (0.0001); pred 41.686 (0.0002) -> M3 41.681 (0.0002)
+  verdict (M0 against the written criteria): passed, within the expected accuracy
+  half-conversion design rule at r = 0.95: M3 maxima 0.9441, 0.9320; minima 2.4e-05, 8.8e-05, 1.5e-04 -> confirmed
+
