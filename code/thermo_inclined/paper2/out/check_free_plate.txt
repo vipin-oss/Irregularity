@@ -1,0 +1,114 @@
+Free-plate SH checks.  Aluminium plate h = 8 mm, c_T = 3111 m/s, rho = 2698 kg/m^3 (Kubrusly 2019, p. 6).
+Lengths in units of h; Omega = omega h / c_T (367 kHz -> 5.929744).
+
+(a) Flat free plate: SAFE wavenumbers on the port mesh vs closed form k_n = sqrt(Omega^2 - (n pi)^2)
+  p = 6, rows = 2: max relative error 2.28e-06 over 14 propagating modes (Omega up to 12, n up to 3)
+  p = 8, rows = 3: max relative error 2.73e-11 over 14 propagating modes (Omega up to 12, n up to 3)
+    Omega = 5.02493  SH0: k = 5.024932511817  exact 5.024932511817  rel. err 1.6e-15
+    Omega = 5.02493  SH1: k = 3.921777957410  exact 3.921777957410  rel. err 3.6e-14
+    Omega = 5.92974  SH0: k = 5.929743510729  exact 5.929743510729  rel. err 2.2e-15
+    Omega = 5.92974  SH1: k = 5.029140453591  exact 5.029140453591  rel. err 3.9e-15
+  p = 10, rows = 3: max relative error 1.38e-13 over 14 propagating modes (Omega up to 12, n up to 3)
+
+(a2) Clamped bottom, same port mesh: scalar module vs the existing code path fe2d.safe_matrices (5 fields,
+     isotropic strip, e = h = 0, eps and mu small but nonzero so that phi and psi stay decoupled and regular)
+  Omega = 5.02493: fe2d SH-family k = [1.74451622 4.7731065 ]; scalar module k = [1.74451622 4.7731065 ]; exact (n+1/2)pi: [1.74451622 4.7731065 ]
+  Omega = 5.92974: fe2d SH-family k = [3.59933997 5.7179067 ]; scalar module k = [3.59933997 5.7179067 ]; exact (n+1/2)pi: [3.59933997 5.7179067 ]
+  Omega = 9.00000: fe2d SH-family k = [4.39488026 7.66768479 8.86186204]; scalar module k = [4.39488026 7.66768479 8.86186204]; exact (n+1/2)pi: [4.39488026 7.66768479 8.86186204]
+  max relative difference fe2d vs scalar module: 1.3e-13
+
+(b) Power balance (sum of flux-normalised |r|^2 + |t|^2 - 1) and reciprocity (max over mode pairs of
+    ||S_mn| - |S_nm||, left and right incidence), 25% and 75% depth, three frequencies
+  depth 0.25 l/h 0.000 f   270 kHz | trapezoid: balance 1.0e-12 reciprocity 9.9e-13 | single edge: balance 6.7e-13 reciprocity 1.0e-12
+  depth 0.25 l/h 0.000 f   367 kHz | trapezoid: balance 3.4e-13 reciprocity 4.8e-13 | single edge: balance 1.9e-13 reciprocity 4.2e-13
+  depth 0.25 l/h 0.000 f   450 kHz | trapezoid: balance 1.6e-12 reciprocity 1.1e-12 | single edge: balance 5.9e-13 reciprocity 8.9e-13
+  depth 0.25 l/h 0.175 f   270 kHz | trapezoid: balance 6.3e-14 reciprocity 5.6e-14 | single edge: balance 1.1e-13 reciprocity 3.7e-14
+  depth 0.25 l/h 0.175 f   367 kHz | trapezoid: balance 5.0e-14 reciprocity 2.2e-13 | single edge: balance 7.0e-14 reciprocity 1.2e-13
+  depth 0.25 l/h 0.175 f   450 kHz | trapezoid: balance 5.2e-14 reciprocity 7.3e-14 | single edge: balance 2.4e-14 reciprocity 7.3e-14
+  depth 0.25 l/h 1.000 f   270 kHz | trapezoid: balance 7.9e-14 reciprocity 1.0e-13 | single edge: balance 8.5e-14 reciprocity 1.2e-13
+  depth 0.25 l/h 1.000 f   367 kHz | trapezoid: balance 6.7e-14 reciprocity 2.3e-13 | single edge: balance 4.0e-14 reciprocity 6.1e-14
+  depth 0.25 l/h 1.000 f   450 kHz | trapezoid: balance 5.7e-14 reciprocity 1.2e-13 | single edge: balance 9.8e-15 reciprocity 4.5e-14
+  depth 0.25 l/h 4.250 f   270 kHz | trapezoid: balance 2.2e-14 reciprocity 1.5e-13 | single edge: balance 4.5e-14 reciprocity 7.7e-14
+  depth 0.25 l/h 4.250 f   367 kHz | trapezoid: balance 2.0e-14 reciprocity 4.2e-14 | single edge: balance 2.0e-14 reciprocity 2.6e-13
+  depth 0.25 l/h 4.250 f   450 kHz | trapezoid: balance 1.9e-14 reciprocity 1.1e-13 | single edge: balance 2.4e-14 reciprocity 2.1e-13
+  depth 0.75 l/h 0.000 f   270 kHz | trapezoid: balance 1.6e-12 reciprocity 2.3e-12 | single edge: balance 3.3e-13 reciprocity 8.0e-13
+  depth 0.75 l/h 0.000 f   367 kHz | trapezoid: balance 2.3e-12 reciprocity 2.5e-12 | single edge: balance 1.9e-12 reciprocity 3.0e-12
+  depth 0.75 l/h 0.000 f   450 kHz | trapezoid: balance 1.4e-12 reciprocity 1.1e-12 | single edge: balance 8.3e-13 reciprocity 9.2e-13
+  depth 0.75 l/h 0.175 f   270 kHz | trapezoid: balance 9.8e-14 reciprocity 7.6e-14 | single edge: balance 2.3e-14 reciprocity 2.1e-14
+  depth 0.75 l/h 0.175 f   367 kHz | trapezoid: balance 1.8e-14 reciprocity 3.0e-14 | single edge: balance 2.9e-14 reciprocity 5.8e-14
+  depth 0.75 l/h 0.175 f   450 kHz | trapezoid: balance 4.7e-14 reciprocity 9.6e-14 | single edge: balance 4.6e-14 reciprocity 9.4e-14
+  depth 0.75 l/h 1.000 f   270 kHz | trapezoid: balance 3.4e-14 reciprocity 4.3e-14 | single edge: balance 5.8e-14 reciprocity 5.9e-14
+  depth 0.75 l/h 1.000 f   367 kHz | trapezoid: balance 5.1e-14 reciprocity 5.2e-14 | single edge: balance 1.1e-13 reciprocity 9.4e-14
+  depth 0.75 l/h 1.000 f   450 kHz | trapezoid: balance 3.3e-14 reciprocity 4.5e-14 | single edge: balance 8.1e-14 reciprocity 6.8e-14
+  depth 0.75 l/h 4.250 f   270 kHz | trapezoid: balance 3.6e-14 reciprocity 1.2e-13 | single edge: balance 3.8e-14 reciprocity 1.1e-13
+  depth 0.75 l/h 4.250 f   367 kHz | trapezoid: balance 3.5e-14 reciprocity 1.1e-13 | single edge: balance 5.0e-14 reciprocity 9.2e-14
+  depth 0.75 l/h 4.250 f   450 kHz | trapezoid: balance 4.2e-14 reciprocity 9.0e-14 | single edge: balance 3.9e-14 reciprocity 9.1e-14
+  worst: balance 2.3e-12, reciprocity 3.0e-12
+  fe2d.scatter (existing) vs scatter2 (two port sections) on the same trapezoid: max amplitude difference 0.0e+00
+
+(c) Single thinning edge at 367 kHz, SH1 incident from the thick side.  Quantities: R11 = |r_11|, R10 = surface
+    ratio |u_3 of reflected SH0| / |u_3 of incident SH1| at x2 = 0, T1 = flux-normalised |t| into the first thin mode.
+    Reference: p = 12, hx = 0.25, corner levels 5.  Differences are absolute.
+  depth 0.25, l/h = 0.0 (l/lambda = 0.000): reference R11 0.427581  R10 0.219567  T10 0.389334  (40081 dof)
+    p=6       (  4441 dof): dR11 -1.0e-05  dR10 -6.2e-06  dT10 -1.1e-05
+    p=8       (  7825 dof): dR11 -4.9e-06  dR10 -3.0e-06  dT10 -5.3e-06
+    p=10      ( 12161 dof): dR11 -2.7e-06  dR10 -1.7e-06  dT10 -3.0e-06
+    hx=0.6    (  6721 dof): dR11 -6.8e-06  dR10 -4.1e-06  dT10 -7.3e-06
+    hx=0.25   ( 10033 dof): dR11 -3.5e-06  dR10 -2.1e-06  dT10 -3.7e-06
+    corner 0  (  1369 dof): dR11 -6.3e-04  dR10 -3.8e-04  dT10 -6.8e-04
+    corner 1  (  3009 dof): dR11 -1.2e-04  dR10 -7.5e-05  dT10 -1.3e-04
+    corner 2  (  5161 dof): dR11 -2.5e-05  dR10 -1.5e-05  dT10 -2.7e-05
+    corner 3  (  7825 dof): dR11 -4.9e-06  dR10 -3.0e-06  dT10 -5.3e-06
+    corner 5  ( 14689 dof): dR11 -1.5e-07  dR10 -9.1e-08  dT10 -1.6e-07
+  depth 0.25, l/h = 0.175 (l/lambda = 0.140): reference R11 0.285143  R10 0.139761  T10 0.286918  (38509 dof)
+    p=6       (  4699 dof): dR11 -1.1e-06  dR10 -7.8e-07  dT10 -8.4e-07
+    p=8       (  8281 dof): dR11 -4.5e-07  dR10 -3.2e-07  dT10 -3.5e-07
+    p=10      ( 12871 dof): dR11 -2.3e-07  dR10 -1.7e-07  dT10 -1.8e-07
+    hx=0.6    (  7497 dof): dR11 -5.7e-07  dR10 -4.0e-07  dT10 -4.4e-07
+    hx=0.25   (  9849 dof): dR11 -3.5e-07  dR10 -2.5e-07  dT10 -2.7e-07
+    corner 0  (  1825 dof): dR11 -1.4e-04  dR10 -1.0e-04  dT10 -1.1e-04
+    corner 1  (  3465 dof): dR11 -1.8e-05  dR10 -1.3e-05  dT10 -1.4e-05
+    corner 2  (  5617 dof): dR11 -2.8e-06  dR10 -2.0e-06  dT10 -2.2e-06
+    corner 3  (  8281 dof): dR11 -4.5e-07  dR10 -3.2e-07  dT10 -3.5e-07
+    corner 5  ( 15145 dof): dR11 -9.7e-09  dR10 -6.9e-09  dT10 -7.5e-09
+  depth 0.75, l/h = 0.0 (l/lambda = 0.000): reference R11 0.542891  R10 0.244572  T10 0.751143  (38497 dof)
+    p=6       (  4189 dof): dR11 -3.6e-06  dR10 +6.8e-07  dT10 +2.1e-06
+    p=8       (  7377 dof): dR11 -1.7e-06  dR10 +3.2e-07  dT10 +1.0e-06
+    p=10      ( 11461 dof): dR11 -9.7e-07  dR10 +1.8e-07  dT10 +5.6e-07
+    hx=0.6    (  6337 dof): dR11 -2.3e-06  dR10 +4.3e-07  dT10 +1.3e-06
+    hx=0.25   (  9457 dof): dR11 -1.3e-06  dR10 +2.5e-07  dT10 +7.7e-07
+    corner 0  (  1113 dof): dR11 -2.1e-04  dR10 +4.0e-05  dT10 +1.2e-04
+    corner 1  (  2689 dof): dR11 -4.3e-05  dR10 +8.1e-06  dT10 +2.5e-05
+    corner 2  (  4777 dof): dR11 -8.6e-06  dR10 +1.6e-06  dT10 +5.0e-06
+    corner 3  (  7377 dof): dR11 -1.7e-06  dR10 +3.2e-07  dT10 +1.0e-06
+    corner 5  ( 14113 dof): dR11 -5.1e-08  dR10 +9.4e-09  dT10 +2.9e-08
+  depth 0.75, l/h = 0.525 (l/lambda = 0.420): reference R11 0.485035  R10 0.351284  T10 0.688290  (40837 dof)
+    p=6       (  4921 dof): dR11 +6.8e-07  dR10 -9.2e-07  dT10 +6.3e-07
+    p=8       (  8673 dof): dR11 +3.0e-07  dR10 -4.0e-07  dT10 +2.7e-07
+    p=10      ( 13481 dof): dR11 +1.6e-07  dR10 -2.1e-07  dT10 +1.4e-07
+    hx=0.6    (  7497 dof): dR11 +4.9e-07  dR10 -6.6e-07  dT10 +4.5e-07
+    hx=0.25   ( 10633 dof): dR11 +1.6e-07  dR10 -2.2e-07  dT10 +1.5e-07
+    corner 0  (  2025 dof): dR11 +7.8e-05  dR10 -9.7e-05  dT10 +6.2e-05
+    corner 1  (  3729 dof): dR11 +1.2e-05  dR10 -1.6e-05  dT10 +1.1e-05
+    corner 2  (  5945 dof): dR11 +1.9e-06  dR10 -2.5e-06  dT10 +1.7e-06
+    corner 3  (  8673 dof): dR11 +3.0e-07  dR10 -4.0e-07  dT10 +2.7e-07
+    corner 5  ( 15665 dof): dR11 +6.4e-09  dR10 -8.6e-09  dT10 +5.9e-09
+  depth 0.75, l/h = 2.5 (l/lambda = 2.000): reference R11 0.929558  R10 0.167181  T10 0.264600  (48985 dof)
+    p=6       (  6031 dof): dR11 +1.2e-09  dR10 -2.7e-09  dT10 +1.6e-11
+    p=8       ( 10633 dof): dR11 +4.1e-10  dR10 -9.4e-10  dT10 -3.2e-11
+    p=10      ( 16531 dof): dR11 +1.7e-10  dR10 -4.1e-10  dT10 +9.5e-12
+    hx=0.6    (  9065 dof): dR11 +7.5e-10  dR10 -1.7e-09  dT10 -1.1e-10
+    hx=0.25   ( 13377 dof): dR11 +2.0e-10  dR10 -4.7e-10  dT10 -9.7e-12
+    corner 0  (  3025 dof): dR11 +5.9e-07  dR10 -1.1e-06  dT10 -4.6e-07
+    corner 1  (  5049 dof): dR11 +5.0e-08  dR10 -1.0e-07  dT10 -2.8e-08
+    corner 2  (  7585 dof): dR11 +4.5e-09  dR10 -9.5e-09  dT10 -1.5e-09
+    corner 3  ( 10633 dof): dR11 +4.1e-10  dR10 -9.4e-10  dT10 -3.2e-11
+    corner 5  ( 18265 dof): dR11 -3.0e-12  dR10 -4.8e-12  dT10 +1.2e-11
+
+    Step (l = 0, two-stratum mesh) vs the column mesh with a very steep taper (l -> 0), p = 8, corner levels 3:
+    depth 0.25: l/h =  0.050: R11 0.37927 R10 0.19309 T10 0.34928   step: R11 0.42758 R10 0.21956 T10 0.38933
+    depth 0.25: l/h =  0.010: R11 0.41639 R10 0.21341 T10 0.37957   step: R11 0.42758 R10 0.21956 T10 0.38933
+    depth 0.25: l/h =  0.002: R11 0.42370 R10 0.21732 T10 0.38557   step: R11 0.42758 R10 0.21956 T10 0.38933
+    depth 0.75: l/h =  0.050: R11 0.54256 R10 0.21357 T10 0.77334   step: R11 0.54289 R10 0.24457 T10 0.75114
+    depth 0.75: l/h =  0.010: R11 0.54309 R10 0.23704 T10 0.75667   step: R11 0.54289 R10 0.24457 T10 0.75114
+    depth 0.75: l/h =  0.002: R11 0.54211 R10 0.24319 T10 0.75277   step: R11 0.54289 R10 0.24457 T10 0.75114

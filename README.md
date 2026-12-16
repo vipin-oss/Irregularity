@@ -26,6 +26,7 @@ Research workspace of Dr. Vipin Gupta (Department of Mathematics, Gurugram Unive
 | Manuscript stage (editorial and presentation revision on q1-presentation-polish: 32 pp + supplement, 57 refs, 3 appendices) | Done, waiting for author review (not merged, not submitted) | [docs/20_manuscript_handoff.md](docs/20_manuscript_handoff.md) |
 | Numbers audit corrections (branch q1-audit-corrections, from a2b2cfa): 11 statements corrected after an independent audit, 4 unstored values recomputed and stored | Done, waiting for author review (not merged, not submitted) | [paper/verification/audit_corrections.md](paper/verification/audit_corrections.md) |
 | Journal format: Applied Mathematical Modelling (branch q1-amm-format, from q1-audit-corrections): elsarticle review class, numbered references, highlights file, generative-AI declaration | Done except author items listed in paper/submission/AMM_author_items.md (not merged, not submitted) | [paper/submission/AMM_author_items.md](paper/submission/AMM_author_items.md) |
+| Paper 2 validation (branch paper2-validation, from q1-language-pass): free-plate SH option and Kubrusly et al. 2019 benchmark (Figs 12, 13) against digitised curves and the authors' tabulated values | Done, waiting for author review: within 0.046 with an 8-cycle burst model; single frequency alone does not match (not merged) | [docs/21_paper2_validation_report.md](docs/21_paper2_validation_report.md) |
 | BibTeX of all papers cited here | Done | [references.bib](references.bib) |
 
 ## Historical project plan
