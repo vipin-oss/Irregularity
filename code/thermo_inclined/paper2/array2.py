@@ -108,7 +108,9 @@ def summary(t, r):
 def solve_direct(pb, s, g):
     """(i): global sparse system of [dip 1 | gap | dip 2], both dips assembled column by column (no mirror)."""
     e1 = dip_edges(pb, s, 0.0); eg = gap_edges(pb, g, s) if g > 0 else np.array([s]); e2 = dip_edges(pb, s, s + g)
-    edges = np.unique(np.concatenate([e1, eg, e2]))
+    edges = np.sort(np.concatenate([e1, eg, e2]))
+    edges = edges[np.concatenate([[True], np.diff(edges) > 1e-9])]   # merge coincident faces (round-off would leave
+                                                                    # sliver elements of width ~1e-15)
     depth = depth_fun([s / 2, s + g + s / 2], s)
     p = pb.mesh.p; NY = pb.NY; NF = C.NF; nb = pb.nb; ne = len(edges) - 1; nlines = ne * p + 1
     loc = np.arange(pb.N); a_loc = loc // (NY * NF); rest = loc % (NY * NF); node = rest // NF
@@ -129,10 +131,11 @@ def solve_direct(pb, s, g):
     N = len(pb.fi); fi, _ = trapped_idx(pb)
     rhs = np.zeros((Ntot, len(fi)), complex); rhs[L] = -(pb.Ff - pb.DL @ pb.Wf)[:, fi]
     t0 = time.time(); lu = spla.splu(A, permc_spec="COLAMD"); sol = lu.solve(rhs); tlu = time.time() - t0
+    res = np.linalg.norm(rhs - A @ sol) / np.linalg.norm(rhs)
     S = np.full((2 * N, 2 * N), np.nan + 0j)
     for c_, c in enumerate(fi):
         S[:N, c] = pb.Wbi @ (sol[L, c_] - pb.Wf[:, c]); S[N:, c] = pb.Wfi @ sol[R, c_]
-    return S, dict(ndof=Ntot, nnz_L=lu.L.nnz + lu.U.nnz, t_lu=tlu, ncols=ne)
+    return S, dict(ndof=Ntot, nnz_L=lu.L.nnz + lu.U.nnz, t_lu=tlu, ncols=ne, rel_residual=res, min_width=float(np.diff(edges).min()))
 
 def solve_schur(pb, Zd, s, g):
     """(ii): nodal Schur cascade dip * flat(g) * dip."""

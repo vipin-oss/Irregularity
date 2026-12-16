@@ -1,0 +1,32 @@
+Step 3c: substrate / PML sensitivity of the two-dip results, case low_half (s/lambda0 = 5.0), g in lambda0.
+
+scan (Ls 3, Lp 2): 225 flat-guide modes; one dip T [0.500625, 0.479916, 0.005068], rad 0.014390
+  trapped modes ['b2', 'b1', 'b0']; 'other' = 1 - T(b0, b1, b2) - R, i.e. power not in the three modes of the shallow model
+  g   0.00: P_n M3 0.848707  M2 0.866537 | rad M3 0.068403  M2 0.047018 | other M3 0.068403
+  g   1.00: P_n M3 0.733384  M2 0.744788 | rad M3 0.068982  M2 0.050528 | other M3 0.068982
+  g   6.40: P_n M3 0.000039  M2 0.000289 | rad M3 0.014398  M2 0.028288 | other M3 0.014398
+  g  14.30: P_n M3 0.939528  M2 0.947875 | rad M3 0.050037  M2 0.041399 | other M3 0.050037
+  g  20.00: P_n M3 0.112151  M2 0.114398 | rad M3 0.044895  M2 0.040328 | other M3 0.044895
+  over 0-20 lambda0: rad M3 0.013946-0.070681; rad M2 0.017445-0.051277; max |P_n M3 - P_n M2| 1.78e-02; other M3 0.013946-0.070681
+
+deep (Ls 6, Lp 4): 400 flat-guide modes; one dip T [0.005596, 0.500622, 0.479919, 0.005068], rad 0.008794
+  trapped modes ['b3', 'b2', 'b1', 'b0']; 'other' = 1 - T(b0, b1, b2) - R, i.e. power not in the three modes of the shallow model
+  g   0.00: P_n M3 0.848707  M2 0.861143 | rad M3 0.044922  M2 0.028631 | other M3 0.068401
+  g   1.00: P_n M3 0.733384  M2 0.734204 | rad M3 0.031923  M2 0.032531 | other M3 0.068981
+  g   6.40: P_n M3 0.000039  M2 0.000110 | rad M3 0.011723  M2 0.016067 | other M3 0.014397
+  g  14.30: P_n M3 0.939529  M2 0.937415 | rad M3 0.024915  M2 0.029726 | other M3 0.050036
+  g  20.00: P_n M3 0.112152  M2 0.112928 | rad M3 0.023877  M2 0.022838 | other M3 0.044899
+  over 0-20 lambda0: rad M3 0.011248-0.044922; rad M2 0.011924-0.035699; max |P_n M3 - P_n M2| 1.24e-02; other M3 0.013946-0.070679
+
+deep, beta 6: 400 flat-guide modes; one dip T [0.005234, 0.500622, 0.479919, 0.005068], rad 0.009156
+  trapped modes ['b3', 'b2', 'b1', 'b0']; 'other' = 1 - T(b0, b1, b2) - R, i.e. power not in the three modes of the shallow model
+  g   0.00: P_n M3 0.848707  M2 0.861733 | rad M3 0.046432  M2 0.029599 | other M3 0.068401
+  g   1.00: P_n M3 0.733384  M2 0.734708 | rad M3 0.034299  M2 0.034221 | other M3 0.068981
+  g   6.40: P_n M3 0.000039  M2 0.000115 | rad M3 0.011875  M2 0.016303 | other M3 0.014397
+  g  14.30: P_n M3 0.939529  M2 0.937482 | rad M3 0.026472  M2 0.031428 | other M3 0.050036
+  g  20.00: P_n M3 0.112152  M2 0.113122 | rad M3 0.025105  M2 0.023486 | other M3 0.044899
+  over 0-20 lambda0: rad M3 0.011571-0.046432; rad M2 0.012290-0.037844; max |P_n M3 - P_n M2| 1.30e-02; other M3 0.013946-0.070679
+
+max difference 'deep (Ls 6, Lp 4)' - 'scan (Ls 3, Lp 2)' over 0-20 lambda0: P_n M3 3.74e-06, P_n M2 1.25e-02, rad M3 3.98e-02, rad M2 2.05e-02, other M3 4.44e-06
+
+max difference 'deep, beta 6' - 'scan (Ls 3, Lp 2)' over 0-20 lambda0: P_n M3 3.73e-06, P_n M2 1.21e-02, rad M3 3.73e-02, rad M2 2.01e-02, other M3 4.40e-06
