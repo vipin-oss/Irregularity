@@ -68,11 +68,11 @@ Separate preregistration 31c covers widths 60, 80 and 100. The new `wide_ranking
 | 80 | 0.1986514304 | 0.3510124725 | elliptic > parabolic > triangular |
 | 100 | 0.0004216619 | 0.0141246355 | parabolic > elliptic > triangular |
 
-Files `wide_ranking.csv` (`0c83b1bdfa7ec9ad1af8f7d3c15aa214c9a0943f6`), `wide_ranking_summary.json` (`88103e651106b9ca127f49c461d8c1992768c29`); code commit `8e6c79383f8410dbe1ab6f975c64ee1df576212f`. The elliptic wide cases extend beyond the previously investigated mesh sensitivity range. They are selected supplemental widths and do not overturn the partly supported primary ranking or establish power accuracy.
+Files `wide_ranking.csv` (`0c83b1bdfa7ec9ad1af8f7d3c15aa214c9a0943f`), `wide_ranking_summary.json` (`688103e651106b9ca127f49c461d8c1992768c29`); code commit `8e6c79383f8410dbe1ab6f975c64ee1df576212f`. The elliptic wide cases extend beyond the previously investigated mesh sensitivity range. They are selected supplemental widths and do not overturn the partly supported primary ranking or establish power accuracy.
 
 ### H2 remains a failed preregistered numerical test
 
-The parent triangular interval 30–42 did not support the preregistered edge/apex numerical hypothesis: historical edge-only median difference 0.06487114724, versus apex-plus-edge median difference 0.07211052993 (relative to the first-order model, not a rigorous error bound). The wide selected points do not rescue this hypothesis. The slope-jump derivation is a useful asymptotic mechanism but does not show universal prediction accuracy. The inherited H3 mesh-sensitivity caveat for elliptic edges remains.
+The parent triangular interval 30–42 did not support the preregistered edge/apex numerical hypothesis: historical edge-only median difference 0.06487114724, versus apex-plus-edge median difference 0.07211052993 (relative to the first-order model, not a rigorous error bound). The wide selected points do not rescue this hypothesis. The slope-jump derivation is a useful asymptotic mechanism but does not show universal prediction accuracy. The inherited strong H3 mesh sensitivity prediction was not supported at its tested widths; no mesh ladder was repeated for these new extrema and supplemental wide points.
 
 ## 4. Exact stored optimum and local extrema
 
@@ -98,7 +98,7 @@ The largest absolute changes in position (0.845575309) and power (0.022127355) b
 
 ## 5. Mode convention and accounting
 
-Use the manuscript M_j = tracked branch b_j (M1=b1, M2=b2, M3=b3, M4=b4). There is a correction to the requested description of Paper 2: in the read-only `docs/23_paper2_array_report.md` evidence on its array-pilot branch, the b0,b1,b2 wavenumbers are reported in descending order, not ascending. The actual new exact-optimum run gives sorted ascending Re k = 4.854234946, 5.232341777, 6.570407291 with labels b2,b1,b0 respectively. The array returned by the trapped-mode routine can be ascending while tracked b labels run in the reverse order. Do not identify a mode merely by array index. In this three-mode guide, zero-based ascending indices 0,1,2 correspond to b2,b1,b0; in an n-mode contiguous reverse-labelled list index j maps to b_(n-1-j), but do not dynamically relabel physical branches when the domain admits additional modes. Adopt tracked labels throughout the paper.
+Use the manuscript M_j = tracked branch b_j (M1=b1, M2=b2, M3=b3, M4=b4). There is a correction to the requested description of Paper 2: in the read-only `docs/23_paper2_followup_report.md` evidence on its array-pilot branch, the b0,b1,b2 wavenumbers are reported in descending order, not ascending. The actual new exact-optimum run gives sorted ascending Re k = 4.854234946, 5.232341777, 6.570407291 with labels b2,b1,b0 respectively. The array returned by the trapped-mode routine can be ascending while tracked b labels run in the reverse order. Do not identify a mode merely by array index. In this three-mode guide, zero-based ascending indices 0,1,2 correspond to b2,b1,b0; in an n-mode contiguous reverse-labelled list index j maps to b_(n-1-j), but do not dynamically relabel physical branches when the domain admits additional modes. Adopt tracked labels throughout the paper.
 
 Define power outside the trapped modes as P_out = 1 - sum over the selected trapped modes of (T+R) for a unit-power incident mode. This is an accounting deficit and is not a causal attribution. Paper 2's deeper-substrate evidence (historical, not reproduced here) found a fourth guided branch obscured by the 3h substrate truncation; at the single parabolic optimum approximately 0.0047 of 0.0082 outside the three selected modes was associated with that branch, while partner power was stable to six digits. Refer to power outside the trapped modes instead of assigning its physical destination. This study has not repeated deep-domain accounting for the three shape families.
 
@@ -121,7 +121,7 @@ Geometry-dependent guided-wave scattering and comparing geometric profiles are n
 | Selected supplemental wide-width rankings agree | Supported for those selected points only | `wide_ranking.csv` |
 | First-order squared amplitude quantitatively predicts power near conversion maxima | Not supported | `integral_cases.csv` |
 | Edge/apex estimate improves triangular test over 30–42 (H2) | Not supported; historical preregistered failure retained | parent report; `integral_summary.json` |
-| Singular elliptic edges require careful resolution (H3) | Partly supported by inherited evidence; no new mesh ladder for extrema/wide points | parent report; `wide_ranking_summary.json` |
+| Strong elliptic edge mesh sensitivity (H3) | Not supported at the inherited tested widths; unresolved at refined extrema and supplemental wide points | parent report; `wide_ranking_summary.json` |
 | Independent FEM validates the new shapes | Not supported by new evidence (not run; gate blocked) | `fem_status.md`, `docs/31a_independent_predictions.md` |
 | Missing power is exclusively an outgoing continuum contribution | Not supported | Paper 2 deeper-domain evidence, no new deep-domain run |
 | Specific unambiguous novelty established | Not supported yet | `docs/02_literature.md` |
