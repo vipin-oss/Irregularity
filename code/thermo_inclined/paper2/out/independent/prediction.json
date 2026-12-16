@@ -1,0 +1,47 @@
+{
+ "written_utc": "2026-12-16T18:03:45Z",
+ "cases": [
+  {
+   "case": "low_half",
+   "kind": "first predicted minimum",
+   "g_over_lambda0": 52.5704,
+   "P_expected": 2.3562e-05,
+   "tol": 0.005
+  },
+  {
+   "case": "low_half",
+   "kind": "first predicted maximum",
+   "g_over_lambda0": 60.2777,
+   "P_expected": 0.949576,
+   "tol": 0.005
+  },
+  {
+   "case": "low_r095",
+   "kind": "first predicted maximum",
+   "g_over_lambda0": 15.6407,
+   "P_expected": 0.944142,
+   "tol": 0.005
+  },
+  {
+   "case": "low_r095",
+   "kind": "first predicted minimum",
+   "g_over_lambda0": 6.9546,
+   "P_expected": 0.00017173,
+   "tol": 0.005
+  }
+ ],
+ "meshes": {
+  "coarse": {
+   "hx": 0.17,
+   "nl": 4,
+   "ns": 7,
+   "npml": 4
+  },
+  "fine": {
+   "hx": 0.12,
+   "nl": 6,
+   "ns": 10,
+   "npml": 6
+  }
+ }
+}

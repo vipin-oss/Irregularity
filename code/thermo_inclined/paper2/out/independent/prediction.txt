@@ -1,0 +1,43 @@
+Task A prediction (docs/24): two-dip partner power P(g) from the independent FEM, written 2026-12-16T18:03:45Z, before any two-dip run
+of the independent FEM.  Branch paper2-independent-check (from paper2-array-pilot2 at ce36ce8).
+
+Quantity.  P(g) = |t_b1->b2|^2, partner power after two identical parabolic dips (H0/h = 0.3), g = edge-to-edge gap,
+set A (PZT4 Clevite on CoFe2O4), gamma = 45 deg.  Incident b1, partner b2.
+
+Gaps.  The first predicted minimum and the first predicted maximum of docs/23 section 7, taken from the written
+prediction (two-path model M0, out/followup/prediction_B.txt, commit 7511681):
+  low_half  (Omega 4.956508, s/lambda0 5.0):    minimum g/lambda0 52.5704, maximum g/lambda0 60.2777
+  low_r095  (Omega 5.176652, s/lambda0 4.195):  maximum g/lambda0 15.6407, minimum g/lambda0 6.9546
+lambda0 = 1.078167 h.
+
+Expected P.  The SEM full-trace cascade M3 (sweepB.Full.M3, docs/23 code, Ls = 3 h, PML 2 h, p = 5, epu = 2) evaluated
+at exactly these gaps before this file was written (the SEM is the reference here, not the quantity under test):
+
+| case | kind | g/lambda0 | expected P (SEM M3) | tolerance |
+|---|---|---|---|---|
+| low_half | first predicted minimum | 52.5704 | 2.3562e-05 | 5e-3 |
+| low_half | first predicted maximum | 60.2777 | 0.949576 | 5e-3 |
+| low_r095 | first predicted maximum | 15.6407 | 0.944142 | 5e-3 |
+| low_r095 | first predicted minimum | 6.9546 | 0.00017173 | 5e-3 |
+
+Prediction.  |P_indep - P_SEM| <= 5e-3 (absolute) at every one of the four gaps, on each of the two independent meshes.
+Failure.  The prediction fails if any of the 8 differences (4 gaps x 2 meshes) exceeds 5e-3.  The tolerance will not
+be changed after the run.
+
+Independent FEM.  wp4/indep.py (scikit-fem P3 triangles, quadratic geometry, own typed-in material constants, own
+substrate Ls = 4 h with graded elements and cubic PML Lp = 2.5 h, Floquet-mode ports), driven by the new
+paper2/indep_twodip.py (margin | dip | flat gap | dip | margin, columns condensed and joined with wp4/indep_chain.py).
+The mesh is not derived from the SEM mesh.  Meshes (paper 1, Table "indep", paper/programs/chk2.py):
+  coarse: hx = 0.17 h, nl = 4 layer, ns = 7 substrate, npml = 4 PML element rows, P3
+  fine:   hx = 0.12 h, nl = 6, ns = 10, npml = 6, P3
+
+Expected size of the difference (not a bound).  Paper 1 found one-dip partner differences of 8e-5 (coarse) and
+5.6e-4 (fine) at the set-A lower-pair optimum.  A timing test of the independent port operator (coarse mesh, low_half
+Omega; no dip, no two-dip run) gave k h = 6.56895, 5.23222, 4.85398 for b0, b1, b2 against SEM 6.57070, 5.23259,
+4.85453, so the b1-b2 beat wavenumber differs by about 1.8e-4 /h, a phase of about 0.012 rad over the low_half gap.
+The two codes also truncate the substrate differently (Ls 3 h against 4 h + PML), and docs/23 found P_out changes up to
+6.7e-4 between Ls = 3 and 12 h over 5-50 lambda0.  Expected: |diff| about 1e-3 or less at the maxima and well below
+1e-3 at the minima.  No convergence order will be claimed (the two meshes are not self-similar).
+
+Driver checks (run with the comparison, reported separately, not part of the pass mark): one dip through the driver
+against indep_chain.solve and indep.solve on the same mesh; a flat guide with a 60 lambda0 gap (no conversion expected).
