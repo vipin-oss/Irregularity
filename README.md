@@ -28,7 +28,7 @@ Research workspace of Dr. Vipin Gupta (Department of Mathematics, Gurugram Unive
 | Journal format: Applied Mathematical Modelling (branch q1-amm-format, from q1-audit-corrections): elsarticle review class, numbered references, highlights file, generative-AI declaration | Done except author items listed in paper/submission/AMM_author_items.md (not merged, not submitted) | [paper/submission/AMM_author_items.md](paper/submission/AMM_author_items.md) |
 | BibTeX of all papers cited here | Done | [references.bib](references.bib) |
 
-| Paper 3: comparison of single-dip shapes (`paper3-shapes`) | Predictions committed; parabolic baseline and mesh/flux pilot completed; shape study in progress | [docs/30a_paper3_predictions.md](docs/30a_paper3_predictions.md) |
+| Paper 3: comparison of single-dip shapes (`paper3-shapes`) | Exploratory shape study complete; independent FEM outstanding; not manuscript-ready, not merged | [docs/30_paper3_shapes_report.md](docs/30_paper3_shapes_report.md) |
 
 ## Historical project plan
 
