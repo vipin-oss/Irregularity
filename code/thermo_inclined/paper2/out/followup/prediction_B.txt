@@ -1,0 +1,64 @@
+Task B predictions from one-dip data only, written 2026-12-16T17:37:06+00:00, before any new two-dip computation (branch paper2-array-pilot2).
+Partner power P_n = |t_mn|^2 after two identical dips, g = edge-to-edge gap in lambda0.  Models as in predict_B.py.
+low_r095: Omega = 0.95 x 5.449107 = 5.176652; trapped modes ['b2', 'b1', 'b0']; b2 k h 5.155141, b1 k h 5.490603, b0 k h 6.869618
+  width scan s/lambda0 2-12 (step 0.25): T_b1->b2 from 0.1356 to 0.9737; first crossing of 0.5 at s/lambda0 = 4.194904 (chosen width, rounded to 4.195)
+
+up: Omega 7.592830, s/lambda0 6.75, lambda0/h 0.883002, modes ['b4', 'b3', 'b2', 'b1', 'b0'], incident b3, partner b4
+  one dip: T b4 0.817422, b3 0.009875, b2 0.109719, b1 0.014233, b0 0.000116; rad 0.048633
+  slow mode used in M2f+s: k h = 6.02012+0.01776i (decay length 63.8 lambda0)
+  M0 two-path: period 41.1617 lambda0, value max 0.066097, min 0.005991
+    maxima g/lambda0: 100.1124
+    minima g/lambda0: 120.6933
+  M2f: 6 maxima, 5 minima in 100-140 lambda0
+    maxima (g/lambda0, P): 100.6460, 0.136439; 108.1882, 0.106579; 115.5699, 0.054178; 122.4693, 0.037961; 129.6086, 0.078583; 137.0963, 0.126626
+    minima (g/lambda0, P): 104.5250, 0.025268; 112.3949, 0.006381; 119.1076, 0.000007; 125.3100, 0.000455; 132.6114, 0.013455
+    count over 0-100 lambda0 (range already swept in docs/22, not blind): 13 maxima, 14 minima
+  M2f+s: 6 maxima, 5 minima in 100-140 lambda0
+    maxima (g/lambda0, P): 100.6478, 0.136326; 108.1903, 0.106504; 115.5717, 0.054121; 122.4677, 0.037918; 129.6065, 0.078567; 137.0946, 0.126604
+    minima (g/lambda0, P): 104.5265, 0.025307; 112.3950, 0.006392; 119.1073, 0.000006; 125.3110, 0.000455; 132.6112, 0.013446
+  a-priori size of the non-trapped forward paths left out of M2f: eps = 2.40e-04 (g = 100) to 1.22e-04 (g = 140) in amplitude; power error about 2 |A| eps + eps^2 <= 1.8e-04
+
+low_half: Omega 4.956508, s/lambda0 5.0, lambda0/h 1.078167, modes ['b2', 'b1', 'b0'], incident b1, partner b2
+  one dip: T b2 0.500625, b1 0.479916, b0 0.005068; rad 0.014390
+  slow mode used in M2f+s: k h = 4.32097+0.00278i (decay length 333.4 lambda0)
+  M0 two-path: period 15.4147 lambda0, value max 0.949334, min 0.000036
+    maxima g/lambda0: 60.2777, 75.6924
+    minima g/lambda0: 52.5704, 67.9850
+  M2f: 2 maxima, 2 minima in 50-80 lambda0
+    maxima (g/lambda0, P): 60.0677, 0.946721; 75.8231, 0.956579
+    minima (g/lambda0, P): 52.5786, 0.000001; 67.9728, 0.000109
+  M2f+s: 2 maxima, 2 minima in 50-80 lambda0
+    maxima (g/lambda0, P): 60.1891, 0.950231; 75.7310, 0.957733
+    minima (g/lambda0, P): 52.5584, 0.000016; 67.9771, 0.000273
+  a-priori size of the non-trapped forward paths left out of M2f: eps = 6.86e-03 (g = 50) to 6.06e-03 (g = 80) in amplitude; power error about 2 |A| eps + eps^2 <= 1.3e-02
+
+low_r095: Omega 5.176652, s/lambda0 4.195, lambda0/h 1.078167, modes ['b2', 'b1', 'b0'], incident b1, partner b2
+  one dip: T b2 0.500018, b1 0.467097, b0 0.008734; rad 0.024151
+  slow mode used in M2f+s: k h = 4.53495+0.00069i (decay length 1352.2 lambda0)
+  M0 two-path: period 17.3720 lambda0, value max 0.924876, min 0.000024
+    maxima g/lambda0: 15.6407, 33.0127
+    minima g/lambda0: 6.9546, 24.3267, 41.6987
+  M2f: 2 maxima, 3 minima in 0-50 lambda0
+    maxima (g/lambda0, P): 15.6370, 0.942047; 32.8291, 0.939644
+    minima (g/lambda0, P): 6.9684, 0.000177; 24.3118, 0.000175; 41.6597, 0.000095
+  M2f+s: 2 maxima, 3 minima in 0-50 lambda0
+    maxima (g/lambda0, P): 15.7063, 0.949518; 32.9192, 0.935233
+    minima (g/lambda0, P): 6.9823, 0.000061; 24.3445, 0.000141; 41.6861, 0.000183
+  a-priori size of the non-trapped forward paths left out of M2f: eps = 2.89e-02 (g = 0) to 7.40e-03 (g = 50) in amplitude; power error about 2 |A| eps + eps^2 <= 5.7e-02
+
+Expected accuracy and what counts as failure (fixed before the sweep):
+ up (100-140 lambda0), M2f against the full trace M3:
+   expected: every M2f extremum has an M3 extremum of the same kind within 0.1 lambda0, values within 2e-3 (the
+   docs/22 window 20-100 lambda0 gave 8e-4 in power; eps above is the one-dip estimate of the omitted paths).
+   failure: an M2f maximum or minimum with no M3 extremum of the same kind within 0.5 lambda0, a value differing by
+   more than 5e-3, or a different number of maxima in 100-140 lambda0.
+   M0 (two-path) is expected to fail here (third trapped mode b2); it is listed for comparison only.
+ low_half (50-80 lambda0) and low_r095 (0-50 lambda0), M0 two-path against M3:
+   expected (from the 0-50 lambda0 result of docs/22): minima within 0.2 lambda0, maxima within 0.6 lambda0, maximum
+   values within 0.03 of the predicted value, minimum values below 1e-3.
+   failure: a minimum off by more than 0.5 lambda0 or a maximum off by more than 1.5 lambda0, a maximum value off by
+   more than 0.06, or a minimum value above 1e-2.
+   For low_r095 the half-conversion design rule (two half-converters at a predicted maximum give near-complete
+   conversion, at a predicted minimum near-complete suppression) counts as confirmed at this frequency if the M3
+   maxima exceed 0.9 and the M3 minima stay below 1e-2.
+ M2f and M2f+s are reported beside M0 for the lower pair; no separate pass mark is set for them.
