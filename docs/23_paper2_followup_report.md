@@ -319,7 +319,7 @@ Commits on `paper2-array-pilot2`:
 | efe581f | 2026-12-16 17:27:19 | `prediction_A.txt` (hypotheses before any run) |
 | 7511681 | 2026-12-16 17:39:28 | `predict_B.py`, `prediction_B.txt`, `.json`, `B_width_scan_r095.csv` (before any new two-dip run) |
 | 4dcfb0e | 2026-12-16 17:51:18 | task A code and outputs, `sweepB.py`, task B outputs |
-| (next) | | this report, README status row, Decision log line |
+| d456159 | 2026-12-16 17:53:25 | this report, README status row, Decision log line (this row added in the next commit) |
 
 Python environment: numpy 2.5.3, scipy 1.18.1, pandas, matplotlib installed with pip in the run container. No new
 references were used; no DOI was added.
