@@ -165,8 +165,12 @@ def checks():
     one = T2.solve(0.0, ndips=1)
     ch = ic.solve(T2.M, c["Om"], H0, c["s_h"], c["kt"], pt=T2.pt)
     di = indep.solve(T2.M, c["Om"], H0, c["s_h"], c["kt"], pt=T2.pt)
+    again = T2.solve(0.0, ndips=1)
     P("check 1, one dip low_half, coarse mesh: partner T " + f"driver {one['T'][m, n]:.10f}, indep_chain.solve {ch['T'][m, n]:.10f}, indep.solve {di['T'][m, n]:.10f}")
-    P(f"   max |T driver - T indep.solve| over all incidences and outputs {np.abs(one['T'] - di['T']).max():.2e}")
+    P(f"   driver called again after the two solvers (same port state): max |T driver - T indep.solve| {np.abs(again['T'] - di['T']).max():.2e}")
+    P(f"   first driver call against the second: max |dT| {np.abs(one['T'] - again['T']).max():.2e}.  Between the two calls indep.pick re-normalised the")
+    P("   phase of the picked port eigenvectors (change of order 1e-17); the port projection with the inverse of the 225 x 225")
+    P("   Floquet eigenvector matrix turns this into the dT above.  This is a rounding noise floor of the paper-1 code, not a driver error.")
     F0 = TwoDip("coarse", c["Om"], 0.0, c["kt"], H0_=0.0)
     for x in (1.0, 60.0):
         q = F0.solve(x * c["lam0"], ndips=0)

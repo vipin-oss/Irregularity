@@ -1,0 +1,25 @@
+Task A: two-dip partner power, independent FEM (wp4/indep.py via indep_twodip.py) against the SEM full-trace cascade M3.
+prediction file committed before this run: out/independent/prediction.txt (written 2026-12-16T18:03:45Z)
+
+low_half coarse: Omega 4.956508, s = 5.390836 h, port modes k h indep [4.853977, 5.232221, 6.568953] vs SEM [4.854528, 5.232587, 6.570697]
+   one dip: T b1->b2 indep 0.498289, SEM 0.500625
+   first predicted minimum g/lambda0 52.5704: P indep 0.000064  SEM 0.000024  diff +4.04e-05  (tol 5e-03: within)  outside-trapped indep 0.0325 SEM 0.0337; 276975 dof equiv., 410 columns, cond 4.2e+04
+   first predicted maximum g/lambda0 60.2777: P indep 0.949094  SEM 0.949576  diff -4.82e-04  (tol 5e-03: within)  outside-trapped indep 0.0361 SEM 0.0349; 310050 dof equiv., 459 columns, cond 4.2e+04
+   time 61 s
+low_r095 coarse: Omega 5.176652, s = 4.522911 h, port modes k h indep [5.154508, 5.490017, 6.867357] vs SEM [5.155141, 5.490603, 6.869618]
+   one dip: T b1->b2 indep 0.497823, SEM 0.500018
+   first predicted maximum g/lambda0 15.6407: P indep 0.944481  SEM 0.944142  diff +3.39e-04  (tol 5e-03: within)  outside-trapped indep 0.0540 SEM 0.0542; 112275 dof equiv., 166 columns, cond 4.6e+04
+   first predicted minimum g/lambda0 6.9546: P indep 0.000260  SEM 0.000172  diff +8.85e-05  (tol 5e-03: within)  outside-trapped indep 0.0351 SEM 0.0352; 75150 dof equiv., 111 columns, cond 4.8e+04
+   time 39 s
+low_half fine: Omega 4.956508, s = 5.390836 h, port modes k h indep [4.854473, 5.23255, 6.570506] vs SEM [4.854528, 5.232587, 6.570697]
+   one dip: T b1->b2 indep 0.500785, SEM 0.500625
+   first predicted minimum g/lambda0 52.5704: P indep 0.000027  SEM 0.000024  diff +3.47e-06  (tol 5e-03: within)  outside-trapped indep 0.0325 SEM 0.0337; 575520 dof equiv., 581 columns, cond 3.5e+10
+   first predicted maximum g/lambda0 60.2777: P indep 0.949234  SEM 0.949576  diff -3.42e-04  (tol 5e-03: within)  outside-trapped indep 0.0353 SEM 0.0349; 643830 dof equiv., 650 columns, cond 3.5e+10
+   time 96 s
+low_r095 fine: Omega 5.176652, s = 4.522911 h, port modes k h indep [5.155078, 5.490544, 6.869369] vs SEM [5.155141, 5.490603, 6.869618]
+   one dip: T b1->b2 indep 0.499745, SEM 0.500018
+   first predicted maximum g/lambda0 15.6407: P indep 0.944059  SEM 0.944142  diff -8.24e-05  (tol 5e-03: within)  outside-trapped indep 0.0544 SEM 0.0542; 232980 dof equiv., 235 columns, cond 2.5e+10
+   first predicted minimum g/lambda0 6.9546: P indep 0.000187  SEM 0.000172  diff +1.49e-05  (tol 5e-03: within)  outside-trapped indep 0.0342 SEM 0.0352; 155760 dof equiv., 157 columns, cond 2.7e+10
+   time 63 s
+
+verdict: 8 of 8 comparisons within the written tolerance 5e-3; largest |diff| 4.82e-04

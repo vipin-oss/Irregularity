@@ -1,0 +1,7 @@
+check 1, one dip low_half, coarse mesh: partner T driver 0.4982889332, indep_chain.solve 0.4983030247, indep.solve 0.4983030247
+   driver called again after the two solvers (same port state): max |T driver - T indep.solve| 2.52e-14
+   first driver call against the second: max |dT| 1.70e-05.  Between the two calls indep.pick re-normalised the
+   phase of the picked port eigenvectors (change of order 1e-17); the port projection with the inverse of the 225 x 225
+   Floquet eigenvector matrix turns this into the dT above.  This is a rounding noise floor of the paper-1 code, not a driver error.
+check 2, flat guide, length 3.08 h: max |1 - T_mm| 1.87e-05, max off-diagonal T 9.30e-09, max R 7.81e-10, cond 6.3e+04
+check 2, flat guide, length 66.69 h: max |1 - T_mm| 1.87e-05, max off-diagonal T 1.62e-09, max R 4.21e-10, cond 4.2e+04

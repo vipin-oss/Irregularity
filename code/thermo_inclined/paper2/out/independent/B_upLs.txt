@@ -1,0 +1,62 @@
+Task B: upper pair (case up, b3 -> b4, Omega 7.592830, s/lambda0 6.75), substrate depth Ls = 3, 6, 9, 12 h, PML 2 Ls / 3.
+Full-trace cascade (M3) and direct power accounting of docs/23 section 2.  Fractions of the incident power.  Sensitivity
+study of one discretisation, not a convergence proof.  Prediction written first: out/independent/prediction_B.txt.
+
+Ls 3 h (nS 4, Lp 2.0 h, nP 3): 225 modes; trapped b4 6.94275+1.6e-09i, b3 7.11562-4.4e-14i, b2 7.91583+1.4e-14i, b1 8.88489+4.2e-14i, b0 10.11770+2.6e-14i
+  trapped modes beyond b0..b4: none;  k_lim h = Omega / c_lim = 6.60469
+  slowest-decaying non-trapped forward modes (k h, c/cL = Omega / Re k): 6.0201+0.0178i (1.2612); 6.5809+0.0230i (1.1538); 2.6613+0.0399i (2.8530); 0.0131+0.0490i (580.9013)
+  non-trapped modes with Re k > k_lim (phase speed below c_lim) and |Im k| < 0.05 Re k: none
+  g  100.648 lambda0: partner P 0.136294; P_out (outside b0..b4) 0.080122; deficit (code trapped set) 0.080122; T into further trapped modes -
+      PML 0.048732 (dip1 0.000904, gap 0.047603, dip2 0.000224); end R 0.031367; end L 2.40e-05; closure -6.4e-12; PML share of the deficit 0.608
+      non-guided flux behind dip 2 at x = 0: 0.031367, 5: 0.030170, 20: 0.002530, 100: 0.000054 lambda0
+      largest own fluxes of non-trapped modes at the right port: 3.5216 in 5.7533+0.6096i (c/cL 1.320); 3.2849 in 6.0055+0.4042i (c/cL 1.264); 1.7636 in 5.5460+0.3646i (c/cL 1.369)
+  g  104.527 lambda0: partner P 0.025304; P_out (outside b0..b4) 0.103092; deficit (code trapped set) 0.103092; T into further trapped modes -
+      PML 0.048726 (dip1 0.000904, gap 0.047617, dip2 0.000204); end R 0.054343; end L 2.35e-05; closure -6.7e-12; PML share of the deficit 0.473
+      non-guided flux behind dip 2 at x = 0: 0.054343, 5: 0.052753, 20: 0.001950, 100: 0.000017 lambda0
+      largest own fluxes of non-trapped modes at the right port: 5.3986 in 5.7533+0.6096i (c/cL 1.320); 5.0050 in 6.0055+0.4042i (c/cL 1.264); 3.0385 in 5.5460+0.3646i (c/cL 1.369)
+  (3 s)
+
+Ls 6 h (nS 8, Lp 4.0 h, nP 6): 400 modes; trapped b4 6.94275-4.3e-14i, b3 7.11562-6.5e-15i, b2 7.91583+1.9e-14i, b1 8.88489+3.7e-15i, b0 10.11770-2.4e-14i
+  trapped modes beyond b0..b4: none;  k_lim h = Omega / c_lim = 6.60469
+  slowest-decaying non-trapped forward modes (k h, c/cL = Omega / Re k): 6.0338+0.0044i (1.2584); 6.5988+0.0057i (1.1506); 2.6759+0.0105i (2.8375); 6.0201+0.0177i (1.2613)
+  non-trapped modes with Re k > k_lim (phase speed below c_lim) and |Im k| < 0.05 Re k: none
+  g  100.648 lambda0: partner P 0.136309; P_out (outside b0..b4) 0.079915; deficit (code trapped set) 0.079915; T into further trapped modes -
+      PML 0.048021 (dip1 0.000252, gap 0.047601, dip2 0.000169); end R 0.031867; end L 2.65e-05; closure +5.8e-12; PML share of the deficit 0.601
+      non-guided flux behind dip 2 at x = 0: 0.031867, 5: 0.031566, 20: 0.011641, 100: 0.000348 lambda0
+      largest own fluxes of non-trapped modes at the right port: 95.4459 in 6.1579+0.3359i (c/cL 1.233); 59.8622 in 6.0130+0.3521i (c/cL 1.263); 25.5408 in 5.6816+0.2760i (c/cL 1.336)
+  g  104.527 lambda0: partner P 0.025290; P_out (outside b0..b4) 0.103473; deficit (code trapped set) 0.103473; T into further trapped modes -
+      PML 0.048073 (dip1 0.000252, gap 0.047669, dip2 0.000152); end R 0.055374; end L 2.60e-05; closure +6.1e-12; PML share of the deficit 0.465
+      non-guided flux behind dip 2 at x = 0: 0.055374, 5: 0.055009, 20: 0.019704, 100: 0.000289 lambda0
+      largest own fluxes of non-trapped modes at the right port: 146.0287 in 6.1579+0.3359i (c/cL 1.233); 93.2185 in 6.0130+0.3521i (c/cL 1.263); 45.1604 in 5.6816+0.2760i (c/cL 1.336)
+  (9 s)
+
+Ls 9 h (nS 12, Lp 6.0 h, nP 9): 575 modes; trapped b4 6.94275+8.2e-15i, b3 7.11562+1.0e-14i, b2 7.91583+4.0e-14i, b1 8.88489-1.0e-14i, b0 10.11770-1.0e-14i
+  trapped modes beyond b0..b4: none;  k_lim h = Omega / c_lim = 6.60469
+  slowest-decaying non-trapped forward modes (k h, c/cL = Omega / Re k): 6.0364+0.0020i (1.2578); 6.6021+0.0025i (1.1501); 2.6799+0.0047i (2.8332); 6.0303+0.0078i (1.2591)
+  non-trapped modes with Re k > k_lim (phase speed below c_lim) and |Im k| < 0.05 Re k: none
+  g  100.648 lambda0: partner P 0.136301; P_out (outside b0..b4) 0.079915; deficit (code trapped set) 0.079915; T into further trapped modes -
+      PML 0.046941 (dip1 0.000136, gap 0.046475, dip2 0.000330); end R 0.032945; end L 2.92e-05; closure -2.9e-13; PML share of the deficit 0.587
+      non-guided flux behind dip 2 at x = 0: 0.032945, 5: 0.032682, 20: 0.028249, 100: 0.001228 lambda0
+      largest own fluxes of non-trapped modes at the right port: 367.7399 in 6.2889+0.2575i (c/cL 1.207); 338.6163 in 6.2030+0.2700i (c/cL 1.224); 268.0013 in 6.1064+0.2808i (c/cL 1.243)
+  g  104.527 lambda0: partner P 0.025289; P_out (outside b0..b4) 0.103473; deficit (code trapped set) 0.103473; T into further trapped modes -
+      PML 0.047089 (dip1 0.000136, gap 0.046646, dip2 0.000306); end R 0.056356; end L 2.86e-05; closure -4.9e-12; PML share of the deficit 0.455
+      non-guided flux behind dip 2 at x = 0: 0.056356, 5: 0.056052, 20: 0.048541, 100: 0.000487 lambda0
+      largest own fluxes of non-trapped modes at the right port: 580.7427 in 6.2889+0.2575i (c/cL 1.207); 538.7437 in 6.2030+0.2700i (c/cL 1.224); 426.5868 in 6.1064+0.2808i (c/cL 1.243)
+  (21 s)
+
+Ls 12 h (nS 16, Lp 8.0 h, nP 12): 750 modes; trapped b4 6.94275+3.6e-14i, b3 7.11562-4.9e-15i, b2 7.91583+1.8e-14i, b1 8.88489-1.1e-14i, b0 10.11770-3.8e-14i
+  trapped modes beyond b0..b4: none;  k_lim h = Omega / c_lim = 6.60469
+  slowest-decaying non-trapped forward modes (k h, c/cL = Omega / Re k): 6.0373+0.0011i (1.2577); 6.6032+0.0014i (1.1499); 2.6815+0.0026i (2.8315); 6.0338+0.0044i (1.2584)
+  non-trapped modes with Re k > k_lim (phase speed below c_lim) and |Im k| < 0.05 Re k: none
+  g  100.648 lambda0: partner P 0.136297; P_out (outside b0..b4) 0.079915; deficit (code trapped set) 0.079915; T into further trapped modes -
+      PML 0.045314 (dip1 0.000084, gap 0.044662, dip2 0.000568); end R 0.034569; end L 3.28e-05; closure +1.5e-10; PML share of the deficit 0.567
+      non-guided flux behind dip 2 at x = 0: 0.034569, 5: 0.034171, 20: 0.032062, 100: 0.002136 lambda0
+      largest own fluxes of non-trapped modes at the right port: 3614.7806 in 6.3457+0.2172i (c/cL 1.197); 3103.5899 in 6.2890+0.2280i (c/cL 1.207); 2356.7463 in 6.2254+0.2375i (c/cL 1.220)
+  g  104.527 lambda0: partner P 0.025289; P_out (outside b0..b4) 0.103473; deficit (code trapped set) 0.103473; T into further trapped modes -
+      PML 0.045593 (dip1 0.000084, gap 0.044981, dip2 0.000528); end R 0.057847; end L 3.23e-05; closure +3.5e-12; PML share of the deficit 0.441
+      non-guided flux behind dip 2 at x = 0: 0.057847, 5: 0.057454, 20: 0.054663, 100: 0.001201 lambda0
+      largest own fluxes of non-trapped modes at the right port: 5898.6842 in 6.3457+0.2172i (c/cL 1.197); 5104.3418 in 6.2890+0.2280i (c/cL 1.207); 3858.3540 in 6.2254+0.2375i (c/cL 1.220)
+  (38 s)
+
+g 100.648 lambda0: max |P_out(Ls) - P_out(Ls 3)| = 2.07e-04; max |partner(Ls) - partner(Ls 3)| = 1.53e-05
+g 104.527 lambda0: max |P_out(Ls) - P_out(Ls 3)| = 3.81e-04; max |partner(Ls) - partner(Ls 3)| = 1.59e-05

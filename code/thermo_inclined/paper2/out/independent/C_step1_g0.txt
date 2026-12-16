@@ -1,0 +1,30 @@
+Task C: docs/22 open question 1.  Free plate, scalar SH, taper 45 deg, mesh of plate_cascade.py (p 8, hx 0.4, ny 3, corner (3, 0.3)).
+Max absolute difference of the flux-normalised complex t and r over the propagating thick-plate modes, and of the powers.
+Prediction written first: out/independent/prediction_C.txt.
+
+depth 0.25 h, 270 kHz (Omega 4.3625), g 0.00 h: full - direct |dt,dr| 8.9e-07 (dP 9.8e-07); full - direct(mirror-symmetric mesh) 6.0e-13 (dP 2.9e-13); direct - direct(sym) 8.9e-07; mesh asymmetry about the centre: original 2.2e-02, rebuilt 2.2e-16
+   element edges nearest the centre, distance to the centre: left [0.0, 0.004725, 0.01575, 0.0525], right [0.0, 0.00675, 0.0225, 0.075]
+depth 0.25 h, 270 kHz (Omega 4.3625), g 0.10 h: full - direct |dt,dr| 4.2e-08 (dP 3.7e-08); full - direct(mirror-symmetric mesh) 2.6e-10 (dP 2.4e-10); direct - direct(sym) 4.2e-08; mesh asymmetry about the centre: original 2.2e-02, rebuilt 9.0e-03
+depth 0.25 h, 270 kHz (Omega 4.3625), g 1.00 h: full - direct |dt,dr| 7.5e-08 (dP 3.9e-08); full - direct(mirror-symmetric mesh) 4.8e-08 (dP 2.5e-08); direct - direct(sym) 3.9e-08; mesh asymmetry about the centre: original 2.3e-02, rebuilt 2.2e-16
+   (4 s)
+depth 0.25 h, 367 kHz (Omega 5.9297), g 0.00 h: full - direct |dt,dr| 9.2e-07 (dP 1.0e-06); full - direct(mirror-symmetric mesh) 7.3e-13 (dP 2.5e-13); direct - direct(sym) 9.2e-07; mesh asymmetry about the centre: original 2.2e-02, rebuilt 2.2e-16
+depth 0.25 h, 367 kHz (Omega 5.9297), g 0.10 h: full - direct |dt,dr| 6.5e-08 (dP 2.8e-08); full - direct(mirror-symmetric mesh) 3.3e-10 (dP 1.8e-10); direct - direct(sym) 6.5e-08; mesh asymmetry about the centre: original 2.2e-02, rebuilt 9.0e-03
+depth 0.25 h, 367 kHz (Omega 5.9297), g 1.00 h: full - direct |dt,dr| 2.2e-07 (dP 8.6e-08); full - direct(mirror-symmetric mesh) 1.4e-07 (dP 5.1e-08); direct - direct(sym) 9.5e-08; mesh asymmetry about the centre: original 2.3e-02, rebuilt 2.2e-16
+   (4 s)
+depth 0.25 h, 450 kHz (Omega 7.2708), g 0.00 h: full - direct |dt,dr| 1.1e-06 (dP 7.0e-07); full - direct(mirror-symmetric mesh) 4.3e-13 (dP 2.0e-13); direct - direct(sym) 1.1e-06; mesh asymmetry about the centre: original 2.2e-02, rebuilt 2.2e-16
+depth 0.25 h, 450 kHz (Omega 7.2708), g 0.10 h: full - direct |dt,dr| 5.4e-08 (dP 2.6e-08); full - direct(mirror-symmetric mesh) 4.2e-10 (dP 1.7e-10); direct - direct(sym) 5.3e-08; mesh asymmetry about the centre: original 2.2e-02, rebuilt 9.0e-03
+depth 0.25 h, 450 kHz (Omega 7.2708), g 1.00 h: full - direct |dt,dr| 1.6e-07 (dP 6.3e-08); full - direct(mirror-symmetric mesh) 1.0e-07 (dP 4.1e-08); direct - direct(sym) 5.7e-08; mesh asymmetry about the centre: original 2.3e-02, rebuilt 2.2e-16
+   (4 s)
+depth 0.75 h, 270 kHz (Omega 4.3625), g 0.00 h: full - direct |dt,dr| 3.8e-13 (dP 1.5e-13); full - direct(mirror-symmetric mesh) 3.8e-13 (dP 1.5e-13); direct - direct(sym) 0.0e+00; mesh asymmetry about the centre: original 2.2e-16, rebuilt 2.2e-16
+   element edges nearest the centre, distance to the centre: left [0.0, 0.010125, 0.03375, 0.1125], right [0.0, 0.010125, 0.03375, 0.1125]
+depth 0.75 h, 270 kHz (Omega 4.3625), g 0.10 h: full - direct |dt,dr| 1.3e-08 (dP 5.0e-09); full - direct(mirror-symmetric mesh) 1.3e-08 (dP 5.0e-09); direct - direct(sym) 0.0e+00; mesh asymmetry about the centre: original 9.0e-03, rebuilt 9.0e-03
+depth 0.75 h, 270 kHz (Omega 4.3625), g 1.00 h: full - direct |dt,dr| 2.8e-07 (dP 3.3e-08); full - direct(mirror-symmetric mesh) 2.8e-07 (dP 3.3e-08); direct - direct(sym) 0.0e+00; mesh asymmetry about the centre: original 4.4e-16, rebuilt 4.4e-16
+   (4 s)
+depth 0.75 h, 367 kHz (Omega 5.9297), g 0.00 h: full - direct |dt,dr| 4.1e-13 (dP 3.8e-13); full - direct(mirror-symmetric mesh) 4.1e-13 (dP 3.8e-13); direct - direct(sym) 0.0e+00; mesh asymmetry about the centre: original 2.2e-16, rebuilt 2.2e-16
+depth 0.75 h, 367 kHz (Omega 5.9297), g 0.10 h: full - direct |dt,dr| 1.8e-08 (dP 1.0e-08); full - direct(mirror-symmetric mesh) 1.8e-08 (dP 1.0e-08); direct - direct(sym) 0.0e+00; mesh asymmetry about the centre: original 9.0e-03, rebuilt 9.0e-03
+depth 0.75 h, 367 kHz (Omega 5.9297), g 1.00 h: full - direct |dt,dr| 3.4e-07 (dP 2.4e-07); full - direct(mirror-symmetric mesh) 3.4e-07 (dP 2.4e-07); direct - direct(sym) 0.0e+00; mesh asymmetry about the centre: original 4.4e-16, rebuilt 4.4e-16
+   (4 s)
+depth 0.75 h, 450 kHz (Omega 7.2708), g 0.00 h: full - direct |dt,dr| 3.7e-13 (dP 2.6e-13); full - direct(mirror-symmetric mesh) 3.7e-13 (dP 2.6e-13); direct - direct(sym) 0.0e+00; mesh asymmetry about the centre: original 2.2e-16, rebuilt 2.2e-16
+depth 0.75 h, 450 kHz (Omega 7.2708), g 0.10 h: full - direct |dt,dr| 1.9e-08 (dP 5.9e-09); full - direct(mirror-symmetric mesh) 1.9e-08 (dP 5.9e-09); direct - direct(sym) 0.0e+00; mesh asymmetry about the centre: original 9.0e-03, rebuilt 9.0e-03
+depth 0.75 h, 450 kHz (Omega 7.2708), g 1.00 h: full - direct |dt,dr| 3.6e-07 (dP 6.8e-08); full - direct(mirror-symmetric mesh) 3.6e-07 (dP 6.8e-08); direct - direct(sym) 0.0e+00; mesh asymmetry about the centre: original 4.4e-16, rebuilt 4.4e-16
+   (4 s)
