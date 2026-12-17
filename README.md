@@ -31,6 +31,7 @@ Research workspace of Dr. Vipin Gupta (Department of Mathematics, Gurugram Unive
 | Paper 3: comparison of single-dip shapes (`paper3-shapes`) | Exploratory shape study complete; independent FEM outstanding; not manuscript-ready, not merged | [docs/30_paper3_shapes_report.md](docs/30_paper3_shapes_report.md) |
 
 | Paper 3 follow-up (`paper3-independent`) | First-order ranking and local extrema checks complete; independent FEM blocked by dependency installation; no manuscript-ready claim | [docs/31_paper3_independent_report.md](docs/31_paper3_independent_report.md) |
+| Paper 3 sensitivity follow-up (`paper3-independent`) | Fixed-extrema and deeper-domain checks complete; wide/upper batches partial after environment disconnect; FEM still blocked | [docs/32_paper3_sensitivity_report.md](docs/32_paper3_sensitivity_report.md) |
 
 ## Historical project plan
 
