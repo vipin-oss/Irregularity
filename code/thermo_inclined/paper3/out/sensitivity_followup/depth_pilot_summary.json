@@ -1,0 +1,23 @@
+{
+  "parabolic": {
+    "max_abs_partner_change": 2.66264473691713e-07,
+    "partner_stable": true,
+    "b3_material": true,
+    "b3_change_6_to_12": -1.7686403206716543e-05,
+    "outside_change_6_to_12": 1.768689413512558e-05
+  },
+  "triangular": {
+    "max_abs_partner_change": 5.3967971739288245e-06,
+    "partner_stable": true,
+    "b3_material": true,
+    "b3_change_6_to_12": -3.3380518899695085e-06,
+    "outside_change_6_to_12": 3.3107009677802064e-06
+  },
+  "elliptic": {
+    "max_abs_partner_change": 5.454531894377723e-06,
+    "partner_stable": true,
+    "b3_material": true,
+    "b3_change_6_to_12": -2.9278971077485554e-05,
+    "outside_change_6_to_12": 2.9341092243854484e-05
+  }
+}
