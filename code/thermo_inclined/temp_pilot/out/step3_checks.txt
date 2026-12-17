@@ -1,0 +1,8 @@
+control: 20 C, r = 1.0847314614, s/lambda0 = 9.707198: partner 0.9089145782; paper-1 value 0.9089145782; difference -6.67e-13; recip defect 4.4e-10
+
+best points: reciprocity defect |T - T^T| (wp4/core.solve, scan mesh) and energy balance from a direct global solve (fe2d.Dip2D + fe2d.scatter, scan mesh, incident b1)
+ T  seed  r        s/l0     partner(SEM)  partner(direct)  recip     outside(SEM)  outside(1-guided,direct)  PML absorbed  non-guided end flux  sum(direct)  closure in-out-abs
+  20  ref 1.0847   9.7072  0.90891458    0.90890733      4.4e-10  0.002239      0.002239                  0.000163      +0.002076            0.002239     +4.1e-15
+  20    1 1.0840   9.7000  0.90889135    0.90888374      4.6e-10  0.002234      0.002234                  0.000163      +0.002071            0.002234     +3.1e-15
+  70    1 1.1140   9.8000  0.89355789    0.89355789      4.9e-10  0.002349      0.002349                  0.000163      +0.002186            0.002349     -1.8e-15
+ 120    1 1.1500   9.8000  0.87376310    0.87376310      3.1e-10  0.002542      0.002542                  0.000167      +0.002375            0.002542     +7.1e-15

@@ -1,0 +1,26 @@
+Temperature pilot, Step 3: frequency re-tuning (r and s/lambda0), set-B layer, one-dip SEM, H0/h 0.3, scan mesh.
+Substrate CoFe2O4, layer density and permeability, c_L, rho0, lambda0 fixed (no temperature data).
+Grid r = 1.00..1.25 step 0.01, s/lambda0 = 5.0..15.0 step 0.5; refinement step 0.002 in r, 0.1 in s/lambda0.
+
+Flat-guide step: r values skipped for the SEM (trapped count not 4, or b1/b2 MAC < 0.9 vs previous r):
+ 20 C: none
+   trapped counts over the grid: [4]; smallest MAC b1 0.9997, b2 0.9997; gap k_b1-k_b2 h 0.3818..0.5558
+ 70 C: none
+   trapped counts over the grid: [4]; smallest MAC b1 0.9997, b2 0.9997; gap k_b1-k_b2 h 0.3827..0.5851
+ 120 C: none
+   trapped counts over the grid: [4]; smallest MAC b1 0.9998, b2 0.9998; gap k_b1-k_b2 h 0.3881..0.6163
+
+ T(C)  point            r        s/lambda0  partner T12   left in b1   reflected   outside      n   recip
+   20  grid max         1.0900     9.500   0.908501    0.086781     8.59e-08    0.002289   4   3.4e-10
+   20  refined max 1    1.0840     9.700   0.908891    0.086291     6.92e-08    0.002234   4   4.6e-10
+       grid local maxima (value, r, s): 0.9085 (1.09, 9.5); 0.0833 (1.25, 15.0, edge)
+   70  grid max         1.1100    10.000   0.893101    0.101849     1.09e-07    0.002351   4   5.9e-10
+   70  refined max 1    1.1140     9.800   0.893558    0.101508     1.49e-07    0.002349   4   4.9e-10
+       grid local maxima (value, r, s): 0.8931 (1.11, 10.0); 0.0089 (1.25, 15.0, edge)
+  120  grid max         1.1500    10.000   0.873018    0.121852     5.88e-08    0.002593   4   3.2e-10
+  120  refined max 1    1.1500     9.800   0.873763    0.121276     4.96e-08    0.002542   4   3.1e-10
+       grid local maxima (value, r, s): 0.8730 (1.15, 10.0)
+
+ 70 C: best r 1.1140 (shift +0.0300 vs 20 C best r 1.0840), s/lambda0 9.800; partner 0.893558 vs 20 C best 0.908891 (difference -0.0153, ratio 0.9831); fixed-r best width (Step 2) 0.883375 -> outcome (b) partly recovered
+ 120 C: best r 1.1500 (shift +0.0660 vs 20 C best r 1.0840), s/lambda0 9.800; partner 0.873763 vs 20 C best 0.908891 (difference -0.0351, ratio 0.9614); fixed-r best width (Step 2) 0.827551 -> outcome (b) partly recovered
+ step 7 rule: 120 C best 0.873763 >= 0.85

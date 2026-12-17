@@ -1,0 +1,44 @@
+{
+ "20": [
+  {
+   "seed": 1,
+   "move": 0,
+   "rc": 1.09,
+   "sc": 9.5,
+   "best_r": 1.084,
+   "best_s": 9.7,
+   "best": 0.9088913487,
+   "edge": false,
+   "n_r": 11,
+   "domain_edge": false
+  }
+ ],
+ "70": [
+  {
+   "seed": 1,
+   "move": 0,
+   "rc": 1.11,
+   "sc": 10.0,
+   "best_r": 1.114,
+   "best_s": 9.8,
+   "best": 0.8935578856,
+   "edge": false,
+   "n_r": 11,
+   "domain_edge": false
+  }
+ ],
+ "120": [
+  {
+   "seed": 1,
+   "move": 0,
+   "rc": 1.15,
+   "sc": 10.0,
+   "best_r": 1.15,
+   "best_s": 9.8,
+   "best": 0.8737630979,
+   "edge": false,
+   "n_r": 11,
+   "domain_edge": false
+  }
+ ]
+}

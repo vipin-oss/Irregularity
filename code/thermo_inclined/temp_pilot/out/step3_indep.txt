@@ -1,0 +1,6 @@
+Independent scikit-fem FEM (wp4/indep.py, unchanged; set-B layer at T built from the table file) vs SEM (wp4/core.solve, scan mesh), one dip H0/h 0.3, incident b1, partner b2.
+  20 C 20 C reference (paper-1 point)   r 1.0847 s/l0 9.7072 coarse: SEM 0.908915, indep 0.910068, diff +1.15e-03; indep left in b1 0.085159, reflected 8.0e-09, outside 0.002255 (SEM 0.002239); port k rel. diff 6.0e-04; recip 9.5e-05; 50175 dof, 23 s
+  20 C 20 C reference (paper-1 point)   r 1.0847 s/l0 9.7072 fine  : SEM 0.908915, indep 0.909462, diff +5.47e-04; indep left in b1 0.086193, reflected 5.6e-08, outside 0.001766 (SEM 0.002239); port k rel. diff 6.8e-05; recip 3.3e-04; 105270 dof, 60 s
+ 120 C 120 C best point                 r 1.1500 s/l0 9.8000 coarse: SEM 0.873763, indep 0.875376, diff +1.61e-03; indep left in b1 0.119726, reflected 9.7e-09, outside 0.002565 (SEM 0.002542); port k rel. diff 6.9e-04; recip 1.0e-04; 50850 dof, 24 s
+ 120 C 120 C best point                 r 1.1500 s/l0 9.8000 fine  : SEM 0.873763, indep 0.874027, diff +2.64e-04; indep left in b1 0.121028, reflected 3.3e-07, outside 0.002522 (SEM 0.002542); port k rel. diff 7.9e-05; recip 3.6e-04; 106260 dof, 65 s
+peak memory 2.50 GB
