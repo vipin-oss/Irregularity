@@ -1,0 +1,21 @@
+{
+  "cases": 3,
+  "ranking": "parabolic>triangular>elliptic",
+  "expected_order": "parabolic>elliptic>triangular",
+  "differences": {
+    "parabolic-triangular": 0.6156818112982296,
+    "parabolic-elliptic": 0.9700576865952563,
+    "triangular-elliptic": 0.35437587529702663
+  },
+  "partner": {
+    "parabolic": 0.970573135032595,
+    "triangular": 0.3548913237343653,
+    "elliptic": 0.0005154484373387009
+  },
+  "parabola_gate_difference": 3.4029445927785673e-12,
+  "reciprocity": {
+    "parabolic": 0.00021619164942443536,
+    "triangular": 7.90507566273968e-05,
+    "elliptic": 1.1989864253910201e-06
+  }
+}
