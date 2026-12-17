@@ -1,0 +1,57 @@
+Task A prediction (docs/26), written 2026-12-17T03:18:35Z, before any independent-FEM run of this task.
+Branch paper2-robustness (from paper2-independent-check at b29e459).  P = |t_inc->partner|^2 after two identical
+parabolic dips, H0/h = 0.3, set A, gamma 45 deg.  Expected values: SEM full-trace cascade M3 (sweepB.Full.M3, scan mesh,
+Ls 3 h, PML 2 h), evaluated at exactly these gaps before this file was written.  The SEM is the reference here.
+Independent FEM: indep_twodip.TwoDip (unchanged), meshes 'coarse' (hx 0.17 h, 4/7/4 rows, P3) and 'fine' (hx 0.12 h, 6/10/6).
+
+A(a) slope points.  Gap = first predicted minimum of M0 (out/followup/prediction_B.txt) + one quarter of the beat period
+2 pi / |k_b1 - k_b2| (SEM flat-guide wavenumbers), so that P is near one half of the maximum.
+| case | first predicted min (g/lambda0) | beat period (lambda0) | slope gap g/lambda0 | expected P (SEM M3) | P / M0 maximum | tolerance |
+|---|---|---|---|---|---|---|
+| low_half | 52.5704 | 15.4147 | 56.4240 | 0.467465 | 0.492 | 5e-03 |
+| low_r095 | 6.9546 | 17.3720 | 11.2976 | 0.461212 | 0.499 | 5e-03 |
+
+Prediction A(a).  |P_indep - P_SEM| <= 5e-3 at both slope gaps on both meshes.  Failure: any of the 4 differences above
+5e-3.  The tolerance will not be changed after the run.
+Expected size (estimate, not a bound).  On a slope dP/dphi is about P_max / 2 = 0.47 per radian of beat phase.  The
+port wavenumbers of docs/24 give a b1-b2 beat wavenumber error (indep - SEM) of +1.85e-4 /h (coarse, low_half),
++1.8e-5 /h (fine, low_half), +4.7e-5 /h (coarse, low_r095), +4e-6 /h (fine, low_r095).  Over the gap (60.8 h for
+low_half, 12.2 h for low_r095) this is a phase of 1.1e-2, 1.1e-3, 5.7e-4 and 5e-5 rad, so |diff| about 5e-3 (coarse,
+low_half: at or just above the tolerance, P_indep expected higher since the slope rises with g), 5e-4, 3e-4 and below
+1e-4.  The phase error inside the two dips adds to this and was not estimated.
+
+A(b) upper pair b3 -> b4 (case up, Omega 7.592830, s/lambda0 6.75, lambda0 0.883002 h), gaps of docs/23 section 6:
+| gap kind | g/lambda0 | expected P (SEM M3) | tolerance |
+|---|---|---|---|
+| first maximum | 100.648 | 0.136294 | 5e-03 |
+| first minimum | 104.527 | 0.025304 | 5e-03 |
+
+SEM flat-guide k h used to pick the independent port modes: b4 6.942747, b3 7.115619, b2 7.915833, b1 8.884886, b0 10.117696.
+Prediction A(b).  |P_indep - P_SEM| <= 5e-3 at both gaps, coarse mesh first.  Failure: a difference above 5e-3.
+Not estimated beforehand: the size of the beat-phase error at Omega 7.59 (the independent ports were not computed for
+this frequency before this file).  The gap is about 89 h, so a beat wavenumber error of 1e-4 /h already gives 9e-3 rad;
+at an extremum this enters only at second order.
+Resource rule (written now): the sandbox for this task is taken as 2 CPUs and about 8 GB.  The run is single-threaded.
+If the coarse run needs a peak resident memory above 7 GB or more than 60 min of wall time for one gap, it is stopped
+and the measured memory and time are reported; the problem is not made smaller.  The fine mesh is run only if the
+coarse run stays within these limits.
+
+A(c) one dip against two dips on the coarse mesh (docs/24 section 6, item 3).
+Observation (docs/24): coarse one-dip partner T differs from the SEM by -2.3e-3 (low_half) and -2.2e-3 (low_r095), while
+the two-dip maxima differ by only -4.8e-4 and +3.4e-4.
+Hypothesis H-c.  A two-dip maximum of the two-path model is P_max = T_mn (|t_mm| + |t_nn|)^2.  For a lossless two-mode
+junction |t_mm| = |t_nn| = sqrt(1 - T_mn), so P_max = 4 T_mn (1 - T_mn), which is stationary at T_mn = 1/2.  A half-
+converter therefore passes an error in T_mn to the two-dip maximum only at second order, provided the error in T_mn
+is accompanied by the opposite change in the through amplitudes (as power conservation demands).
+Test (can fail).  Insert the independent one-dip t-matrix (same driver, ndips = 1) into the M0 maximum formula and
+compare with the same formula evaluated with the SEM one-dip t-matrix:
+| case | SEM one-dip T_mn | SEM |t_mm|, |t_nn| | M0 maximum from SEM one-dip t |
+|---|---|---|---|
+| low_half | 0.500625 | 0.692760, 0.684301 | 0.949334 |
+| low_r095 | 0.500018 | 0.683445, 0.676586 | 0.924876 |
+
+Prediction H-c.  On the coarse mesh, |P_max(M0, indep one-dip t) - P_max(M0, SEM one-dip t)| <= 1e-3 for both cases,
+that is less than half of the one-dip difference of about 2.3e-3.  H-c is refuted if either difference exceeds 1e-3.
+Reported beside it (no pass mark): the same on the fine mesh, the first-order part alone (only T_mn replaced, through
+amplitudes kept at the SEM values), and the observed two-dip maximum differences of docs/24.
+
