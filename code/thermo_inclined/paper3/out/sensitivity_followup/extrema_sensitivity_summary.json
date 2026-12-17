@@ -1,0 +1,10 @@
+{
+  "cases": 22,
+  "max_abs_delta": 2.8034596765702524e-05,
+  "stable_count": 22,
+  "by_shape": {
+    "elliptic": 2.8034596765702524e-05,
+    "parabolic": 4.131179960564779e-06,
+    "triangular": 8.671183006292438e-06
+  }
+}
