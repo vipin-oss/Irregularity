@@ -1,0 +1,35 @@
+Task B(a) prediction (docs/27), set B at a second frequency, from one-dip data only; written 2026-12-17T05:45:57Z, before any two-dip run
+at this frequency.  Branch paper2-closure.  P = |t_b1->b2|^2 after two identical dips, g = edge-to-edge gap in lambda0.
+Related results seen before this file: the docs/26 set-B result at r_B (all four criteria passed, SEM only).
+Set B layer constants as built by common6.tang_cao(20) (compare paper 1, Table 'mat', set B column):
+  c11 139.10, c12 75.44, c13 77.61, c33 126.44, c44 27.84, c66 31.83 GPa; e31 -5.496, e33 15.082, e15 11.328 C/m2; eps11 7.712, eps33 6.623 nF/m; mu11 5.0, mu33 5.0 uN/A2; rho 7609.2
+Choice of frequency: r2 = 0.95 r_B = 0.95 x 1.084731 = 1.030495 (Omega = 5.615277).  Reasons: (1) it is the example given in the
+task and the same relative step as the second set-A frequency of docs/23 (r = 0.95); (2) it lies below r_B, further from the
+set-B M1/M2 avoided crossing (paper 1: 1.21 Omega0), so b1 and b2 keep their identity; (3) a check of the trapped modes only
+(no scattering run) at 0.90, 0.95 and 1.05 r_B gave four trapped modes in each case, with b1 and b2 trapped.
+trapped forward modes (index from the largest k): b3 k h 5.151181, b2 k h 5.731328, b1 k h 6.246485, b0 k h 7.396521
+width scan s/lambda0 2-12 (step 0.25): T_b1->b2 from 0.0668 to 0.8731
+first crossing of 0.5 at s/lambda0 = 6.059345 (chosen width, rounded to 6.059)
+
+setB2: Omega 5.615277, s/lambda0 6.059, lambda0/h 1.078167, modes ['b3', 'b2', 'b1', 'b0'], incident b1, partner b2
+  one dip: T b3 0.005142, b2 0.499958, b1 0.486645, b0 0.002552; rad 0.005702
+  slow mode used in M2f+s: k h = 4.46693+0.01293i (decay length 71.7 lambda0)
+  M0 two-path: period 11.3124 lambda0, value max 0.973639, min 0.000000
+    maxima g/lambda0: 8.6875, 19.9999, 31.3123, 42.6247
+    minima g/lambda0: 3.0313, 14.3437, 25.6561, 36.9685, 48.2809
+  M2f: 4 maxima, 5 minima in 0-50 lambda0
+    maxima (g/lambda0, P): 8.6349, 0.977457; 19.9633, 0.970551; 31.3201, 0.969077; 42.6354, 0.971089
+    minima (g/lambda0, P): 3.0314, 0.000011; 14.3491, 0.000000; 25.6685, 0.000007; 36.9765, 0.000004; 48.2744, 0.000002
+  M2f+s: 4 maxima, 5 minima in 0-50 lambda0
+    maxima (g/lambda0, P): 8.6629, 0.974728; 19.9477, 0.973411; 31.3284, 0.966459; 42.6359, 0.973405
+    minima (g/lambda0, P): 3.0270, 0.000024; 14.3540, 0.000002; 25.6635, 0.000004; 36.9810, 0.000005; 48.2706, 0.000002
+  a-priori size of the non-trapped forward paths left out of M2f: eps = 9.20e-03 (g = 0) to 1.13e-03 (g = 50) in amplitude; power error about 2 |A| eps + eps^2 <= 1.8e-02
+
+What counts as failure (fixed before the sweep; the criteria of docs/26 section 3 = docs/23 section 7, unchanged):
+ M0 two-path against the SEM full-trace cascade M3 (sweep 0-50 lambda0, step 0.02 lambda0, extrema refined):
+   C1 position of every predicted minimum within 0.5 lambda0 of an M3 minimum;
+   C2 position of every predicted maximum within 1.5 lambda0 of an M3 maximum;
+   C3 every matched M3 maximum value within 0.06 of the predicted M0 maximum value;
+   C4 every M3 minimum in 0-50 lambda0 below 1e-2.
+ The rule holds for set B at this second frequency if C1-C4 all pass.  M2f is judged against the same criteria and reported beside M0.
+ Expected (not a pass mark): minima within 0.2 lambda0, maxima within 0.6 lambda0, maximum values within 0.03, minima below 1e-3.
