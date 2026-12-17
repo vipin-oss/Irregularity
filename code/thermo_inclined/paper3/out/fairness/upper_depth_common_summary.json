@@ -1,0 +1,28 @@
+{
+  "triangular": {
+    "width": 58.59023385770698,
+    "partner_3h": 0.3548913237343653,
+    "partner_4_5h": 0.3552176130721336,
+    "absolute_power_change": 0.00032628933776829294,
+    "partner_stable": true,
+    "reciprocity_3h": 7.90507566273968e-05,
+    "reciprocity_4_5h": 1.5110247658656206e-07,
+    "reciprocity_change": -7.889965415081024e-05,
+    "reciprocity_decreased": true,
+    "partner_reciprocity_3h": 7.90507566273968e-05,
+    "partner_reciprocity_4_5h": 1.5110247658656206e-07
+  },
+  "elliptic": {
+    "width": 58.59023385770698,
+    "partner_3h": 0.0005154484373387009,
+    "partner_4_5h": 0.0005074516705139741,
+    "absolute_power_change": 7.996766824726787e-06,
+    "partner_stable": true,
+    "reciprocity_3h": 1.1989864253910201e-06,
+    "reciprocity_4_5h": 2.289425338544704e-09,
+    "reciprocity_change": -1.1966970000524754e-06,
+    "reciprocity_decreased": true,
+    "partner_reciprocity_3h": 1.1481422178163773e-07,
+    "partner_reciprocity_4_5h": 2.1590931462405621e-10
+  }
+}
