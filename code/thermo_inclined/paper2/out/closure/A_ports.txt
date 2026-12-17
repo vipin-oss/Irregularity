@@ -1,0 +1,19 @@
+Task A(a), port wavenumbers only (no two-dip run).  Upper pair, Omega 7.592830.  Written 2026-12-17T05:36:14Z.
+SEM cross-sections (wp4/core.Problem, unchanged): flat-guide k h of the trapped modes.
+  scan {'p': 5, 'nL': 2, 'nS': 4, 'nP': 3, 'Ls': 3.0, 'Lp': 2.0}: b4 6.942747, b3 7.115619, b2 7.915833, b1 8.884886, b0 10.117696
+  p6x {'p': 6, 'nL': 3, 'nS': 9, 'nP': 6, 'Ls': 4.5, 'Lp': 3.0}: b4 6.942841, b3 7.115704, b2 7.915837, b1 8.884967, b0 10.118312
+  p7x {'p': 7, 'nL': 3, 'nS': 9, 'nP': 6, 'Ls': 4.5, 'Lp': 3.0}: b4 6.942842, b3 7.115704, b2 7.915837, b1 8.884968, b0 10.118312
+  p8x {'p': 8, 'nL': 4, 'nS': 9, 'nP': 6, 'Ls': 4.5, 'Lp': 3.0}: b4 6.942842, b3 7.115704, b2 7.915837, b1 8.884968, b0 10.118312
+
+Independent FEM ports (wp4/indep.Ports, unchanged; Ls 4 h, Lp 2.5 h as in indep.Model), modes picked by the SEM scan k:
+| mesh | hx | rows layer/substrate/PML (total) | face dofs | b3-b4 | b2-b4 | b3-b4 minus SEM p8 | b2-b4 minus SEM p8 | time | peak RSS |
+|---|---|---|---|---|---|---|---|---|---|
+| finest | 0.085 | 7/10/5 (22) | 330 | 0.172925 | 0.973228 | +6.22e-05 | +2.33e-04 | 5 s | 0.47 GB |
+     k h: b4 6.942532, b3 7.115457, b2 7.915760, b1 8.884672, b0 10.117307; forward quasi-guided modes 5, picks distinct True
+| xf1 | 0.085 | 8/12/6 (26) | 390 | 0.172893 | 0.973108 | +3.08e-05 | +1.13e-04 | 8 s | 0.47 GB |
+     k h: b4 6.942683, b3 7.115576, b2 7.915791, b1 8.884785, b0 10.117733; forward quasi-guided modes 5, picks distinct True
+| xf2 | 0.085 | 9/14/6 (29) | 435 | 0.172879 | 0.973059 | +1.69e-05 | +6.37e-05 | 11 s | 0.47 GB |
+     k h: b4 6.942748, b3 7.115627, b2 7.915807, b1 8.884842, b0 10.117946; forward quasi-guided modes 5, picks distinct True
+SEM scan: b3-b4 minus p8 +9.59e-06, b2-b4 minus p8 +9.00e-05
+SEM p6x: b3-b4 minus p8 -1.34e-08, b2-b4 minus p8 +1.21e-07
+SEM p7x: b3-b4 minus p8 -3.92e-10, b2-b4 minus p8 +1.92e-09

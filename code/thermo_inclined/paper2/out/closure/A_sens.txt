@@ -1,0 +1,5 @@
+Sensitivity of the docs/26 SEM reference (scan mesh, M3) at the two upper gaps to the flat-guide wavenumber of each
+trapped mode in the gap only (dips unchanged); central differences, step 1e-06 /h.  dP/dk in h (P per unit change of k h).
+Written 2026-12-17T05:36:14Z.  These are properties of the reference model; no independent or refined-SEM run is involved.
+first maximum g/lambda0 100.648 (g = 88.8724 h): P 0.136294 (M3 check 0.136294); dP/dk: b4 +0.4010, b3 -0.2664, b2 -0.3019, b1 +0.1806, b0 -0.0062; sum +7.1e-03
+first minimum g/lambda0 104.527 (g = 92.2976 h): P 0.025304 (M3 check 0.025304); dP/dk: b4 +0.9844, b3 -1.1997, b2 +0.2109, b1 -0.0011, b0 +0.0026; sum -2.9e-03

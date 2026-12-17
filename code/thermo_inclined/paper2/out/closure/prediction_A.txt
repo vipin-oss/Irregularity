@@ -1,0 +1,67 @@
+Task A prediction (docs/27), written 2026-12-17T05:37:34Z, BEFORE any two-dip run of this task (independent FEM on xf1 and xf2, and the
+refined SEM).  Before this file only port wavenumbers (A_ports.txt) and the gap-phase sensitivity of the docs/26 SEM reference
+(A_sens.txt) were computed.  The docs/26 upper-pair results (coarse to finest) were seen before this file: this prediction
+is built on them.  The new meshes and the refined SEM two-dip values have not been seen.
+
+1. New independent meshes (rows added across the cross-section first, hx kept at 0.085 h; Ls 4 h, Lp 2.5 h unchanged):
+   finest: hx 0.085, rows layer 7, substrate 10, PML 5 (total 22), face dofs 330; beat b3-b4 error +6.22e-05 /h, b2-b4 error +2.33e-04 /h against SEM p = 8
+   xf1: hx 0.085, rows layer 8, substrate 12, PML 6 (total 26), face dofs 390; beat b3-b4 error +3.08e-05 /h, b2-b4 error +1.13e-04 /h against SEM p = 8
+   xf2: hx 0.085, rows layer 9, substrate 14, PML 6 (total 29), face dofs 435; beat b3-b4 error +1.69e-05 /h, b2-b4 error +6.37e-05 /h against SEM p = 8
+   SEM scan mesh (the docs/26 reference): b3-b4 error +9.59e-06, b2-b4 error +9.00e-05 /h against SEM p = 8.
+
+2. Correlation from docs/26 (four meshes, coarse to finest) between the b2-b4 beat error and the P difference.
+   Form A (as found in docs/26): P_indep - P_SEM(scan) = c_A d24_indep, d24 measured against SEM p = 8 (converged k).
+   Form B: P_indep - P_SEM(scan) = c_B (d24_indep - d24_scan), i.e. the reference's own b2-b4 error (+9.0e-5 /h) taken off.
+   Both fitted through the origin by least squares over the four docs/26 meshes, separately at each gap:
+   first maximum, form A: per-mesh ratios -12.6, -12.5, -11.9, -8.8; c_A = -12.61
+   first maximum, form B: per-mesh ratios -12.9, -14.8, -14.4, -14.3; c_B = -12.88
+   first minimum, form A: per-mesh ratios -2.1, -3.4, -3.7, -3.2; c_A = -2.17
+   first minimum, form B: per-mesh ratios -2.2, -4.1, -4.4, -5.3; c_B = -2.21
+
+3. Gap-phase sensitivity of the reference (A_sens.txt): the part of the difference that the wavenumber errors cause in the
+   flat gap, dP = sum_j (dP/dk_j)(k_indep,j - k_scan,j), dP/dk_j already containing the gap length.  It leaves out every error
+   inside the two dips (one-dip t-matrix, port projection at the dip edges).
+   first maximum, docs/26 meshes (gap-phase estimate / observed difference): coarse -2.17e-03 / -6.35e-02; fine -2.28e-04 / -7.16e-03; finer -1.67e-04 / -6.23e-03; finest -5.73e-05 / -2.04e-03
+   first minimum, docs/26 meshes (gap-phase estimate / observed difference): coarse -1.02e-03 / -1.07e-02; fine -8.86e-05 / -1.96e-03; finer -7.91e-05 / -1.92e-03; finest -3.28e-05 / -7.50e-04
+   Finding written now (from these numbers, before the new runs): the gap-phase part is one to two orders of magnitude smaller
+   than the observed differences on every docs/26 mesh.  So if the docs/26 correlation is real, it does not act through the
+   phase accumulated in the gap; the beat error and the remaining difference would both be symptoms of the cross-section
+   resolution, and the difference itself would sit in the dips (one-dip t-matrix) or at the ports.  This is not tested here.
+
+4. Prediction A(a): P_indep - P_SEM(scan, docs/26 reference values 0.136294 and 0.025304) on the new meshes.
+   Primary: form A (the docs/26 correlation).  Secondary: form B, and the gap-phase part alone.
+| mesh | gap | form A: c_A d24 | form A range (per-mesh ratios) | form B: c_B (d24 - d24_scan) | gap-phase part |
+|---|---|---|---|---|---|
+| xf1 | first maximum | -1.42e-03 | -1.42e-03 to -9.87e-04 | -2.92e-04 | -2.03e-05 |
+| xf1 | first minimum | -2.45e-04 | -4.15e-04 to -2.41e-04 | -5.02e-05 | -2.02e-05 |
+| xf2 | first maximum | -8.03e-04 | -8.04e-04 to -5.58e-04 | +3.39e-04 | -3.68e-06 |
+| xf2 | first minimum | -1.38e-04 | -2.34e-04 to -1.36e-04 | +5.82e-05 | -1.36e-05 |
+
+5. Prediction A(b): change of the SEM reference when it is refined in the scattering as well (p7e2: p = 7, epu 2;
+   p6e3: p = 6, epu 3; cross-section nL 3, nS 9, nP 6, Ls 4.5 h, Lp 3 h).  Two parts:
+   (i) flat-guide wavenumbers in the gap, from the sensitivity: listed below; (ii) the dip blocks (element order, element length
+   inside the dips, deeper substrate): not estimated.  Information seen before this file: the one-dip b3 -> b4 conversion of p7e2
+   (0.816880, timing test, one dip only) differs from the scan value 0.817422 by -5.4e-4.  Form A of the correlation does not apply
+   to the SEM (its d24 is 9e-5 /h, inside the data range only as an extrapolation); form B gives the value listed.
+   p7e2, first maximum: gap-phase part +2.48e-05; form B +1.16e-03
+   p7e2, first minimum: gap-phase part -6.39e-06; form B +1.99e-04
+   p6e3, first maximum: gap-phase part +2.47e-05; form B +1.16e-03
+   p6e3, first minimum: gap-phase part -6.35e-06; form B +1.99e-04
+   Expected (not a pass mark): the gap-phase part is below 1e-4, so any change of the SEM larger than about 3e-4 comes from the
+   dip blocks.  The size of that part is not predicted; it is the quantity A(b) measures.
+
+6. Pass marks and what a failure means (fixed now; the docs/26 tolerance 5e-3 is not changed and is reported as well).
+   T1 (asked): |P_indep - P_SEM(scan)| < 1e-3 at both gaps, on xf1 and on xf2.
+   T2: |P_indep - P_SEM(p7e2)| < 1e-3 at both gaps on xf2 (the most refined pair of the two codes).
+   T3 (test of the docs/26 correlation, form A): on xf1 and xf2 the observed difference against the scan reference lies inside the
+       form-A range of item 4 widened by 5e-4 at each end.  A miss means the beat error does not predict the difference.
+   Expected outcome (not a pass mark): form A gives -1.4e-3 (range -1.4e-3 to -1.0e-3) at the maximum on xf1 and -8.0e-4
+   (range -8.0e-4 to -5.6e-4) on xf2, so T1 is expected to fail at the maximum on xf1 and to pass, narrowly, on xf2; the
+   minimum is expected to pass on both.  Form B would instead give |diff| below 4e-4 on both meshes; the two forms are
+   told apart by the sign at the xf2 maximum (form A negative, form B positive).
+   What a failure would mean.  T1 failing while T2 passes: the remaining difference sits in the docs/26 SEM reference (scan mesh),
+   not in the independent code.  T2 failing: at least one of the two codes is not converged at the 1e-3 level at this point, and
+   the upper-pair agreement stays at the 5e-3 level of docs/26.  T3 failing: the docs/26 correlation does not hold beyond its four
+   meshes, and the cause of the mesh dependence remains unidentified.  No outcome changes a tolerance.
+Resource rule (written now): each run single-threaded; if one mesh needs a peak resident memory above 7 GB or more than
+60 min for one gap it is stopped and the measured memory and time are reported; the problem is not made smaller.
