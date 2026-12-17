@@ -1,0 +1,44 @@
+Temperature pilot, Step 1: flat guide (SAFE), set-B layer (Tang and Cao, corrected Table I) at 20-120 C.
+Input table: tang_cao_tableI_full_corrected.csv (11 rows, T = 20-120 C); units assumed c 1e10 N/m2, e C/m2, eps^S/eps0 (as the paper-1 set-B table; 20 and 120 C rows identical to it).
+Fixed, no temperature data: substrate CoFe2O4, layer density 7609.2 kg/m3 and permeability, c_L, rho0, lambda0.
+Omega0 (x12, set A) 5.449107, lambda0 1.078167 h; r = 1.0847314614 (paper 1, set B, M1 -> M2 optimum); Omega = 5.910818; scan mesh {'p': 5, 'nL': 2, 'nS': 4, 'nP': 3, 'Ls': 3.0, 'Lp': 2.0, 'beta': 3.0, 'epu': 2.0, 'margin': 1.0}
+
+ T(C)  n  k_b1 h      k_b2 h      dk h        dk/dk(20)   trapped k h (b0..)                      nearest untrapped mode k h (|Im k|/Re k, PML frac)
+   20  4  6.599655  6.148622  0.451032  1.000000  7.791413, 6.599655, 6.148622, 5.488175   5.1105+0.0310i (6.1e-03, 0.52)
+   30  4  6.585724  6.132922  0.452802  1.003924  7.774471, 6.585724, 6.132922, 5.478545   5.1105+0.0312i (6.1e-03, 0.52)
+   40  4  6.571887  6.115650  0.456237  1.011541  7.755816, 6.571887, 6.115650, 5.469336   5.1104+0.0314i (6.2e-03, 0.52)
+   50  4  6.557843  6.096621  0.461222  1.022592  7.735341, 6.557843, 6.096621, 5.460380   4.7370+0.0262i (5.5e-03, 0.11)
+   60  4  6.540400  6.070153  0.470248  1.042604  7.706643, 6.540400, 6.070153, 5.449440   4.7262+0.0219i (4.6e-03, 0.10)
+   70  4  6.516219  6.036532  0.479687  1.063533  7.671256, 6.516219, 6.036532, 5.434146   4.7151+0.0172i (3.6e-03, 0.12)
+   80  4  6.500740  6.011733  0.489006  1.084194  7.644596, 6.500740, 6.011733, 5.424675   4.7086+0.0147i (3.1e-03, 0.13)
+   90  4  6.485524  5.988502  0.497022  1.101967  7.619756, 6.485524, 5.988502, 5.415478   4.7034+0.0131i (2.8e-03, 0.15)
+  100  4  6.472203  5.968461  0.503743  1.116866  7.598320, 6.472203, 5.968461, 5.407187   4.6996+0.0124i (2.6e-03, 0.18)
+  110  4  6.460030  5.950931  0.509098  1.128741  7.579644, 6.460030, 5.950931, 5.399422   4.6966+0.0120i (2.6e-03, 0.20)
+  120  4  6.449520  5.936831  0.512689  1.136701  7.564726, 6.449520, 5.936831, 5.392740   4.6945+0.0120i (2.6e-03, 0.21)
+
+delta_k(120 C)/delta_k(20 C) - 1 = +13.670 %  (largest |change| over the range 13.670 %)
+criterion 1, |change| >= 2 %: pass
+criterion 2, trapped-mode count constant over 20-120 C (counts [4]): pass
+MAC check of b1, b2 between neighbouring temperatures (> 0.9, same index): ok (smallest 0.999877)
+smallest PML fraction margin: trapped modes have PML fraction <= 3.89e-05 (limit 0.05)
+STEP 1 VERDICT: PASS, Step 2 may run
+
+Context only (no pass mark): the same table at r = 1 (Omega0 of set A), scan mesh
+   20  n 4  dk h 0.555840  dk/dk(20) 1.000000  lowest trapped k h 4.963804; nearest untrapped 4.3203+0.0136i
+   30  n 4  dk h 0.557654  dk/dk(20) 1.003264  lowest trapped k h 4.955838; nearest untrapped 4.3189+0.0141i
+   40  n 4  dk h 0.561248  dk/dk(20) 1.009728  lowest trapped k h 4.948200; nearest untrapped 4.3175+0.0147i
+   50  n 4  dk h 0.566459  dk/dk(20) 1.019103  lowest trapped k h 4.940760; nearest untrapped 4.3161+0.0154i
+   60  n 4  dk h 0.575776  dk/dk(20) 1.035865  lowest trapped k h 4.931590; nearest untrapped 4.3146+0.0164i
+   70  n 4  dk h 0.585091  dk/dk(20) 1.052624  lowest trapped k h 4.918960; nearest untrapped 4.3131+0.0176i
+   80  n 4  dk h 0.594276  dk/dk(20) 1.069149  lowest trapped k h 4.911054; nearest untrapped 4.3122+0.0184i
+   90  n 4  dk h 0.601950  dk/dk(20) 1.082955  lowest trapped k h 4.903455; nearest untrapped 4.3115+0.0192i
+  100  n 4  dk h 0.608251  dk/dk(20) 1.094290  lowest trapped k h 4.896606; nearest untrapped 4.3110+0.0198i
+  110  n 4  dk h 0.613142  dk/dk(20) 1.103089  lowest trapped k h 4.890218; nearest untrapped 4.3107+0.0202i
+  120  n 4  dk h 0.616284  dk/dk(20) 1.108743  lowest trapped k h 4.884774; nearest untrapped 4.3104+0.0206i
+
+Mesh context (no pass mark): r = 1.0847, finer WP3 mesh wp4/core.FINE at 20 and 120 C
+   20  n 4  k_b1 h 6.599665  k_b2 h 6.148640  dk h 0.451024
+  120  n 4  k_b1 h 6.449527  k_b2 h 5.936848  dk h 0.512679
+ fine mesh: delta_k(120)/delta_k(20) - 1 = +13.670 % (scan mesh +13.670 %)
+
+run time 7.4 s
