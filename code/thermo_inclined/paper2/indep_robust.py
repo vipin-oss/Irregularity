@@ -23,6 +23,9 @@ import sweepB as SB                # docs/23 SEM cascade (M3), unchanged
 OUT = os.path.join(HERE, "out", "robustness"); os.makedirs(OUT, exist_ok=True)
 PREDB = json.load(open(os.path.join(HERE, "out", "followup", "prediction_B.json")))
 TOL = 5e-3
+# Added after the coarse and fine upper-pair runs (see out/robustness/prediction_A_addendum.txt): the two finest meshes of
+# paper 1, Table "longfem" (paper/programs/chk9_long_fem.py), inserted into the driver's mesh table in memory only.
+EXTRA_MESHES = {"finer": dict(hx=0.10, nl=6, ns=9, npml=5), "finest": dict(hx=0.085, nl=7, ns=10, npml=5)}
 
 
 def now(): return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
@@ -180,6 +183,7 @@ def up(mesh):
     pred = json.load(open(os.path.join(OUT, "prediction_A.json"))); L = []; res = []
     def P(s=""): L.append(s); print(s, flush=True)
     P(f"Task A(b): independent FEM, upper pair b3 -> b4, mesh {mesh} (prediction out/robustness/prediction_A.txt, written {pred['written_utc']}).")
+    if mesh in EXTRA_MESHES: IT.MESHES.setdefault(mesh, EXTRA_MESHES[mesh])
     c = case_obj("up"); t0 = time.time()
     T2 = IT.TwoDip(mesh, c["Om"], c["s_h"], c["kt"]); tb = time.time() - t0
     kI = T2.pt.k[T2.idx].real; kS = np.array(c["kt"]) * 2 * np.pi

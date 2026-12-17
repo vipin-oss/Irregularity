@@ -1,0 +1,19 @@
+Task A(b) addendum, written 2026-12-17T03:29:19Z, AFTER the coarse and fine upper-pair runs (A_up_coarse.txt, A_up_fine.txt)
+and BEFORE any run on the two meshes named here.  It is therefore not blind with respect to the coarse and fine results.
+
+Observed so far (tolerance 5e-3, unchanged): coarse -6.35e-2 (maximum) and -1.07e-2 (minimum); fine -7.16e-3 and
+-1.96e-3.  The independent port wavenumbers at Omega 7.5928 differ from the SEM by -7e-3 to -2e-2 /h (coarse) and
+-2.7e-4 to -2.4e-3 /h (fine).  The beat wavenumber errors (indep - SEM) are, coarse / fine: b3-b4 +1.7e-3 / +1.6e-4 /h,
+b2-b4 +4.9e-3 / +4.8e-4 /h; over the 89 h gap the fine b2-b4 error is a phase of about 0.04 rad.  Paper 1 (Table
+"longfem") found the same behaviour for the long one-dip case of this pair: coarse -3.8e-2, finer +3.1e-4, finest
++5.4e-4 against the SEM.
+
+Added runs: the two finest meshes of paper 1, Table "longfem" (paper/programs/chk9_long_fem.py), used as they are:
+  finer : hx 0.100 h, 6/9/5 element rows (layer/substrate/PML), P3
+  finest: hx 0.085 h, 7/10/5, P3
+Expectation (not a bound): P3 dispersion error falls roughly as hx^6, so the fine-mesh beat error of 4.8e-4 /h should
+fall to about 1e-4 (finer) and 6e-5 /h (finest), a phase of 1e-2 and 5e-3 rad over the gap, giving |diff| about
+2e-3 and 1e-3.
+Prediction: |P_indep - P_SEM| <= 5e-3 at both gaps on both added meshes.  Failure: a difference above 5e-3 on either.
+The tolerance is not changed.  The SEM reference (scan mesh) is itself not refined here; a remaining difference of
+order 1e-3 cannot be assigned to one of the two codes.
