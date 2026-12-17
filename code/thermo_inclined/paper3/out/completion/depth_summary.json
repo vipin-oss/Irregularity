@@ -1,0 +1,125 @@
+{
+  "new": [
+    {
+      "width": 4.0,
+      "shape": "parabolic",
+      "partner_3h": 0.34224936894196717,
+      "partner_12h": 0.3422457133899584,
+      "absolute_partner_change": 3.6555520087633298e-06,
+      "partner_stable": true,
+      "power_outside_3h": 0.021328969276712136,
+      "b3_power_12h": 0.007760995452497237,
+      "share": 0.3638710971828825,
+      "material": true,
+      "power_outside_12h": 0.01356742770308636
+    },
+    {
+      "width": 4.0,
+      "shape": "triangular",
+      "partner_3h": 0.21774189868248883,
+      "partner_12h": 0.21773922401995813,
+      "absolute_partner_change": 2.67466253070503e-06,
+      "partner_stable": true,
+      "power_outside_3h": 0.01614669116427003,
+      "b3_power_12h": 0.0064099549905347365,
+      "share": 0.3969825721767016,
+      "material": true,
+      "power_outside_12h": 0.009736256169698754
+    },
+    {
+      "width": 4.0,
+      "shape": "elliptic",
+      "partner_3h": 0.4412722396484612,
+      "partner_12h": 0.4412634867717482,
+      "absolute_partner_change": 8.75287671298075e-06,
+      "partner_stable": true,
+      "power_outside_3h": 0.02148593020580531,
+      "b3_power_12h": 0.007244374679434009,
+      "share": 0.33716830549308224,
+      "material": true,
+      "power_outside_12h": 0.01424113701832526
+    },
+    {
+      "width": 24.0,
+      "shape": "parabolic",
+      "partner_3h": 0.24356046065094508,
+      "partner_12h": 0.24354401682513252,
+      "absolute_partner_change": 1.6443825812562096e-05,
+      "partner_stable": true,
+      "power_outside_3h": 0.0010496608403359276,
+      "b3_power_12h": 0.0006076057916495833,
+      "share": 0.5788591593596353,
+      "material": true,
+      "power_outside_12h": 0.00044225103118252033
+    },
+    {
+      "width": 24.0,
+      "shape": "triangular",
+      "partner_3h": 0.08681521842367435,
+      "partner_12h": 0.08682342073981097,
+      "absolute_partner_change": 8.202316136629584e-06,
+      "partner_stable": true,
+      "power_outside_3h": 0.0006154226908453369,
+      "b3_power_12h": 3.7968686846637176e-05,
+      "share": 0.06169529887577571,
+      "material": false,
+      "power_outside_12h": 0.0005773883068292168
+    },
+    {
+      "width": 24.0,
+      "shape": "elliptic",
+      "partner_3h": 0.8020414729315768,
+      "partner_12h": 0.8020281909329997,
+      "absolute_partner_change": 1.3281998577086007e-05,
+      "partner_stable": true,
+      "power_outside_3h": 0.0021235965199045354,
+      "b3_power_12h": 0.000556783874482525,
+      "share": 0.26218910667058104,
+      "material": true,
+      "power_outside_12h": 0.0015665602385846755
+    }
+  ],
+  "recomputed_parent_9_915": [
+    {
+      "width": 9.915,
+      "shape": "parabolic",
+      "partner_3h": 0.9875556802573751,
+      "partner_12h": 0.9875554139929014,
+      "absolute_partner_change": 2.66264473691713e-07,
+      "partner_stable": true,
+      "power_outside_3h": 0.008160880036389132,
+      "b3_power_12h": 0.004660047014285555,
+      "share": 0.57102260951105,
+      "material": true,
+      "power_outside_12h": 0.0035008332268969145
+    },
+    {
+      "width": 9.915,
+      "shape": "triangular",
+      "partner_3h": 0.8478940878459612,
+      "partner_12h": 0.8478886910487873,
+      "absolute_partner_change": 5.3967971739288245e-06,
+      "partner_stable": true,
+      "power_outside_3h": 0.0028352145859076474,
+      "b3_power_12h": 0.0008701721714203037,
+      "share": 0.30691580656556633,
+      "material": true,
+      "power_outside_12h": 0.001964980102340212
+    },
+    {
+      "width": 9.915,
+      "shape": "elliptic",
+      "partner_3h": 0.9211155145026798,
+      "partner_12h": 0.9211209690345742,
+      "absolute_partner_change": 5.454531894377723e-06,
+      "partner_stable": true,
+      "power_outside_3h": 0.012788819147356047,
+      "b3_power_12h": 0.006932310092364354,
+      "share": 0.5420602177955997,
+      "material": true,
+      "power_outside_12h": 0.005856545416508954
+    }
+  ],
+  "stable": 6,
+  "material": 5
+}
