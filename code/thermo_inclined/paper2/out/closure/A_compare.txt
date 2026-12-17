@@ -1,0 +1,29 @@
+Task A comparison (closure_A.py report), against out/closure/prediction_A.txt (written 2026-12-17T05:37:34Z).
+
+A(b) SEM refined in the scattering, change of P against the docs/26 scan reference:
+   p7e2 first maximum: P 0.137702 (scan 0.136294), change +1.41e-03; predicted from the wavenumbers +2.48e-05 (sensitivity), +1.16e-03 (correlation); remainder (dips) +1.38e-03
+   p7e2 first minimum: P 0.025596 (scan 0.025304), change +2.91e-04; predicted from the wavenumbers -6.39e-06 (sensitivity), +1.99e-04 (correlation); remainder (dips) +2.98e-04
+   p6e3 first maximum: P 0.137699 (scan 0.136294), change +1.41e-03; predicted from the wavenumbers +2.47e-05 (sensitivity), +1.16e-03 (correlation); remainder (dips) +1.38e-03
+   p6e3 first minimum: P 0.025595 (scan 0.025304), change +2.91e-04; predicted from the wavenumbers -6.35e-06 (sensitivity), +1.99e-04 (correlation); remainder (dips) +2.97e-04
+   p7e2 minus p6e3: first maximum +2.39e-06, first minimum +4.55e-07
+
+A(a) independent FEM, P_indep minus the SEM (scan reference of docs/26 | p7e2 | p6e3):
+| mesh | rows (l/s/p) | gap | P indep | diff scan | diff p7e2 | diff p6e3 | predicted (correlation; sensitivity) |
+|---|---|---|---|---|---|---|---|
+| coarse | 4/7/4 | first maximum | 0.072788 | -6.35e-02 | -6.49e-02 | -6.49e-02 | (docs/26 mesh) |
+| coarse | 4/7/4 | first minimum | 0.014558 | -1.07e-02 | -1.10e-02 | -1.10e-02 | (docs/26 mesh) |
+| fine | 6/10/6 | first maximum | 0.129136 | -7.16e-03 | -8.57e-03 | -8.56e-03 | (docs/26 mesh) |
+| fine | 6/10/6 | first minimum | 0.023345 | -1.96e-03 | -2.25e-03 | -2.25e-03 | (docs/26 mesh) |
+| finer | 6/9/5 | first maximum | 0.130068 | -6.23e-03 | -7.63e-03 | -7.63e-03 | (docs/26 mesh) |
+| finer | 6/9/5 | first minimum | 0.023382 | -1.92e-03 | -2.21e-03 | -2.21e-03 | (docs/26 mesh) |
+| finest | 7/10/5 | first maximum | 0.134257 | -2.04e-03 | -3.44e-03 | -3.44e-03 | (docs/26 mesh) |
+| finest | 7/10/5 | first minimum | 0.024555 | -7.50e-04 | -1.04e-03 | -1.04e-03 | (docs/26 mesh) |
+| xf1 | 8/12/6 | first maximum | 0.137911 | +1.62e-03 | +2.09e-04 | +2.12e-04 | -1.42e-03; -2.03e-05 |
+| xf1 | 8/12/6 | first minimum | 0.024932 | -3.72e-04 | -6.63e-04 | -6.63e-04 | -2.45e-04; -2.02e-05 |
+| xf2 | 9/14/6 | first maximum | 0.292818 | +1.57e-01 | +1.55e-01 | +1.55e-01 | -8.03e-04; -3.68e-06 |
+| xf2 | 9/14/6 | first minimum | 0.169047 | +1.44e-01 | +1.43e-01 | +1.43e-01 | -1.38e-04; -1.36e-05 |
+
+T1 |diff scan| < 1e-3 at both gaps: xf1 FAIL, xf2 FAIL
+T2 |diff p7e2| < 1e-3 at both gaps on xf2: FAIL
+T3 correlation range (widened by 5e-4): xf1 FAIL, xf2 FAIL
+docs/26 tolerance 5e-3 against the scan reference: xf1 within, xf2 EXCEEDS

@@ -1,0 +1,22 @@
+Task A(a) diagnosis of the two extra meshes, written 2026-12-17T05:44:03Z, AFTER the xf1 and xf2 two-dip results were seen.
+Port projection of the independent code: amplitudes and the port conditions use inv(Wf) and inv(Wb), the inverses of the forward and
+backward Floquet eigenvector matrices of one flat element column (indep_twodip.TwoDip.solve, formulae of indep_chain.solve).
+cond(W) in the 2-norm; column-scaled = with unit columns (shows that the size is not an artefact of the normalisation).
+
+| rows l/s/p | face dofs | cond Wf | cond Wb | cond Wb, column-scaled |
+|---|---|---|---|---|
+| 7/10/5 | 330 | 1.2e+13 | 8.2e+14 | 8.2e+14 |
+| 8/10/5 | 345 | 1.2e+13 | 7.8e+15 | 7.6e+15 |
+| 7/12/5 | 360 | 2.9e+13 | 7.1e+17 | 9.1e+17 |
+| 8/12/5 | 375 | 3.0e+13 | 8.3e+17 | 5.3e+17 |
+| 9/14/5 | 420 | 1.3e+14 | 5.6e+17 | 2.7e+18 |
+| 7/10/6 | 345 | 2.3e+13 | 1.0e+16 | 1.1e+16 |
+| 8/12/6 | 390 | 3.7e+13 | 3.0e+17 | 4.8e+17 |
+| 9/14/6 | 435 | 5.7e+13 | 1.7e+18 | 8.4e+17 |
+
+Checks of each independent two-dip run (one-dip partner against the SEM scan value 0.817422; reflection; power outside the trapped modes):
+| mesh | one-dip T indep | minus SEM | R at max | outside at max | cond(system) |
+|---|---|---|---|---|---|
+| finest | 0.817964 | +5.42e-04 | 1.9e-06 | 0.0800 | 5.6e+04 |
+| xf1 | 0.833929 | +1.65e-02 | 7.1e-04 | 0.0792 | 1.9e+11 |
+| xf2 | 0.875250 | +5.78e-02 | 1.6e-01 | -0.1849 | 5.9e+14 |

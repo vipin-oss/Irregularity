@@ -1,0 +1,12 @@
+Task A(a): independent FEM, upper pair b3 -> b4, mesh xf1 {'hx': 0.085, 'nl': 8, 'ns': 12, 'npml': 6} (prediction out/closure/prediction_A.txt, written 2026-12-17T05:37:34Z).
+blocks built in 86 s, face dofs 390, peak RSS 0.22 GB
+   b4: SEM 6.942747 -> indep 6.942683; nearest other 0.173 /h
+   b3: SEM 7.115619 -> indep 7.115576; nearest other 0.173 /h
+   b2: SEM 7.915833 -> indep 7.915791; nearest other 0.800 /h
+   b1: SEM 8.884886 -> indep 8.884785; nearest other 0.969 /h
+   b0: SEM 10.117696 -> indep 10.117733; nearest other 1.233 /h
+   picks distinct True; forward quasi-guided modes 5
+one dip: T b3->b4 indep 0.833929, SEM scan 0.817422
+first maximum g/lambda0 100.648: P indep 0.137911, SEM scan 0.136294, diff +1.62e-03; outside-trapped 0.0792; R 7.1e-04; 1212 columns, 1418430 dof equiv., cond 1.9e+11; 68 s, peak RSS 0.22 GB
+first minimum g/lambda0 104.527: P indep 0.024932, SEM scan 0.025304, diff -3.72e-04; outside-trapped 0.1148; R 1.7e-03; 1252 columns, 1465230 dof equiv., cond 1.9e+11; 73 s, peak RSS 0.22 GB
+total wall time 227 s, peak resident memory 0.22 GB (single thread)

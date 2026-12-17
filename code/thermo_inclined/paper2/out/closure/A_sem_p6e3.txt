@@ -1,0 +1,6 @@
+Task A(b): SEM refined in the scattering, p6e3: {'p': 6, 'nL': 3, 'nS': 9, 'nP': 6, 'Ls': 4.5, 'Lp': 3.0, 'beta': 3.0, 'epu': 3.0, 'margin': 1.0} (prediction out/closure/prediction_A.txt, written 2026-12-17T05:37:34Z).
+modes ['b4', 'b3', 'b2', 'b1', 'b0']; k h b4 6.942841, b3 7.115704, b2 7.915837, b1 8.884967, b0 10.118312; 540 flat-guide modes in the cascade
+one dip: T b3->b4 0.816881 (scan 0.817422); built in 13 s, peak RSS 0.54 GB
+first maximum g/lambda0 100.648: P refined 0.137699, scan 0.136294, change +1.41e-03; outside-trapped 0.0801; R 1.9e-06; nearest extremum of the refined curve at 100.6505 lambda0, P 0.137700
+first minimum g/lambda0 104.527: P refined 0.025595, scan 0.025304, change +2.91e-04; outside-trapped 0.1038; R 5.2e-07; nearest extremum of the refined curve at 104.5564 lambda0, P 0.025589
+total wall time 30 s, peak resident memory 0.54 GB (single thread)

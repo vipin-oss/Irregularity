@@ -252,6 +252,34 @@ def sem(name):
     json.dump(dict(results=res, seconds=time.time() - t0, peak_rss_GB=rss_gb()), open(os.path.join(OUT, f"A_sem_{name}.json"), "w"), indent=1)
 
 
+def diag():
+    """written after the xf1 / xf2 two-dip runs were seen: conditioning of the paper-1 port projection (indep_twodip.TwoDip inverts the
+    forward and backward Floquet eigenvector matrices Wf, Wb of one flat column) for the meshes of task A and some row variants, and the
+    one-dip / energy checks of each two-dip run.  Nothing in wp4/ or indep_twodip.py is changed."""
+    P = writer(os.path.join(OUT, "A_xmesh_diag.txt")); js = dict(written_utc=now(), rows=[])
+    P(f"Task A(a) diagnosis of the two extra meshes, written {js['written_utc']}, AFTER the xf1 and xf2 two-dip results were seen.")
+    P("Port projection of the independent code: amplitudes and the port conditions use inv(Wf) and inv(Wb), the inverses of the forward and")
+    P("backward Floquet eigenvector matrices of one flat element column (indep_twodip.TwoDip.solve, formulae of indep_chain.solve).")
+    P("cond(W) in the 2-norm; column-scaled = with unit columns (shows that the size is not an artefact of the normalisation).\n")
+    P("| rows l/s/p | face dofs | cond Wf | cond Wb | cond Wb, column-scaled |")
+    P("|---|---|---|---|---|")
+    Om = float(SB.build("up").pb.Om)
+    for rows in [(7, 10, 5), (8, 10, 5), (7, 12, 5), (8, 12, 5), (9, 14, 5), (7, 10, 6), (8, 12, 6), (9, 14, 6)]:
+        M = IT.indep.Model(hx=0.085, nl=rows[0], ns=rows[1], npml=rows[2]); pt = IT.indep.Ports(M, Om)
+        fw = np.nonzero(pt.fwd)[0]; bw = np.nonzero(~pt.fwd)[0]; Wb = pt.W[:, bw]
+        r = dict(rows=rows, nface=int(pt.W.shape[0]), cond_Wf=float(np.linalg.cond(pt.W[:, fw])), cond_Wb=float(np.linalg.cond(Wb)),
+                 cond_Wb_scaled=float(np.linalg.cond(Wb / np.linalg.norm(Wb, axis=0))))
+        js["rows"].append(r)
+        P(f"| {rows[0]}/{rows[1]}/{rows[2]} | {r['nface']} | {r['cond_Wf']:.1e} | {r['cond_Wb']:.1e} | {r['cond_Wb_scaled']:.1e} |")
+    P("\nChecks of each independent two-dip run (one-dip partner against the SEM scan value 0.817422; reflection; power outside the trapped modes):")
+    P("| mesh | one-dip T indep | minus SEM | R at max | outside at max | cond(system) |")
+    P("|---|---|---|---|---|---|")
+    for m, path in [("finest", os.path.join(ROB, "A_up_finest.json"))] + [(m, os.path.join(OUT, f"A_up_{m}.json")) for m in ("xf1", "xf2")]:
+        r = json.load(open(path))["results"][0]; od = r.get("one_dip_partner_indep")
+        P(f"| {m} | {od:.6f} | {od - 0.817422:+.2e} | {r.get('R_indep', float('nan')):.1e} | {r.get('rad_indep', r.get('outside_indep', float('nan'))):.4f} | {r['cond']:.1e} |")
+    json.dump(js, open(os.path.join(OUT, "A_xmesh_diag.json"), "w"), indent=1)
+
+
 def report():
     pred = json.load(open(os.path.join(OUT, "prediction_A.json"))); P = writer(os.path.join(OUT, "A_compare.txt")); js = dict(rows=[])
     semr = {c: {r["kind"]: r for r in json.load(open(os.path.join(OUT, f"A_sem_{c}.json")))["results"]} for c in RUNCFG}
@@ -299,4 +327,4 @@ if __name__ == "__main__":
     a = sys.argv[1]
     if a == "up": up(sys.argv[2])
     elif a == "sem": sem(sys.argv[2])
-    else: {"ports": ports, "sens": sens, "expect": expect, "report": report}[a]()
+    else: {"ports": ports, "sens": sens, "expect": expect, "report": report, "diag": diag}[a]()
