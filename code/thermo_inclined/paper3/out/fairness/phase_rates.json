@@ -1,0 +1,15 @@
+{
+  "rate_per_width": {
+    "parabolic": 0.2888593748614015,
+    "triangular": 0.23257375007920628,
+    "elliptic": 0.32499072991765077
+  },
+  "quadrature_4000": {
+    "parabolic": 0.2888593986424509,
+    "triangular": 0.2325737747405353,
+    "elliptic": 0.32499081788093953
+  },
+  "reference_width": 58.59023385770698,
+  "reference_phase": 16.92433832512056,
+  "kt_ref": 1.1325
+}
