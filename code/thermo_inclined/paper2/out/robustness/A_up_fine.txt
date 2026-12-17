@@ -1,0 +1,13 @@
+Task A(b): independent FEM, upper pair b3 -> b4, mesh fine (prediction out/robustness/prediction_A.txt, written 2026-12-17T03:18:35Z).
+Omega 7.592830, s = 5.960265 h; blocks built in 58 s, peak RSS 0.19 GB
+mode map (SEM label: SEM k h -> picked independent port mode k h; nearest other forward quasi-guided independent mode):
+   b4: 6.942747 -> 6.941999 (diff -7.48e-04); nearest other 0.172 /h away
+   b3: 7.115619 -> 7.115028 (diff -5.91e-04); nearest other 0.174 /h away
+   b2: 7.915833 -> 7.915568 (diff -2.65e-04); nearest other 0.801 /h away
+   b1: 8.884886 -> 8.883890 (diff -9.97e-04); nearest other 0.969 /h away
+   b0: 10.117696 -> 10.115283 (diff -2.41e-03); nearest other 1.234 /h away
+   picked indices distinct: True; number of forward quasi-guided independent modes 5
+one dip: T b3->b4 indep 0.819829, SEM 0.817422
+first maximum g/lambda0 100.648: P indep 0.129136  SEM 0.136294  diff -7.16e-03  (EXCEEDS 5e-3); outside-trapped indep 0.0797 SEM 0.0801; R 2.1e-06; 859 columns, 850740 dof equiv., cond 1.4e+09; 37 s, peak RSS 0.19 GB
+first minimum g/lambda0 104.527: P indep 0.023345  SEM 0.025304  diff -1.96e-03  (within 5e-3); outside-trapped indep 0.1026 SEM 0.1031; R 5.3e-07; 888 columns, 879450 dof equiv., cond 1.4e+09; 39 s, peak RSS 0.19 GB
+total wall time 135 s, peak resident memory 0.19 GB (single thread)

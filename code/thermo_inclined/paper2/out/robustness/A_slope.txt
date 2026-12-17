@@ -1,0 +1,7 @@
+Task A(a): independent FEM at slope gaps (prediction out/robustness/prediction_A.txt, written 2026-12-17T03:18:35Z).
+low_half coarse: g/lambda0 56.4240: P indep 0.472905  SEM 0.467465 (rerun 0.467465)  diff +5.44e-03  (EXCEEDS 5e-3); beat dk error +1.85e-04 /h; outside-trapped indep 0.0207 SEM 0.0205; 434 columns, 51 s
+low_r095 coarse: g/lambda0 11.2976: P indep 0.458442  SEM 0.461212 (rerun 0.461212)  diff -2.77e-03  (within 5e-3); beat dk error +4.75e-05 /h; outside-trapped indep 0.0280 SEM 0.0281; 138 columns, 37 s
+low_half fine: g/lambda0 56.4240: P indep 0.468505  SEM 0.467465 (rerun 0.467465)  diff +1.04e-03  (within 5e-3); beat dk error +1.73e-05 /h; outside-trapped indep 0.0200 SEM 0.0205; 615 columns, 82 s
+low_r095 fine: g/lambda0 11.2976: P indep 0.461039  SEM 0.461212 (rerun 0.461212)  diff -1.73e-04  (within 5e-3); beat dk error +3.46e-06 /h; outside-trapped indep 0.0279 SEM 0.0281; 196 columns, 58 s
+
+verdict: 3 of 4 within the written tolerance 5e-3; largest |diff| 5.44e-03

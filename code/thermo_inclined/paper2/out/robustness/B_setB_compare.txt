@@ -1,0 +1,36 @@
+Task B, set B: two-dip sweep (sweep_setB.py), run after the prediction (prediction_setB.txt, written 2026-12-17T03:19:47Z).
+b1 -> b2, Omega 5.910818 (r 1.084731), s/lambda0 5.137, trapped ['b3', 'b2', 'b1', 'b0'], grid 0-50 lambda0 step 0.02
+M3: 4 maxima, 4 minima; max R_M3 1.21e-06; outside-trapped rad_M3 0.0089-0.0574
+max |P_model - P_M3| on the grid (all g / g >= 20 lambda0): M2 1.88e-02 / 8.81e-03, M0 2.09e-02 / 2.09e-02, M2f 1.88e-02 / 8.81e-03, M2f+s 1.86e-02 / 8.78e-03
+M3 maxima (g/lambda0, P): 10.452, 0.9348; 23.424, 0.9532; 36.412, 0.9385; 49.415, 0.9325
+M3 minima (g/lambda0, P): 4.220, 2.6e-04; 17.118, 7.5e-05; 30.049, 5.0e-05; 42.930, 1.7e-05
+
+M0: predicted 4 maxima / 4 minima; M3 has 4 / 4
+   max: pred 10.639 (0.9400) -> M3 10.452 (0.9348); pred 23.559 (0.9400) -> M3 23.424 (0.9532); pred 36.480 (0.9400) -> M3 36.412 (0.9385); pred 49.401 (0.9400) -> M3 49.415 (0.9325)
+   min: pred 4.178 (5.0e-05) -> M3 4.220 (2.6e-04); pred 17.099 (5.0e-05) -> M3 17.118 (7.5e-05); pred 30.020 (5.0e-05) -> M3 30.049 (5.0e-05); pred 42.941 (5.0e-05) -> M3 42.930 (1.7e-05)
+   C1 minima position: max |dg| 0.042 lambda0 (limit 0.5): pass
+   C2 maxima position: max |dg| 0.186 lambda0 (limit 1.5): pass
+   C3 maximum values: max |dP| 0.013 (limit 0.06): pass
+   C4 M3 minima: largest 2.6e-04 (limit 1e-2): pass
+   within the expected accuracy (0.2, 0.6, 0.03, 1e-3): yes
+
+M2f: predicted 4 maxima / 4 minima; M3 has 4 / 4
+   max: pred 10.609 (0.9251) -> M3 10.452 (0.9348); pred 23.529 (0.9495) -> M3 23.424 (0.9532); pred 36.502 (0.9392) -> M3 36.412 (0.9385); pred 49.464 (0.9351) -> M3 49.415 (0.9325)
+   min: pred 4.182 (1.1e-04) -> M3 4.220 (2.6e-04); pred 17.096 (3.9e-05) -> M3 17.118 (7.5e-05); pred 30.032 (5.0e-05) -> M3 30.049 (5.0e-05); pred 42.921 (2.6e-05) -> M3 42.930 (1.7e-05)
+   C1 minima position: max |dg| 0.039 lambda0 (limit 0.5): pass
+   C2 maxima position: max |dg| 0.157 lambda0 (limit 1.5): pass
+   C3 maximum values: max |dP| 0.010 (limit 0.06): pass
+   C4 M3 minima: largest 2.6e-04 (limit 1e-2): pass
+   within the expected accuracy (0.2, 0.6, 0.03, 1e-3): yes
+
+M2f+s: predicted 4 maxima / 4 minima; M3 has 4 / 4
+   max: pred 10.612 (0.9250) -> M3 10.452 (0.9348); pred 23.529 (0.9496) -> M3 23.424 (0.9532); pred 36.501 (0.9392) -> M3 36.412 (0.9385); pred 49.465 (0.9351) -> M3 49.415 (0.9325)
+   min: pred 4.182 (1.1e-04) -> M3 4.220 (2.6e-04); pred 17.097 (3.9e-05) -> M3 17.118 (7.5e-05); pred 30.032 (5.0e-05) -> M3 30.049 (5.0e-05); pred 42.921 (2.6e-05) -> M3 42.930 (1.7e-05)
+   C1 minima position: max |dg| 0.039 lambda0 (limit 0.5): pass
+   C2 maxima position: max |dg| 0.159 lambda0 (limit 1.5): pass
+   C3 maximum values: max |dP| 0.010 (limit 0.06): pass
+   C4 M3 minima: largest 2.6e-04 (limit 1e-2): pass
+   within the expected accuracy (0.2, 0.6, 0.03, 1e-3): yes
+
+verdict (M0 against C1-C4): the two-dip rule holds for set B at this frequency
+run time 334 s
