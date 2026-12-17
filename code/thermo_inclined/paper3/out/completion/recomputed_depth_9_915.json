@@ -1,0 +1,40 @@
+{
+  "source": "code/thermo_inclined/paper3/out/sensitivity_followup/depth_pilot.csv",
+  "source_blob_sha": "c2cbc0bd903ddc51e68111e4ee3a33e7af3872c4",
+  "method": "Read committed CSV, calculate b3_power_12h/outside_selected_3h; no new scattering solve.",
+  "rows": [
+    {
+      "shape": "parabolic",
+      "width": 9.915,
+      "partner_3h": 0.9875556802573751,
+      "partner_12h": 0.9875554139929014,
+      "absolute_partner_change": 2.66264473691713e-7,
+      "outside_3h": 0.008160880036389132,
+      "b3_power_12h": 0.004660047014285555,
+      "share": 0.57102260951105,
+      "outside_12h": 0.0035008332268969145
+    },
+    {
+      "shape": "triangular",
+      "width": 9.915,
+      "partner_3h": 0.8478940878459612,
+      "partner_12h": 0.8478886910487873,
+      "absolute_partner_change": 0.0000053967971739288245,
+      "outside_3h": 0.0028352145859076474,
+      "b3_power_12h": 0.0008701721714203037,
+      "share": 0.30691580656556633,
+      "outside_12h": 0.001964980102340212
+    },
+    {
+      "shape": "elliptic",
+      "width": 9.915,
+      "partner_3h": 0.9211155145026798,
+      "partner_12h": 0.9211209690345742,
+      "absolute_partner_change": 0.000005454531894377723,
+      "outside_3h": 0.012788819147356047,
+      "b3_power_12h": 0.006932310092364354,
+      "share": 0.5420602177955997,
+      "outside_12h": 0.005856545416508954
+    }
+  ]
+}
