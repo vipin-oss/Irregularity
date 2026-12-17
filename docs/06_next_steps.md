@@ -106,3 +106,4 @@
 - 2026-12-15 (q1-language-pass, round 3): about 45 long sentences split in sections 1-4, 6 and appendices at the author's request; no content or number changed.
 - 2026-12-15 (q1-language-pass, round 4): theory added at the author's request: two-level coupling estimate (Eqs. twolevel, Clor) and Appendix D (energy velocity P/E=dOmega/dk checked numerically, power conservation, reciprocity); supplementary tables are now Appendix E. No numerical result changed.
 - 2026-12-15 (q1-language-pass, round 5): Fig. 1 labels and caption use generic 'piezoelectric layer' and 'piezomagnetic half-space' (make_fig01.py); materials are named in Section 2 and the conclusions.
+- 2026-12-17 (paper1-wording-todo): author decided to postpone the change of 'radiated' to 'power outside the trapped modes' in paper 1 and to focus on paper 2. The to-do is recorded in docs/25_paper1_radiated_wording_todo.md; manuscript untouched.
