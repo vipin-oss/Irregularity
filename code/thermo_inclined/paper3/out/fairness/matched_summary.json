@@ -1,0 +1,42 @@
+{
+  "phase": {
+    "ranking": "parabolic>elliptic>triangular",
+    "power": {
+      "parabolic": 0.970573135032595,
+      "triangular": 0.18716861741991073,
+      "elliptic": 0.6425352063646138
+    },
+    "width": {
+      "parabolic": 58.59023385770698,
+      "triangular": 72.76977010241583,
+      "elliptic": 52.07637254579233
+    },
+    "absolute_power_differences": {
+      "parabolic-triangular": 0.7834045176126843,
+      "parabolic-elliptic": 0.3280379286679812,
+      "triangular-elliptic": 0.45536658894470305
+    },
+    "phase_spread": 0.0,
+    "area_spread": 1.1962390205718343
+  },
+  "area": {
+    "ranking": "parabolic>elliptic>triangular",
+    "power": {
+      "parabolic": 0.970573135032595,
+      "triangular": 0.4520954572830101,
+      "elliptic": 0.8572545850142498
+    },
+    "width": {
+      "parabolic": 58.59023385770698,
+      "triangular": 78.12031181027596,
+      "elliptic": 49.73293512194236
+    },
+    "absolute_power_differences": {
+      "parabolic-triangular": 0.518477677749585,
+      "parabolic-elliptic": 0.11331855001834523,
+      "triangular-elliptic": 0.4051591277312397
+    },
+    "phase_spread": 2.0059909888455714,
+    "area_spread": 0.0
+  }
+}
