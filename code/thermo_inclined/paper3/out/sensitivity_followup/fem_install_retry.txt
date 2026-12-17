@@ -1,0 +1,9 @@
+17 December 2026 (IST)
+Command: python -m pip install scikit-fem --retries 1 --timeout 10
+Exit code: 1
+Defaulting to user installation because normal site-packages is not writeable
+WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("HTTPSConnection(host='pypi.org', port=443): Failed to resolve 'pypi.org' ([Errno 11001] getaddrinfo failed)")': /simple/scikit-fem/
+ERROR: Could not find a version that satisfies the requirement scikit-fem (from versions: none)
+ERROR: No matching distribution found for scikit-fem
+
+The error arose after DNS resolution failed; it does not establish that a compatible distribution does not exist. The independent gate and all six FEM cases remain NOT RUN.
