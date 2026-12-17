@@ -1,0 +1,11 @@
+Task B(c): set B substrate depth, b1 -> b2 at r_B, s/lambda0 5.137, one gap g/lambda0 10.452307738419437 (first M3 maximum of docs/26).
+SEM full-trace cascade (M3).  Prediction/expectation: out/closure/prediction_Bb.txt (written 2026-12-17T05:47:42Z).  Fractions of the incident power.
+
+Ls 3 h {'p': 5, 'nL': 2, 'nS': 4, 'nP': 3, 'Ls': 3.0, 'Lp': 2.0}: trapped b3 5.488175, b2 6.148622, b1 6.599655, b0 7.791413; further trapped modes: none
+   one-dip partner 0.500009; two-dip: partner 0.934795 (change from Ls 3: +0.00e+00); T into further trapped modes -; outside the trapped modes 0.036650; outside b0-b3 0.036650; R 9.1e-08; 1 s
+Ls 6 h {'p': 5, 'nL': 2, 'nS': 8, 'nP': 6, 'Ls': 6.0, 'Lp': 4.0}: trapped b3 5.488175, b2 6.148622, b1 6.599655, b0 7.791413; further trapped modes: none
+   one-dip partner 0.500004; two-dip: partner 0.934797 (change from Ls 3: +2.32e-06); T into further trapped modes -; outside the trapped modes 0.036649; outside b0-b3 0.036649; R 9.1e-08; 5 s
+Ls 12 h {'p': 5, 'nL': 2, 'nS': 16, 'nP': 12, 'Ls': 12.0, 'Lp': 8.0}: trapped b3 5.488175, b2 6.148622, b1 6.599655, b0 7.791413; further trapped modes: none
+   one-dip partner 0.500001; two-dip: partner 0.934799 (change from Ls 3: +3.95e-06); T into further trapped modes -; outside the trapped modes 0.036648; outside b0-b3 0.036648; R 9.1e-08; 21 s
+
+max |partner(Ls) - partner(3)| 3.95e-06; max |outside b0-b3 (Ls) - (3)| 2.06e-06

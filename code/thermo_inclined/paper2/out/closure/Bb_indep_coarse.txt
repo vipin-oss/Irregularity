@@ -1,0 +1,6 @@
+Task B(b): independent FEM, set B, b1 -> b2, mesh coarse {'hx': 0.17, 'nl': 4, 'ns': 7, 'npml': 4} (prediction out/closure/prediction_Bb.txt, written 2026-12-17T05:47:42Z).
+blocks built in 33 s; port k h b3 5.487789, b2 6.147307, b1 6.598597, b0 7.786725; picks distinct True
+one dip: T b1->b2 indep 0.496099, SEM 0.500009
+first maximum (SEM M3, docs/26) g/lambda0 10.4523: P indep 0.932878, SEM 0.934795, diff -1.92e-03 (within 5e-3); outside-trapped indep 0.0360 SEM 0.0366; 145 columns; 2 s, peak RSS 0.22 GB
+slope: first predicted minimum + quarter beat period g/lambda0 7.4086: P indep 0.471382, SEM 0.474870, diff -3.49e-03 (within 5e-3); outside-trapped indep 0.0321 SEM 0.0328; 125 columns; 2 s, peak RSS 0.22 GB
+total wall time 36 s, peak resident memory 0.22 GB (single thread)
