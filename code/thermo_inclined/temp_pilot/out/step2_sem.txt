@@ -1,0 +1,27 @@
+Temperature pilot, Step 2: one-dip SEM, set-B layer at 20, 70, 120 C, b1 -> b2 (M1 -> M2), H0/h 0.3, scan mesh.
+r = 1.0847314614, Omega = 5.910818, lambda0 = 1.078167 h; paper-1 width s/lambda0 = 9.707198 (stored partner power at 20 C: 0.9089145782)
+Substrate and the other fixed quantities as in Step 1 (no temperature data).
+
+ T(C)  case                 s/lambda0   partner T12  left in b1  reflected   outside     (n trapped)
+   20  (a) paper-1 width       9.7072   0.908915     0.086266    6.78e-08    0.002239    (4)
+   20  (b) s(T) rule           9.7072   0.908915     0.086266    6.78e-08    0.002239    (4)
+   20  (c) local best width    9.7076   0.908915     0.086266    6.78e-08    0.002239    (4)
+   70  (a) paper-1 width       9.7072   0.869771     0.125432    8.27e-08    0.002064    (4)
+   70  (b) s(T) rule           9.1273   0.845373     0.150376    1.43e-07    0.002326    (4)
+   70  (c) local best width   10.5730   0.883375     0.111460    8.17e-08    0.002136    (4)
+  120  (a) paper-1 width       9.7072   0.788699     0.206904    7.39e-08    0.001815    (4)
+  120  (b) s(T) rule           8.5398   0.715290     0.281279    7.18e-08    0.002820    (4)
+  120  (c) local best width   11.3516   0.827551     0.167374    1.44e-07    0.001756    (4)
+
+check: 20 C, paper-1 width gives 0.9089145782; stored paper-1 value 0.9089145782 (difference +6.0e-13)
+width scans (diagnostic (c)):
+ 20 C: local maxima of the width scan near s/lambda0 9.75 (0.9089); nearest to the paper-1 width refined to 9.7076 (0.908915)
+ 70 C: local maxima of the width scan near s/lambda0 10.50 (0.8833); nearest to the paper-1 width refined to 10.5730 (0.883375)
+ 120 C: local maxima of the width scan near s/lambda0 11.25 (0.8274); nearest to the paper-1 width refined to 11.3516 (0.827551)
+largest reciprocity defect |T - T^T| over the solves: 2.5e-09
+
+Comparison, wp5_closure/out/tc_corrected.txt (another base set and frequency: set A layer scaled by the
+120/20 C ratios of the same table, x12 at r = 1, width 6.6631; not the set-B operating point used here):
+  x12       corrected : fixed width 0.8498 -> 0.8524; re-optimised width (+-5 lambda0) 0.9566 at 8.485; trapped modes 4 -> 3
+
+run time 377.6 s

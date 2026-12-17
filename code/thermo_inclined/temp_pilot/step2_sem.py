@@ -2,12 +2,14 @@
 as paper 1) for the set-B layer at 20, 70 and 120 C, M1 -> M2 (b1 -> b2) at r = 1.0847 (paper 1, set B).
   (a) the paper-1 width s/lambda0 = 9.7072 (set B, Table 'opt'; exact value from wp5_closure/out/ds2_x12.csv)
   (b) the width re-tuned by s(T) = s(20) delta_k(20)/delta_k(T), with delta_k from Step 1 (out/step1_flat.json)
-Additional diagnostic (not part of the brief): the width that maximises the partner power near s(T) (bounded search
-over s(T) +- 1 lambda0), to show how far rule (b) is from the local best width at each T.
+Additional diagnostic (not part of the brief): a width scan s/lambda0 = 4-16 (step 0.25) at each T, and the local
+maximum of the partner power nearest to the paper-1 width (refined by a bounded search over +- 0.25 lambda0), to show
+how far rule (b) is from the local best width at each T.  A first version searched only s(T) +- 1 lambda0 and ended on
+the edge of that window at 70 and 120 C; it was replaced before any output was committed.
 Partner power T_b1->b2, power left in b1, power reflected and the power outside the trapped modes ('outside', paper-1
 'radiated': 1 - sum T - sum R) are reported.  Comparison: wp5_closure/out/tc_corrected.txt (x12 at r = 1, set A base
 scaled by the 120/20 C ratios: another base set and frequency).
-Run: python3 step2_sem.py -> out/step2_sem.txt, out/step2_sem.csv"""
+Run: python3 step2_sem.py -> out/step2_sem.txt, out/step2_sem.csv, out/step2_width_scan.csv"""
 import json, time
 from scipy.optimize import minimize_scalar
 from common_t import *
@@ -33,7 +35,7 @@ if __name__ == "__main__":
     P("Substrate and the other fixed quantities as in Step 1 (no temperature data).")
     P("")
     P(" T(C)  case                 s/lambda0   partner T12  left in b1  reflected   outside     (n trapped)")
-    rows = []
+    rows, scans, notes = [], [], []
     for T in (20, 70, 120):
         pb = problem(T, R_B * Om0, kt)
         lab = branch(pb)
@@ -41,7 +43,14 @@ if __name__ == "__main__":
         sT = S_B * dk[20] / dk[T]
         f = lambda x: solve_T(pb, x)["T"][i, j]
         cases = [("(a) paper-1 width", S_B), ("(b) s(T) rule", sT)]
-        m = minimize_scalar(lambda x: -f(x), bounds=(sT - 1, sT + 1), method="bounded", options=dict(xatol=1e-3))
+        xs = np.round(np.arange(4.0, 16.0 + 1e-9, 0.25), 4); v = np.array([f(x) for x in xs])
+        scans.append((T, xs, v))
+        loc = [q for q in range(1, len(xs) - 1) if v[q] >= v[q - 1] and v[q] > v[q + 1]]
+        q = min(loc, key=lambda q: abs(xs[q] - S_B))
+        m = minimize_scalar(lambda x: -f(x), bounds=(xs[q] - 0.25, xs[q] + 0.25), method="bounded", options=dict(xatol=1e-4))
+        edge = abs(m.x - xs[q]) > 0.249
+        notes.append(f" {T} C: local maxima of the width scan near s/lambda0 " + ", ".join(f"{xs[t]:.2f} ({v[t]:.4f})" for t in loc)
+                     + f"; nearest to the paper-1 width refined to {m.x:.4f} ({-m.fun:.6f})" + (" [ON THE REFINEMENT EDGE]" if edge else ""))
         cases.append(("(c) local best width", float(m.x)))
         for name, sl in cases:
             o = solve_T(pb, sl)
@@ -54,6 +63,8 @@ if __name__ == "__main__":
     P("")
     P(f"check: 20 C, paper-1 width gives {r20['partner']:.10f}; stored paper-1 value {P_B:.10f} "
       f"(difference {r20['partner'] - P_B:+.1e})")
+    P("width scans (diagnostic (c)):")
+    for t in notes: P(t)
     P(f"largest reciprocity defect |T - T^T| over the solves: {max(r['recip'] for r in rows):.1e}")
     P("")
     P("Comparison, wp5_closure/out/tc_corrected.txt (another base set and frequency: set A layer scaled by the")
@@ -67,3 +78,7 @@ if __name__ == "__main__":
         fh.write("T_C,case,s_over_lambda0,partner_T12,left_in_b1,reflected,outside,n_trapped\n")
         for r in rows:
             fh.write(f"{r['T']},{r['case']},{r['s']:.6f},{r['partner']:.10f},{r['same']:.10f},{r['refl']:.3e},{r['outside']:.10f},{r['n']}\n")
+    with open(os.path.join(OUT, "step2_width_scan.csv"), "w") as fh:
+        fh.write("s_over_lambda0," + ",".join(f"partner_{T}C" for T, _, _ in scans) + "\n")
+        for q, x in enumerate(scans[0][1]):
+            fh.write(f"{x:.4f}," + ",".join(f"{v[q]:.10f}" for _, _, v in scans) + "\n")
