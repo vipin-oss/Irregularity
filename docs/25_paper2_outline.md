@@ -101,3 +101,49 @@ here.
 | SH mode conversion at thinning | Kubrusly et al. 2019 NDT&E doi:10.1016/j.ndteint.2018.10.007; Data in Brief doi:10.1016/j.dib.2018.11.053; Kubrusly and Dixon 2021 Ultrasonics doi:10.1016/j.ultras.2021.106544 | checked on Crossref in docs/21; the 2021 paper not read |
 | Pau 2017 (mode conversion, in paper-1 refs.bib) | as in refs.bib (Pau2017) | in paper-1 refs.bib |
 | set B constants | Tang and Cao 2015 and its erratum (paper 1, section 2) | in paper 1; not re-checked here |
+
+## 7. Evidence table and figure list, 2026-12-17 (branch `paper2-closure`, from 8a41ce8)
+
+Added after docs/27 (`docs/27_paper2_closure_report.md`). Sections 1 to 6 above are left as they were; where this section
+differs from them, this section is the newer state. No manuscript text. Paths are under `code/thermo_inclined/paper2/`
+unless stated. "SEM" is the spectral-element code with the full-trace cascade M3 (scan mesh p = 5, Ls = 3 h, unless a
+refined setting is named); "independent FEM" is the paper-1 scikit-fem code `wp4/indep.py` through `indep_twodip.py`.
+Set A is the paper-1 main constant set; set B is Tang and Cao (20 °C) as in paper 1, Table "mat". All values are local
+numerical results; no COMSOL run and no experiment exists.
+
+### 7.1 Evidence table
+
+| # | claim | material set | pair | frequency (Ω/Ω0) | SEM result (value, file) | independent-FEM result (value, file, mesh) | status | what a referee would still ask |
+|---|---|---|---|---|---|---|---|---|
+| E1 | Two-path rule M0, written from one-dip data, places the lower-pair extrema of P(g) | A | b1 → b2 | 0.9096 (low_half), 0.95 | minima within 0.03–0.15 λ0, maxima within 0.13–0.49 λ0 (0–50 λ0); fresh range 50–80 λ0 within 0.09 / 0.012 λ0; r 0.95 within 0.10 / 0.06 λ0 (`out/array/sweep_compare.txt`, `out/followup/B_compare.txt`) | extrema: 8 of 8 within 4.8e-4 in P (`out/independent/indep_twodip.txt`, coarse and fine) | supported | convergence of the SEM sweep mesh itself (only point checks by the independent code) |
+| E2 | A half-converting dip makes the pair a gap-controlled switch | A | b1 → b2 | 0.9096, 0.95 | maxima 0.94–0.96, minima about 1e-5 (low_half); r 0.95: 0.944, 0.932 and ≤ 1.5e-4 (`out/array/sweep_low_half.csv`, `out/followup/B_compare.txt`) | slope points: 3 of 4 within 5e-3; fine mesh ≤ 1.04e-3, coarse low_half +5.44e-3 (`out/robustness/A_slope.txt`, coarse, fine) | supported (SEM); partly supported (independent, slope points) | why the coarse low_r095 slope point is ten times its beat estimate |
+| E3 | The same rule holds for set B | B | b1 → b2 | 1.0847 (r_B) | C1–C4 pass: 0.042 λ0, 0.186 λ0, 0.013, 2.6e-4 (`out/robustness/B_setB_compare.txt`) | max −1.92e-3 (coarse), −7.8e-4 (fine); slope −3.49e-3 (coarse), −6.7e-4 (fine); 4 of 4 within 5e-3 (`out/closure/Bb_indep_coarse.txt`, `Bb_indep_fine.txt`) | supported | the coarse maximum differs by about four times the expected few 1e-4 (the dips, not the gap phase) |
+| E4 | Set B at a second frequency, prediction committed first | B | b1 → b2 | 1.0305 (0.95 r_B) | C1–C4 pass for M0: 0.012 λ0, 0.061 λ0, 0.007, 4.8e-5; M2f also passes (`out/closure/prediction_B2.txt`, `B2_compare.txt`) | none (not run at this frequency) | supported (SEM only) | an independent point at this frequency; a third frequency |
+| E5 | Upper pair: M0 fails, forward multimode rule M2f over the five trapped modes holds | A | b3 → b4 | 1.3934 | 6 maxima and 5 minima in 100–140 λ0 within 0.002 λ0 and 1.5e-4 (`out/followup/prediction_B.txt`, `B_compare.txt`) | see E6 | supported (SEM) | the same rule on a converged second code |
+| E6 | An independent code reproduces the upper-pair P(g) | A | b3 → b4 | 1.3934 | refined SEM (p7e2, p6e3; Ls 4.5 h, Lp 3 h): 0.137702 and 0.025596 at 100.648 and 104.527 λ0, the two settings within 2.4e-6, 1.41e-3 and 2.9e-4 above the docs/26 scan reference (`out/closure/A_sem_p7e2.txt`, `A_sem_p6e3.txt`) | finest mesh (0.085, 7/10/5): −3.44e-3 and −1.04e-3 against the refined SEM (`out/robustness/A_up_finest.txt`); two finer meshes (8/12/6, 9/14/6) not usable: one-dip check off by 1.6e-2 and 5.8e-2, port step at the limit of double precision (`out/closure/A_xmesh_diag.txt`) | partly supported | agreement below 1e-3 by a second code; needs a port condition that does not invert the full Floquet eigenvector matrix |
+| E7 | Reflection between the dips is negligible (interference of forward paths, not a Fabry–Perot effect) | A, B | both | all tested | R ≤ 4e-6 (upper), ≤ 7e-7 (lower), set B 1.2e-6 (r_B) and 1.5e-6 (0.95 r_B) (`out/array/sweep_up.csv`, `out/followup/B_sweep_up.csv`, `out/robustness/B_setB_compare.txt`, `out/closure/B2_compare.txt`) | R ≤ 5e-7 for set B (`out/closure/Bb_indep_*.json`) | supported | none beyond E6 |
+| E8 | The two-dip result does not depend on the substrate depth where all guided branches are already trapped at Ls = 3 h | A, B | b3 → b4 (A), b1 → b2 (B) | 1.3934 (A), r_B (B) | set A upper pair, Ls 3–12 h: partner change 1.6e-5, power outside the trapped modes 3.8e-4, no further trapped mode (`out/independent/B_upLs.txt`, docs/24); set B, Ls 3, 6, 12 h: b0–b3 trapped at every depth, partner change ≤ 4.0e-6, no fifth trapped mode (`out/closure/Bc_Ls.txt`). Not so for the set-A lower pair: there the guided branch b3 is cut off by the 3 h substrate and trapped from Ls = 6 h (`out/followup/A_Ls.txt`, docs/23) | none | supported (SEM) for the depths and pairs tested | a half-space (unbounded substrate) result; the set-A lower pair with Ls ≥ 6 h in the sweep |
+| E9 | Power outside the trapped modes is lost to an unbounded substrate | – | – | – | not computed; all runs use a finite substrate with a PML | – | not supported | do not claim it |
+| E10 | Other materials, temperature, other dip shapes, more than two dips, COMSOL or experiment | – | – | – | none run | none | not supported | do not claim them |
+
+### 7.2 Figures and their data files
+
+| figure | content | data file(s) | can be drawn now from committed outputs |
+|---|---|---|---|
+| F1 | geometry: layer, substrate, two dips, gap g, ports, branch labels | none (schematic) | yes (schematic, as in paper 1) |
+| F2 | one-dip width scans with the half-conversion width marked: set A r 0.95, set B r_B, set B 0.95 r_B | `out/followup/B_width_scan_r095.csv`, `out/robustness/B_width_scan_setB.csv`, `out/closure/B2_width_scan.csv` | yes |
+| F3 | lower pair P(g), 0–50 λ0: M3 with M0 and M2f, predicted extrema marked; set A low_half, set B r_B and 0.95 r_B | `out/array/sweep_low_half.csv`, `out/robustness/B_setB_sweep.csv`, `out/closure/B2_sweep.csv` | yes |
+| F4 | upper pair P(g), 100–140 λ0: M3, M2f prediction, failing M0 | `out/followup/B_sweep_up.csv` | yes |
+| F5 | independent FEM points on the SEM curves: lower-pair extrema and slope points (set A), set B maximum and slope point, upper pair on the docs/26 meshes with the refined SEM values | `out/independent/indep_twodip.json`, `out/robustness/A_slope.json`, `out/closure/Bb_indep_coarse.json`, `Bb_indep_fine.json`, `out/robustness/A_up_coarse.json` … `A_up_finest.json`, `out/closure/A_sem_p7e2.json` | yes (the upper-pair panel would show agreement only to 3.4e-3) |
+| F6 | power outside the trapped modes against Ls (3–12 h): set A lower pair (b3 trapped from 6 h), set A upper pair, set B at one gap | `out/followup/A_Ls.csv`, `out/followup/A_power.json`, `out/independent/B_upLs.json`, `out/closure/Bc_Ls.json` | yes |
+
+### 7.3 Literature correction
+
+The candidate reference listed in section 6 as "Lu et al., arXiv 2410.03081" is published as Lu, Benea-Chelmus,
+Ginis, Ossiander, Capasso, "Cascaded-mode interferometers: spectral shape and linewidth
+engineering", Science Advances 11(12), eadt4154 (2025), doi:10.1126/sciadv.adt4154. Cite the journal version, not the
+arXiv identifier. The three candidate DOIs of section 6 (Shevchenko et al. 2010, 10.1016/j.physrep.2010.03.002;
+Ivakhnenko et al., Phys. Rep. 995 (2023) 1–89, 10.1016/j.physrep.2022.10.002; Lu et al. 2025, 10.1126/sciadv.adt4154)
+were checked at Crossref on branch `paper2-lit-check` (`docs/02_literature.md` there, commit 3e5d356). That check covered
+metadata only; the papers were not read in full, so the interference-precedent statements of section 5, item 1, are not
+read-checked. The other rows of section 6 keep their status.
