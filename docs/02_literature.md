@@ -40,3 +40,15 @@ Checked against Crossref (title/authors/volume/pages): Collino–Tsogka 2001 (10
 Checked only against a publisher/indexing listing, not Crossref directly: Cho 2000 (10.1109/58.842046); Predoi et al. 2007 (10.1121/1.2534256); Pau–Achillopoulou 2017 (10.3390/ma10070841, PMC record); Stobbe et al. 2019 (10.1038/s41598-019-51187-9, PMC record). Article number 15170 of Stobbe et al. is NOT confirmed — verify before submission.
 No DOI given (not verified): Cho–Rose 1996 JASA 99(4):2097; Komatitsch–Vilotte 1998 BSSA 88(2):368 (HAL record only).
 Further additions 2026-12-15, checked against publisher, HAL, PMC or repository records (not Crossref): Nguyen et al. 2015 (10.1016/j.jsv.2014.12.032), Eerenstein et al. 2006 (10.1038/nature05023), Bramhavar et al. 2011 (10.1103/PhysRevB.83.014106), Philippe et al. 2015 (10.1038/srep11112), Kubrusly et al. 2019a,b (10.1016/j.ndteint.2018.10.007, 10.1016/j.ndteint.2019.102175), Calas et al. 2008 (10.1016/j.ijsolstr.2008.05.017; author list truncated), Komatitsch and Tromp 2003 (10.1046/j.1365-246X.2003.01950.x). Entries without DOI or pages (Marical et al. 2007, Ezzin et al. 2016, Treyssède et al. 2014, Zhang et al. 2008, Jin et al. 2001, Liu et al. 2010, Komatitsch et al. 1999) were confirmed only by title/volume in indexing records; complete before submission. Books (Rose 2014, Snyder and Love 1983) cited from the standard bibliographic record.
+
+## Paper 2 candidate references, DOI check (2026-12-17)
+
+Checked by Claude through the Crossref API record (fetched as a stored copy of the record; the arXiv abstract page for the preprint). Only metadata was seen; none of these papers was read in full, and the claims of docs/25_paper2_outline.md that rest on them (interference precedents) are therefore not read-checked.
+
+| Item | DOI | Check | Notices |
+|---|---|---|---|
+| Shevchenko, Ashhab, Nori, "Landau-Zener-Stueckelberg interferometry", Phys. Rep. 492 (2010) 1-30 | 10.1016/j.physrep.2010.03.002 | Crossref: title, authors, volume, pages agree | none in the record |
+| Ivakhnenko, Shevchenko, Nori, "Nonadiabatic Landau-Zener-Stueckelberg-Majorana transitions, dynamics, and interference", Phys. Rep. 995 (2023) 1-89 | 10.1016/j.physrep.2022.10.002 | Crossref: title, authors, volume, pages agree (online October 2022, print 2023) | none seen in the visible part of the record; the fetched record was truncated, so a notice later in it cannot be excluded |
+| Lu, Benea-Chelmus, Ginis, Ossiander, Capasso, "Cascaded-mode interferometers: spectral shape and linewidth engineering", Sci. Adv. 11(12), eadt4154 (2025) | 10.1126/sciadv.adt4154 | Crossref: title, authors, journal, volume, issue agree; arXiv 2410.03081 (v1, 2024-10-04) lists the same DOI | none in the record |
+
+Correction to docs/25_paper2_outline.md section 6: the Lu et al. item is not preprint-only; the journal version exists (Sci. Adv. 2025). Cite the journal version, not the arXiv identifier. The outline file itself is on branch paper2-robustness and was not edited here.
