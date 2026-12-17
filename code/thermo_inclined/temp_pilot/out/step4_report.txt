@@ -1,0 +1,67 @@
+Temperature pilot, Step 4: retune curve r_best(T) and flat-guide quantities.  Set-B layer from the full corrected Tang and Cao table; substrate CoFe2O4, layer density and permeability, geometry (H0/h 0.3), Omega0 and lambda0 fixed (no temperature data).  wp4/core.solve, scan mesh.  Local numerical results for this data set; not global optima, not experimental.
+
+Pair low (incident b1, partner b2); SEM solves in the local search (out/step4_refine.csv): 1023
+  T(C)  start     moves  r_best   s/l0  partner     left_in_inc  reflected  outside    n  recip
+    20  Step 3    -      1.0840   9.7  0.908891    0.086291     6.92e-08   0.002234   4  4.6e-10
+    30  20        0      1.0880   9.7  0.908274    0.086898     6.80e-08   0.002233   4  4.9e-10
+    40  30        0      1.0920   9.7  0.906554    0.088606     6.92e-08   0.002240   4  5.2e-10
+    50  40        0      1.0980   9.7  0.903928    0.091224     7.47e-08   0.002267   4  5.0e-10
+    60  50        0      1.1040   9.8  0.898784    0.096300     1.29e-07   0.002306   4  5.1e-10
+    70  Step 3    -      1.1140   9.8  0.893558    0.101508     1.49e-07   0.002349   4  4.9e-10
+    80  70        1      1.1240   9.8  0.888127    0.106930     1.47e-07   0.002415   4  4.0e-10
+    90  80        0      1.1320   9.8  0.883366    0.111685     1.22e-07   0.002461   4  3.6e-10
+   100  90        0      1.1400   9.8  0.879317    0.115729     8.60e-08   0.002505   4  3.2e-10
+   110  100       0      1.1460   9.8  0.876029    0.119013     6.14e-08   0.002531   4  3.1e-10
+   120  Step 3    -      1.1500   9.8  0.873763    0.121276     4.96e-08   0.002542   4  3.1e-10
+
+Pair up (incident b3, partner b4); SEM solves in the local search (out/step4_refine.csv): 907
+  T(C)  start     moves  r_best   s/l0  partner     left_in_inc  reflected  outside    n  recip
+    20  paper-1 point 0      1.0300  17.8  0.953779    0.000700     3.08e-07   0.027140   5  4.3e-09
+    70  20        3      1.0600  18.5  0.954057    0.000413     1.06e-07   0.030396   5  6.8e-09
+   120  70        4      1.0960  19.2  0.955183    0.000177     2.60e-07   0.031014   5  3.2e-09
+
+Pair low: flat-guide quantities (k h; r = Omega/Omega0 of case x12)
+  T(C)  r_best  k_inc h  k_out h  gap h    r_iso_gap  r_iso_kinc r_iso_kout r_x      gap_min  r_cut_out  r_cut_next  n
+    20  1.0840  6.5948   6.1430   0.4518   1.08400    1.08400    1.08400    1.20844  0.3818   0.70892    0.85403     4
+    30  1.0880  6.6072   6.1578   0.4494   1.08569    1.08612    1.08606    1.21111  0.3814   0.71260    0.85837     4
+    40  1.0920  6.6195   6.1708   0.4487   1.08895    1.08824    1.08834    1.21538  0.3813   0.71670    0.86268     4
+    50  1.0980  6.6445   6.1971   0.4474   1.09367    1.09041    1.09086    1.22115  0.3814   0.72127    0.86700     4
+    60  1.1040  6.6656   6.2156   0.4500   1.10220    1.09313    1.09437    1.23112  0.3821   0.72773    0.87255     4
+    70  1.1140  6.7053   6.2564   0.4490   1.11113    1.09694    1.09888    1.24179  0.3826   0.73600    0.88026     4
+    80  1.1240  6.7535   6.3056   0.4479   1.11997    1.09941    1.10222    1.25204  0.3834   0.74225    0.88534     4
+    90  1.1320  6.7887   6.3410   0.4477   1.12764    1.10186    1.10537    1.26104  0.3840   0.74817    0.89027     4
+   100  1.1400  6.8257   6.3794   0.4464   1.13412    1.10402    1.10811    1.26873  0.3844   0.75333    0.89480     4
+   110  1.1460  6.8509   6.4052   0.4457   1.13933    1.10600    1.11052    1.27501  0.3847   0.75791    0.89909     4
+   120  1.1500  6.8650   6.4197   0.4454   1.14288    1.10771    1.11247    1.27940  0.3848   0.76161    0.90278     4
+  (* = minimum at the end of the 1.0-1.3 range, not interior)
+  ratio comparison: rho_best(T) = r_best(T)/r_best(20) against rho_q(T) = q(T)/q(20) for each candidate q (11 temperatures; 20 C is 0 by construction for every q)
+    candidate     max|diff|   mean|diff|  mean|diff| without 20 C        20       30       40       50       60       70       80       90      100      110      120
+    rho_best                                             1.0000   1.0037   1.0074   1.0129   1.0185   1.0277   1.0369   1.0443   1.0517   1.0572   1.0609
+    r_iso_gap     0.00657     0.00356      0.00391                   1.0000   1.0016   1.0046   1.0089   1.0168   1.0250   1.0332   1.0403   1.0462   1.0510   1.0543
+    r_iso_k_inc   0.03901     0.01796      0.01976                   1.0000   1.0020   1.0039   1.0059   1.0084   1.0119   1.0142   1.0165   1.0185   1.0203   1.0219
+    r_iso_k_out   0.03462     0.01600      0.01760                   1.0000   1.0019   1.0040   1.0063   1.0096   1.0137   1.0168   1.0197   1.0222   1.0245   1.0263
+    r_x           0.00240     0.00123      0.00135                   1.0000   1.0022   1.0057   1.0105   1.0188   1.0276   1.0361   1.0435   1.0499   1.0551   1.0587
+    r_cut_out     0.01343     0.00779      0.00857                   1.0000   1.0052   1.0110   1.0174   1.0265   1.0382   1.0470   1.0554   1.0627   1.0691   1.0743
+    r_cut_next    0.00444     0.00245      0.00269                   1.0000   1.0051   1.0101   1.0152   1.0217   1.0307   1.0367   1.0424   1.0477   1.0528   1.0571
+  closest by max|diff|: r_x (0.00240); by mean|diff|: r_x (0.00123). Resolution of rho_best: about 0.0018 (r step 0.002).
+
+Pair up: flat-guide quantities (k h; r = Omega/Omega0 of case x34)
+  T(C)  r_best  k_inc h  k_out h  gap h    r_iso_gap  r_iso_kinc r_iso_kout r_x      gap_min  r_cut_out  r_cut_next  n
+    20  1.0300  7.7260   7.1715   0.5545   1.03000    1.03000    1.03000    1.23625  0.2838   0.91853    1.13444     5
+    70  1.0600  7.9012   7.3470   0.5543   1.05988    1.04021    1.04284    1.27477  0.2772   0.95284    1.17335     5
+   120  1.0960  8.1434   7.5898   0.5535   1.09537    1.04828    1.05446    1.30000*  0.2756   0.98549    1.20683     5
+  (* = minimum at the end of the 1.0-1.3 range, not interior)
+  ratio comparison: rho_best(T) = r_best(T)/r_best(20) against rho_q(T) = q(T)/q(20) for each candidate q (3 temperatures; 20 C is 0 by construction for every q)
+    candidate     max|diff|   mean|diff|  mean|diff| without 20 C        20       70      120
+    rho_best                                             1.0000   1.0291   1.0641
+    r_iso_gap     0.00061     0.00024      0.00036                   1.0000   1.0290   1.0635
+    r_iso_k_inc   0.04633     0.02185      0.03277                   1.0000   1.0099   1.0178
+    r_iso_k_out   0.04033     0.01899      0.02849                   1.0000   1.0125   1.0238
+    r_x           0.01251     0.00485      0.00727                   1.0000   1.0312   1.0516
+    r_cut_out     0.00882     0.00568      0.00852                   1.0000   1.0373   1.0729
+    r_cut_next    0.00518     0.00181      0.00272                   1.0000   1.0343   1.0638
+  closest by max|diff|: r_iso_gap (0.00061); by mean|diff|: r_iso_gap (0.00024). Resolution of rho_best: about 0.0019 (r step 0.002).
+
+r shift 20 -> 70 and 20 -> 120 C in percent of r_best(20):
+  low: 70 C +2.77 %, 120 C +6.09 %
+  up: 70 C +2.91 %, 120 C +6.41 %
