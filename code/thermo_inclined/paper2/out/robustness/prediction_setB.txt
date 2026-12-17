@@ -1,0 +1,34 @@
+Task B prediction (docs/26), set B, from one-dip data only; written 2026-12-17T03:19:47Z, before any two-dip run of set B.
+Branch paper2-robustness.  Partner power P = |t_b1->b2|^2 after two identical dips, g = edge-to-edge gap in lambda0.
+Set B layer constants as built by common6.tang_cao(20) (compare paper 1, Table 'mat', set B column):
+  c11 139.10, c12 75.44, c13 77.61, c33 126.44, c44 27.84, c66 31.83 GPa; e31 -5.496, e33 15.082, e15 11.328 C/m2; eps11 7.712, eps33 6.623 nF/m; mu11 5.0, mu33 5.0 uN/A2; rho 7609.2
+Omega0 (x12, set A) 5.449107, lambda0 1.078167 h; r = 1.084731 (set-B M1->M2 optimum of paper 1, Table 'opt'); Omega = 5.910818
+trapped forward modes (index from the largest k): b3 k h 5.488175, b2 k h 6.148622, b1 k h 6.599655, b0 k h 7.791413
+(paper-1 labels from the set-A map, not used: ['b3', 'b2', 'b1', 'b1'])
+width scan s/lambda0 2-12 (step 0.25): T_b1->b2 from 0.0880 to 0.9089
+first crossing of 0.5 at s/lambda0 = 5.136940 (chosen width, rounded to 5.137)
+
+setB: Omega 5.910818, s/lambda0 5.137, lambda0/h 1.078167, modes ['b3', 'b2', 'b1', 'b0'], incident b1, partner b2
+  one dip: T b3 0.007789, b2 0.500009, b1 0.476897, b0 0.004647; rad 0.010658
+  slow mode used in M2f+s: k h = 5.11055+0.03102i (decay length 29.9 lambda0)
+  M0 two-path: period 12.9207 lambda0, value max 0.940034, min 0.000050
+    maxima g/lambda0: 10.6387, 23.5594, 36.4801, 49.4009
+    minima g/lambda0: 4.1784, 17.0991, 30.0198, 42.9405
+  M2f: 4 maxima, 4 minima in 0-50 lambda0
+    maxima (g/lambda0, P): 10.6094, 0.925129; 23.5288, 0.949511; 36.5017, 0.939187; 49.4644, 0.935129
+    minima (g/lambda0, P): 4.1815, 0.000106; 17.0963, 0.000039; 30.0324, 0.000050; 42.9208, 0.000026
+  M2f+s: 4 maxima, 4 minima in 0-50 lambda0
+    maxima (g/lambda0, P): 10.6117, 0.925011; 23.5293, 0.949626; 36.5007, 0.939186; 49.4647, 0.935083
+    minima (g/lambda0, P): 4.1815, 0.000109; 17.0966, 0.000039; 30.0322, 0.000050; 42.9207, 0.000026
+  a-priori size of the non-trapped forward paths left out of M2f: eps = 2.19e-02 (g = 0) to 1.92e-03 (g = 50) in amplitude; power error about 2 |A| eps + eps^2 <= 4.3e-02
+
+What counts as failure (fixed before the sweep; the criteria of docs/23 section 7, as asked):
+ M0 two-path against the SEM full-trace cascade M3 (sweep 0-50 lambda0, step 0.02 lambda0, extrema refined):
+   C1 position of every predicted minimum within 0.5 lambda0 of an M3 minimum;
+   C2 position of every predicted maximum within 1.5 lambda0 of an M3 maximum;
+   C3 every matched M3 maximum value within 0.06 of the predicted M0 maximum value;
+   C4 every M3 minimum in 0-50 lambda0 below 1e-2.
+ The rule counts as holding for set B at this frequency if C1-C4 all pass.  Each criterion is reported pass or fail.
+ Expected (not a pass mark): as for set A, the minima within 0.2 lambda0, the maxima within 0.6 lambda0, maximum values
+ within 0.03, minima below 1e-3.  If a fourth trapped mode (b3) takes part, M0 may be off near g = 0; M2f covers it.
+ M2f (forward multimode, all trapped modes) is judged against the same four criteria and reported beside M0.
