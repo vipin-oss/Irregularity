@@ -1,0 +1,27 @@
+{
+ "written_utc": "2026-12-17T05:47:42Z",
+ "tol": 0.005,
+ "gaps": [
+  {
+   "kind": "first maximum (SEM M3, docs/26)",
+   "g_over_lambda0": 10.452307738419437,
+   "P_expected": 0.9347945658447995,
+   "outside_SEM": 0.03664984636504984
+  },
+  {
+   "kind": "slope: first predicted minimum + quarter beat period",
+   "g_over_lambda0": 7.4085558963726665,
+   "P_expected": 0.4748700937988741,
+   "outside_SEM": 0.03277712149545926
+  }
+ ],
+ "Bc": {
+  "g_over_lambda0": 10.452307738419437,
+  "Ls": [
+   3,
+   6,
+   12
+  ],
+  "k_lim": 5.141579821731485
+ }
+}

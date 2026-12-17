@@ -1,0 +1,6 @@
+Task B(b), set B: independent port wavenumbers (no two-dip run) and the gap-phase sensitivity of the SEM reference.  Written 2026-12-17T05:47:17Z.
+Omega 5.910818, s/lambda0 5.137; SEM scan k h: b3 5.488175, b2 6.148622, b1 6.599655, b0 7.791413
+  coarse {'hx': 0.17, 'nl': 4, 'ns': 7, 'npml': 4}: k h b3 5.487789, b2 6.147307, b1 6.598597, b0 7.786725; b1-b2 0.451290 (SEM scan 0.451032, difference +2.58e-04); forward quasi-guided 4, picks distinct True
+  fine {'hx': 0.12, 'nl': 6, 'ns': 10, 'npml': 6}: k h b3 5.488133, b2 6.148489, b1 6.599541, b0 7.790881; b1-b2 0.451052 (SEM scan 0.451032, difference +2.01e-05); forward quasi-guided 4, picks distinct True
+  first maximum (SEM M3, docs/26), g/lambda0 10.4523: dP/dk (h) b3 +0.0778, b2 -0.5586, b1 +0.3975, b0 -0.0030; gap-phase estimate of P_indep - P_SEM: coarse +2.99e-04, fine +2.78e-05
+  slope: first predicted minimum + quarter beat period, g/lambda0 7.4086: dP/dk (h) b3 -0.0304, b2 -3.8231, b1 +3.7215, b0 +0.0437; gap-phase estimate of P_indep - P_SEM: coarse +9.00e-04, fine +6.64e-05

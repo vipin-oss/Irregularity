@@ -176,8 +176,11 @@ def caseB1():
     pred = json.load(open(os.path.join(ROB, "prediction_setB.json")))["setB"]
     ref, pb = setB(R_B); d = B.OneDip(pb, pred["s_over_lambda0"], "b1", "b2")
     assert abs(pb.Om - pred["Omega"]) < 1e-12 and d.lab == pred["modes"]
-    xmax = pred["M0"]["max"][0]; xmin = pred["M0"]["min"][0]; per = pred["M0"]["period"]
-    gaps = [("first predicted maximum (M0)", xmax), ("slope: first predicted minimum + quarter beat period", xmin + per / 4)]
+    # extremum gap: the first maximum of the SEM M3 curve of docs/26 (out/robustness/B_setB_compare.json), so that the independent point
+    # sits at a stationary point of P; slope gap: first predicted M0 minimum + one quarter of the beat period (as in docs/26, task A(a))
+    xmax = json.load(open(os.path.join(ROB, "B_setB_compare.json")))["extrema_M3"]["max"][0][0]
+    xmin = pred["M0"]["min"][0]; per = pred["M0"]["period"]
+    gaps = [("first maximum (SEM M3, docs/26)", xmax), ("slope: first predicted minimum + quarter beat period", xmin + per / 4)]
     return pred, pb, d, gaps
 
 
@@ -240,16 +243,16 @@ is not estimated from first principles; from the lower pair of set A (docs/24, d
 about 1e-3 on the fine mesh.  The coarse slope point is therefore the comparison most likely to fail.
 Resource rule: single thread; a run above 7 GB or 60 min for one gap is stopped and reported, not made smaller.
 
-B(c).  Set B at r_B, one two-dip gap: the first M3 maximum of docs/26, g/lambda0 10.452 (B_setB_compare.txt), SEM full trace, Ls = 3, 6,
+B(c).  Set B at r_B, one two-dip gap: the first M3 maximum of docs/26, g/lambda0 {gaps[0][1]:.4f} (B_setB_compare.json), SEM full trace, Ls = 3, 6,
 12 h with PML 2 Ls/3 and the scan element sizes (followup_power.cfg_Ls, as in docs/23 and docs/24).
 Known before the run: at Ls 3 h four modes are trapped, b0-b3 (b3 k h 5.488175).  The substrate limiting wavenumber is
 Omega / c_lim = {pb.Om / 1.14961130:.4f} /h (c_lim / c_L = 1.14961130 as in followup_upLs.py), so b3 is below the limiting speed and is a guided
-branch of the half-space, not a substrate mode; the fourth guided branch is therefore already trapped at Ls 3 h for set B here (unlike set A
-at the lower-pair frequency of docs/23, where b3 was cut off by the 3 h substrate).
+branch of the half-space, not a substrate mode; the fourth guided branch is therefore already trapped at Ls 3 h for set B at this
+frequency, and the question of B(c) becomes whether a fifth one (b4) appears.
 Expectation (not a pass mark): no further mode (b4) becomes trapped at Ls 6 or 12 h; the partner power changes by less than 1e-3 and the
 power outside the trapped modes by less than 2e-3.  Refuted if a fifth trapped mode appears with more than 1e-3 of the power, or the partner
 changes by more than 1e-2.""")
-    js["Bc"] = dict(g_over_lambda0=10.452, Ls=[3, 6, 12], k_lim=float(pb.Om / 1.14961130))
+    js["Bc"] = dict(g_over_lambda0=gaps[0][1], Ls=[3, 6, 12], k_lim=float(pb.Om / 1.14961130))
     json.dump(js, open(os.path.join(OUT, "prediction_Bb.json"), "w"), indent=1)
 
 

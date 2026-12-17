@@ -1,0 +1,31 @@
+Task B(b) and B(c) prediction (docs/27), written 2026-12-17T05:47:42Z, before any set-B independent two-dip run and any set-B substrate-depth run.
+Related results seen before this file: the docs/26 set-B SEM sweep (B_setB_compare.txt) and the paper-1 one-dip set-B check with
+the independent code (paper/data/indep.json, x12_TC20: +1.2e-3 coarse, +3.5e-4 fine, at a different width and frequency); the
+independent port wavenumbers and the gap-phase sensitivity of out/closure/Bb_ports.txt.
+
+B(b).  Set B, b1 -> b2, Omega 5.910818 (r_B 1.084731), s/lambda0 5.137 (docs/26).  Independent FEM: indep_twodip.TwoDip
+(unchanged) with the set-B layer inserted by the paper-1 function chk2.indep_media(tang_cao(20)); meshes coarse (hx 0.17 h, 4/7/4 rows)
+and fine (hx 0.12 h, 6/10/6), those of docs/24.  Expected P = SEM full-trace cascade M3 (scan mesh, Ls 3 h), the docs/26 reference.
+| gap | g/lambda0 | expected P (SEM M3) | tolerance |
+|---|---|---|---|
+| first maximum (SEM M3, docs/26) | 10.4523 | 0.934795 | 5e-03 |
+| slope: first predicted minimum + quarter beat period | 7.4086 | 0.474870 | 5e-03 |
+
+Prediction B(b): |P_indep - P_SEM| <= 5e-3 at both gaps on both meshes (4 comparisons).  Failure: any difference above 5e-3.
+The tolerance will not be changed after the run.
+Expected size (estimate, not a bound): the gap-phase part from the port wavenumbers is +3.0e-04 (coarse) and
++2.8e-05 (fine) at the maximum, +9.0e-04 and +6.6e-05 at the slope gap.  The error inside the dips
+is not estimated from first principles; from the lower pair of set A (docs/24, docs/26: extrema within 4.8e-4, slope points up to
+5.4e-3 coarse and 1.0e-3 fine) the expectation is a few 1e-4 at the maximum and up to about 5e-3 at the slope gap on the coarse mesh,
+about 1e-3 on the fine mesh.  The coarse slope point is therefore the comparison most likely to fail.
+Resource rule: single thread; a run above 7 GB or 60 min for one gap is stopped and reported, not made smaller.
+
+B(c).  Set B at r_B, one two-dip gap: the first M3 maximum of docs/26, g/lambda0 10.4523 (B_setB_compare.json), SEM full trace, Ls = 3, 6,
+12 h with PML 2 Ls/3 and the scan element sizes (followup_power.cfg_Ls, as in docs/23 and docs/24).
+Known before the run: at Ls 3 h four modes are trapped, b0-b3 (b3 k h 5.488175).  The substrate limiting wavenumber is
+Omega / c_lim = 5.1416 /h (c_lim / c_L = 1.14961130 as in followup_upLs.py), so b3 is below the limiting speed and is a guided
+branch of the half-space, not a substrate mode; the fourth guided branch is therefore already trapped at Ls 3 h for set B at this
+frequency, and the question of B(c) becomes whether a fifth one (b4) appears.
+Expectation (not a pass mark): no further mode (b4) becomes trapped at Ls 6 or 12 h; the partner power changes by less than 1e-3 and the
+power outside the trapped modes by less than 2e-3.  Refuted if a fifth trapped mode appears with more than 1e-3 of the power, or the partner
+changes by more than 1e-2.
