@@ -34,6 +34,7 @@ Research workspace of Dr. Vipin Gupta (Department of Mathematics, Gurugram Unive
 | Paper 3 sensitivity follow-up (`paper3-independent`) | Fixed-extrema and deeper-domain checks complete; wide/upper batches partial after environment disconnect; FEM still blocked | [docs/32_paper3_sensitivity_report.md](docs/32_paper3_sensitivity_report.md) |
 | Paper 3 SEM completion (`paper3-completion`) | Upper-pair pilot and reciprocity-depth diagnostic complete; fourth-mode shares recomputed; new wide/depth disk batches unavailable after disconnect; independent FEM excluded/pending | [docs/33_paper3_completion_report.md](docs/33_paper3_completion_report.md), [docs/34_paper3_outline.md](docs/34_paper3_outline.md) |
 | Paper 3 fairness (`paper3-fairness`) | Lower wide/depth batches recovered/resumed; upper equal-phase/area and common-width depth complete; 483-case search awaiting runtime approval; independent FEM excluded/pending | [docs/35_paper3_fairness_report.md](docs/35_paper3_fairness_report.md) |
+| Paper 3 modified upper SEM scan (`paper3-fairness`) | Interrupted: 120/243 grid cases committed; 123 cases plus all refinements and best-width depth checks pending; independent FEM not run | [docs/36_paper3_upper_scan_report.md](docs/36_paper3_upper_scan_report.md) |
 
 ## Historical project plan
 
