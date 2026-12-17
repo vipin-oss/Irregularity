@@ -1,0 +1,16 @@
+Upper pair (case up, Omega 7.592830): flat-guide k h of the trapped modes b4, b3, b2, b1, b0, and the beat wavenumbers
+b3-b4 and b2-b4 (k h differences).  Diagnostic added after the upper-pair runs; no pass mark.
+
+| model | b4 | b3 | b2 | b1 | b0 | b3-b4 | b2-b4 | b3-b4 minus p8 | b2-b4 minus p8 |
+|---|---|---|---|---|---|---|---|---|---|
+| SEM scan p5 (reference of the two-dip runs) | 6.942747 | 7.115619 | 7.915833 | 8.884886 | 10.117696 | 0.172872 | 0.973086 | +9.6e-06 | +9.0e-05 |
+| SEM fine p6 | 6.942839 | 7.115702 | 7.915837 | 8.884966 | 10.118289 | 0.172864 | 0.972998 | +1.2e-06 | +2.8e-06 |
+| SEM p7, nL 3, nS 9, Ls 4.5, Lp 3 | 6.942842 | 7.115704 | 7.915837 | 8.884968 | 10.118312 | 0.172862 | 0.972996 | -3.9e-10 | +1.9e-09 |
+| SEM p8, nL 4, nS 9, Ls 4.5, Lp 3 | 6.942842 | 7.115704 | 7.915837 | 8.884968 | 10.118312 | 0.172862 | 0.972996 | +0.0e+00 | +0.0e+00 |
+| independent FEM, coarse | 6.935605 | 7.110186 | 7.913632 | 8.876352 | 10.097964 | 0.174581 | 0.978026 | +1.7e-03 | +5.0e-03 |
+| independent FEM, fine | 6.941999 | 7.115028 | 7.915568 | 8.883890 | 10.115283 | 0.173029 | 0.973569 | +1.7e-04 | +5.7e-04 |
+| independent FEM, finer | 6.942132 | 7.115145 | 7.915649 | 8.884265 | 10.115999 | 0.173013 | 0.973518 | +1.5e-04 | +5.2e-04 |
+| independent FEM, finest | 6.942532 | 7.115457 | 7.915760 | 8.884672 | 10.117307 | 0.172925 | 0.973228 | +6.2e-05 | +2.3e-04 |
+
+The SEM values of the p7 and p8 cross-sections agree to 1e-6 or better; they are used as the converged values here.
+This is a sensitivity check of the cross-section discretisation, not a proof of convergence.
