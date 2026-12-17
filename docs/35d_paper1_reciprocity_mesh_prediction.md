@@ -1,0 +1,3 @@
+# Additional historical SEM configuration test — 17 December 2026 IST
+
+The preregistered Ls-only reconstruction in 35c did not meet the 1e-7 absolute criteria. Test two plausible historical substrate element counts nS=5 and nS=6 at Ls=4.5h, Lp=2h, nP=3, p=5, nL=2, epu=2, beta=3, margin=1, exact same upper parabolic point. nS=6 preserves scan substrate element thickness; nS=5 occurs in a separate historical refined configuration. Predict nS=6 better matches both historical partner and pair reciprocity, and matches both within 1e-7. No reconstruction is assumed as actual source provenance. Contrast the best matching case with docs/33b (Lp=3, nP=5, nS=6). Two SEM solves, no independent FEM, journal and commit batch.
