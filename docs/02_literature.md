@@ -52,3 +52,12 @@ Checked by Claude through the Crossref API record (fetched as a stored copy of t
 | Lu, Benea-Chelmus, Ginis, Ossiander, Capasso, "Cascaded-mode interferometers: spectral shape and linewidth engineering", Sci. Adv. 11(12), eadt4154 (2025) | 10.1126/sciadv.adt4154 | Crossref: title, authors, journal, volume, issue agree; arXiv 2410.03081 (v1, 2024-10-04) lists the same DOI | none in the record |
 
 Correction to docs/25_paper2_outline.md section 6: the Lu et al. item is not preprint-only; the journal version exists (Sci. Adv. 2025). Cite the journal version, not the arXiv identifier. The outline file itself is on branch paper2-robustness and was not edited here.
+
+## Tang and Cao 2015 and erratum (2026-12-18)
+
+| Item | DOI | Check |
+|---|---|---|
+| Tang, Cao, "Temperature dependence of self-consistent full matrix material constants of lead zirconate titanate ceramics", Appl. Phys. Lett. 106, 052902 (2015) | 10.1063/1.4907412 | Crossref: title, authors, journal, volume, article number agree (checked 2026-12-16); full text read; Table I header gives c^E in 10^10 N/m^2, e in C/m^2, eps^S/eps0 |
+| Tang, Cao, Erratum, Appl. Phys. Lett. 106, 199901 (2015) | 10.1063/1.4921128 | Crossref: agrees (checked 2026-12-16); full text read; the erratum corrects the permittivity column labels and the c13 fit equation |
+
+The repository table `code/thermo_inclined/temp_pilot/tang_cao_tableI_full_corrected.csv` has these units. Its 20 and 120 C rows equal the rows of paper 1 set B (docs/27). The PDFs are not in the repository.

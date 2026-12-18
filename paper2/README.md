@@ -30,7 +30,7 @@ paper-1 values to 4e-11. The chain paper 1 -> AMM 2026 eq. (54) is not stated by
 
 ## Author TODOs (printed in red in the PDF)
 1. Novelty statement (Introduction): open until Sharma and Kumar 2025 and Katter and Sahu 2026 are read.
-2. Tang and Cao 2015 and its erratum: check the DOIs and add them to docs/02; confirm the units of the table file.
+2. (Closed 2026-12-18) Tang and Cao 2015 and its erratum are entries of docs/02; the units of the table were confirmed from the header of Table I.
 3. Paper 1 reference: journal, status; author initials of Yu 2026, Anisimkin 2015, Zhao 2026 (docs/02 gives surnames only).
 4. Chain from paper 1 to AMM 2026 eq. (54): write it out or state that it does not apply.
 
