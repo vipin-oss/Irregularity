@@ -1,5 +1,5 @@
 \section{Solution methodology}\label{sec:method}
-The method has three parts. Section~\ref{sec:nm} computes the normal modes of the uniform structure at each temperature. Section~\ref{sec:cm} uses these modes in a first-order perturbation (coupled-mode) argument for the dip. Section~\ref{sec:full} states how the full numerical solution of paper~1 is used as a check.
+The method has three parts. Section~\ref{sec:nm} computes the normal modes of the uniform structure at each temperature. Section~\ref{sec:cm} uses these modes in a coupled-mode argument for the dip, first order in the slope of the interface. Section~\ref{sec:full} states how the full numerical solution of paper~1 is used: it locates the operating points and gives the comparison powers.
 
 \subsection{Normal modes of the uniform structure}\label{sec:nm}
 For each temperature the eigenvalue problem of the uniform structure (Section~\ref{sec:modes}) is solved with the semi-analytical finite-element discretisation of the cross-section of paper~1 \cite{Gupta2026P1}. It gives the wavenumbers $k_n$, the mode shapes $\bm W_n(x_2)$ and the number of trapped modes. The data used here were computed earlier and are read from the stored output files (\ref{app:files}):
@@ -10,12 +10,12 @@ For each temperature the eigenvalue problem of the uniform structure (Section~\r
 \end{itemize}
 The phase speed and the group speed follow from Eq.~\eqref{eq:speeds}. The derivative $\mathrm d(k_nH)/\mathrm dr$ is taken from a cubic spline through the stored $k_nH$ at $r=1.00$--$1.25$. No eigenvalue problem is solved again for this.
 
-\subsection{Perturbation (coupled-mode) argument for the dip}\label{sec:cm}
-\paragraph{Local modes} The dip is shallow and long: $\max|d'|=4\varepsilon\le0.115$. So at each $x_1$ the structure looks locally like a uniform layer of thickness $H+d(x_1)$. Its trapped modes are the local modes $\bm\Phi_n(d)$, with wavenumbers $k_n(d)$. The field under the dip is written as a sum of these local modes,
+\subsection{Coupled-mode argument for the dip}\label{sec:cm}
+\paragraph{Local modes} At the operating points of Table~\ref{tab:cm} the dip is shallow and long: $\max|d'|=4\varepsilon\le0.115$. So at each $x_1$ the structure looks locally like a uniform layer of thickness $H+d(x_1)$. Its trapped modes are the local modes $\bm\Phi_n(d)$, with wavenumbers $k_n(d)$. The field under the dip is written as a sum of these local modes,
 \begin{equation}
 \bm y(x_1)=\sum_n a_n(x_1)\,\bm\Phi_n\big(d(x_1)\big),\label{eq:expand}
 \end{equation}
-where $\bm y$ holds the displacements, the potentials and the corresponding fluxes. Putting Eq.~\eqref{eq:expand} into the field equations and keeping the terms of first order in the slope $d'$ gives the coupled-mode equations of paper~1 (its Eq.~(34), derived in its Appendix~A),
+where $\bm y$ holds the displacements, the potentials and the corresponding fluxes. Putting Eq.~\eqref{eq:expand} into the field equations and keeping the terms of first order in the slope $d'$ gives the coupled-mode equations of paper~1 (its Eq.~(34), derived in its Appendix~A; the steps are summarised in \ref{app:cmt}),
 \begin{equation}
 \frac{\mathrm da_n}{\mathrm dx_1}=ik_n(d)\,a_n+d'(x_1)\sum_mC_{nm}(d)\,a_m.\label{eq:cm}
 \end{equation}
@@ -23,7 +23,13 @@ The first term is the free propagation of mode $n$. The second term is the coupl
 \begin{equation}
 C_{nm}=\frac{\mathcal J\big(\tilde{\bm\Phi}_n,\bm H_1\bm\Phi_m-\partial_d\bm\Phi_m\big)}{\mathcal J\big(\tilde{\bm\Phi}_n,\bm\Phi_n\big)},\label{eq:C}
 \end{equation}
-where $\mathcal J$ is the bilinear form that pairs a mode with its mirror image $\tilde{\bm\Phi}_n$ (paper~1, Eq.~(18)), and $\bm H_1$ is the part of the system matrix that is proportional to the slope (paper~1, Eq.~(33)). No constant is fitted. Backward modes, the continuous spectrum and the terms of order $d'^2$ are left out. The largest value of $d'^2$ is $(4\varepsilon)^2\le0.013$. This number shows that the slope is small, but it is not an error bound. There is no rigorous error bound for Eq.~\eqref{eq:cm}.
+where the three ingredients are defined as follows (paper~1, Eqs.~(18) and (33); \ref{app:cmt}).
+\begin{itemize}
+\item $\mathcal J(\bm u,\bm v)=\bm u^{T}\bm\Lambda\bm v$ is a bilinear form of two state vectors $\bm y=(\bm w,\bm F)$, where $\bm w$ holds the nodal displacements and potentials, $\bm F$ the nodal fluxes through the cross-section, and $\bm\Lambda=\begin{pmatrix}\bm 0&\bm I\\-\bm I&\bm 0\end{pmatrix}$. It is not conjugated.
+\item The mirror mode $\tilde{\bm\Phi}_n$ is the mode of the same local structure with wavenumber $-k_n$, that is, mode $n$ travelling in the $-x_1$ direction. $\mathcal J(\tilde{\bm\Phi}_n,\bm\Phi_m)$ vanishes unless $m=n$, so applying $\mathcal J(\tilde{\bm\Phi}_n,\cdot)$ picks out the amplitude of mode $n$.
+\item $\bm H_1(d)$ is the coefficient of $d'$ in the system matrix of the dip region, $\bm H(d)+d'\,\bm H_1(d)+d'^2\,\bm H_2(d)$, where $\bm H(d)$ belongs to the uniform structure of thickness $H+d$. $\bm H_1$ itself does not contain the slope; the factor $d'$ stands outside in Eq.~\eqref{eq:cm}.
+\end{itemize}
+The derivative $\partial_d\bm\Phi_m$ is the change of the local mode shape with the depth $d$, at a fixed point of the mapped cross-section. No constant is fitted. Backward modes, the continuous spectrum and the terms of order $d'^2$ are left out. At the operating points of Table~\ref{tab:cm} the largest value of $d'^2$ is $(4\varepsilon)^2\le0.0132$. This number shows that the slope is small, but it is not an error bound. There is no rigorous error bound for Eq.~\eqref{eq:cm}.
 
 \paragraph{Local wavenumbers} The dispersion relation of a layer of thickness $H$ on a half-space contains no other length. It depends on $k$ and $\omega$ only through $kH$ and $\omega H$. A layer of thickness $H+d$ therefore has
 \begin{equation}
@@ -38,30 +44,38 @@ So the local wavenumbers under the dip follow from the dispersion curves of the 
 \end{equation}
 where $\Delta k=k_1-k_2$ for the lower pair (or $k_3-k_4$ for the upper pair) and $t=2x_1/s$. The mean mismatch $\bar\kappa$ depends on the frequency and the temperature, but not on the width. The phase is linear in the width.
 
-\paragraph{First-order (Born) estimate} Let the incident mode have unit amplitude ($a_1=1$ for the lower pair; the first mode of the pair, $M_3$, for the upper pair) and keep only the pair. If the converted amplitude is small, $a_1$ can be held at its incident value in the equation for $a_2$. Then
+\paragraph{First Born iteration} Equation~\eqref{eq:cm} is first order in the slope. The first Born iteration is a second, separate approximation: it is first order in the coupling. Keep only the pair. Write the lower pair; for the upper pair read $M_3$, $M_4$, $C_{43}$ and $\Delta k=k_3-k_4$ in place of $M_1$, $M_2$, $C_{21}$ and $k_1-k_2$. Remove the free phase from each amplitude,
 \begin{equation}
-a_2\!\left(\tfrac s2\right)e^{-i\varphi_2}\approx\int_{-s/2}^{s/2}d'(x_1)\,C_{21}\big(d(x_1)\big)\,e^{\,i\varphi(x_1)}\,\mathrm dx_1,\qquad
+b_n(x_1)=a_n(x_1)\,e^{-i\varphi_n(x_1)},\qquad \varphi_n(x_1)=\int_{-s/2}^{x_1}k_n\big(d(x)\big)\,\mathrm dx.\label{eq:envelope}
+\end{equation}
+The envelope $b_n$ changes only through the coupling. The incident mode enters with $b_1(-s/2)=1$ and the partner with $b_2(-s/2)=0$. If the converted amplitude stays small, the envelope $b_1$ can be frozen at its incident value $1$ in the equation for $b_2$. Then
+\begin{equation}
+b_2\!\left(\tfrac s2\right)\approx\int_{-s/2}^{s/2}d'(x_1)\,C_{21}\big(d(x_1)\big)\,e^{\,i\varphi(x_1)}\,\mathrm dx_1,\qquad
 P_{\rm Born}=\left|\int_{-s/2}^{s/2}d'\,C_{21}\,e^{\,i\varphi}\,\mathrm dx_1\right|^2,\label{eq:born}
 \end{equation}
-where $\varphi(x_1)=\int_{-s/2}^{x_1}\Delta k\,\mathrm dx$ is the phase collected up to $x_1$ and $\varphi_2$ is the free phase of $M_2$. The two halves of the dip have slopes of opposite sign. Without the phase they would cancel. With the phase they add when $\Delta\varphi$ is near an odd multiple of $\pi$. This is the interference of paper~1. Since $|e^{i\varphi}|=1$ and $d'\,\mathrm dx_1=\mathrm dd$,
+where $\varphi(x_1)=\varphi_1(x_1)-\varphi_2(x_1)=\int_{-s/2}^{x_1}\Delta k\,\mathrm dx$ is the phase difference collected up to $x_1$. The two halves of the dip have slopes of opposite sign, and $C_{21}(d(x_1))$ is the same on both halves. Without the phase the two halves would cancel. With the phase they can add. For two short conversion zones at the two ends of the dip they add most when $\Delta\varphi$ is an odd multiple of $\pi$. Here the coupling is spread over the dip, so this is only a guide. This is the interference of paper~1. Since $|e^{i\varphi}|=1$ and $d'\,\mathrm dx_1=\mathrm dd$,
 \begin{equation}
 P_{\rm Born}\le\Theta^2,\qquad \Theta=\int_{-s/2}^{s/2}|d'|\,|C_{21}|\,\mathrm dx_1=2\int_0^{H_0}|C_{21}(d)|\,\mathrm dd.\label{eq:theta}
 \end{equation}
-The number $\Theta$ is the coupling strength of the dip. It depends on the depth $H_0$ and on the mode shapes, but not on the width. The width enters only through the phase \eqref{eq:phase}. The first-order estimate is useful only if $\Theta$ is small. For the dips of this paper $\Theta=1.34$--$1.81$ (Section~\ref{sec:res_cm}), so $P_{\rm Born}$ exceeds one and the linearisation fails.
+The number $\Theta$ is the coupling strength of the dip. It depends on the depth $H_0$ and on the mode shapes, but not on the width. The width enters only through the phase \eqref{eq:phase}. If $\Theta$ were below one, $P_{\rm Born}$ would be below one too. For the dips of this paper $\Theta=1.34$--$1.81$ (Section~\ref{sec:res_cm}), so this guarantee is lost. A value $\Theta>1$ alone does not show that the iteration fails, because contributions of opposite sign can cancel. The failure is shown by the evaluated powers. The first Born iteration gives $P_{\rm Born}=1.48$--$1.62$ for the lower pair and $2.46$--$2.49$ for the upper pair (Table~\ref{tab:cm}). A power above one is impossible, so the first Born iteration fails for both pairs.
 
-\paragraph{Coupled-mode prediction} The equations \eqref{eq:cm} are therefore integrated without linearisation, from $x_1=-s/2$ to $s/2$, with $a_1(-s/2)=1$ and all other amplitudes zero. The predicted partner power is $|a_2(s/2)|^2$ for the lower pair and $|a_4(s/2)|^2$ for the upper pair, in the unit-power normalisation. Three versions are used:
+\paragraph{Coupled-mode prediction} The equations \eqref{eq:cm} are therefore integrated in full, from $x_1=-s/2$ to $s/2$, with unit amplitude in the incident mode ($M_1$ for the lower pair, $M_3$ for the upper pair) and zero amplitude in every other retained mode. The predicted partner power is $|a_2(s/2)|^2$ for the lower pair and $|a_4(s/2)|^2$ for the upper pair, in the unit-power normalisation. Three versions are used:
 \begin{itemize}
 \item the two-mode model, with the incident mode and its partner only ($P_2$);
 \item for the upper pair, the model with $M_2$ added ($P_3$), because paper~1 found a local avoided crossing of $M_2$ and $M_3$ inside the dip, which gives a large coupling of $M_3$ to $M_2$;
 \item the model with all trapped modes of the flat ports, four for the lower pair and five ($M_0$--$M_4$) for the upper pair ($P_{\rm all}$). Inside the upper-pair dip a sixth branch becomes trapped where $d/H$ exceeds about $0.10$, over about four fifths of the dip length. Adding it lowers the predicted partner power by only $0.001$--$0.002$. The difference to the full solution stays $+0.023$ to $+0.029$, and its cause is not identified.
 \end{itemize}
-Each version is the same equation \eqref{eq:cm} with a different number of modes. With only the pair kept and with $C_{nm}$ evaluated at the flat interface, it becomes the textbook two-mode problem with a constant mismatch.
+Each version is the same equation \eqref{eq:cm} with a different number of modes. With only the pair kept, and with both $C_{nm}$ and $k_n$ evaluated at the flat interface, it becomes the textbook two-mode problem with a constant mismatch.
 
 The computation uses the reduced-model program of paper~1 without change. It is the same program that gave the coupled-mode results of paper~1. The only new code is a driver that calls it at the best points of Section~\ref{sec:res_retune}: the eleven points of the lower pair and the three points of the upper pair. The driver identifies the local modes with the branch labels of the full solution, using the order of the eigenvalues of the uniform structure. The smallest modal assurance criterion (MAC) between the local modes and the modes used by the full solution is 0.9990 for the lower pair and 0.9962 for the upper pair.
 
-\subsection{Full numerical solution (check only)}\label{sec:full}
-The full two-dimensional scattering problem is solved with the program of paper~1 \cite{Gupta2026P1}. It uses spectral elements on a mesh that follows the interface, modal non-reflecting conditions at the two ends and an absorbing layer in the substrate. It gives $T_{mn}$, $R_{mn}$ and $\mathcal P_{\rm out}$ of Eq.~\eqref{eq:pout}. The program and its mesh (the scan mesh of paper~1, polynomial order $p=5$) are not changed. In this paper it is used in two ways only: to give the reference partner power against which the coupled-mode prediction is judged, and to locate the best operating point at each temperature.
+\subsection{Full numerical solution}\label{sec:full}
+The full two-dimensional scattering problem is solved with the program of paper~1 \cite{Gupta2026P1}. It uses spectral elements on a mesh that follows the interface, modal non-reflecting conditions at the two ends and an absorbing layer in the substrate. It gives $T_{mn}$, $R_{mn}$ and $\mathcal P_{\rm out}$ of Eq.~\eqref{eq:pout}. The program and its mesh (the scan mesh of paper~1, polynomial order $p=5$) are not changed. In this paper it is used in two ways: to locate the best operating point at each temperature, and to give the reference partner power against which the coupled-mode prediction is judged.
 
-The best point was found by a local search over the frequency and the width. The frequency $r$ runs on multiples of $0.002$ and the width $s/\lambda_0$ on multiples of $0.1$. A window of $\pm0.01$ in $r$ and $\pm0.5$ in $s/\lambda_0$ is centred on the best point of the previous temperature. It is moved if the best point lies on its edge. A frequency is used only if the number of trapped modes and the labels of the incident and partner modes are the same as at the reference point. The best point $(r_{\rm best},s_{\rm best})$ is therefore a local maximum on this grid. Its resolution is $0.002$ in $r$ and $0.1$ in $s/\lambda_0$. It is not a global optimum.
+The best points were found in two stages.
+\begin{itemize}
+\item Anchors. For the lower pair at \SIlist{20;70;120}{\celsius}, a grid $r=1.00$--$1.25$ (step $0.01$) by $s/\lambda_0=5$--$15$ (step $0.5$) was searched first. The best grid point was then refined on multiples of $0.002$ in $r$ and $0.1$ in $s/\lambda_0$.
+\item Moving windows. At the other eight temperatures of the lower pair, a window of $\pm0.01$ in $r$ and $\pm0.5$ in $s/\lambda_0$, on the same multiples, was centred on the best point of the nearest finished temperature. It was moved when the best point lay on its edge. For the upper pair the same window search started from the paper-1 point at \SI{20}{\celsius}, and then went to \SI{70}{\celsius} and \SI{120}{\celsius}, each from the previous best point.
+\end{itemize} A frequency is used only if the number of trapped modes and the labels of the incident and partner modes are the same as at the reference point. The best point $(r_{\rm best},s_{\rm best})$ is therefore a local maximum on this grid. Its resolution is $0.002$ in $r$ and $0.1$ in $s/\lambda_0$. It is not a global optimum.
 
 All full-solution numbers in this paper are read from the output files of these earlier runs. No new full solution, sweep or independent computation was made for this paper.

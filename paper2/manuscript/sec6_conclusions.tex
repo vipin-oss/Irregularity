@@ -1,15 +1,21 @@
 \section{Conclusions}\label{sec:concl}
-The conversion of a guided mode into its neighbour at a parabolic interface dip was studied between \SI{20}{\celsius} and \SI{120}{\celsius}, for an inclined-poled PZT-4 layer on a CoFe$_2$O$_4$ half-space. Temperature enters only through the measured layer constants. The main text rests on the normal modes of the uniform structure and a first-order coupled-mode argument. The full numerical solution of paper~1 serves only as a check. The findings are:
+The conversion of a guided mode into its neighbour at a parabolic interface dip was studied between \SI{20}{\celsius} and \SI{120}{\celsius}, for an inclined-poled PZT-4 layer on a CoFe$_2$O$_4$ half-space. Temperature enters only through the measured layer constants. The main text rests on the normal modes of the uniform structure and a coupled-mode argument that is first order in the slope of the interface. The full numerical solution of paper~1 locates the operating points and gives the comparison powers. The findings are:
 \begin{enumerate}
 \item The normal modes become faster with temperature. At the paper-1 frequency the gap of the lower pair grows by $13.7\%$ from \SIrange{20}{120}{\celsius}. Four modes stay trapped.
-\item At fixed frequency and width the partner power of the lower pair falls from $0.909$ to $0.870$ (\SI{70}{\celsius}) and $0.789$ (\SI{120}{\celsius}). The lost power stays in the incident mode. A shorter dip, chosen to keep $s\,\Delta k(0)$ fixed, makes it worse.
+\item At fixed frequency and width the partner power of the lower pair falls from $0.909$ to $0.870$ (\SI{70}{\celsius}) and $0.789$ (\SI{120}{\celsius}). The lost power goes predominantly back into the incident mode. A shorter dip, chosen to keep $s\,\Delta k(d{=}0,T)$ fixed at the fixed frequency, makes it worse.
 \item A higher frequency, by $2.8\%$ at \SI{70}{\celsius} and $6.1\%$ at \SI{120}{\celsius}, with almost the same width, brings the partner power back to $0.894$ and $0.874$. For the upper pair a rise of $2.9\%$ and $6.4\%$ keeps it at $0.954$--$0.955$.
-\item No single flat-guide rule predicts the best frequency. The closest approach of the branches follows it best for the lower pair (within about one grid step of $0.002$), and the gap-matched frequency for the upper pair.
-\item The coupled-mode model, built from the mode shapes of the uniform structure, reproduces the partner power of the lower pair within $0.0026$ (two modes) and $0.0009$ (all trapped modes), and its fall with temperature within $0.0004$. In this model the re-tuning restores the accumulated phase ($\Delta\varphi\approx3.91$--$3.93$~rad), and the coupling strength falls by $4.3\%$.
-\item For the upper pair the two-mode model overestimates the partner power by up to $0.046$. Adding $M_2$ and the other trapped modes reduces the error to $0.025$--$0.034$. The first-order (Born) estimate exceeds one for both pairs.
+\item Among the six flat-guide frequencies tested, a different one comes closest to the best frequency for each pair. For the lower pair it is the closest approach of the branches (largest difference $0.0024$, about $1.3$ grid steps of $0.002$). For the upper pair it is the gap-matched frequency.
+\item The coupled-mode model, built from the mode shapes of the uniform structure, reproduces the partner power of the lower pair within $0.0026$ (two modes) and $0.0009$ (all trapped modes), and its fall with temperature within $0.0004$. In this model the re-tuning keeps the accumulated phase almost constant ($\Delta\varphi\approx3.91$--$3.93$~rad), and the coupling strength falls by $4.3\%$.
+\item For the upper pair the two-mode model overestimates the partner power by up to $0.046$. Adding $M_2$ reduces the error to $0.030$--$0.034$, and keeping all five trapped modes reduces it to $0.025$--$0.0304$. The first Born iteration gives powers above one for both pairs ($1.48$--$1.62$ and $2.46$--$2.49$), so it fails.
 \end{enumerate}
 
-\paragraph{Limits} The results are local numerical results for one data set and one dip depth. They are not global optima and not experimental results. The best points are local maxima on a grid of $0.002$ in $r$ and $0.1$ in $s/\lambda_0$. The substrate constants, the densities and the geometry have no temperature data and are held fixed. Thermal expansion and thermal stress are not included, and Ref.~\cite{Anisimkin2015} shows that thermal expansion can matter for temperature effects in plates. The coupled-mode model is an approximation with no rigorous error bound. The meshes of the independent check are not similar refinements, so no order of convergence and no error bound is given. For the upper pair the independent check covers two temperatures and agrees within $3\times10^{-4}$ on the finer mesh only. On the coarser mesh the difference is up to $4.4\times10^{-3}$. The interface conditions and the electric and magnetic conditions at the top surface are those of paper~1.
+\paragraph{Limits} The results are local numerical results for one data set and one dip depth. They are not global optima and not experimental results. The best points are local maxima on a grid of $0.002$ in $r$ and $0.1$ in $s/\lambda_0$.
+
+The substrate constants, the densities and the geometry have no temperature data and are held fixed. Thermal expansion and thermal stress are not included, and Ref.~\cite{Anisimkin2015} shows that thermal expansion can matter for temperature effects in plates. The interface conditions and the electric and magnetic conditions at the top surface are those of paper~1.
+
+The coupled-mode model is an approximation with no rigorous error bound. The meshes of the independent check are not similar refinements, so no order of convergence and no error bound is given.
+
+For the upper pair the independent check covers \SI{20}{\celsius} and \SI{120}{\celsius} only; \SI{70}{\celsius} has none. It agrees within $3\times10^{-4}$ on the finer mesh only. On the coarser mesh the difference is up to $4.4\times10^{-3}$, larger than the change of the upper partner power from \SIrange{20}{120}{\celsius} ($1.4\times10^{-3}$).
 
 \section*{Declaration of competing interest}
 The author declares no competing interests.
@@ -31,11 +37,18 @@ $x_1$, $x_2$, $x_3$ & $y$, $x$, $z$ & waves along $x_1$; $x_2$ into the substrat
 $H$, $H_0$, $s$, $\varepsilon=H_0/s$ & $H$, $H_0$, $s$, $\varepsilon$ & same meaning; paper~1 writes $h$ for $H$\\
 $d(x_1)$ & $\varepsilon h(y)$ & same parabolic profile\\
 $u_3$ in the layer, substrate & $u_z^{(1)}$, $u_z^{(2)}$ & here coupled to $u_1$, $u_2$ and $\phi$ by the inclined poling\\
-$\psi$ (magnetic potential, $H_k=-\psi_{,k}$) & $\phi$ ($H_i=\phi_{,i}$) & opposite sign convention\\
-$\phi$ (electric potential of the layer) & --- & the AMM layer is not piezoelectric\\
-$h_{15}$, $c_{44}$, $\mu_{11}$ of the substrate & $e_{15}$, $c_{44}$, $\mu_{11}$ & AMM writes $e_{15}$ for the piezomagnetic constant; here $e_{15}$ is the piezoelectric constant of the layer\\
-$\rho$ of the layer & $\rho_7$ & no porosity here\\
+Magnetic: $\psi$, magnetic potential ($H_k=-\psi_{,k}$) & $\phi$ ($H_i=\phi_{,i}$) & opposite sign convention\\
+Magnetic: $B_i$, magnetic induction & $B_i$ & \\
+Magnetic: $\mu_{11}$, $\mu_{33}$, permeabilities & $\mu_{11}$ & AMM uses $\mu_{11}$ only\\
+Magnetic: $h_{15}$, piezomagnetic constant of the substrate & $e_{15}$ & AMM writes $e_{15}$ for the piezomagnetic constant\\
+Electric: $\phi$, electric potential of the layer & --- & the AMM layer is not piezoelectric\\
+Electric: $D_i$, electric displacement; $\varepsilon_{11}$, $\varepsilon_{33}$, permittivities & --- & here $\varepsilon_{ij}$ (with indices) is the permittivity and $\varepsilon$ (no index) is $H_0/s$\\
+Electric: $e_{15}$, piezoelectric constant of the layer & --- & not the $e_{15}$ of AMM 2026\\
+Mechanical: $c_{44}$ of the substrate & $c_{44}$ & \\
+$\rho$, density of the layer & $\rho_7$ & no porosity here; $\rho$ is used only for the density\\
 $a_1$, $a_2$ (nonlocal), $f_{41}$ (flexomagnetic), strain gradient & $a_1$, $a_2$, $f_{41}$, $l$ & off ($a_1=a_2=f_{41}=l=0$)\\
+$a_n(x_1)$, modal amplitude, Eq.~\eqref{eq:expand} & --- & unrelated to the parameters $a_1$, $a_2$ of AMM 2026\\
+$\eta=r(T)/r(\SI{20}{\celsius})$, relative frequency shift & --- & \\
 incident guided mode & point source at $d_s$ & no source depth here\\
 $T$ (selects the layer constants) & --- & $T=\SI{20}{\celsius}$ gives paper~1 to about $4\times10^{-11}$\\\bottomrule
 \end{tabular}\end{table}
@@ -57,3 +70,37 @@ The numbers of this paper are read from the following files of the project repos
 \end{itemize}
 The figures and Tables~\ref{tab:modes} and \ref{tab:cm} are made by \texttt{paper2/programs/make\_figs.py} and \texttt{make\_tables.py}, which only read these files.
 
+
+\section{Coupled-mode equations: definitions and steps}\label{app:cmt}
+This appendix summarises the derivation of Eq.~\eqref{eq:cm} given in paper~1 (its Appendix~A), so that the quantities $\mathcal J$, $\tilde{\bm\Phi}_n$ and $\bm H_1$ can be used without it.
+
+\paragraph{Mapped cross-section} In the dip region the cross-section is mapped onto that of the flat structure. With a reference coordinate $\xi$, the layer $-H\le\xi\le0$ and the upper part of the substrate $0\le\xi\le L_s$ are mapped by
+\begin{equation}
+x_2=-H+(\xi+H)\,\frac{H+d(x_1)}{H}\quad(\xi\le0),\qquad
+x_2=d(x_1)+\xi\,\frac{L_s-d(x_1)}{L_s}\quad(0\le\xi\le L_s),\label{eq:mapC}
+\end{equation}
+so that the interface $\xi=0$ always lies on $x_2=d(x_1)$. The derivatives in $x_1$ and $x_2$ follow from the chain rule. They contain $d$ and $d'$, but no other function of $x_1$.
+
+\paragraph{State vector} The cross-section is discretised with the finite elements of paper~1. The vector $\bm w(x_1)$ holds the nodal displacements and both potentials. The vector $\bm F=\bm K_{11}\bm w'+\bm K_{12}\bm w$ holds the nodal fluxes through the cross-section, the discrete form of $(\sigma_{i1},D_1,B_1)$. With the state $\bm y=(\bm w,\bm F)$ the equations become first order in $x_1$,
+\begin{equation}
+\bm y'=\left[\bm H(d)+d'\,\bm H_1(d)+d'^{2}\,\bm H_2(d)\right]\bm y.\label{eq:C1}
+\end{equation}
+The matrix $\bm H(d)$ is that of the uniform structure of thickness $H+d$. Its eigenvectors are the local modes $\bm\Phi_n(d)$ and its eigenvalues are $ik_n(d)$, so $\bm H\bm\Phi_n=ik_n\bm\Phi_n$. The matrices $\bm H_1$ and $\bm H_2$ collect the chain-rule terms that multiply $d'$ and $d'^2$. They depend on $d$ only.
+
+\paragraph{Bilinear form and mirror mode} Let $\bm\Lambda=\begin{pmatrix}\bm 0&\bm I\\-\bm I&\bm 0\end{pmatrix}$ and $\mathcal J(\bm u,\bm v)=\bm u^{T}\bm\Lambda\bm v$. This is the discrete form of $\int\left(\bm w_u^{T}\bm J_{1,v}-\bm J_{1,u}^{T}\bm w_v\right)\mathrm dx_2$, where $\bm J_1$ holds the fluxes along $x_1$. The element matrices are symmetric in the sense $\bm K_{ab}^{T}=\bm K_{ba}$. From this, $\bm H^{T}\bm\Lambda+\bm\Lambda\bm H=\bm 0$, and for two modes
+\begin{equation}
+i(k_m+k_n)\,\mathcal J(\bm\Phi_m,\bm\Phi_n)=0.\label{eq:C2}
+\end{equation}
+So $\mathcal J(\bm\Phi_m,\bm\Phi_n)$ vanishes unless $k_m=-k_n$. The mirror mode $\tilde{\bm\Phi}_n$ is the mode with wavenumber $-k_n$, that is, mode $n$ travelling in the $-x_1$ direction. Among the forward modes, only $\bm\Phi_n$ gives $\mathcal J(\tilde{\bm\Phi}_n,\bm\Phi_n)\neq0$.
+
+\paragraph{Projection} Write $\bm y(x_1)=\sum_ma_m(x_1)\,\bm\Phi_m\big(d(x_1)\big)$ over the retained forward trapped modes. Then $\bm y'=\sum_m\big(a_m'\bm\Phi_m+a_m\,d'\,\partial_d\bm\Phi_m\big)$. Putting this into Eq.~\eqref{eq:C1} and using $\bm H\bm\Phi_m=ik_m\bm\Phi_m$ gives
+\begin{equation}
+\sum_ma_m'\bm\Phi_m=\sum_ma_m\left[ik_m\bm\Phi_m+d'\left(\bm H_1\bm\Phi_m-\partial_d\bm\Phi_m\right)+d'^{2}\bm H_2\bm\Phi_m\right].\label{eq:C3}
+\end{equation}
+Apply $\mathcal J(\tilde{\bm\Phi}_n,\cdot)$ to both sides. By Eq.~\eqref{eq:C2} only $m=n$ remains on the left. Division by $\mathcal J(\tilde{\bm\Phi}_n,\bm\Phi_n)$ gives
+\begin{equation}
+a_n'=ik_na_n+d'\sum_mC_{nm}a_m+d'^{2}\sum_mD_{nm}a_m,\qquad D_{nm}=\frac{\mathcal J(\tilde{\bm\Phi}_n,\bm H_2\bm\Phi_m)}{\mathcal J(\tilde{\bm\Phi}_n,\bm\Phi_n)},\label{eq:C4}
+\end{equation}
+with $C_{nm}$ of Eq.~\eqref{eq:C}. Omitting the term with $D_{nm}$, which is of second order in the slope, gives Eq.~\eqref{eq:cm}. The backward, evanescent and absorbed modes are not in the sum. This is why the model is an approximation.
+
+\paragraph{Numerical details} As in paper~1, $\partial_d\bm\Phi_m$ is obtained by differences in $d$ with a step of $10^{-5}$, the modes are followed along $d$ by their modal assurance criterion, and a grid of 41 depths between $0$ and $H_0$ is used for the interpolation of $k_n$ and $C_{nm}$.

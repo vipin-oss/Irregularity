@@ -40,7 +40,7 @@ def theta(p, T):
     return 2 * np.trapezoid(g.absC_h.values, g.d_h.values)
 
 L = [r"\begin{table}[tbp]\centering\footnotesize",
-     r"\caption{Coupled-mode prediction against the full solution at the best points. $\varepsilon=H_0/s$; $\Delta\varphi$ accumulated phase, Eq.~\eqref{eq:phase}; $\Theta$ coupling strength, Eq.~\eqref{eq:theta}; $P_{\rm Born}$ first-order estimate, Eq.~\eqref{eq:born}; $P_2$ two-mode model; $P_{\rm all}$ all trapped modes; $P_{\rm full}$ full numerical solution. Differences to $P_{\rm full}$ in parentheses.}\label{tab:cm}",
+     r"\caption{Coupled-mode prediction against the full solution at the best points. $\varepsilon=H_0/s$; $\Delta\varphi$ accumulated phase, Eq.~\eqref{eq:phase}; $\Theta$ coupling strength, Eq.~\eqref{eq:theta}; $P_{\rm Born}$ first Born iteration, Eq.~\eqref{eq:born}; $P_2$ two-mode model; $P_{\rm all}$ all trapped modes; $P_{\rm full}$ full numerical solution. Differences to $P_{\rm full}$ in parentheses.}\label{tab:cm}",
      r"\setlength{\tabcolsep}{3.5pt}",
      r"\begin{tabular}{lrcccccccc}\toprule",
      r"Pair & $T$ & $r$ & $s/\lambda_0$ & $\varepsilon$ & $\Delta\varphi$ & $\Theta$ & $P_{\rm Born}$ & $P_2$ & $P_{\rm all}$ & $P_{\rm full}$\\\midrule"]

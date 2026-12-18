@@ -1,5 +1,5 @@
 \begin{table}[tbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
-\caption{Layer constants of PZT-4 at three of the eleven temperatures (corrected table of Refs.~\cite{TangCao2015,TangCao2015Erratum}; $c$ in \si{\giga\pascal}, $e$ in \si{\coulomb\per\square\metre}, $\varepsilon$ in \si{\nano\farad\per\metre}), and the fixed constants of the CoFe$_2$O$_4$ substrate. The \SI{20}{\celsius} column is set~B of paper~1. The layer density \SI{7609.2}{\kilogram\per\cubic\metre} and permeability \SI{5}{\micro\newton\per\square\ampere} are fixed.}\label{tab:mat}
+\caption{Layer constants of PZT-4 at three of the eleven temperatures (corrected table of Refs.~\cite{TangCao2015,TangCao2015Erratum}; $c$ in \si{\giga\pascal}, $e$ in \si{\coulomb\per\square\metre}, $\varepsilon$ in \si{\nano\farad\per\metre}), and the fixed constants of the CoFe$_2$O$_4$ substrate. The \SI{20}{\celsius} column is set~B of paper~1. The layer stiffnesses and permittivities are the table values of Tang and Cao (in \SI{e10}{\newton\per\square\metre} and $\varepsilon^S_{ij}/\varepsilon_0$) times 10 and times $\varepsilon_0$. The layer density and permeabilities and all substrate constants are fixed and are those of paper~1, which gives their sources.}\label{tab:mat}
 \begin{tabular}{lcccc}\toprule
  & \SI{20}{\celsius} & \SI{70}{\celsius} & \SI{120}{\celsius} & CoFe$_2$O$_4$ (fixed)\\\midrule
 $c_{11}$, $c_{12}$, $c_{13}$ & 139.10, 75.44, 77.61 & 142.25, 76.52, 78.79 & 144.45, 76.74, 78.92 & 286, 173, 170.5\\
@@ -7,5 +7,8 @@ $c_{33}$, $c_{44}$, $c_{66}$ & 126.44, 27.84, 31.83 & 129.80, 28.96, 32.865 & 13
 $e_{31}$, $e_{33}$, $e_{15}$ & $-5.496$, 15.08, 11.33 & $-5.714$, 15.91, 11.75 & $-5.925$, 17.18, 12.53 & 0\\
 $h_{31}$, $h_{33}$, $h_{15}$ (\si{\newton\per\ampere\per\metre}) & 0 & 0 & 0 & 580.3, 699.7, 550\\
 $\varepsilon_{11}$, $\varepsilon_{33}$ & 7.71, 6.62 & 8.41, 7.42 & 9.75, 8.69 & 0.08, 0.093\\
+$\mu_{11}$, $\mu_{33}$ (\si{\micro\newton\per\square\ampere}) & 5, 5 & 5, 5 & 5, 5 & 157, 157$^{a}$\\
 $\rho$ (\si{\kilogram\per\cubic\metre}) & 7609.2 & 7609.2 & 7609.2 & 5300\\\bottomrule
-\end{tabular}\end{table}
+\end{tabular}
+\\[1mm]{\footnotesize $^{a}$ $\mu_{33}$ of the substrate is set equal to $\mu_{11}$, as in paper~1.}
+\end{table}
