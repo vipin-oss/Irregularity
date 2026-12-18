@@ -1,0 +1,17 @@
+Step 6, Task 2(a): trapped local modes inside the upper-pair dip (b3 -> b4, Omega0 of x34), H0/h = 0.3.
+Count by the scaling rule (flat SAFE at r (1 + d/H)) and, as a cross-check, by the thickened-layer mesh (dint) at r.
+
+ 20 C  r 1.030  s/l0 17.8: count at d/H = 0.00:5, 0.05:5, 0.10:5, 0.15:6, 0.20:6, 0.25:6, 0.30:6  (dint mesh: 5, 5, 5, 6, 6, 6, 6)
+        port count 5, centre count 6 (centre r_local 1.3390); b5 trapped for d/H > 0.101399 by the rule (stored cut-off gives r_cut/r - 1 = 0.101397), > 0.106509 by the dint mesh; a seventh branch (b6): none for d/H <= 0.30 (dint: none)
+        b5 is a trapped local mode over |x1| < 0.8136 s/2 (parabola d = H0 (1 - 4 x1^2/s^2)), i.e. over 14.483 lambda0 of the 17.8 lambda0 dip; k_b5 h at the centre 7.1225 (k_b4 h 7.9482)
+
+ 70 C  r 1.060  s/l0 18.5: count at d/H = 0.00:5, 0.05:5, 0.10:5, 0.15:6, 0.20:6, 0.25:6, 0.30:6  (dint mesh: 5, 5, 5, 6, 6, 6, 6)
+        port count 5, centre count 6 (centre r_local 1.3780); b5 trapped for d/H > 0.106942 by the rule (stored cut-off gives r_cut/r - 1 = 0.106938), > 0.112241 by the dint mesh; a seventh branch (b6): none for d/H <= 0.30 (dint: none)
+        b5 is a trapped local mode over |x1| < 0.8022 s/2 (parabola d = H0 (1 - 4 x1^2/s^2)), i.e. over 14.841 lambda0 of the 18.5 lambda0 dip; k_b5 h at the centre 7.3043 (k_b4 h 8.1162)
+
+120 C  r 1.096  s/l0 19.2: count at d/H = 0.00:5, 0.05:5, 0.10:5, 0.15:6, 0.20:6, 0.25:6, 0.30:6  (dint mesh: 5, 5, 5, 6, 6, 6, 6)
+        port count 5, centre count 6 (centre r_local 1.4248); b5 trapped for d/H > 0.101120 by the rule (stored cut-off gives r_cut/r - 1 = 0.101123), > 0.105954 by the dint mesh; a seventh branch (b6): none for d/H <= 0.30 (dint: none)
+        b5 is a trapped local mode over |x1| < 0.8142 s/2 (parabola d = H0 (1 - 4 x1^2/s^2)), i.e. over 15.633 lambda0 of the 19.2 lambda0 dip; k_b5 h at the centre 7.5518 (k_b4 h 8.3511)
+
+Naming: b0, b1, ... = trapped forward branches counted from the largest k. The port guide has five trapped branches b0-b4 (paper-1 M0-M4); these are the five modes of step5 (P_all). b5 is the next branch, not trapped at the port frequency; it becomes trapped locally inside the dip where r (1 + d/H) exceeds its flat cut-off.
+186 flat SAFE solves, run time 123.8 s.
