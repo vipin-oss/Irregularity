@@ -1,55 +1,208 @@
 \section{Mathematical formulation}\label{sec:form}
-The model is that of paper~1 \cite{Gupta2026P1}. Only the parts needed to read this paper are repeated. The symbols follow AMM 2026 \cite{Gupta2026AMM} where a symbol exists there. \ref{app:notation} lists the correspondence and the switches.
+The model is that of paper~1 \cite{Gupta2026P1}. Its equations are restated here, with the steps that lead from the constitutive relations to the matrix form used in the computations. The symbols follow AMM 2026 \cite{Gupta2026AMM} where a symbol exists there. \ref{app:notation} lists the correspondence and the switches.
 
-\subsection{Geometry}
+\subsection{Geometry}\label{sec:geom}
 A layer of PZT-4 ceramic of thickness $H$ occupies $-H<x_2<d(x_1)$. It is bonded to a half-space of CoFe$_2$O$_4$ in $x_2>d(x_1)$. Waves travel along $x_1$, and $x_2$ points into the substrate. The interface has one parabolic dip of depth $H_0$ and width $s$,
 \begin{equation}
 d(x_1)=\begin{cases}H_0\left(1-\dfrac{4x_1^2}{s^2}\right), & |x_1|\le \dfrac{s}{2},\\[2mm] 0, & |x_1|>\dfrac{s}{2}.\end{cases}\label{eq:dip}
 \end{equation}
-Inside the dip the layer is locally thicker, with thickness $H+d(x_1)$. The surface $x_2=-H$ is free. The fields do not depend on $x_3$, and the time factor is $e^{-i\omega t}$. The dip depth is $H_0=0.3H$ throughout, as in paper~1 (where the layer thickness was written $h$). The geometry is shown in Fig.~1 of paper~1.
+Inside the dip the layer is locally thicker, with thickness $H+d(x_1)$. The surface $x_2=-H$ is free. The fields do not depend on $x_3$, and the time factor is $e^{-i\omega t}$. The dip depth is $H_0=0.3H$ throughout, as in paper~1 (where the layer thickness was written $h$). Fig.~\ref{fig01_geometry} shows the geometry and the poling directions.
 
-The slope of the interface is
+Differentiation of Eq.~\eqref{eq:dip} inside the dip gives the slope and the curvature of the interface,
 \begin{equation}
-d'(x_1)=-\frac{8H_0x_1}{s^2},\qquad \max|d'|=\frac{4H_0}{s}=4\varepsilon,\qquad \varepsilon=\frac{H_0}{s}.\label{eq:eps}
+d'(x_1)=-\frac{8H_0x_1}{s^2},\qquad d''(x_1)=-\frac{8H_0}{s^2},\qquad \max|d'|=\frac{4H_0}{s}=4\varepsilon,\qquad \varepsilon=\frac{H_0}{s}.\label{eq:eps}
 \end{equation}
-The number $\varepsilon$ measures the slope. It is the small parameter of the slope expansion in Section~\ref{sec:cm}. At the operating points of Table~\ref{tab:cm}, $\varepsilon$ lies between about $0.018$ and $0.029$.
+The slope is zero at the centre. It jumps from $0$ to $\pm4\varepsilon$ at the two edges $x_1=\mp s/2$. The number $\varepsilon$ is the small parameter of the slope expansion (Section~\ref{sec:cm}). At the operating points of this paper it lies between $0.0177$ and $0.0287$. For example, the lower pair at $s/\lambda_0=9.7$ has $s=9.7\times1.078167H=10.458H$ and $\varepsilon=0.3/10.458=0.0287$.
 
-\subsection{Constitutive relations and field equations}
-The unknowns are the displacement $u_i$, the electric potential $\phi$ and the magnetic potential $\psi$. In the notation of AMM 2026, $u_3$ is written $u_z^{(1)}$ in the layer and $u_z^{(2)}$ in the substrate. Both materials are linear. The stress $\sigma_{ij}$, the electric displacement $D_i$ and the magnetic induction $B_i$ are
+In the computation the substrate is cut at $x_2=L_s$, and an absorbing layer occupies $L_s<x_2<L_s+L_p$, with $L_s=3H$ and $L_p=2H$ as in paper~1. The two ports, where the field is expanded in the modes of the flat structure, lie at $x_1=\pm(s/2+H)$.
+\fig{fig01_geometry}{Geometry of the problem: (a) layer, substrate, interface dip, ports and absorbing layer, with the dip depth exaggerated; (b) axes and polar axes of the two materials.}
+
+\subsection{Field equations}\label{sec:field}
+The unknowns are the displacement $u_i$, the electric potential $\phi$ and the magnetic potential $\psi$. In the notation of AMM 2026, $u_3$ is written $u_z^{(1)}$ in the layer and $u_z^{(2)}$ in the substrate. The superscripts $(1)$ and $(2)$ are used in the same way below. The electric field, the magnetic field and the strain are
+\begin{equation*}
+E_k=-\phi_{,k},\qquad H_k=-\psi_{,k},\qquad S_{kl}=\tfrac12\left(u_{k,l}+u_{l,k}\right).
+\end{equation*}
+Both materials are linear. The stress $\sigma_{ij}$, the electric displacement $D_i$ and the magnetic induction $B_i$ are
 \begin{align}
 \sigma_{ij}&=C_{ijkl}\,u_{k,l}+e_{kij}\,\phi_{,k}+h_{kij}\,\psi_{,k},\label{eq:sig}\\
 D_i&=e_{ikl}\,u_{k,l}-\varepsilon_{ik}\,\phi_{,k},\qquad
 B_i=h_{ikl}\,u_{k,l}-\mu_{ik}\,\psi_{,k}.\label{eq:DB}
 \end{align}
-The layer has no piezomagnetic constants ($h_{kij}=0$), and the substrate has no piezoelectric constants ($e_{kij}=0$). The field equations are
+Here $C_{ijkl}$, $e_{kij}$, $h_{kij}$, $\varepsilon_{ik}$ and $\mu_{ik}$ are the elastic, piezoelectric, piezomagnetic, dielectric and permeability tensors in the global axes. Because $C_{ijkl}=C_{ijlk}$, the term $C_{ijkl}u_{k,l}$ equals $C_{ijkl}S_{kl}$. The layer has no piezomagnetic constants ($h_{kij}=0$), and the substrate has no piezoelectric constants ($e_{kij}=0$). A direct magnetoelectric constant is not included. The field equations are
 \begin{equation}
 \sigma_{ij,j}+\rho\,\omega^{2}u_i=0,\qquad D_{i,i}=0,\qquad B_{i,i}=0,\label{eq:bal}
 \end{equation}
-with the mass density $\rho$ of each material. The equations are quasi-static in the electric and magnetic fields. There is no thermal stress, no thermal strain and no pyroelectric or pyromagnetic term. Temperature is not a field variable. It only selects the layer constants (Section~\ref{sec:data}).
+with the mass density $\rho$ of each material. The equations are quasi-static in the electric and magnetic fields. Substitution of Eqs.~\eqref{eq:sig} and \eqref{eq:DB} into Eq.~\eqref{eq:bal} gives five equations for the five unknowns,
+\begin{align*}
+C_{ijkl}\,u_{k,lj}+e_{kij}\,\phi_{,kj}+h_{kij}\,\psi_{,kj}+\rho\,\omega^2u_i&=0,\qquad i=1,2,3,\\
+e_{ikl}\,u_{k,li}-\varepsilon_{ik}\,\phi_{,ki}&=0,\\
+h_{ikl}\,u_{k,li}-\mu_{ik}\,\psi_{,ki}&=0,
+\end{align*}
+in which every derivative index takes the values $1$ and $2$ only, because nothing depends on $x_3$. There is no thermal stress, no thermal strain and no pyroelectric or pyromagnetic term. Temperature is not a field variable. It only selects the layer constants (Section~\ref{sec:data}).
 
-\subsection{Inclined poling}
-Both materials are transversely isotropic about their polar axis. The substrate has its polar axis along $x_3$. The polar axis of the layer is turned about $x_1$ by the angle $\gamma=45^\circ$. The constants of the layer in the global axes follow from the constants in the material frame by the rotation of paper~1 (its Eqs.~(5)--(7)). Because of the inclined poling, $u_3$ is coupled with $u_1$, $u_2$ and $\phi$, and the guided modes are not purely shear-horizontal. For $\gamma=0$ the coupling of $u_3$ with $u_1$ and $u_2$ vanishes. The coupling of $u_3$ with the potentials through the piezoelectric and piezomagnetic constants remains. The angle is not changed in this paper.
+\subsection{Voigt form of the material matrices}\label{sec:voigt}
+The pairs of indices are contracted in the order $11\to1$, $22\to2$, $33\to3$, $23\to4$, $13\to5$, $12\to6$. The strain vector, with engineering shear strains, is
+\begin{equation*}
+\bm S=\left(u_{1,1},\ u_{2,2},\ u_{3,3},\ u_{2,3}+u_{3,2},\ u_{1,3}+u_{3,1},\ u_{1,2}+u_{2,1}\right)^{T}.
+\end{equation*}
+With $\partial_3=0$ it reduces to $\bm S=\left(u_{1,1},\,u_{2,2},\,0,\,u_{3,2},\,u_{3,1},\,u_{1,2}+u_{2,1}\right)^{T}$. Equations~\eqref{eq:sig} and \eqref{eq:DB} then read
+\begin{equation*}
+\sigma_I=c_{IJ}S_J-e_{kI}E_k-h_{kI}H_k,\qquad
+D_i=e_{iJ}S_J+\varepsilon_{ik}E_k,\qquad
+B_i=h_{iJ}S_J+\mu_{ik}H_k,
+\end{equation*}
+with $I,J=1,\dots,6$ and $i,k=1,2,3$. In the frame of its polar axis the layer has
+\begin{equation}
+\bm c^{0}=\begin{pmatrix}c_{11}&c_{12}&c_{13}&0&0&0\\ c_{12}&c_{11}&c_{13}&0&0&0\\ c_{13}&c_{13}&c_{33}&0&0&0\\ 0&0&0&c_{44}&0&0\\ 0&0&0&0&c_{44}&0\\ 0&0&0&0&0&c_{66}\end{pmatrix},\qquad
+\bm e^{0}=\begin{pmatrix}0&0&0&0&e_{15}&0\\ 0&0&0&e_{15}&0&0\\ e_{31}&e_{31}&e_{33}&0&0&0\end{pmatrix},\label{eq:c0}
+\end{equation}
+with $c_{66}=(c_{11}-c_{12})/2$, $\bm\varepsilon^{0}=\mathrm{diag}(\varepsilon_{11},\varepsilon_{11},\varepsilon_{33})$, $\bm\mu^{0}=\mathrm{diag}(\mu_{11},\mu_{11},\mu_{33})$ and $\bm h^0=\bm 0$. The substrate has $\bm c^0$, $\bm\varepsilon^0$ and $\bm\mu^0$ of the same form with its own constants, $\bm e^0=\bm 0$, and
+\begin{equation*}
+\bm h^{0}=\begin{pmatrix}0&0&0&0&h_{15}&0\\ 0&0&0&h_{15}&0&0\\ h_{31}&h_{31}&h_{33}&0&0&0\end{pmatrix}.
+\end{equation*}
+The numerical values are those of Table~\ref{tab:mat}. For example, the \SI{20}{\celsius} layer has $c_{66}=(139.10-75.44)/2=\SI{31.83}{\giga\pascal}$.
 
-\subsection{Interface and boundary conditions}
-The top surface is free of traction and carries no normal electric displacement or magnetic induction,
+\subsection{Inclined poling}\label{sec:poling}
+The substrate has its polar axis along $x_3$ and is not rotated. The polar axis of the layer is turned about $x_1$ through the angle $\gamma$ from $x_3$. It points along $(0,-\sin\gamma,\cos\gamma)$, which is the third column of
 \begin{equation}
-\sigma_{i2}=0,\qquad D_2=0,\qquad B_2=0\qquad\text{at }x_2=-H.\label{eq:surf}
+\bm R=\begin{pmatrix}1&0&0\\0&c_\gamma&-s_\gamma\\0&s_\gamma&c_\gamma\end{pmatrix},\qquad c_\gamma=\cos\gamma,\quad s_\gamma=\sin\gamma.\label{eq:R}
 \end{equation}
-At the bonded interface $x_2=d(x_1)$, with unit normal $\bm n$, the displacement, both potentials and the normal fluxes are continuous,
+The tensors of the layer in the global axes follow from those in the material frame by the tensor rule of paper~1,
 \begin{equation}
-\llbracket u_i\rrbracket=\llbracket\phi\rrbracket=\llbracket\psi\rrbracket=0,\qquad
-\llbracket\sigma_{ij}n_j\rrbracket=\llbracket D_jn_j\rrbracket=\llbracket B_jn_j\rrbracket=0.\label{eq:int}
+C_{ijkl}=R_{ia}R_{jb}R_{kc}R_{ld}\,C^{0}_{abcd},\qquad e_{kij}=R_{ka}R_{ib}R_{jc}\,e^{0}_{abc},\qquad
+\varepsilon_{ik}=R_{ia}R_{kb}\,\varepsilon^{0}_{ab},\qquad \mu_{ik}=R_{ia}R_{kb}\,\mu^{0}_{ab}.\label{eq:rot}
 \end{equation}
-Far from the dip, the field consists of trapped modes that leave the dip and of waves that leave through the substrate or decay.
+In the Voigt form the same rotation is carried by the $6\times6$ Bond matrix $\bm M_\gamma$. Its entry $(\bm M_\gamma)_{IJ}$, with $I\leftrightarrow ij$ and $J\leftrightarrow kl$, is $R_{ik}R_{jl}$ for $k=l$ and $R_{ik}R_{jl}+R_{il}R_{jk}$ for $k\ne l$. For the rotation \eqref{eq:R},
+\begin{equation*}
+\bm M_\gamma=\begin{pmatrix}1&0&0&0&0&0\\ 0&c_\gamma^2&s_\gamma^2&-2c_\gamma s_\gamma&0&0\\ 0&s_\gamma^2&c_\gamma^2&2c_\gamma s_\gamma&0&0\\ 0&c_\gamma s_\gamma&-c_\gamma s_\gamma&c_\gamma^2-s_\gamma^2&0&0\\ 0&0&0&0&c_\gamma&s_\gamma\\ 0&0&0&0&-s_\gamma&c_\gamma\end{pmatrix}.
+\end{equation*}
+The rotated matrices are
+\begin{equation}
+\bm c'=\bm M_\gamma\,\bm c^{0}\,\bm M_\gamma^{T},\qquad \bm e'=\bm R\,\bm e^{0}\,\bm M_\gamma^{T},\qquad \bm\varepsilon'=\bm R\,\bm\varepsilon^{0}\bm R^{T},\qquad \bm\mu'=\bm R\,\bm\mu^{0}\bm R^{T}.\label{eq:bond}
+\end{equation}
+For $\gamma=45^\circ$, $c_\gamma^2=s_\gamma^2=c_\gamma s_\gamma=\tfrac12$ and $c_\gamma^2-s_\gamma^2=0$. Carrying out the products \eqref{eq:bond} row by row gives the non-zero constants of the layer:
+\begin{align*}
+c'_{11}&=c_{11}, & c'_{12}&=c'_{13}=\tfrac12\left(c_{12}+c_{13}\right), & c'_{14}&=\tfrac12\left(c_{12}-c_{13}\right),\\
+c'_{22}&=c'_{33}=\tfrac14\left(c_{11}+2c_{13}+c_{33}\right)+c_{44}, & c'_{23}&=\tfrac14\left(c_{11}+2c_{13}+c_{33}\right)-c_{44}, & c'_{24}&=c'_{34}=\tfrac14\left(c_{11}-c_{33}\right),\\
+c'_{44}&=\tfrac14\left(c_{11}-2c_{13}+c_{33}\right), & c'_{55}&=c'_{66}=\tfrac12\left(c_{44}+c_{66}\right), & c'_{56}&=\tfrac12\left(c_{66}-c_{44}\right),
+\end{align*}
+\begin{align*}
+e'_{15}&=-e'_{16}=\frac{e_{15}}{\sqrt2}, & e'_{21}&=-e'_{31}=-\frac{e_{31}}{\sqrt2}, & e'_{24}&=-e'_{34}=\frac{e_{33}-e_{31}}{2\sqrt2},\\
+e'_{22}&=-e'_{33}=-\frac{e_{15}+\tfrac12(e_{31}+e_{33})}{\sqrt2}, & e'_{23}&=-e'_{32}=\frac{e_{15}-\tfrac12(e_{31}+e_{33})}{\sqrt2}, &&\\
+\varepsilon'_{11}&=\varepsilon_{11}, & \varepsilon'_{22}&=\varepsilon'_{33}=\tfrac12\left(\varepsilon_{11}+\varepsilon_{33}\right), & \varepsilon'_{23}&=\tfrac12\left(\varepsilon_{11}-\varepsilon_{33}\right),
+\end{align*}
+and $\bm\mu'=\bm\mu^0$, since $\mu_{11}=\mu_{33}$ for the layer. All constants with an odd number of tensor indices equal to $1$ vanish, for example $c'_{15}=C'_{1113}=0$ and $e'_{11}=0$, because the plane $x_1=0$ contains the polar axis and remains a plane of symmetry of the rotated layer.
+
+With the \SI{20}{\celsius} constants ($e_{15}=11.328$, $e_{31}=-5.496$, $e_{33}=\SI{15.082}{\coulomb\per\square\metre}$ of the table file, $\varepsilon_{11}=7.7120$ and $\varepsilon_{33}=\SI{6.6229}{\nano\farad\per\metre}$) these formulae give, for example,
+\begin{align*}
+c'_{12}&=\tfrac12(75.44+77.61)=\SI{76.525}{\giga\pascal},\\
+c'_{22}&=\tfrac14(139.10+2\times77.61+126.44)+27.84=105.19+27.84=\SI{133.030}{\giga\pascal},\\
+c'_{44}&=\tfrac14(139.10-2\times77.61+126.44)=\tfrac14\times110.32=\SI{27.580}{\giga\pascal},\\
+c'_{56}&=\tfrac12(31.83-27.84)=\SI{1.995}{\giga\pascal},\\
+e'_{15}&=11.328/1.41421=\SI{8.0101}{\coulomb\per\square\metre},\\
+e'_{24}&=(15.082+5.496)/2.82843=20.578/2.82843=\SI{7.2754}{\coulomb\per\square\metre},\\
+\varepsilon'_{23}&=\tfrac12(7.7120-6.6229)=\SI{0.5445}{\nano\farad\per\metre}.
+\end{align*}
+The complete rotated matrices at \SIlist{20;120}{\celsius} are listed in Table~\ref{tab:rot} of \ref{app:rot}. They were formed with the rotation routine of the solver. The Bond-matrix form \eqref{eq:bond} reproduces them to a relative difference of $1.6\times10^{-16}$. For $\gamma=0$ the matrix $\bm M_\gamma$ is the identity, and $c'_{14}$, $c'_{24}$, $c'_{56}$, $e'_{16}$, $e'_{21}$, $e'_{22}$ and $\varepsilon'_{23}$ vanish. The angle is $\gamma=45^\circ$ throughout and is not changed in this paper.
+
+\subsection{Matrix form of the field equations}\label{sec:matrix}
+The five unknowns are collected in $\bm w=(u_1,u_2,u_3,\phi,\psi)^{T}$. With $a,b\in\{1,2\}$ and summation over repeated indices, the five field equations become
+\begin{equation}
+\partial_a\!\left(\bm Q_{ab}\,\partial_b\bm w\right)+\omega^{2}\bm M\bm w=\bm 0,\qquad \bm M=\mathrm{diag}(\rho,\rho,\rho,0,0),\label{eq:strong}
+\end{equation}
+where the non-zero entries of the $5\times5$ matrices $\bm Q_{ab}$ are, for $i,k=1,2,3$,
+\begin{equation}
+\begin{gathered}
+(\bm Q_{ab})_{ik}=C_{iakb},\quad (\bm Q_{ab})_{i4}=e_{bia},\quad (\bm Q_{ab})_{i5}=h_{bia},\\
+(\bm Q_{ab})_{4k}=e_{akb},\quad (\bm Q_{ab})_{5k}=h_{akb},\quad (\bm Q_{ab})_{44}=-\varepsilon_{ab},\quad (\bm Q_{ab})_{55}=-\mu_{ab}.
+\end{gathered}\label{eq:Q}
+\end{equation}
+The symmetries $C_{iakb}=C_{kbia}$, $\varepsilon_{ab}=\varepsilon_{ba}$ and $\mu_{ab}=\mu_{ba}$ give $\bm Q_{ab}^{T}=\bm Q_{ba}$. The generalised flux through a surface with normal along $x_a$ is
+\begin{equation}
+\bm J_a=\bm Q_{ab}\,\partial_b\bm w=(\sigma_{1a},\sigma_{2a},\sigma_{3a},D_a,B_a)^{T}.\label{eq:flux}
+\end{equation}
+For example, the first entry of $\bm J_1$ is $C_{11kb}u_{k,b}+e_{b11}\phi_{,b}+h_{b11}\psi_{,b}=\sigma_{11}$ by Eq.~\eqref{eq:sig}, and the fourth is $e_{1kb}u_{k,b}-\varepsilon_{1b}\phi_{,b}=D_1$ by Eq.~\eqref{eq:DB}. Equation~\eqref{eq:strong} becomes $\partial_a\bm J_a+\omega^2\bm M\bm w=\bm 0$, which is Eq.~\eqref{eq:bal} row by row.
+
+Reading the entries \eqref{eq:Q} from the Voigt matrices of the rotated layer gives
+\begin{equation*}
+\bm Q_{11}^{(1)}=\begin{pmatrix}c'_{11}&0&0&0&0\\0&c'_{66}&c'_{56}&e'_{16}&0\\0&c'_{56}&c'_{55}&e'_{15}&0\\0&e'_{16}&e'_{15}&-\varepsilon'_{11}&0\\0&0&0&0&-\mu_{11}\end{pmatrix},\qquad
+\bm Q_{22}^{(1)}=\begin{pmatrix}c'_{66}&0&0&0&0\\0&c'_{22}&c'_{24}&e'_{22}&0\\0&c'_{24}&c'_{44}&e'_{24}&0\\0&e'_{22}&e'_{24}&-\varepsilon'_{22}&0\\0&0&0&0&-\mu_{11}\end{pmatrix},
+\end{equation*}
+\begin{equation*}
+\bm Q_{12}^{(1)}=\begin{pmatrix}0&c'_{12}&c'_{14}&e'_{21}&0\\c'_{66}&0&0&0&0\\c'_{56}&0&0&0&0\\e'_{16}&0&0&0&0\\0&0&0&0&0\end{pmatrix},\qquad \bm Q_{21}^{(1)}=\left(\bm Q_{12}^{(1)}\right)^{T}.
+\end{equation*}
+For the substrate, with its polar axis along $x_3$,
+\begin{equation*}
+\bm Q_{11}^{(2)}=\begin{pmatrix}c_{11}&0&0&0&0\\0&c_{66}&0&0&0\\0&0&c_{44}&0&h_{15}\\0&0&0&-\varepsilon_{11}&0\\0&0&h_{15}&0&-\mu_{11}\end{pmatrix},\qquad
+\bm Q_{22}^{(2)}=\begin{pmatrix}c_{66}&0&0&0&0\\0&c_{11}&0&0&0\\0&0&c_{44}&0&h_{15}\\0&0&0&-\varepsilon_{11}&0\\0&0&h_{15}&0&-\mu_{11}\end{pmatrix},
+\end{equation*}
+and $\bm Q_{12}^{(2)}$ has only the two entries $(\bm Q_{12}^{(2)})_{12}=c_{12}$ and $(\bm Q_{12}^{(2)})_{21}=c_{66}$. In the substrate, $u_3$ is coupled with $\psi$ only, and $u_1$, $u_2$ form a separate in-plane system. In the layer, $c'_{14}$, $c'_{24}$ and $c'_{56}$ couple $u_3$ with $u_1$ and $u_2$, and $e'_{16}$, $e'_{21}$ and $e'_{22}$ couple $\phi$ with $u_1$ and $u_2$. The coupling of all five fields originates in the inclined poling of the layer. It reaches the substrate through the interface conditions. For $\gamma=0$ the coupling of $u_3$ with $u_1$ and $u_2$ vanishes, while the coupling of $u_3$ with the potentials through $e_{15}$ and $h_{15}$ remains.
+
+\subsection{Boundary and interface conditions}\label{sec:bc}
+The top surface is free of traction and carries no normal electric displacement and no normal magnetic induction. At $x_2=-H$,
+\begin{align*}
+\sigma^{(1)}_{12}&=0,\\
+\sigma^{(1)}_{22}&=0,\\
+\sigma^{(1)}_{32}&=0,\\
+D^{(1)}_{2}&=0,\\
+B^{(1)}_{2}&=0.
+\end{align*}
+In matrix form the five conditions are
+\begin{equation}
+\bm J^{(1)}_2=\bm 0\qquad\text{at }x_2=-H.\label{eq:surf}
+\end{equation}
+At the bonded interface $x_2=d(x_1)$ the unit normal is $\bm n=(-d',1,0)/\sqrt{1+d'^2}$. The displacement, both potentials and the normal fluxes are continuous:
+\begin{align*}
+u^{(1)}_i&=u^{(2)}_i,\qquad i=1,2,3,\\
+\phi^{(1)}&=\phi^{(2)},\\
+\psi^{(1)}&=\psi^{(2)},\\
+\sigma^{(1)}_{i2}-d'\,\sigma^{(1)}_{i1}&=\sigma^{(2)}_{i2}-d'\,\sigma^{(2)}_{i1},\qquad i=1,2,3,\\
+D^{(1)}_{2}-d'\,D^{(1)}_{1}&=D^{(2)}_{2}-d'\,D^{(2)}_{1},\\
+B^{(1)}_{2}-d'\,B^{(1)}_{1}&=B^{(2)}_{2}-d'\,B^{(2)}_{1}.
+\end{align*}
+The common factor $1/\sqrt{1+d'^2}$ of the normal has been cancelled. In matrix form the ten conditions are
+\begin{equation}
+\bm w^{(1)}=\bm w^{(2)},\qquad \bm J^{(1)}_2-d'\,\bm J^{(1)}_1=\bm J^{(2)}_2-d'\,\bm J^{(2)}_1\qquad\text{at }x_2=d(x_1).\label{eq:int}
+\end{equation}
+Outside the dip $d'=0$, and the flux $\bm J_2$ is continuous. Both potentials exist in both materials. The potential $\phi$ in the substrate is governed by its permittivity, and $\psi$ in the layer by its permeability. At the bottom of the absorbing layer the displacement is clamped and the potentials are set to zero,
+\begin{equation*}
+u_i=0,\qquad\phi=0,\qquad\psi=0\qquad\text{at }x_2=L_s+L_p.
+\end{equation*}
+At the two ports the field is expanded in the modes of the flat structure (Section~\ref{sec:full}). Far from the dip, the field consists of trapped modes that leave the dip and of waves that leave through the substrate or decay.
+
+\subsection{Non-dimensional variables}\label{sec:nondim}
+All lengths are divided by $H$. The frequency is $\Omega=\omega H/c_L$, with the fixed reference speed of paper~1,
+\begin{equation*}
+c_L=\sqrt{\frac{c_{44}+e_{15}^2/\varepsilon_{11}}{\rho_0}}=\SI{2597}{\metre\per\second},
+\end{equation*}
+which is the stiffened shear speed of the unrotated layer of data set~A of paper~1, with its density $\rho_0=\SI{7500}{\kilogram\per\cubic\metre}$. The stresses and the matrices $\bm Q_{ab}$ are divided by $\rho_0c_L^2=7500\times2597^2=\SI{5.058e10}{\pascal}$. The potentials are replaced by
+\begin{equation*}
+\hat\phi=\frac{e_0\,\phi}{\rho_0c_L^2},\qquad \hat\psi=\frac{h_0\,\psi}{\rho_0c_L^2},\qquad e_0=\SI{10}{\coulomb\per\square\metre},\quad h_0=\SI{500}{\newton\per\ampere\per\metre},
+\end{equation*}
+which have the dimension of a length and are divided by $H$ like the displacements. Multiplication of Eq.~\eqref{eq:strong} by $H^2/(\rho_0c_L^2)$, with $\omega^2H^2/c_L^2=\Omega^2$, gives
+\begin{equation*}
+\hat\partial_a\!\left(\hat{\bm Q}_{ab}\,\hat\partial_b\hat{\bm w}\right)+\Omega^{2}\hat{\bm M}\hat{\bm w}=\bm 0,\qquad \hat{\bm M}=\mathrm{diag}\left(\frac{\rho}{\rho_0},\frac{\rho}{\rho_0},\frac{\rho}{\rho_0},0,0\right).
+\end{equation*}
+In $\hat{\bm Q}_{ab}$ the elastic entries are $C_{iakb}/(\rho_0c_L^2)$, the piezoelectric entries $e_{bia}/e_0$, the piezomagnetic entries $h_{bia}/h_0$, the dielectric entries $-\varepsilon_{ab}\rho_0c_L^2/e_0^2$ and the permeability entries $-\mu_{ab}\rho_0c_L^2/h_0^2$. For the layer at \SI{20}{\celsius} this gives, for example,
+\begin{align*}
+&\hat c'_{11}=\frac{139.10}{50.58}=2.750,\qquad \hat e'_{15}=\frac{8.0101}{10}=0.801,\\
+&\hat\varepsilon'_{11}=\frac{7.712\times10^{-9}\times5.058\times10^{10}}{100}=3.90,\qquad \frac{\rho}{\rho_0}=\frac{7609.2}{7500}=1.0146.
+\end{align*}
+For the substrate,
+\begin{align*}
+&\hat c_{44}=\frac{45.3}{50.58}=0.896,\qquad \hat h_{15}=\frac{550}{500}=1.10,\\
+&\hat\mu_{11}=\frac{157\times10^{-6}\times5.058\times10^{10}}{500^2}=31.8,\qquad \frac{\rho}{\rho_0}=\frac{5300}{7500}=0.7067.
+\end{align*}
+The scaling does not change the equations. The hats are dropped below, and all quantities are non-dimensional unless a unit is given.
 
 \subsection{Guided modes of the uniform structure}\label{sec:modes}
-Away from the dip the structure does not depend on $x_1$. Equations \eqref{eq:sig}--\eqref{eq:int} then have solutions
+Away from the dip the structure does not depend on $x_1$. Equation~\eqref{eq:strong} with the conditions \eqref{eq:surf} and \eqref{eq:int} at $d\equiv0$ then has solutions
 \begin{equation}
-(u_i,\phi,\psi)=\bm W_n(x_2)\,e^{ik_nx_1},\label{eq:mode}
+\bm w(x_1,x_2)=\bm W_n(x_2)\,e^{i(k_nx_1-\omega t)},\label{eq:mode}
 \end{equation}
-for a discrete set of wavenumbers $k_n(\omega)$. A mode is trapped if $k_n$ is real and $\bm W_n$ decays into the substrate. Only a few trapped modes exist at a given frequency, because the substrate is stiffer than the layer. They are labelled $M_0,M_1,M_2,\dots$ in order of decreasing $k_n$, as in paper~1. Each trapped mode is normalised to unit power flow along $x_1$. Two different trapped modes carry no cross power.
+for a discrete set of wavenumbers $k_n(\omega)$. A mode is trapped if $k_n$ is real and $\bm W_n$ decays into the substrate. Only a few trapped modes exist at a given frequency, because the substrate is stiffer than the layer. They are labelled $M_0,M_1,M_2,\dots$ in order of decreasing $k_n$, as in paper~1. Each trapped mode is normalised to unit power flow along $x_1$ (Section~\ref{sec:flux}).
 
-The non-dimensional frequency is $\Omega=\omega H/c_L$, with the fixed reference speed $c_L=\SI{2597}{\metre\per\second}$ of paper~1. The frequency is given as $r=\Omega/\Omega_0$. Here $\Omega_0$ is the reference frequency of the mode pair, and $\lambda_0$ the wavelength of the incident mode there, both taken from paper~1 and kept fixed:
+The frequency is given as $r=\Omega/\Omega_0$. Here $\Omega_0$ is the reference frequency of the mode pair, and $\lambda_0$ the wavelength of the incident mode there, both taken from paper~1 and kept fixed:
 \begin{equation}
 \begin{aligned}
 &\text{lower pair } M_1\to M_2: && \Omega_0=5.449107, && \lambda_0=1.078167\,H,\\
@@ -61,18 +214,25 @@ The width is given as $s/\lambda_0$. Since $\lambda_0$ does not change with temp
 \frac{c_n}{c_L}=\frac{\Omega}{k_nH}=\frac{r\,\Omega_0}{k_nH},\qquad
 \frac{v_n}{c_L}=\frac{\mathrm d\Omega}{\mathrm d(k_nH)}=\frac{\Omega_0}{\mathrm d(k_nH)/\mathrm dr}.\label{eq:speeds}
 \end{equation}
+At the paper-1 frequency $r=1.0847$ of the lower pair, $\Omega=1.0847\times5.449107=5.911$. With $k_1H=6.5997$ at \SI{20}{\celsius} the phase speed of $M_1$ is $c_1/c_L=5.911/6.5997=0.8956$.
 
 \subsection{Partner power and power outside the trapped modes}\label{sec:power}
-A trapped mode $m$ with unit power arrives at the dip from $x_1\to-\infty$. It leaves as transmitted trapped modes $n$ with powers $T_{mn}$, as reflected trapped modes with powers $R_{mn}$, and as waves that leave through the substrate. The partner power is $T_{12}$ for the lower pair and $T_{34}$ for the upper pair. Since the structure has no loss, the power outside the trapped modes is
+The time-averaged power flow along $x_1$ of a field $\bm w$ is
+\begin{equation}
+P=\frac{\omega}{2}\,\mathrm{Im}\int_{-H}^{\infty}\left(u_i^{*}\sigma_{i1}+\phi^{*}D_1+\psi^{*}B_1\right)\mathrm dx_2=\frac{\omega}{2}\,\mathrm{Im}\int_{-H}^{\infty}\bm w^{\dagger}\bm J_1\,\mathrm dx_2,\label{eq:power}
+\end{equation}
+where an asterisk and a dagger denote the complex conjugate and the conjugate transpose. As in paper~1, it follows from the balance of energy for the system \eqref{eq:bal}, in which the mechanical flux $-\sigma_{ij}\dot u_i$ is supplemented by $\phi\dot D_j$ and $\psi\dot B_j$ in the quasi-static approximation.
+
+A trapped mode $m$ with unit power arrives at the dip from $x_1\to-\infty$. It leaves as transmitted trapped modes $n$ with amplitudes $t_{mn}$, as reflected trapped modes with amplitudes $r_{mn}$, and as waves that leave through the substrate. With unit-power modes the power fractions are $T_{mn}=|t_{mn}|^2$ and $R_{mn}=|r_{mn}|^2$. The partner power is $T_{12}$ for the lower pair and $T_{34}$ for the upper pair. Since the structure has no loss, the power outside the trapped modes is
 \begin{equation}
 \mathcal P_{\rm out}=1-\sum_n\left(T_{mn}+R_{mn}\right)\ \ge 0.\label{eq:pout}
 \end{equation}
 This is the power that does not leave in any trapped mode. The full numerical solution (Section~\ref{sec:full}) gives all these powers.
 
 \subsection{Material data}\label{sec:data}
-The layer constants at temperature $T$ are those of the corrected table of Tang and Cao \cite{TangCao2015,TangCao2015Erratum}, at $T=20,30,\dots,\SI{120}{\celsius}$. They are used without change. Table~\ref{tab:mat} shows three of the eleven rows. The value $c_{66}=(c_{11}-c_{12})/2$ is computed from each row, as in paper~1. At \SI{20}{\celsius} the row is the set~B of paper~1, constant by constant. So \SI{20}{\celsius} reproduces paper~1 exactly. This is the switch of the temperature term.
+The layer constants at temperature $T$ are those of the corrected table of Tang and Cao \cite{TangCao2015,TangCao2015Erratum}, at $T=20,30,\dots,\SI{120}{\celsius}$. They are used without change. Table~\ref{tab:mat} shows three of the eleven rows. The value $c_{66}=(c_{11}-c_{12})/2$ is computed from each row, as in paper~1. At \SI{20}{\celsius} the row is the set~B of paper~1, constant by constant. The value $T=\SI{20}{\celsius}$ reproduces paper~1 exactly. This is the switch of the temperature term.
 
-The other data have no temperature dependence in the sources used, and they are kept fixed at their paper-1 values. These are all constants of the CoFe$_2$O$_4$ substrate (its permeability included), the density of the layer ($\rho=\SI{7609.2}{\kilogram\per\cubic\metre}$) and its nominal permeability. They also include the inclination $\gamma$, the dip depth $H_0/H$, the reference speed $c_L$ and the reference scales \eqref{eq:ref}. The layer thickness does not change, because thermal expansion is not included. There is no thermal stress. Ref.~\cite{Anisimkin2015} shows, for quartz plates, that the thermal expansion term can move a temperature-compensated point by about \SI{10}{\celsius}. So the omission is a limit of this study and not a small detail.
+The other data have no temperature dependence in the sources used, and they are kept fixed at their paper-1 values. These are all constants of the CoFe$_2$O$_4$ substrate (its permeability included), the density of the layer ($\rho=\SI{7609.2}{\kilogram\per\cubic\metre}$) and its nominal permeability. They also include the inclination $\gamma$, the dip depth $H_0/H$, the reference speed $c_L$ and the reference scales \eqref{eq:ref}. The layer thickness does not change, because thermal expansion is not included. There is no thermal stress. Ref.~\cite{Anisimkin2015} shows, for quartz plates, that the thermal expansion term can move a temperature-compensated point by about \SI{10}{\celsius}. The omission is a limit of this study and not a small detail.
 
-The table file gives the stiffnesses $c^E_{ij}$ in \SI{e10}{\newton\per\square\metre}, the piezoelectric constants $e_{ij}$ in \si{\coulomb\per\square\metre} and the permittivities as $\varepsilon^S_{ij}/\varepsilon_0$, as in the header of Table~I of Tang and Cao \cite{TangCao2015}. The two permittivity columns are labelled as in the erratum \cite{TangCao2015Erratum}, which exchanges the labels of the original table. Table~\ref{tab:mat} gives the stiffnesses in \si{\giga\pascal} (the table values times 10) and the permittivities in \si{\nano\farad\per\metre} (the table values times $\varepsilon_0$). The constants of the substrate and the permeabilities of both materials are those of paper~1, which gives their sources.
+The table file gives the stiffnesses $c^E_{ij}$ in \SI{e10}{\newton\per\square\metre}, the piezoelectric constants $e_{ij}$ in \si{\coulomb\per\square\metre} and the permittivities as $\varepsilon^S_{ij}/\varepsilon_0$, as in the header of Table~I of Tang and Cao \cite{TangCao2015}. The two permittivity columns are labelled as in the erratum \cite{TangCao2015Erratum}, which exchanges the labels of the original table. Table~\ref{tab:mat} gives the stiffnesses in \si{\giga\pascal} (the table values times 10) and the permittivities in \si{\nano\farad\per\metre} (the table values times $\varepsilon_0$). For example, the \SI{20}{\celsius} row gives $\varepsilon_{11}=871\varepsilon_0=871\times\SI{8.854e-3}{\nano\farad\per\metre}=\SI{7.712}{\nano\farad\per\metre}$. The constants of the substrate and the permeabilities of both materials are those of paper~1, which gives their sources.
 \input{table_mat.tex}
