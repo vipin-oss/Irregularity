@@ -1,0 +1,5 @@
+Direct energy balance, upper pair (b3 incident, fe2d.Dip2D + fe2d.scatter, scan mesh), fractions of the incident flux; 3 global solves, 68 s wall (3 processes).
+ T    r     s/l0  partner b4   same b3    other trapped  reflected  PML absorbed  non-guided end  outside (direct)  outside (1-guided)  sum of all   closure in-out-abs  partner core.solve
+ 20   1.030  17.8 0.95377865 7.001e-04  1.838e-02      3.08e-07   0.000584      +0.026556       0.027140        0.027140        1.000000000000  +3.3e-15            0.95377866
+ 70   1.060  18.5 0.95406766 4.272e-04  1.510e-02      1.05e-07   0.000615      +0.029787       0.030402        0.030402        1.000000000000  -2.7e-14            0.95405677
+ 120  1.096  19.2 0.95518251 1.766e-04  1.363e-02      2.61e-07   0.000593      +0.030421       0.031014        0.031014        1.000000000000  -1.3e-14            0.95518252
