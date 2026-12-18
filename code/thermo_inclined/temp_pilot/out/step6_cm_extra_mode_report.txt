@@ -1,0 +1,7 @@
+Step 6, Task 2(c): coupled-mode partner power b3 -> b4 with the local branch b5 added (wp4/reduced.Local unchanged; six-mode set built in this script with Local's methods).
+b5 enters at d_s = d_c + 0.001 (d_c: six trapped modes on the thickened-layer mesh), removed where the depth falls below d_s again; sensitivity with d_s = d_c + 0.01. Run time 207 s (3 processes).
+
+ T    r     s/l0  d_c      P_all(step5) P_all(rerun) P_5(grid)  P_6       P_6(late)  |a_b5|^2 exit  P_SEM     P_all-SEM  P_6-SEM   max|C_54|h max|C_53|h
+ 20   1.030  17.8 0.10651  0.978990    0.978990    0.978990   0.976606  0.976076  2.82e-03      0.953779  +0.02521   +0.02283  0.8139     1.0126
+ 70   1.060  18.5 0.11224  0.982856    0.982856    0.982856   0.980756  0.980193  2.43e-03      0.954057  +0.02880   +0.02670  0.8109     1.0073
+ 120  1.096  19.2 0.10595  0.985617    0.985617    0.985617   0.984273  0.983714  1.40e-03      0.955183  +0.03043   +0.02909  0.8212     1.0235
