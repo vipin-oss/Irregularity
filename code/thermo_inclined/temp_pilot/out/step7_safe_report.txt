@@ -1,0 +1,4 @@
+Step 7 (paper2-expand): cheap flat SAFE solves for the paper-2 figures; no scattering solve.
+flat SAFE solves: 157 (lower pair 2 x 31, upper pair 3 x 31, mode shapes 2); run time 37.7 s.
+control: largest |k_b1 H - stored| 5.3e-10, |k_b2 H - stored| 5.5e-10 over 62 stored (T, r) points (step3_flat.csv and step6_fig1b_gap_curves.csv).
+trapped-mode counts: low 20 C: [4, 5]; low 120 C: [4]; up 20 C: [5, 6]; up 70 C: [5, 6]; up 120 C: [5, 6]
