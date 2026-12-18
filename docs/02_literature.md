@@ -61,3 +61,11 @@ Correction to docs/25_paper2_outline.md section 6: the Lu et al. item is not pre
 | Tang, Cao, Erratum, Appl. Phys. Lett. 106, 199901 (2015) | 10.1063/1.4921128 | Crossref: agrees (checked 2026-12-16); full text read; the erratum corrects the permittivity column labels and the c13 fit equation |
 
 The repository table `code/thermo_inclined/temp_pilot/tang_cao_tableI_full_corrected.csv` has these units. Its 20 and 120 C rows equal the rows of paper 1 set B (docs/27). The PDFs are not in the repository.
+
+## Two papers checked by abstract only (2026-12-18)
+Abstracts pasted by the author (publisher pages could not be opened from the sandbox). Full texts NOT read. Titles, authors and DOIs from Crossref.
+
+| Paper | DOI | What the abstract says | Overlap with paper 2 |
+|---|---|---|---|
+| Sharma, Kumar, "Love Wave Propagation in a Homogeneous Thermoelastic Layer over a Non-Homogeneous Half-Space with Triangular Irregularity", Mech. Solids 60(5), 4259-4277 (2025) | 10.1134/S0025654425602162 | Biot thermoelastic layer, non-homogeneous half-space, triangular interface irregularity; Fourier transform and Eringen-Samuel perturbation; dispersion equation; phase velocity versus wave number. | None found: single-mode dispersion, no mode conversion, no frequency re-tuning. |
+| Katter, Sahu, "Impact of Structural Imperfections on Wave Scattering at the Interface of Thermally Conducting Piezoelectric and Piezomagnetic Solids", J. Eng. Mech. 152(6), 04026016 (2026) | 10.1061/JENMDT.EMENG-8598 | BaTiO3/CoFe2O4, quasi-plane wave incident, reflection and refraction coefficients for several imperfect interfaces and three thermoelasticity theories. | Same material family; plane-wave scattering at a flat imperfect interface, not guided-mode conversion at a dip, no frequency re-tuning. |
