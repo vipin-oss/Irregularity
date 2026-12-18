@@ -95,9 +95,9 @@ A.~C. Kubrusly, J.~P. {von der Weid}, S.~M. Dixon, Experimental and numerical
   {\path{doi:10.1016/j.ndteint.2019.102175}}.
 
 \bibitem{Yu2026}
-Yu, Zhou, Zhang, Qin, Zuo, Deng, Dispersion characteristics and mode conversion
-  of guided waves in plate-like structures with arbitrarily varying thickness,
-  Ultrasonics 159 (2026) 107862.
+X.~Yu, H.~Zhou, Z.~Zhang, R.~Qin, P.~Zuo, M.~Deng, Dispersion characteristics
+  and mode conversion of guided waves in plate-like structures with arbitrarily
+  varying thickness, Ultrasonics 159 (2026) 107862.
 \newblock \href {https://doi.org/10.1016/j.ultras.2025.107862}
   {\path{doi:10.1016/j.ultras.2025.107862}}.
 
@@ -117,14 +117,15 @@ S.~N. Shevchenko, S.~Ashhab, F.~Nori, {Landau--Zener--St{\"u}ckelberg}
   {\path{doi:10.1016/j.physrep.2010.03.002}}.
 
 \bibitem{Anisimkin2015}
-Anisimkin, Anisimkin, Voronova, Puchkov, General properties of the acoustic
-  plate modes at different temperatures, Ultrasonics 62 (2015) 46--49.
+V.~I. Anisimkin, I.~V. Anisimkin, N.~V. Voronova, Y.~V. Puchkov, General
+  properties of the acoustic plate modes at different temperatures, Ultrasonics
+  62 (2015) 46--49.
 \newblock \href {https://doi.org/10.1016/j.ultras.2015.04.010}
   {\path{doi:10.1016/j.ultras.2015.04.010}}.
 
 \bibitem{Zhao2026}
-Zhao, Zhu, Chen, Temperature-driven vibration transitions in mode-coupled
-  piezoelectric resonators, Int. J. Mech. Sci. 327 (2026) 111983.
+Z.~Zhao, X.~Zhu, W.~Chen, Temperature-driven vibration transitions in
+  mode-coupled piezoelectric resonators, Int. J. Mech. Sci. 327 (2026) 111983.
 \newblock \href {https://doi.org/10.1016/j.ijmecsci.2026.111983}
   {\path{doi:10.1016/j.ijmecsci.2026.111983}}.
 
