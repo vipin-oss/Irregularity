@@ -1,11 +1,12 @@
 """Figures and derived numbers of the paper-2 draft (temperature).  Reads only stored outputs of
-code/thermo_inclined/temp_pilot/out/ (steps 1-5); writes paper2/figures/fig*.pdf/.png and
+code/thermo_inclined/temp_pilot/out/ (steps 1-5, and step 6 for Fig. 1(b)); writes paper2/figures/fig*.pdf/.png and
 paper2/programs/derived_numbers.txt.  Nothing is solved here.
 
 Derived quantities (post-processing of stored flat-guide wavenumbers, no new solve):
   phase speed   c_n / c_L = Omega / (k_n H)              with Omega = r Omega0
   group speed   v_n / c_L = dOmega / d(k_n H) = Omega0 / (d(k_n H)/dr)
 from out/step3_flat.csv (k_b1 H, k_b2 H on r = 1.00-1.25, step 0.01, at 20, 70, 120 C), cubic spline in r.
+Fig. 1(b) (gap against r) reads out/step6_fig1b_gap_curves.csv, r = 1.00-1.30, so that each minimum is inside the range.
 Style as paper/programs/style.py (copied, not imported, so that paper/ is not used at run time).
 Run: python3 paper2/programs/make_figs.py"""
 import os
@@ -76,8 +77,13 @@ a.set_xlabel(r"$T$ ($^\circ$C)"); a.set_ylabel(r"$(k_{M_1}-k_{M_2})H$")
 a2 = a.twinx(); a2.plot(s1.T_C, s1.k_b1_h, "s--", color=GREY, ms=2.5, lw=0.9); a2.plot(s1.T_C, s1.k_b2_h, "^--", color=GREY, ms=2.5, lw=0.9)
 a2.set_ylabel(r"$k_{M_1}H$, $k_{M_2}H$ (grey)", color=GREY); a2.tick_params(axis="y", colors=GREY, direction="in")
 a = ax[0, 1]
+# Panel (b) only: gap curves on r = 1.00-1.30 from out/step6_fig1b_gap_curves.csv (rows r <= 1.25 copied there from
+# step3_flat.csv, rows 1.26-1.30 from the step-6 flat solves). The extra nearest-approach row of each T
+# (source step4_flatq_min, off the 0.01 grid) is not plotted, so each curve is the 0.01 grid only.
+g6 = pd.read_csv(os.path.join(OUT, "step6_fig1b_gap_curves.csv"))
+g6 = g6[g6.source.isin(["step3_flat", "step6_safe"])]
 for T in (20, 70, 120):
-    d = s3[(s3.T_C == T) & (s3.skip == 0)].sort_values("r")
+    d = g6[g6.T_C == T].sort_values("r")
     a.plot(d.r, d.gap_h, color=TCOL[T], label=f"{T} $^\\circ$C")
     rb = float(best[(best.pair == "low") & (best.T_C == T)].r_best.iloc[0])
     a.plot(rb, float(np.interp(rb, d.r, d.gap_h)), "o", color=TCOL[T], ms=4)

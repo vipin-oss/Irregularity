@@ -5,7 +5,7 @@ The method has three parts. Section~\ref{sec:nm} computes the normal modes of th
 For each temperature the eigenvalue problem of the uniform structure (Section~\ref{sec:modes}) is solved with the semi-analytical finite-element discretisation of the cross-section of paper~1 \cite{Gupta2026P1}. It gives the wavenumbers $k_n$, the mode shapes $\bm W_n(x_2)$ and the number of trapped modes. The data used here were computed earlier and are read from the stored output files (\ref{app:files}):
 \begin{itemize}
 \item the wavenumbers of $M_1$ and $M_2$ and the number of trapped modes at the paper-1 frequency $r=1.0847$, at all eleven temperatures, on two meshes;
-\item $k_1H$ and $k_2H$ on $r=1.00$--$1.25$ (step $0.01$) at \SIlist{20;70;120}{\celsius};
+\item $k_1H$ and $k_2H$ on $r=1.00$--$1.25$ (step $0.01$) at \SIlist{20;70;120}{\celsius}, and the gap $k_1H-k_2H$ continued to $r=1.30$ (same step and solver) for Fig.~\ref{fig1_modes}(b);
 \item the wavenumbers, the gap and the cut-off frequencies at the re-tuned frequency $r_{\rm best}(T)$ of both pairs.
 \end{itemize}
 The phase speed and the group speed follow from Eq.~\eqref{eq:speeds}. The derivative $\mathrm d(k_nH)/\mathrm dr$ is taken from a cubic spline through the stored $k_nH$ at $r=1.00$--$1.25$. No eigenvalue problem is solved again for this.

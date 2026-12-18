@@ -50,9 +50,10 @@ The numbers of this paper are read from the following files of the project repos
 \item \texttt{code/thermo\_inclined/temp\_pilot/tang\_cao\_tableI\_full\_corrected.csv}: the layer constants at the eleven temperatures.
 \item \texttt{temp\_pilot/out/step1\_flat.*}: normal modes at $r=1.0847$ (Table~\ref{tab:modes}, Fig.~\ref{fig1_modes}a).
 \item \texttt{temp\_pilot/out/step2\_*}: detuning at fixed frequency and width (Fig.~\ref{fig2_detuning}).
-\item \texttt{temp\_pilot/out/step3\_*}: dispersion on $r=1.00$--$1.25$ (Fig.~\ref{fig1_modes}b,c), best points at \SIlist{20;70;120}{\celsius} and the independent finite-element check.
+\item \texttt{temp\_pilot/out/step3\_*}: dispersion on $r=1.00$--$1.25$ (Fig.~\ref{fig1_modes}c), best points at \SIlist{20;70;120}{\celsius} and the independent finite-element check.
 \item \texttt{temp\_pilot/out/step4\_*}: best points at eleven temperatures (lower pair) and three temperatures (upper pair), flat-guide candidates, reciprocity and energy balance (Fig.~\ref{fig3_retune}).
 \item \texttt{temp\_pilot/out/step5\_*}: the coupled-mode prediction, the one new calculation of this paper (Table~\ref{tab:cm}, Fig.~\ref{fig4_coupled}). Program \texttt{temp\_pilot/step5\_coupled\_mode.py}.
+\item \texttt{temp\_pilot/out/step6\_fig1b\_gap\_curves.csv}: the gap on $r=1.00$--$1.30$ at \SIlist{20;70;120}{\celsius} (Fig.~\ref{fig1_modes}b); rows up to $r=1.25$ are copied from \texttt{step3\_flat.csv}.
 \end{itemize}
 The figures and Tables~\ref{tab:modes} and \ref{tab:cm} are made by \texttt{paper2/programs/make\_figs.py} and \texttt{make\_tables.py}, which only read these files.
 
