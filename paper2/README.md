@@ -26,13 +26,13 @@ piezoelectric layer on a piezomagnetic half-space.* Same class, preamble and sec
 
 ## Switch
 Temperature is the only new term. T = 20 C is set B of paper 1 constant by constant; the full solution reproduces the
-paper-1 values to 4e-11. The chain paper 1 -> AMM 2026 eq. (54) is not stated by paper 1 (Author TODO 4).
+paper-1 values to 4e-11. The chain paper 1 -> AMM 2026 eq. (54) does not apply (docs/20); the paper says so (closed 2026-12-18).
 
 ## Author TODOs (printed in red in the PDF)
 1. Novelty statement (Introduction): open until Sharma and Kumar 2025 and Katter and Sahu 2026 are read.
 2. (Closed 2026-12-18) Tang and Cao 2015 and its erratum are entries of docs/02; the units of the table were confirmed from the header of Table I.
-3. Paper 1 reference: journal, status. (Author names of Yu 2026, Anisimkin 2015, Zhao 2026 completed 2026-12-18 from the first pages of the papers.)
-4. Chain from paper 1 to AMM 2026 eq. (54): write it out or state that it does not apply.
+3. (Closed 2026-12-18) Paper 1 reference: entered as manuscript prepared for Applied Mathematical Modelling (AD-001, 2026-12-15), not yet submitted. Update when submitted. Author names of Yu 2026, Anisimkin 2015, Zhao 2026 completed from the first pages of the papers.
+4. (Closed 2026-12-18) Chain to AMM 2026 eq. (54): the paper states that it is not claimed (docs/20 says it does not apply to paper 1).
 
 ## Limits (as stated in the draft)
 Dataset-specific local numerical results, not global optima, not experimental. Substrate, densities and geometry

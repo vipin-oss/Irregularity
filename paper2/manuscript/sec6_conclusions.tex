@@ -42,7 +42,7 @@ $T$ (selects the layer constants) & --- & $T=\SI{20}{\celsius}$ gives paper~1 ex
 
 The only new term of this paper is the temperature $T$. Its switch is $T=\SI{20}{\celsius}$: the layer constants are then those of set~B of paper~1, and the full solution reproduces the paper-1 values to $4\times10^{-11}$ (Section~\ref{sec:verif}). The coupled-mode argument is the model of paper~1 and adds no term. Like AMM 2026, it is first order in $\varepsilon$, but it gives a partner power and not a perturbed dispersion relation.
 
-\todo{Write out the chain from paper~1 to AMM 2026 eq.~(54), or say plainly that it does not apply. Paper~1 does not state it (docs/20 says that the chain does not apply to paper~1). A reduction would need at least $\gamma=0$, zero piezoelectric constants of the layer, the magnetically shorted interface of AMM 2026 in place of the conditions \eqref{eq:int}, and a point source in place of the incident mode.}
+The chain to AMM 2026 eq.~(54) is not claimed. Paper~1 and this paper use the classical piezoelectric/piezomagnetic model with inclined poling, not the flexomagnetic model of AMM 2026. A reduction would need at least $\gamma=0$, zero piezoelectric constants of the layer, the magnetically shorted interface of AMM 2026 in place of the conditions \eqref{eq:int}, and a point source in place of the incident mode. The check of this paper is instead the return to paper~1 at $T=\SI{20}{\celsius}$ and the independent finite-element calculation of Section~\ref{sec:verif}.
 
 \section{Data and programs}\label{app:files}
 The numbers of this paper are read from the following files of the project repository. Nothing in them was changed.
@@ -56,4 +56,3 @@ The numbers of this paper are read from the following files of the project repos
 \end{itemize}
 The figures and Tables~\ref{tab:modes} and \ref{tab:cm} are made by \texttt{paper2/programs/make\_figs.py} and \texttt{make\_tables.py}, which only read these files.
 
-\todo{Paper~1 \cite{Gupta2026P1}: give its final journal, status and reference.}
