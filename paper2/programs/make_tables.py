@@ -17,7 +17,7 @@ cv = pd.read_csv(os.path.join(OUT, "step5_curves.csv"))
 
 # ---- Table 2: normal modes of the uniform structure
 L = [r"\begin{table}[tbp]\centering\small",
-     r"\caption{Normal modes of the uniform structure against temperature. Left: lower pair at the paper-1 frequency $r=1.0847$ (wavenumbers of $M_1$ and $M_2$, their difference and the number $N$ of trapped modes). Right: at the re-tuned frequency $r_{\rm best}$ of Section~\ref{sec:res_retune}, the gap $\Delta k\,H$ of the pair and the frequency $r_x$ of the closest approach of the two branches in $r=1.0$--$1.3$. Upper block: lower pair $M_1,M_2$; lower block: upper pair $M_3,M_4$.}\label{tab:modes}",
+     r"\caption{Normal modes of the uniform structure against temperature. Left: lower pair at the paper-1 frequency $r=1.0847$ (wavenumbers of $M_1$ and $M_2$, their difference and the number $N$ of trapped modes). Right: at the re-tuned frequency $r_{\rm best}$, the gap $\Delta k\,H$ of the pair and the frequency $r_x$ of the closest approach of the two branches in $r=1.0$--$1.3$. Upper block: lower pair $M_1,M_2$; lower block: upper pair $M_3,M_4$.}\label{tab:modes}",
      r"\begin{tabular}{rcccc|cccc}\toprule",
      r" & \multicolumn{4}{c|}{$r=1.0847$} & \multicolumn{4}{c}{$r=r_{\rm best}(T)$}\\",
      r"$T$ (\si{\celsius}) & $k_1H$ & $k_2H$ & $\Delta k\,H$ & $N$ & $r_{\rm best}$ & $\Delta k\,H$ & $r_x$ & $N$\\\midrule"]

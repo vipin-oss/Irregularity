@@ -6,11 +6,11 @@ No existing file is read for writing; the outputs are NEW files with new names:
 
   code/thermo_inclined/temp_pilot/out/step7_flat_dispersion.csv
       all trapped wavenumbers k_bq H on r = 1.00-1.30 (step 0.01):
-        lower pair (Omega0 of x12) at 20 and 120 C  (2 x 31 = 62 solves)  -> Fig. 2(a)
-        upper pair (Omega0 of x34) at 20, 70, 120 C (3 x 31 = 93 solves)  -> Fig. 7(a)
+        lower pair (Omega0 of x12) at 20 and 120 C  (2 x 31 = 62 solves)  -> Fig. 3(a)
+        upper pair (Omega0 of x34) at 20, 70, 120 C (3 x 31 = 93 solves)  -> Fig. 8(a)
   code/thermo_inclined/temp_pilot/out/step7_mode_shapes.csv
       mode shapes of b1 (M1) and b2 (M2) at the paper-1 frequency r = 1.0847 (Omega0 of x12) at 20 and 120 C
-      (2 solves) -> Fig. 3.  Normalisation: unit power P = (Omega/2) Im(W^H F) = 1, phase of the largest interface
+      (2 solves) -> Fig. 4.  Normalisation: unit power P = (Omega/2) Im(W^H F) = 1, phase of the largest interface
       displacement component real and positive (wp4/core.Problem convention).  Columns: x/H (nodes of the scan mesh,
       layer -1..0, substrate 0..3, absorbing layer 3..5; the clamped bottom node is omitted), real and imaginary
       parts of u1, u2, u3 (in units of H) and of the scaled potentials phi_hat = e0 phi / (rho0 c_L^2),
