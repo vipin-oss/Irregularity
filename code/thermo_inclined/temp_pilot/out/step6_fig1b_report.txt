@@ -1,0 +1,10 @@
+Step 6, Task 1: lower-pair gap (k_b1 - k_b2) h at 20, 70, 120 C on r = 1.00-1.30 (Omega0 of set A x12).
+Stored rows from step3_flat.csv (r <= 1.25); 15 new flat SAFE solves at r = 1.26-1.30 and 3 control solves at r = 1.25; run time 6.4 s.
+
+control 20 C r 1.25: gap 0.3896841495 here, 0.3896841495 stored, difference -3.8e-11; trapped 4
+control 70 C r 1.25: gap 0.3829274877 here, 0.3829274877 stored, difference -1.3e-11; trapped 4
+control 120 C r 1.25: gap 0.3880606001 here, 0.3880606001 stored, difference +6.9e-12; trapped 4
+
+ 20 C: grid minimum gap 0.381826 at r 1.21 (interior of 1.00-1.30); nearest approach (step4_flatq) 0.381814 at r 1.208439, inside 1.00-1.30: True; inside the old plotted range 1.00-1.25: True; new points trapped [4, 5], min MAC b1 0.99974, b2 0.99972
+ 70 C: grid minimum gap 0.382659 at r 1.24 (interior of 1.00-1.30); nearest approach (step4_flatq) 0.382646 at r 1.241792, inside 1.00-1.30: True; inside the old plotted range 1.00-1.25: True; new points trapped [4], min MAC b1 0.99973, b2 0.99972
+120 C: grid minimum gap 0.384834 at r 1.28 (interior of 1.00-1.30); nearest approach (step4_flatq) 0.384833 at r 1.279399, inside 1.00-1.30: True; inside the old plotted range 1.00-1.25: False; new points trapped [4], min MAC b1 0.99976, b2 0.99975
