@@ -19,9 +19,11 @@ For the mirror-symmetric dip the transmission matrix should be symmetric, $T_{mn
 
 For the lower pair, a separate global solve with a direct flux balance was made at the eleven best points. The power entering, the power leaving through the two ends and the power absorbed in the absorbing layer close to within $1.3\times10^{-14}$. The power outside the trapped modes is the same in both calculations, $0.0022$--$0.0025$. Of it, $1.62\times10^{-4}$ to $1.67\times10^{-4}$ is absorbed in the absorbing layer. The partner power of the direct solve differs from the spectral-element value by $-7.3\times10^{-6}$ to $-7.8\times10^{-6}$ at $s/\lambda_0=9.7$, where the two meshes have 21 and 22 elements across the dip, and by at most $2.6\times10^{-11}$ at $s/\lambda_0=9.8$.
 
+\paragraph{Upper pair} The independent finite-element code was run at the \SI{20}{\celsius} and \SI{120}{\celsius} best points and at the paper-1 upper point, on the same two meshes as for the lower pair. On the finer mesh, the full solution minus the independent value is $-2.6\times10^{-4}$, $+2.2\times10^{-4}$ and $+7.7\times10^{-5}$. On the coarser mesh it is $+2.9\times10^{-3}$, $+4.4\times10^{-3}$ and $+3.4\times10^{-3}$, larger than for the lower pair, with a port wavenumber difference of about $2\times10^{-3}$. The meshes are not self-similar, so no order of convergence and no error bound is given. A direct flux balance at the three upper best points closes to within $3\times10^{-14}$. The power outside the trapped modes is $0.027$--$0.031$, and about $2\%$ of it is absorbed in the absorbing layer.
+
 \subsection{What is not independently checked}
 \begin{itemize}
-\item The upper pair has no independent finite-element check and no direct energy balance. Only its reciprocity is checked.
+\item The upper pair at \SI{70}{\celsius} has no independent finite-element check. The change of the upper partner power from \SI{20}{\celsius} to \SI{120}{\celsius} ($1.4\times10^{-3}$) is smaller than the difference on the coarser mesh and is resolved only on the finer mesh.
 \item The substrate constants, the densities and the geometry have no temperature data and are held fixed. Their temperature dependence is not checked.
 \item Thermal expansion and thermal stress are not in the model (Section~\ref{sec:data}).
 \item The benchmark covers only the elastic shear-horizontal part of the scattering program.

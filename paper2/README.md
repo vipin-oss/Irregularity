@@ -36,5 +36,5 @@ paper-1 values to 4e-11. The chain paper 1 -> AMM 2026 eq. (54) does not apply (
 
 ## Limits (as stated in the draft)
 Dataset-specific local numerical results, not global optima, not experimental. Substrate, densities and geometry
-fixed (no temperature data); no thermal expansion or thermal stress. Upper pair: no independent FEM, no direct energy
-balance. No convergence order or error bound (meshes not self-similar).
+fixed (no temperature data); no thermal expansion or thermal stress. Upper pair: independent FEM at 20 and 120 C only (agreement 3e-4 on the finer mesh, up to 4.4e-3 on the coarser); direct energy
+balance done (closure 3e-14). No convergence order or error bound (meshes not self-similar).
