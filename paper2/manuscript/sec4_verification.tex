@@ -1,0 +1,29 @@
+\section{Verification}\label{sec:verif}
+This section collects the checks that already exist. No new independent computation, benchmark or sweep was run for this paper. All numbers are read from stored output files.
+
+\subsection{Reduction to paper~1 at \SI{20}{\celsius}}
+At \SI{20}{\celsius} the layer constants are those of set~B of paper~1 (Table~\ref{tab:mat}). The program asserts this constant by constant before every run. With the full solution, the paper-1 operating point of the lower pair ($r=1.0847315$, $s/\lambda_0=9.707198$) gives the partner power $0.9089145782$, the value of paper~1, with a difference of $3.1\times10^{-11}$. The paper-1 point of the upper pair ($r=1.0294129$, $s/\lambda_0=17.875152$) gives $0.9538099478$, with a difference of $4.3\times10^{-11}$. The best points at \SIlist{20;70;120}{\celsius} were solved twice, in two separate runs, with identical results. So the temperature switch $T=\SI{20}{\celsius}$ reproduces paper~1 to round-off.
+
+\subsection{Coupled-mode program}
+The coupled-mode driver of this paper calls the reduced-model program of paper~1 unchanged. As a control it was run once at a point of paper~1: set~A, lower pair, $r=1$, $s/\lambda_0=10$, two modes. It gives the partner power $0.4423835758$. The value stored with paper~1 is $0.4423835756$. The difference is $2\times10^{-10}$.
+
+\subsection{Benchmark of the scattering program}
+The elastic shear-horizontal part of the scattering program was checked against the wall-thinning results of Kubrusly et al.\ \cite{Kubrusly2019a}, for a free aluminium plate with $25\%$ and $75\%$ thinning and the first shear-horizontal mode incident. With the eight-cycle tone burst, the probe filter and the time gating of that paper modelled, all eight plotted reflection and transmission quantities agree within $0.046$ (absolute). The agreement depends on the burst window, which the paper does not state: with a Hann window, one quantity is off by up to $0.126$. A single-frequency solution alone is off by up to $0.20$. This benchmark checks only the elastic shear-horizontal part of the program. It does not check the piezoelectric, the piezomagnetic or the inclined-poling terms.
+
+\subsection{Independent finite-element program, lower pair}
+The independent finite-element program of paper~1, written separately from the spectral-element program with the scikit-fem library, was run at two points of the lower pair on two meshes. At the \SI{20}{\celsius} paper-1 point ($r=1.0847$, $s/\lambda_0=9.707$) the spectral-element partner power is $0.908915$. The independent program gives $0.910068$ on the coarse mesh ($+1.15\times10^{-3}$) and $0.909462$ on the fine mesh ($+5.47\times10^{-4}$). At the \SI{120}{\celsius} best point ($r=1.150$, $s/\lambda_0=9.8$) the values are $0.873763$, then $0.875376$ ($+1.61\times10^{-3}$) and $0.874027$ ($+2.64\times10^{-4}$).
+The difference becomes smaller on the fine mesh at both points. The wavenumbers at the ports of the two programs differ by $6.0\times10^{-4}$ and $6.9\times10^{-4}$ (relative) on the coarse mesh and by $6.8\times10^{-5}$ and $7.9\times10^{-5}$ on the fine mesh. The two meshes are not similar refinements of each other. So no order of convergence and no error bound is claimed.
+
+\subsection{Reciprocity and energy balance}
+For the mirror-symmetric dip the transmission matrix should be symmetric, $T_{mn}=T_{nm}$. At the eleven best points of the lower pair the largest defect $|T_{mn}-T_{nm}|$ is between $3.1\times10^{-10}$ and $5.2\times10^{-10}$. At the three points of the upper pair it is between $3.2\times10^{-9}$ and $6.8\times10^{-9}$.
+
+For the lower pair, a separate global solve with a direct flux balance was made at the eleven best points. The power entering, the power leaving through the two ends and the power absorbed in the absorbing layer close to within $1.3\times10^{-14}$. The power outside the trapped modes is the same in both calculations, $0.0022$--$0.0025$. Of it, $1.62\times10^{-4}$ to $1.67\times10^{-4}$ is absorbed in the absorbing layer. The partner power of the direct solve differs from the spectral-element value by $-7.3\times10^{-6}$ to $-7.8\times10^{-6}$ at $s/\lambda_0=9.7$, where the two meshes have 21 and 22 elements across the dip, and by at most $2.6\times10^{-11}$ at $s/\lambda_0=9.8$.
+
+\subsection{What is not independently checked}
+\begin{itemize}
+\item The upper pair has no independent finite-element check and no direct energy balance. Only its reciprocity is checked.
+\item The substrate constants, the densities and the geometry have no temperature data and are held fixed. Their temperature dependence is not checked.
+\item Thermal expansion and thermal stress are not in the model (Section~\ref{sec:data}).
+\item The benchmark covers only the elastic shear-horizontal part of the scattering program.
+\item The coupled-mode model has no error bound. Its accuracy is judged only by comparison with the full solution (Section~\ref{sec:res_cm}).
+\end{itemize}

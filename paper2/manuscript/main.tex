@@ -1,0 +1,43 @@
+\documentclass[preprint,11pt,a4paper,sort&compress]{elsarticle}
+\usepackage[a4paper,margin=25.4mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,bm,graphicx,booktabs,siunitx}
+\usepackage[section]{placeins}
+\usepackage{xcolor}
+\providecommand{\llbracket}{[\![}\providecommand{\rrbracket}{]\!]}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\AtBeginDocument{\urlstyle{rm}}
+\makeatletter\def\ps@pprintTitle{\let\@oddhead\@empty\let\@evenhead\@empty\def\@oddfoot{\centerline{\thepage}}\let\@evenfoot\@oddfoot}\makeatother
+\makeatletter\setlength{\@fptop}{0pt}\setlength{\@fpsep}{14pt plus 1fil}\setlength{\@fpbot}{0pt plus 1fil}\makeatother
+\renewcommand{\topfraction}{0.9}\renewcommand{\floatpagefraction}{0.75}
+\graphicspath{{../figures/}}
+\newcommand{\fig}[2]{\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{#1}\caption{#2}\label{#1}\end{figure}}
+% Author TODO markers: every open point is printed in red and listed in ../README.md.
+\newcommand{\todo}[1]{{\sloppy\color{red}\textbf{[Author TODO: #1]}\par}}
+
+\begin{document}
+\date{}
+\begin{frontmatter}
+\title{Temperature detuning and frequency re-tuning of guided-mode conversion at a parabolic interface dip in a piezoelectric layer on a piezomagnetic half-space}
+\author{Vipin Gupta}
+\address{Department of Mathematics, Gurugram University, Gurugram, India}
+\begin{abstract}
+A smooth dip in the interface between a piezoelectric layer and a piezomagnetic half-space converts an incident guided mode into its neighbouring mode. The conversion depends on the phase difference that the two modes collect across the dip. A change of temperature changes the layer constants, and with them the wavenumbers of the modes. This detunes the conversion. The study uses measured layer constants from \SIrange{20}{120}{\celsius}. The substrate, the densities and the geometry are kept fixed, and thermal stress and thermal expansion are not included. The normal modes of the uniform structure are computed at eleven temperatures. A coupled-mode (perturbation) model in the small slope $\varepsilon=H_0/s$ then predicts the partner power from the mode shapes of the uniform structure. A full numerical solution from earlier work is used only as a check. For the lower mode pair at a fixed frequency and width, the wavenumber gap grows by 13.7\% from \SIrange{20}{120}{\celsius} and the partner power falls from 0.909 to 0.789. A small increase of frequency, by 2.8\% at \SI{70}{\celsius} and 6.1\% at \SI{120}{\celsius}, brings it back to 0.894 and 0.874. Along this re-tuned path the accumulated phase stays almost constant, while the coupling becomes weaker. The two-mode model reproduces the partner power of the lower pair within 0.0026 and its fall with temperature within 0.0004. For the upper pair it overestimates the partner power by up to 0.046, and the error falls to 0.030 when all trapped modes are kept. The results are local numerical results for one data set.
+\end{abstract}
+\begin{keyword}
+guided waves \sep mode conversion \sep temperature \sep piezoelectric--piezomagnetic structure \sep interface irregularity \sep coupled-mode theory
+\end{keyword}
+\end{frontmatter}
+
+\input{sec1_intro}
+\input{sec2_formulation}
+\input{sec3_method}
+\input{sec4_verification}
+\input{sec5_results}
+\input{sec6_conclusions}
+\bibliographystyle{elsarticle-num}
+\bibliography{refs}
+\end{document}

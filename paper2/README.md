@@ -1,0 +1,40 @@
+# Paper 2 (temperature): manuscript draft
+
+Branch `paper2-temperature-draft`, from `temp-retune-curve` 8ce1d3e. Draft for the author; not submitted. Date 2026-12-18.
+
+Title: *Temperature detuning and frequency re-tuning of guided-mode conversion at a parabolic interface dip in a
+piezoelectric layer on a piezomagnetic half-space.* Same class, preamble and section order as paper 1
+(`paper/manuscript`, which is not touched).
+
+## Contents
+- `manuscript/main.tex` + `sec1_intro.tex` ... `sec6_conclusions.tex` (appendices A notation and switches, B data and
+  programs), `table_mat.tex`, `table_modes.tex`, `table_cm.tex`, `refs.bib`; `main.pdf` is the compiled draft
+  (`latexmk -pdf main.tex` in `manuscript/`).
+- `figures/fig1_modes`, `fig2_detuning`, `fig3_retune`, `fig4_coupled` (.pdf, .png): 4 figures.
+- `programs/make_figs.py` (figures and `derived_numbers.txt`), `programs/make_tables.py` (Tables 2 and 3). Both only
+  read stored outputs of `code/thermo_inclined/temp_pilot/out/` (steps 1-5); nothing is solved.
+
+## Where the numbers come from
+- Steps 1-4 (normal modes, detuning, re-tuning, checks): existing outputs, docs/27, docs/28, docs/29. Not recomputed.
+- Step 5 (the one new calculation): `code/thermo_inclined/temp_pilot/step5_coupled_mode.py`, the paper-1 coupled
+  local-mode program `wp4/reduced.Local` called unchanged at the 11 lower-pair and 3 upper-pair best points of
+  `out/step4_best.csv`. Outputs `out/step5_coupled_mode.csv`, `step5_curves.csv`, `step5_report.txt`. Control: set A,
+  x12, r = 1, s/lambda0 = 10, two modes: 0.4423835758 against 0.4423835756 stored with paper 1.
+- Result: lower pair two-mode minus full +0.0022 to +0.0026, all trapped modes +0.0006 to +0.0009, drop 20 -> 120 C
+  -0.0355 (two modes) against -0.0351 (full); upper pair two modes +0.044 to +0.046, with M2 +0.030 to +0.034, all
+  trapped +0.025 to +0.030. First-order (Born) estimate > 1 for both pairs. Approximation, no error bound.
+
+## Switch
+Temperature is the only new term. T = 20 C is set B of paper 1 constant by constant; the full solution reproduces the
+paper-1 values to 4e-11. The chain paper 1 -> AMM 2026 eq. (54) is not stated by paper 1 (Author TODO 4).
+
+## Author TODOs (printed in red in the PDF)
+1. Novelty statement (Introduction): open until Sharma and Kumar 2025 and Katter and Sahu 2026 are read.
+2. Tang and Cao 2015 and its erratum: check the DOIs and add them to docs/02; confirm the units of the table file.
+3. Paper 1 reference: journal, status; author initials of Yu 2026, Anisimkin 2015, Zhao 2026 (docs/02 gives surnames only).
+4. Chain from paper 1 to AMM 2026 eq. (54): write it out or state that it does not apply.
+
+## Limits (as stated in the draft)
+Dataset-specific local numerical results, not global optima, not experimental. Substrate, densities and geometry
+fixed (no temperature data); no thermal expansion or thermal stress. Upper pair: no independent FEM, no direct energy
+balance. No convergence order or error bound (meshes not self-similar).

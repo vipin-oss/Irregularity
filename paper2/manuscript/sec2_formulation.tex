@@ -1,0 +1,78 @@
+\section{Mathematical formulation}\label{sec:form}
+The model is that of paper~1 \cite{Gupta2026P1}. Only the parts needed to read this paper are repeated. The symbols follow AMM 2026 \cite{Gupta2026AMM} where a symbol exists there. \ref{app:notation} lists the correspondence and the switches.
+
+\subsection{Geometry}
+A layer of PZT-4 ceramic of thickness $H$ occupies $-H<x_2<d(x_1)$. It is bonded to a half-space of CoFe$_2$O$_4$ in $x_2>d(x_1)$. Waves travel along $x_1$, and $x_2$ points into the substrate. The interface has one parabolic dip of depth $H_0$ and width $s$,
+\begin{equation}
+d(x_1)=\begin{cases}H_0\left(1-\dfrac{4x_1^2}{s^2}\right), & |x_1|\le \dfrac{s}{2},\\[2mm] 0, & |x_1|>\dfrac{s}{2}.\end{cases}\label{eq:dip}
+\end{equation}
+Inside the dip the layer is locally thicker, with thickness $H+d(x_1)$. The surface $x_2=-H$ is free. The fields do not depend on $x_3$, and the time factor is $e^{-i\omega t}$. The dip depth is $H_0=0.3H$ throughout, as in paper~1 (where the layer thickness was written $h$). The geometry is shown in Fig.~1 of paper~1.
+
+The slope of the interface is
+\begin{equation}
+d'(x_1)=-\frac{8H_0x_1}{s^2},\qquad \max|d'|=\frac{4H_0}{s}=4\varepsilon,\qquad \varepsilon=\frac{H_0}{s}.\label{eq:eps}
+\end{equation}
+The number $\varepsilon$ is the small parameter of the perturbation argument in Section~\ref{sec:cm}. For the dips of this paper, $\varepsilon$ lies between $0.018$ and $0.029$ (Table~\ref{tab:cm}).
+
+\subsection{Constitutive relations and field equations}
+The unknowns are the displacement $u_i$, the electric potential $\phi$ and the magnetic potential $\psi$. In the notation of AMM 2026, $u_3$ is written $u_z^{(1)}$ in the layer and $u_z^{(2)}$ in the substrate. Both materials are linear. The stress $\sigma_{ij}$, the electric displacement $D_i$ and the magnetic induction $B_i$ are
+\begin{align}
+\sigma_{ij}&=C_{ijkl}\,u_{k,l}+e_{kij}\,\phi_{,k}+h_{kij}\,\psi_{,k},\label{eq:sig}\\
+D_i&=e_{ikl}\,u_{k,l}-\varepsilon_{ik}\,\phi_{,k},\qquad
+B_i=h_{ikl}\,u_{k,l}-\mu_{ik}\,\psi_{,k}.\label{eq:DB}
+\end{align}
+The layer has no piezomagnetic constants ($h_{kij}=0$), and the substrate has no piezoelectric constants ($e_{kij}=0$). The field equations are
+\begin{equation}
+\sigma_{ij,j}+\rho\,\omega^{2}u_i=0,\qquad D_{i,i}=0,\qquad B_{i,i}=0,\label{eq:bal}
+\end{equation}
+with the mass density $\rho$ of each material. The equations are quasi-static in the electric and magnetic fields. There is no thermal stress, no thermal strain and no pyroelectric or pyromagnetic term. Temperature is not a field variable. It only selects the layer constants (Section~\ref{sec:data}).
+
+\subsection{Inclined poling}
+Both materials are transversely isotropic about their polar axis. The substrate has its polar axis along $x_3$. The polar axis of the layer is turned about $x_1$ by the angle $\gamma=45^\circ$. The constants of the layer in the global axes follow from the constants in the material frame by the rotation of paper~1 (its Eqs.~(5)--(7)). Because of the inclined poling, $u_3$ is coupled with $u_1$, $u_2$ and $\phi$, and the guided modes are not purely shear-horizontal. For $\gamma=0$ this coupling vanishes. The angle is not changed in this paper.
+
+\subsection{Interface and boundary conditions}
+The top surface is free of traction and carries no normal electric displacement or magnetic induction,
+\begin{equation}
+\sigma_{i2}=0,\qquad D_2=0,\qquad B_2=0\qquad\text{at }x_2=-H.\label{eq:surf}
+\end{equation}
+At the bonded interface $x_2=d(x_1)$, with unit normal $\bm n$, the displacement, both potentials and the normal fluxes are continuous,
+\begin{equation}
+\llbracket u_i\rrbracket=\llbracket\phi\rrbracket=\llbracket\psi\rrbracket=0,\qquad
+\llbracket\sigma_{ij}n_j\rrbracket=\llbracket D_jn_j\rrbracket=\llbracket B_jn_j\rrbracket=0.\label{eq:int}
+\end{equation}
+Far from the dip, the field consists of trapped modes that leave the dip and of waves that leave through the substrate or decay.
+
+\subsection{Guided modes of the uniform structure}\label{sec:modes}
+Away from the dip the structure does not depend on $x_1$. Equations \eqref{eq:sig}--\eqref{eq:int} then have solutions
+\begin{equation}
+(u_i,\phi,\psi)=\bm W_n(x_2)\,e^{ik_nx_1},\label{eq:mode}
+\end{equation}
+for a discrete set of wavenumbers $k_n(\omega)$. A mode is trapped if $k_n$ is real and $\bm W_n$ decays into the substrate. Only a few trapped modes exist at a given frequency, because the substrate is stiffer than the layer. They are labelled $M_0,M_1,M_2,\dots$ in order of decreasing $k_n$, as in paper~1. Each trapped mode is normalised to unit power flow along $x_1$. Two different trapped modes carry no cross power.
+
+The non-dimensional frequency is $\Omega=\omega H/c_L$, with the fixed reference speed $c_L=\SI{2597}{\metre\per\second}$ of paper~1. The frequency is given as $r=\Omega/\Omega_0$. Here $\Omega_0$ is the reference frequency of the mode pair, and $\lambda_0$ the wavelength of the incident mode there, both taken from paper~1 and kept fixed:
+\begin{equation}
+\begin{aligned}
+&\text{lower pair } M_1\to M_2: && \Omega_0=5.449107, && \lambda_0=1.078167\,H,\\
+&\text{upper pair } M_3\to M_4: && \Omega_0=7.593, && \lambda_0=0.883\,H.
+\end{aligned}\label{eq:ref}
+\end{equation}
+The width is given as $s/\lambda_0$. Since $\lambda_0$ does not change with temperature, a given $s/\lambda_0$ is the same physical width at every temperature. The phase speed and the group speed of mode $n$ are
+\begin{equation}
+\frac{c_n}{c_L}=\frac{\Omega}{k_nH}=\frac{r\,\Omega_0}{k_nH},\qquad
+\frac{v_n}{c_L}=\frac{\mathrm d\Omega}{\mathrm d(k_nH)}=\frac{\Omega_0}{\mathrm d(k_nH)/\mathrm dr}.\label{eq:speeds}
+\end{equation}
+
+\subsection{Partner power and power outside the trapped modes}\label{sec:power}
+A trapped mode $m$ with unit power arrives at the dip from $x_1\to-\infty$. It leaves as transmitted trapped modes $n$ with powers $T_{mn}$, as reflected trapped modes with powers $R_{mn}$, and as waves that leave through the substrate. The partner power is $T_{12}$ for the lower pair and $T_{34}$ for the upper pair. Since the structure has no loss, the power outside the trapped modes is
+\begin{equation}
+\mathcal P_{\rm out}=1-\sum_n\left(T_{mn}+R_{mn}\right)\ \ge 0.\label{eq:pout}
+\end{equation}
+This is the power that does not leave in any trapped mode. The full numerical solution (Section~\ref{sec:full}) gives all these powers.
+
+\subsection{Material data}\label{sec:data}
+The layer constants at temperature $T$ are those of the corrected table of Tang and Cao \cite{TangCao2015,TangCao2015Erratum}, at $T=20,30,\dots,\SI{120}{\celsius}$. They are used without change. Table~\ref{tab:mat} shows three of the eleven rows. The value $c_{66}=(c_{11}-c_{12})/2$ is computed from each row, as in paper~1. At \SI{20}{\celsius} the row is the set~B of paper~1, constant by constant. So \SI{20}{\celsius} reproduces paper~1 exactly. This is the switch of the temperature term.
+
+The other data have no temperature dependence in the sources used, and they are kept fixed at their paper-1 values. These are all constants of the CoFe$_2$O$_4$ substrate, the density of the layer ($\rho=\SI{7609.2}{\kilogram\per\cubic\metre}$), its nominal permeability, the inclination $\gamma$, the dip depth $H_0/H$, the reference speed $c_L$ and the reference scales \eqref{eq:ref}. The layer thickness does not change, because thermal expansion is not included. There is no thermal stress. Ref.~\cite{Anisimkin2015} shows, for quartz plates, that the thermal expansion term can move a temperature-compensated point by about \SI{10}{\celsius}. So the omission is a limit of this study and not a small detail.
+
+\todo{Tang and Cao \cite{TangCao2015} and its erratum \cite{TangCao2015Erratum} are not yet entries of the literature file docs/02; their DOIs are taken from docs/27. Check them and add them to docs/02. Also confirm the units of the table file (assumed: $c$ in \SI{e10}{\newton\per\square\metre}, $e$ in \si{\coulomb\per\square\metre}, $\varepsilon^S/\varepsilon_0$).}
+\input{table_mat.tex}

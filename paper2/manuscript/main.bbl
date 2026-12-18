@@ -1,0 +1,153 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{Rose2014}
+J.~L. Rose, Ultrasonic Guided Waves in Solid Media, Cambridge University Press,
+  2014.
+
+\bibitem{Eerenstein2006}
+W.~Eerenstein, N.~D. Mathur, J.~F. Scott, Multiferroic and magnetoelectric
+  materials, Nature 442~(7104) (2006) 759--765.
+\newblock \href {https://doi.org/10.1038/nature05023}
+  {\path{doi:10.1038/nature05023}}.
+
+\bibitem{Calas2008}
+H.~Calas, J.~A. Otero, R.~Rodr{\'\i}guez-Ramos, et~al., Dispersion relations
+  for {SH} wave in magneto-electro-elastic heterostructures, International
+  Journal of Solids and Structures 45~(20) (2008) 5356--5367.
+\newblock \href {https://doi.org/10.1016/j.ijsolstr.2008.05.017}
+  {\path{doi:10.1016/j.ijsolstr.2008.05.017}}.
+
+\bibitem{Du2007}
+J.~Du, X.~Jin, J.~Wang, Love wave propagation in layered
+  magneto-electro-elastic structures with initial stress, Acta Mechanica
+  192~(1--4) (2007) 169--189.
+\newblock \href {https://doi.org/10.1007/s00707-006-0435-3}
+  {\path{doi:10.1007/s00707-006-0435-3}}.
+
+\bibitem{Chattopadhyay2008}
+A.~Chattopadhyay, S.~Gupta, V.~K. Sharma, P.~Kumari, Propagation of {SH} waves
+  in an irregular monoclinic crustal layer, Arch. Appl. Mech. 78 (2008)
+  989--999.
+\newblock \href {https://doi.org/10.1007/s00419-008-0209-6}
+  {\path{doi:10.1007/s00419-008-0209-6}}.
+
+\bibitem{Meghana2025EJMA}
+A.~R. Meghana, R.~Dutta, V.~Gupta, S.~Das, A.~Singhal, A.~Sur, B.~Almohsen,
+  Shear waves induced vibration in a size-dependent loosely-bonded
+  viscoelastic--flexoelectric material structure subjected to fractional
+  derivative, Eur. J. Mech. A/Solids 112 (2025) 105666.
+\newblock \href {https://doi.org/10.1016/j.euromechsol.2025.105666}
+  {\path{doi:10.1016/j.euromechsol.2025.105666}}.
+
+\bibitem{Meghana2025MAMS}
+A.~R. Meghana, R.~Dutta, V.~Gupta, A.~Singhal, E.-M. Craciun, S.~Das,
+  Size-dependent analysis of surface wave in irregular fractured porous seabed
+  subjected to fractional-order derivative, Mech. Adv. Mater. Struct. (2025).
+\newblock \href {https://doi.org/10.1080/15376494.2024.2440131}
+  {\path{doi:10.1080/15376494.2024.2440131}}.
+
+\bibitem{Meghana2026SciRep}
+A.~R. Meghana, S.~Das, R.~Dutta, V.~Gupta, M.~Yaylac{\i}, F.~M.~K. Almalki,
+  M.~Ghatasheh, A.~Flah, Frictional moving load-induced dynamic response of a
+  porous piezoelectric micro/nano plate with superficial parabolic
+  discontinuity, Sci. Rep. 16 (2026) 4259.
+\newblock \href {https://doi.org/10.1038/s41598-025-34351-2}
+  {\path{doi:10.1038/s41598-025-34351-2}}.
+
+\bibitem{Akshaya2025}
+A.~Akshaya, S.~Kumar, K.~Hemalatha, Propagation of shear horizontal wave at
+  magneto-electro-elastic structure subjected to mechanically imperfect
+  interface, Mech. Adv. Compos. Struct. 12 (2025) 97--114.
+\newblock \href {https://doi.org/10.22075/macs.2024.32653.1596}
+  {\path{doi:10.22075/macs.2024.32653.1596}}.
+
+\bibitem{Cho2000}
+Y.~Cho, Estimation of ultrasonic guided wave mode conversion in a plate with
+  thickness variation, IEEE Transactions on Ultrasonics, Ferroelectrics, and
+  Frequency Control 47~(3) (2000) 591--603.
+\newblock \href {https://doi.org/10.1109/58.842046}
+  {\path{doi:10.1109/58.842046}}.
+
+\bibitem{Pau2017}
+A.~Pau, D.~V. Achillopoulou, Interaction of shear and {Rayleigh--Lamb} waves
+  with notches and voids in plate waveguides, Materials 10~(7) (2017) 841.
+\newblock \href {https://doi.org/10.3390/ma10070841}
+  {\path{doi:10.3390/ma10070841}}.
+
+\bibitem{Kubrusly2019a}
+A.~C. Kubrusly, M.~A. Freitas, J.~P. {von der Weid}, S.~Dixon, Interaction of
+  {SH} guided waves with wall thinning, NDT \& E International 101 (2019)
+  94--103.
+\newblock \href {https://doi.org/10.1016/j.ndteint.2018.10.007}
+  {\path{doi:10.1016/j.ndteint.2018.10.007}}.
+
+\bibitem{Kubrusly2019b}
+A.~C. Kubrusly, J.~P. {von der Weid}, S.~M. Dixon, Experimental and numerical
+  investigation of the interaction of the first four {SH} guided wave modes
+  with symmetric and non-symmetric discontinuities in plates, NDT \& E
+  International 108 (2019) 102175.
+\newblock \href {https://doi.org/10.1016/j.ndteint.2019.102175}
+  {\path{doi:10.1016/j.ndteint.2019.102175}}.
+
+\bibitem{Yu2026}
+Yu, Zhou, Zhang, Qin, Zuo, Deng, Dispersion characteristics and mode conversion
+  of guided waves in plate-like structures with arbitrarily varying thickness,
+  Ultrasonics 159 (2026) 107862.
+\newblock \href {https://doi.org/10.1016/j.ultras.2025.107862}
+  {\path{doi:10.1016/j.ultras.2025.107862}}.
+
+\bibitem{Gupta2026P1}
+V.~Gupta, Multimode conversion of guided waves by a parabolic interface dip in
+  an inclined-poled piezoelectric layer on a piezomagnetic substrate,
+  manuscript (paper~1); status to be completed by the author (2026).
+
+\bibitem{SnyderLove1983}
+A.~W. Snyder, J.~D. Love, Optical Waveguide Theory, Chapman and Hall, London,
+  1983.
+
+\bibitem{Shevchenko2010}
+S.~N. Shevchenko, S.~Ashhab, F.~Nori, {Landau--Zener--St{\"u}ckelberg}
+  interferometry, Phys. Rep. 492 (2010) 1--30.
+\newblock \href {https://doi.org/10.1016/j.physrep.2010.03.002}
+  {\path{doi:10.1016/j.physrep.2010.03.002}}.
+
+\bibitem{Anisimkin2015}
+Anisimkin, Anisimkin, Voronova, Puchkov, General properties of the acoustic
+  plate modes at different temperatures, Ultrasonics 62 (2015) 46--49.
+\newblock \href {https://doi.org/10.1016/j.ultras.2015.04.010}
+  {\path{doi:10.1016/j.ultras.2015.04.010}}.
+
+\bibitem{Zhao2026}
+Zhao, Zhu, Chen, Temperature-driven vibration transitions in mode-coupled
+  piezoelectric resonators, Int. J. Mech. Sci. 327 (2026) 111983.
+\newblock \href {https://doi.org/10.1016/j.ijmecsci.2026.111983}
+  {\path{doi:10.1016/j.ijmecsci.2026.111983}}.
+
+\bibitem{Gupta2026AMM}
+V.~Gupta, S.~Das, M.~Marin, B.~Almohsen, R.~Dutta, Modeling {SH}-wave dynamics
+  in a size-dependent poroelastic-flexomagnetic layered waveguide structure
+  with parabolic interfacial discontinuity, Appl. Math. Model. 150 (2026)
+  116393.
+\newblock \href {https://doi.org/10.1016/j.apm.2025.116393}
+  {\path{doi:10.1016/j.apm.2025.116393}}.
+
+\bibitem{TangCao2015}
+L.~Tang, W.~Cao, Temperature dependence of self-consistent full matrix material
+  constants of lead zirconate titanate ceramics, Appl. Phys. Lett. 106 (2015)
+  052902.
+\newblock \href {https://doi.org/10.1063/1.4907412}
+  {\path{doi:10.1063/1.4907412}}.
+
+\bibitem{TangCao2015Erratum}
+L.~Tang, W.~Cao, Erratum: ``{Temperature} dependence of self-consistent full
+  matrix material constants of lead zirconate titanate ceramics'', Appl. Phys.
+  Lett. 106 (2015) 199901.
+\newblock \href {https://doi.org/10.1063/1.4921128}
+  {\path{doi:10.1063/1.4921128}}.
+
+\end{thebibliography}

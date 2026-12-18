@@ -1,0 +1,59 @@
+\section{Conclusions}\label{sec:concl}
+The conversion of a guided mode into its neighbour at a parabolic interface dip was studied between \SI{20}{\celsius} and \SI{120}{\celsius}, for an inclined-poled PZT-4 layer on a CoFe$_2$O$_4$ half-space. Temperature enters only through the measured layer constants. The main text rests on the normal modes of the uniform structure and a first-order coupled-mode argument. The full numerical solution of paper~1 serves only as a check. The findings are:
+\begin{enumerate}
+\item The normal modes become faster with temperature. At the paper-1 frequency the gap of the lower pair grows by $13.7\%$ from \SIrange{20}{120}{\celsius}. Four modes stay trapped.
+\item At fixed frequency and width the partner power of the lower pair falls from $0.909$ to $0.870$ (\SI{70}{\celsius}) and $0.789$ (\SI{120}{\celsius}). The lost power stays in the incident mode. A shorter dip, chosen to keep $s\,\Delta k(0)$ fixed, makes it worse.
+\item A higher frequency, by $2.8\%$ at \SI{70}{\celsius} and $6.1\%$ at \SI{120}{\celsius}, with almost the same width, brings the partner power back to $0.894$ and $0.874$. For the upper pair a rise of $2.9\%$ and $6.4\%$ keeps it at $0.954$--$0.955$.
+\item No single flat-guide rule predicts the best frequency. The closest approach of the branches follows it best for the lower pair (within about one grid step of $0.002$), and the gap-matched frequency for the upper pair.
+\item The coupled-mode model, built from the mode shapes of the uniform structure, reproduces the partner power of the lower pair within $0.0026$ (two modes) and $0.0009$ (all trapped modes), and its fall with temperature within $0.0004$. In this model the re-tuning restores the accumulated phase ($\Delta\varphi\approx3.91$--$3.93$~rad), and the coupling strength falls by $4.3\%$.
+\item For the upper pair the two-mode model overestimates the partner power by up to $0.046$. Adding $M_2$ and the other trapped modes reduces the error to $0.025$--$0.034$. The first-order (Born) estimate exceeds one for both pairs.
+\end{enumerate}
+
+\paragraph{Limits} The results are local numerical results for one data set and one dip depth. They are not global optima and not experimental results. The best points are local maxima on a grid of $0.002$ in $r$ and $0.1$ in $s/\lambda_0$. The substrate constants, the densities and the geometry have no temperature data and are held fixed. Thermal expansion and thermal stress are not included, and Ref.~\cite{Anisimkin2015} shows that thermal expansion can matter for temperature effects in plates. The coupled-mode model is an approximation with no rigorous error bound. The meshes of the independent check are not similar refinements, so no order of convergence and no error bound is given. The upper pair has no independent finite-element check. The interface conditions and the electric and magnetic conditions at the top surface are those of paper~1.
+
+\section*{Declaration of competing interest}
+The author declares no competing interests.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work the author used Claude (Anthropic) in order to assist with the numerical computations, the verification scripts and the drafting and editing of the text. The author reviewed and edited the content and takes full responsibility for the content of the publication.
+
+\section*{Data availability}
+The data supporting the findings of this study are available from the corresponding author upon reasonable request.
+
+\appendix
+\section{Notation and switches}\label{app:notation}
+The symbols follow AMM 2026 \cite{Gupta2026AMM} where that paper has them. The axes differ: AMM 2026 has $x$ downward and waves along $y$, and here $x_2$ points into the substrate and waves travel along $x_1$. Table~\ref{tab:notation} gives the correspondence.
+\begin{table}[tbp]\centering\small
+\caption{Correspondence of symbols and switches. ``Off'' means that the term is absent here, which is its switched-off value in AMM 2026.}\label{tab:notation}
+\begin{tabular}{p{0.27\linewidth}p{0.3\linewidth}p{0.35\linewidth}}\toprule
+This paper & AMM 2026 & Remark\\\midrule
+$x_1$, $x_2$, $x_3$ & $y$, $x$, $z$ & waves along $x_1$; $x_2$ into the substrate\\
+$H$, $H_0$, $s$, $\varepsilon=H_0/s$ & $H$, $H_0$, $s$, $\varepsilon$ & same meaning; paper~1 writes $h$ for $H$\\
+$d(x_1)$ & $\varepsilon h(y)$ & same parabolic profile\\
+$u_3$ in the layer, substrate & $u_z^{(1)}$, $u_z^{(2)}$ & here coupled to $u_1$, $u_2$ and $\phi$ by the inclined poling\\
+$\psi$ (magnetic potential, $H_k=-\psi_{,k}$) & $\phi$ ($H_i=\phi_{,i}$) & opposite sign convention\\
+$\phi$ (electric potential of the layer) & --- & the AMM layer is not piezoelectric\\
+$h_{15}$, $c_{44}$, $\mu_{11}$ of the substrate & $e_{15}$, $c_{44}$, $\mu_{11}$ & AMM writes $e_{15}$ for the piezomagnetic constant; here $e_{15}$ is the piezoelectric constant of the layer\\
+$\rho$ of the layer & $\rho_7$ & no porosity here\\
+$a_1$, $a_2$ (nonlocal), $f_{41}$ (flexomagnetic), strain gradient & $a_1$, $a_2$, $f_{41}$, $l$ & off ($a_1=a_2=f_{41}=l=0$)\\
+incident guided mode & point source at $d_s$ & no source depth here\\
+$T$ (selects the layer constants) & --- & $T=\SI{20}{\celsius}$ gives paper~1 exactly\\\bottomrule
+\end{tabular}\end{table}
+
+The only new term of this paper is the temperature $T$. Its switch is $T=\SI{20}{\celsius}$: the layer constants are then those of set~B of paper~1, and the full solution reproduces the paper-1 values to $4\times10^{-11}$ (Section~\ref{sec:verif}). The coupled-mode argument is the model of paper~1 and adds no term. Like AMM 2026, it is first order in $\varepsilon$, but it gives a partner power and not a perturbed dispersion relation.
+
+\todo{Write out the chain from paper~1 to AMM 2026 eq.~(54), or say plainly that it does not apply. Paper~1 does not state it (docs/20 says that the chain does not apply to paper~1). A reduction would need at least $\gamma=0$, zero piezoelectric constants of the layer, the magnetically shorted interface of AMM 2026 in place of the conditions \eqref{eq:int}, and a point source in place of the incident mode.}
+
+\section{Data and programs}\label{app:files}
+The numbers of this paper are read from the following files of the project repository. Nothing in them was changed.
+\begin{itemize}
+\item \texttt{code/thermo\_inclined/temp\_pilot/tang\_cao\_tableI\_full\_corrected.csv}: the layer constants at the eleven temperatures.
+\item \texttt{temp\_pilot/out/step1\_flat.*}: normal modes at $r=1.0847$ (Table~\ref{tab:modes}, Fig.~\ref{fig1_modes}a).
+\item \texttt{temp\_pilot/out/step2\_*}: detuning at fixed frequency and width (Fig.~\ref{fig2_detuning}).
+\item \texttt{temp\_pilot/out/step3\_*}: dispersion on $r=1.00$--$1.25$ (Fig.~\ref{fig1_modes}b,c), best points at \SIlist{20;70;120}{\celsius} and the independent finite-element check.
+\item \texttt{temp\_pilot/out/step4\_*}: best points at eleven temperatures (lower pair) and three temperatures (upper pair), flat-guide candidates, reciprocity and energy balance (Fig.~\ref{fig3_retune}).
+\item \texttt{temp\_pilot/out/step5\_*}: the coupled-mode prediction, the one new calculation of this paper (Table~\ref{tab:cm}, Fig.~\ref{fig4_coupled}). Program \texttt{temp\_pilot/step5\_coupled\_mode.py}.
+\end{itemize}
+The figures and Tables~\ref{tab:modes} and \ref{tab:cm} are made by \texttt{paper2/programs/make\_figs.py} and \texttt{make\_tables.py}, which only read these files.
+
+\todo{Paper~1 \cite{Gupta2026P1}: give its final journal, status and reference. Complete the author initials of Refs.~\cite{Yu2026,Anisimkin2015,Zhao2026}, which docs/02 lists by surname only.}

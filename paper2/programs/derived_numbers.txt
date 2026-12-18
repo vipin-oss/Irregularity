@@ -1,0 +1,32 @@
+Derived numbers for the paper-2 draft (make_figs.py); sources in the module docstring.
+
+Phase and group speed / c_L (b1, b2), from step3_flat.csv by cubic spline in r:
+ T    r       c_b1    c_b2    v_b1    v_b2
+ 20   1.0847  0.8956  0.9613  0.8279  0.7145
+ 20   1.0840  0.8957  0.9615  0.8282  0.7143
+ 70   1.0847  0.9071  0.9792  0.8479  0.7222
+ 70   1.1140  0.9053  0.9703  0.8386  0.7293
+ 120  1.0847  0.9165  0.9956  0.8644  0.7310
+ 120  1.1500  0.9128  0.9761  0.8466  0.7441
+
+Coupled-mode check (step5): max |P_2 - SEM| low 0.0026, up 0.0458; max |P_all - SEM| low 0.0009, up 0.0304
+Drop 20 -> 120 C, lower pair: SEM -0.0351, two modes -0.0355, all trapped -0.0353
+|C|max H lower pair 20 -> 120 C: 2.8422 -> 2.6800 (-5.71%); Delta phi 3.9111 to 3.9316
+
+Coupling area Theta = int |d'||C21| dx = 2 int_0^H0 |C21| dd (trapezoid on the 61 stored d of step5_curves.csv),
+first-order bound P_Born <= Theta^2, largest slope 4*eps, neglected d'^2 terms (4*eps)^2:
+ pair T    eps      Theta   Theta^2  P_Born  4eps    (4eps)^2
+ low  20   0.02869  1.4016  1.9646   1.6211  0.1147  0.0132
+ low  30   0.02869  1.3994  1.9585   1.6190  0.1147  0.0132
+ low  40   0.02869  1.3963  1.9496   1.6109  0.1147  0.0132
+ low  50   0.02869  1.3911  1.9352   1.5993  0.1147  0.0132
+ low  60   0.02839  1.3842  1.9159   1.5776  0.1136  0.0129
+ low  70   0.02839  1.3750  1.8907   1.5552  0.1136  0.0129
+ low  80   0.02839  1.3655  1.8646   1.5330  0.1136  0.0129
+ low  90   0.02839  1.3578  1.8436   1.5135  0.1136  0.0129
+ low  100  0.02839  1.3506  1.8242   1.4980  0.1136  0.0129
+ low  110  0.02839  1.3452  1.8096   1.4852  0.1136  0.0129
+ low  120  0.02839  1.3416  1.8000   1.4765  0.1136  0.0129
+ up   20   0.01909  1.8052  3.2588   2.4931  0.0763  0.0058
+ up   70   0.01836  1.8001  3.2405   2.4652  0.0735  0.0054
+ up   120  0.01770  1.7966  3.2277   2.4628  0.0708  0.0050
