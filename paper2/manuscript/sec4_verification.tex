@@ -7,7 +7,7 @@ At \SI{20}{\celsius} the layer constants are those of set~B of paper~1 (Table~\r
 The coupled-mode driver calls the reduced-model program of paper~1 unchanged. As a control it was run once at a point of paper~1 (set~A, lower pair, $r=1$, $s/\lambda_0=10$, two modes). It gives $0.4423835758$, against the stored paper-1 value $0.4423835756$.
 
 \subsection{Independent finite-element program}
-The independent finite-element program of paper~1, written separately with the scikit-fem library, was run on two meshes. Fig.~\ref{fig02_checks}(a) shows the difference between the spectral-element and the independent partner power for the lower and the upper pair.
+The independent finite-element program of paper~1, written separately with the scikit-fem library \cite{Gustafsson2020}, was run on two meshes. Fig.~\ref{fig02_checks}(a) shows the difference between the spectral-element and the independent partner power for the lower and the upper pair.
 
 \fig{fig02_checks}{Checks of the full solution: (a) spectral-element minus independent finite-element partner power on the three meshes; (b) largest reciprocity defect; (c) energy-closure residual of the direct flux balance; (d) power outside the trapped modes from the spectral-element solution and from the direct solve.}
 

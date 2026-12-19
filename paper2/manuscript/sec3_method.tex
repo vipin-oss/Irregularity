@@ -36,7 +36,7 @@ Multiplication by $-1$ gives
 \begin{equation}
 \left(\bm K_1+ik\,\bm K_2+k^{2}\bm K_3-\Omega^{2}\bm M_h\right)\bm W=\bm 0,\qquad \bm K_1=\bm K_{22},\quad \bm K_2=\bm K_{12}^{T}-\bm K_{12},\quad \bm K_3=\bm K_{11}.\label{eq:safe}
 \end{equation}
-The matrices $\bm K_1$, $\bm K_3$ and $\bm M_h$ are symmetric and $\bm K_2$ is antisymmetric. Outside the absorbing layer they are real. In paper~1 the same equation is written with $\lambda=ik$ as $[\lambda^{2}\bm K_{11}+\lambda(\bm K_{12}-\bm K_{12}^{T})-(\bm K_{22}-\Omega^{2}\bm M_h)]\bm W=\bm 0$.
+The matrices $\bm K_1$, $\bm K_3$ and $\bm M_h$ are symmetric and $\bm K_2$ is antisymmetric. Outside the absorbing layer they are real. Equation~\eqref{eq:safe} has the form of the semi-analytical finite element method \cite{Gavric1995,Bartoli2006}, here with an absorbing layer for the open substrate \cite{Treyssede2014}. In paper~1 the same equation is written with $\lambda=ik$ as $[\lambda^{2}\bm K_{11}+\lambda(\bm K_{12}-\bm K_{12}^{T})-(\bm K_{22}-\Omega^{2}\bm M_h)]\bm W=\bm 0$.
 
 \paragraph{Linearised eigenproblem} Equation~\eqref{eq:safe} is quadratic in $k$. With $\lambda=ik$ and the second unknown $\bm V=\lambda\bm W$, the quadratic term is $\lambda\bm K_{11}\bm V$. Solving for it gives the standard eigenproblem of size $2N=450$,
 \begin{equation}
@@ -138,6 +138,8 @@ T_{mn}=T_{nm}.\label{eq:recip}
 It is not imposed in the calculation, and its defect $|T_{mn}-T_{nm}|$ is a check of the full solution.
 
 \subsection{Coupled-mode equations for the dip}\label{sec:cm}
+The equations are of the coupled local-mode type \cite{SnyderLove1983,HausHuang1991}, written for the present cross-section.
+
 \paragraph{Mapped cross-section} In the dip region the cross-section of local thickness $1+d$ is mapped onto that of the flat structure. With the reference coordinate $\xi$ of paper~1,
 \begin{equation*}
 x_2=-1+(\xi+1)\,(1+d)\quad(-1\le\xi\le0),\qquad x_2=d+\xi\,\frac{L_s-d}{L_s}\quad(0\le\xi\le L_s),
@@ -281,7 +283,7 @@ Inside the upper-pair dip a sixth branch becomes trapped where $d/H$ exceeds abo
 The computation uses the reduced-model program of paper~1 without change. The only new code is a driver that calls it at the best points: the eleven points of the lower pair and the three points of the upper pair. The driver identifies the local modes with the branch labels of the full solution, using the order of the eigenvalues of the uniform structure. The smallest MAC between the local modes and the modes used by the full solution is $0.9990$ for the lower pair and $0.9962$ for the upper pair.
 
 \subsection{Full numerical solution and re-tuning relations}\label{sec:full}
-\paragraph{Scattering problem} The full two-dimensional problem \eqref{eq:strong} with the conditions \eqref{eq:surf} and \eqref{eq:int} is solved with the program of paper~1 \cite{Gupta2026P1}. It uses spectral elements of order $p=5$ on a mesh that follows the interface, with the mapping of Section~\ref{sec:cm} in each column, and the absorbing layer in the substrate. At the two ports $x_1=\pm L$, $L=s/2+H$, the field is a combination of the outgoing modes of the flat structure. With $\bm W_f$, $\bm F_f$ the forward modes and $\bm W_b$, $\bm F_b$ the backward modes, collected columnwise, the port operators are
+\paragraph{Scattering problem} The full two-dimensional problem \eqref{eq:strong} with the conditions \eqref{eq:surf} and \eqref{eq:int} is solved with the program of paper~1 \cite{Gupta2026P1}. It uses spectral elements \cite{Patera1984} of order $p=5$ on a mesh that follows the interface, with the mapping of Section~\ref{sec:cm} in each column, and the absorbing layer in the substrate. At the two ports $x_1=\pm L$, $L=s/2+H$, the field is a combination of the outgoing modes of the flat structure. With $\bm W_f$, $\bm F_f$ the forward modes and $\bm W_b$, $\bm F_b$ the backward modes, collected columnwise, the port operators are
 \begin{equation*}
 \bm F_R=\bm F_f\bm W_f^{-1}\bm w_R,\qquad \bm F_L=\bm F_b\bm W_b^{-1}\left(\bm w_L-\bm W_m\right)+\bm F_m,
 \end{equation*}
