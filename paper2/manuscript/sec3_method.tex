@@ -1,5 +1,5 @@
 \section{Solution methodology}\label{sec:method}
-The method has three parts. The normal modes of the uniform structure are computed at each temperature (Sections~\ref{sec:nm} and \ref{sec:flux}). These modes are used in a coupled-mode model of the dip, first order in the slope of the interface (Sections~\ref{sec:cm}--\ref{sec:cmint}). The full numerical solution of paper~1 locates the operating points and gives the comparison powers (Section~\ref{sec:full}). A worked example with the stored numbers closes the section.
+The method has three parts. The normal modes of the uniform structure are computed at each temperature (Sections~\ref{sec:nm} and \ref{sec:flux}). These modes are used in a coupled-mode model of the dip, first order in the slope of the interface (Sections~\ref{sec:cm}--\ref{sec:cmint}). The full numerical solution of the earlier model \cite{Gupta2026P1} locates the operating points and gives the comparison powers (Section~\ref{sec:full}).
 
 \subsection{Eigenproblem of the uniform structure}\label{sec:nm}
 \paragraph{Substitution} For $d\equiv0$ the coefficients of Eq.~\eqref{eq:strong} do not depend on $x_1$. The field of one mode is written as
@@ -12,16 +12,15 @@ The derivative $\partial_1$ then becomes the factor $ik$. Substitution in the no
 \end{equation*}
 with $\bm J_2=ik\bm Q_{21}\bm U+\bm Q_{22}\partial_2\bm U=\bm 0$ at $x_2=-H$, continuity of $\bm U$ and $\bm J_2$ at $x_2=0$, and $\bm U=\bm 0$ at $x_2=L_s+L_p$.
 
-\paragraph{Discretisation} The cross-section is divided into elements in $x_2$: two in the layer, four in the substrate and three in the absorbing layer (the scan mesh of paper~1). In each element the five unknowns are expanded in Lagrange polynomials of order $p=5$ on the Gauss--Lobatto--Legendre points, $\bm U(x_2)=\bm N(x_2)\bm W$. With $9\times5+1=46$ nodes and the clamped bottom node removed, $\bm W$ has $N=45\times5=225$ entries. In the absorbing layer the derivative $\partial_2$ is replaced by $\zeta^{-1}\partial_2$ and the integrals carry the factor $\zeta$, with
+\paragraph{Discretisation} The cross-section is divided into elements in $x_2$: two in the layer, four in the substrate and three in the absorbing layer, as in Ref.~\cite{Gupta2026P1}. In each element the five unknowns are expanded in Lagrange polynomials of order $p=5$ on the Gauss--Lobatto--Legendre points \cite{Patera1984}, $\bm U(x_2)=\bm N(x_2)\bm W$. With $9\times5+1=46$ nodes and the clamped bottom node removed, $\bm W$ has $N=45\times5=225$ entries. In the absorbing layer the derivative $\partial_2$ is replaced by $\zeta^{-1}\partial_2$ and the integrals carry the factor $\zeta$, following \cite{CollinoTsogka2001,Treyssede2014}, with the stretching function
 \begin{equation*}
-\zeta(x_2)=1+i\beta\,\frac{(x_2-L_s)^2}{L_p^2},\qquad \beta=3,
-\end{equation*}
-as in paper~1. The differential equation is multiplied by $\bm N^T$ and integrated over $x_2$. The two terms with an outer derivative $\partial_2$ are integrated by parts. Their boundary contributions are $\bm N^T\bm J_2$, which vanish at the free surface, cancel at the interface and vanish at the clamped bottom. With $\bm Q_{21}=\bm Q_{12}^T$ the integration by parts gives
+\zeta(x_2)=1+i\beta\,\frac{(x_2-L_s)^2}{L_p^2},\qquad \beta=3.
+\end{equation*} The differential equation is multiplied by $\bm N^T$ and integrated over $x_2$. The two terms with an outer derivative $\partial_2$ are integrated by parts. Their boundary contributions are $\bm N^T\bm J_2$, which vanish at the free surface, cancel at the interface and vanish at the clamped bottom. With $\bm Q_{21}=\bm Q_{12}^T$ the integration by parts gives
 \begin{align*}
 \int\bm N^{T}\,ik\,\partial_2\!\left(\bm Q_{21}\bm N\right)\mathrm dx_2\,\bm W&=-ik\,\bm K_{12}^{T}\bm W,\\
 \int\bm N^{T}\partial_2\!\left(\bm Q_{22}\,\partial_2\bm N\right)\mathrm dx_2\,\bm W&=-\bm K_{22}\bm W,
 \end{align*}
-with the matrices of paper~1,
+with the cross-section matrices \cite{Bartoli2006,Treyssede2014}
 \begin{equation}
 \begin{gathered}
 \bm K_{11}=\int\bm N^{T}\bm Q_{11}\bm N\,\mathrm dx_2,\qquad \bm K_{12}=\int\bm N^{T}\bm Q_{12}\,\partial_2\bm N\,\mathrm dx_2,\\
@@ -36,9 +35,9 @@ Multiplication by $-1$ gives
 \begin{equation}
 \left(\bm K_1+ik\,\bm K_2+k^{2}\bm K_3-\Omega^{2}\bm M_h\right)\bm W=\bm 0,\qquad \bm K_1=\bm K_{22},\quad \bm K_2=\bm K_{12}^{T}-\bm K_{12},\quad \bm K_3=\bm K_{11}.\label{eq:safe}
 \end{equation}
-The matrices $\bm K_1$, $\bm K_3$ and $\bm M_h$ are symmetric and $\bm K_2$ is antisymmetric. Outside the absorbing layer they are real. Equation~\eqref{eq:safe} has the form of the semi-analytical finite element method \cite{Gavric1995,Bartoli2006}, here with an absorbing layer for the open substrate \cite{Treyssede2014}. In paper~1 the same equation is written with $\lambda=ik$ as $[\lambda^{2}\bm K_{11}+\lambda(\bm K_{12}-\bm K_{12}^{T})-(\bm K_{22}-\Omega^{2}\bm M_h)]\bm W=\bm 0$.
+The matrices $\bm K_1$, $\bm K_3$ and $\bm M_h$ are symmetric and $\bm K_2$ is antisymmetric. Outside the absorbing layer they are real. Equation~\eqref{eq:safe} has the form of the semi-analytical finite element method \cite{Gavric1995,Bartoli2006}, here with an absorbing layer for the open substrate \cite{Treyssede2014}. With $\lambda=ik$ it reads $[\lambda^{2}\bm K_{11}+\lambda(\bm K_{12}-\bm K_{12}^{T})-(\bm K_{22}-\Omega^{2}\bm M_h)]\bm W=\bm 0$, the form used in Ref.~\cite{Gupta2026P1}.
 
-\paragraph{Linearised eigenproblem} Equation~\eqref{eq:safe} is quadratic in $k$. With $\lambda=ik$ and the second unknown $\bm V=\lambda\bm W$, the quadratic term is $\lambda\bm K_{11}\bm V$. Solving for it gives the standard eigenproblem of size $2N=450$,
+\paragraph{Linearised eigenproblem} Equation~\eqref{eq:safe} is quadratic in $k$. With $\lambda=ik$ and the second unknown $\bm V=\lambda\bm W$, the quadratic term is $\lambda\bm K_{11}\bm V$. Solving for it gives, following \cite{Bartoli2006}, the standard eigenproblem of size $2N=450$,
 \begin{equation}
 \begin{pmatrix}\bm 0&\bm I\\ \bm K_{11}^{-1}\left(\bm K_{22}-\Omega^{2}\bm M_h\right)&-\bm K_{11}^{-1}\left(\bm K_{12}-\bm K_{12}^{T}\right)\end{pmatrix}
 \begin{pmatrix}\bm W\\ \bm V\end{pmatrix}=\lambda\begin{pmatrix}\bm W\\ \bm V\end{pmatrix},\qquad k=-i\lambda.\label{eq:lin}
@@ -53,25 +52,23 @@ which is the discrete dispersion relation. It is not expanded. Its roots are the
 \begin{equation}
 \bm F=\left(ik\,\bm K_{11}+\bm K_{12}\right)\bm W,\label{eq:F}
 \end{equation}
-the discrete form of $\bm J_1=ik\bm Q_{11}\bm U+\bm Q_{12}\partial_2\bm U$ weighted by $\bm N^T$. The power \eqref{eq:power} of a mode becomes $P=(\Omega/2)\,\mathrm{Im}(\bm W^{\dagger}\bm F)$. The $2N$ solutions divide into $N$ forward and $N$ backward modes. A mode with $|\mathrm{Im}\,k|<10^{-3}|\mathrm{Re}\,k|$ is forward when its power is positive. Any other mode is forward when $\mathrm{Im}\,k>0$. A mode is trapped when
+the discrete form of $\bm J_1=ik\bm Q_{11}\bm U+\bm Q_{12}\partial_2\bm U$ weighted by $\bm N^T$ \cite{TreyssedeLaguerre2013}. The power \eqref{eq:power} of a mode becomes $P=(\Omega/2)\,\mathrm{Im}(\bm W^{\dagger}\bm F)$. The $2N$ solutions divide into $N$ forward and $N$ backward modes. A mode with $|\mathrm{Im}\,k|<10^{-3}|\mathrm{Re}\,k|$ is forward when its power is positive. Any other mode is forward when $\mathrm{Im}\,k>0$. A mode is trapped when
 \begin{equation*}
 |\mathrm{Im}\,k|<10^{-4}\,|\mathrm{Re}\,k|\qquad\text{and}\qquad \frac{\sum_{\rm absorbing\ layer}|W_j|^2}{\sum_j|W_j|^2}<0.05.
 \end{equation*}
-The forward trapped modes are sorted by decreasing $\mathrm{Re}\,k$ and labelled $M_0,M_1,\dots$, as in paper~1. Each forward mode has a backward partner with wavenumber $-k$, because the structure is symmetric under $x_1\to-x_1$.
+The forward trapped modes are sorted by decreasing $\mathrm{Re}\,k$ and labelled $M_0,M_1,\dots$, as in Ref.~\cite{Gupta2026P1}. Each forward mode has a backward partner with wavenumber $-k$, because the structure is symmetric under $x_1\to-x_1$.
 
-\paragraph{Modal assurance criterion} Two mode shapes are compared through the displacement entries $\bm W^{u}$ of $\bm W$,
+\paragraph{Modal assurance criterion} Two mode shapes are compared through the displacement entries $\bm W^{u}$ of $\bm W$ by the modal assurance criterion \cite{Pastor2012},
 \begin{equation*}
 \mathrm{MAC}(\bm W_a,\bm W_b)=\frac{\big|\bm W_a^{u\dagger}\bm W_b^{u}\big|^{2}}{\big(\bm W_a^{u\dagger}\bm W_a^{u}\big)\big(\bm W_b^{u\dagger}\bm W_b^{u}\big)}.
 \end{equation*}
 It equals one for proportional shapes and zero for orthogonal ones. It is used to follow a mode along the local depth $d$ (Section~\ref{sec:cmint}).
 
-\paragraph{Group speed} Differentiation of Eq.~\eqref{eq:safe} along a branch and multiplication by $\bm W^{\dagger}$ give, as in paper~1 (its Appendix~E),
+\paragraph{Group speed} Differentiation of Eq.~\eqref{eq:safe} along a branch and multiplication by $\bm W^{\dagger}$ give the group speed as the ratio of the power flow to the energy \cite{Biot1957,Gupta2026P1},
 \begin{equation*}
 \frac{\mathrm d\Omega}{\mathrm dk}=\frac{\mathrm{Im}(\bm W^{\dagger}\bm F)}{\Omega\,\bm W^{\dagger}\bm M_h\bm W}=\frac{P}{E},\qquad E=\frac{\Omega^{2}}{2}\,\bm W^{\dagger}\bm M_h\bm W.
 \end{equation*}
-In this paper the group speed \eqref{eq:speeds} is taken from a cubic spline through the stored $k_nH$ on $r=1.00$--$1.25$, step $0.01$.
-
-\paragraph{Solves made for this paper} Most of the modal data were computed earlier and are read from stored files (\ref{app:files}). For the figures, 157 new solves of Eq.~\eqref{eq:lin} were made with the same program and mesh: the trapped wavenumbers on $r=1.00$--$1.30$ (step $0.01$, 31 frequencies) for the lower pair at \SIlist{20;120}{\celsius} (62 solves) and for the upper pair at \SIlist{20;70;120}{\celsius} (93 solves), and the mode shapes of $M_1$ and $M_2$ at $r=1.0847$ at \SIlist{20;120}{\celsius} (2 solves). They took $37.7$~s on one core. The new wavenumbers of $M_1$ and $M_2$ agree with the stored ones to $5.5\times10^{-10}$. No scattering problem was solved for this.
+In this paper the group speed \eqref{eq:speeds} is taken from a cubic spline \cite{SuliMayers2003} through $k_nH$ on $r=1.00$--$1.25$, at a spacing of $0.01$.
 
 \subsection{Bilinear form, orthogonality and normalisation}\label{sec:flux}
 \paragraph{State form} For a field of nodal values $\bm w(x_1)$ the derivative $\partial_1$ is kept, and Eq.~\eqref{eq:F} reads $\bm F=\bm K_{11}\bm w'+\bm K_{12}\bm w$, with a prime for $\mathrm d/\mathrm dx_1$. Solving for $\bm w'$ gives
@@ -82,13 +79,13 @@ The Galerkin form of Eq.~\eqref{eq:strong} is $\bm F'-\bm K_{12}^{T}\bm w'-\bm K
 \begin{equation*}
 \bm F'=\left(\bm K_{22}-\Omega^{2}\bm M_h-\bm K_{12}^{T}\bm K_{11}^{-1}\bm K_{12}\right)\bm w+\bm K_{12}^{T}\bm K_{11}^{-1}\bm F.
 \end{equation*}
-With the state $\bm y=(\bm w,\bm F)$ the two equations are $\bm y'=\bm H\bm y$, with
+With the state $\bm y=(\bm w,\bm F)$ the two equations are $\bm y'=\bm H\bm y$, a state form of the type used in \cite{PagneuxMaurel2006,TreyssedeLaguerre2013}, with
 \begin{equation}
 \bm H=\begin{pmatrix}-\bm K_{11}^{-1}\bm K_{12}&\bm K_{11}^{-1}\\ \bm K_{22}-\Omega^{2}\bm M_h-\bm K_{12}^{T}\bm K_{11}^{-1}\bm K_{12}&\bm K_{12}^{T}\bm K_{11}^{-1}\end{pmatrix}.\label{eq:state}
 \end{equation}
 A mode \eqref{eq:mode} is an eigenvector $\bm\Phi_n=(\bm W_n,\bm F_n)$ of $\bm H$ with eigenvalue $ik_n$, $\bm H\bm\Phi_n=ik_n\bm\Phi_n$.
 
-\paragraph{Bilinear form} With $\bm\Lambda=\begin{pmatrix}\bm 0&\bm I\\-\bm I&\bm 0\end{pmatrix}$ the bilinear form of paper~1 is
+\paragraph{Bilinear form} With $\bm\Lambda=\begin{pmatrix}\bm 0&\bm I\\-\bm I&\bm 0\end{pmatrix}$ the bilinear form, following \cite{PagneuxMaurel2006,Gupta2026P1}, is
 \begin{equation}
 \mathcal J(\bm u,\bm v)=\bm u^{T}\bm\Lambda\bm v=\bm w_u^{T}\bm F_v-\bm F_u^{T}\bm w_v.\label{eq:Jform}
 \end{equation}
@@ -107,7 +104,7 @@ i\left(k_m+k_n\right)\mathcal J(\bm\Phi_m,\bm\Phi_n)=0.\label{eq:orth}
 \end{equation}
 The form $\mathcal J(\bm\Phi_m,\bm\Phi_n)$ vanishes unless $k_m=-k_n$. Two forward modes are always $\mathcal J$-orthogonal. A forward mode is not $\mathcal J$-orthogonal to its own backward partner.
 
-\paragraph{Mirror mode} Let $\bm S$ be the nodal reflection matrix of paper~1. It reverses $u_1$ and keeps $u_2$, $u_3$, $\phi$ and $\psi$, so that $\bm S=\mathrm{diag}(-1,1,1,1,1)$ at each node. Under $x_1\to-x_1$ the flux $\sigma_{11}$ keeps its sign and $\sigma_{21}$, $\sigma_{31}$, $D_1$, $B_1$ change sign. The mirror mode of $\bm\Phi_n$ is
+\paragraph{Mirror mode} Let $\bm S$ be the nodal reflection matrix \cite{Gupta2026P1}. It reverses $u_1$ and keeps $u_2$, $u_3$, $\phi$ and $\psi$, so that $\bm S=\mathrm{diag}(-1,1,1,1,1)$ at each node. Under $x_1\to-x_1$ the flux $\sigma_{11}$ keeps its sign and $\sigma_{21}$, $\sigma_{31}$, $D_1$, $B_1$ change sign. The mirror mode of $\bm\Phi_n$ is
 \begin{equation*}
 \tilde{\bm\Phi}_n=\left(\bm S\bm W_n,\,-\bm S\bm F_n\right),
 \end{equation*}
@@ -117,7 +114,7 @@ with wavenumber $-k_n$. It is mode $n$ travelling in the $-x_1$ direction. Its b
 \end{equation*}
 since $\bm S$ is symmetric.
 
-\paragraph{Normalisation} In the coupled-mode program of paper~1 each trapped mode is scaled so that
+\paragraph{Normalisation} Following \cite{TreyssedeLaguerre2013,Gupta2026P1}, each trapped mode is scaled so that
 \begin{equation}
 (\bm S\bm W_n)^{T}\bm F_n=i,\qquad\text{that is}\qquad \mathcal J(\tilde{\bm\Phi}_n,\bm\Phi_n)=2i.\label{eq:norm}
 \end{equation}
@@ -127,20 +124,20 @@ For a trapped mode with real $k_n$ the complex conjugate of Eq.~\eqref{eq:safe} 
 \begin{equation*}
 \frac{\mathrm d}{\mathrm dx_1}\left(\bm y^{\dagger}\bm\Lambda\bm y\right)=\bm y^{\dagger}\left(\bm H^{T}\bm\Lambda+\bm\Lambda\bm H\right)\bm y=0,\qquad \bm y^{\dagger}\bm\Lambda\bm y=\bm w^{\dagger}\bm F-\bm F^{\dagger}\bm w=2i\,\mathrm{Im}(\bm w^{\dagger}\bm F).
 \end{equation*}
-The power through every cross-section is constant along a lossless uniform guide. For a field built from the retained forward modes, the derivative of $\sum_n|a_n|^2$ along the coupled-mode equations \eqref{eq:cm} below is (paper~1, Eq.~(E4))
+The power through every cross-section is constant along a lossless uniform guide. For a field built from the retained forward modes, the derivative of $\sum_n|a_n|^2$ along the coupled-mode equations \eqref{eq:cm} below is \cite{Gupta2026P1}
 \begin{equation*}
 \frac{\mathrm d}{\mathrm dx_1}\sum_n|a_n|^{2}=d'\sum_{n,m}a_n^{*}\left(C_{nm}+C_{mn}^{*}\right)a_m,
 \end{equation*}
-which vanishes for all amplitudes only if $C_{nm}=-C_{mn}^{*}$. In the full structure the power not carried by the retained modes goes to the omitted modes and into the substrate. The same symmetry $\bm Q_{ab}^T=\bm Q_{ba}$ gives the reciprocity of paper~1 for the mirror-symmetric dip,
+which vanishes for all amplitudes only if $C_{nm}=-C_{mn}^{*}$. In the full structure the power not carried by the retained modes goes to the omitted modes and into the substrate. The same symmetry $\bm Q_{ab}^T=\bm Q_{ba}$ gives the reciprocity relation \cite{Achenbach2004} for the mirror-symmetric dip,
 \begin{equation}
 T_{mn}=T_{nm}.\label{eq:recip}
 \end{equation}
 It is not imposed in the calculation, and its defect $|T_{mn}-T_{nm}|$ is a check of the full solution.
 
 \subsection{Coupled-mode equations for the dip}\label{sec:cm}
-The equations are of the coupled local-mode type \cite{SnyderLove1983,HausHuang1991}, written for the present cross-section.
+The equations are of the coupled local-mode type \cite{SnyderLove1983,HausHuang1991,PagneuxMaurel2006}, written for the present cross-section as in Ref.~\cite{Gupta2026P1}.
 
-\paragraph{Mapped cross-section} In the dip region the cross-section of local thickness $1+d$ is mapped onto that of the flat structure. With the reference coordinate $\xi$ of paper~1,
+\paragraph{Mapped cross-section} In the dip region the cross-section of local thickness $1+d$ is mapped onto that of the flat structure. With a reference coordinate $\xi$, following \cite{PagneuxMaurel2006,Gupta2026P1},
 \begin{equation*}
 x_2=-1+(\xi+1)\,(1+d)\quad(-1\le\xi\le0),\qquad x_2=d+\xi\,\frac{L_s-d}{L_s}\quad(0\le\xi\le L_s),
 \end{equation*}
@@ -171,7 +168,7 @@ Collecting the terms of first order in $d'$ in Eq.~\eqref{eq:state} gives the ac
 \end{equation*}
 The matrices $\bm H_1$ and $\bm H_2$ depend on $d$ only.
 
-\paragraph{Local-mode expansion} At each $x_1$ the eigenvectors $\bm\Phi_n(d)$ of $\bm H(d)$ are the local modes, with $\bm H\bm\Phi_n=ik_n(d)\bm\Phi_n$. The field under the dip is written as a sum of the forward trapped local modes,
+\paragraph{Local-mode expansion} At each $x_1$ the eigenvectors $\bm\Phi_n(d)$ of $\bm H(d)$ are the local modes, with $\bm H\bm\Phi_n=ik_n(d)\bm\Phi_n$. Following \cite{SnyderLove1983,PagneuxMaurel2006}, the field under the dip is written as a sum of the forward trapped local modes,
 \begin{equation}
 \bm y(x_1)=\sum_m a_m(x_1)\,\bm\Phi_m\big(d(x_1)\big).\label{eq:expand}
 \end{equation}
@@ -188,22 +185,22 @@ Substitution in Eq.~\eqref{eq:C1}, with $\bm H\bm\Phi_m=ik_m\bm\Phi_m$, gives
 \begin{equation*}
 a_n'=ik_na_n+d'\sum_mC_{nm}a_m+d'^{2}\sum_mD_{nm}a_m,\qquad D_{nm}=\frac{\mathcal J(\tilde{\bm\Phi}_n,\bm H_2\bm\Phi_m)}{\mathcal J(\tilde{\bm\Phi}_n,\bm\Phi_n)}.
 \end{equation*}
-The term with $D_{nm}$ is of second order in the slope and is omitted. This gives the coupled-mode equations of paper~1 (its Eq.~(34)),
+The term with $D_{nm}$ is of second order in the slope and is omitted. This gives the coupled-mode equations \cite{SnyderLove1983,Gupta2026P1},
 \begin{equation}
 \frac{\mathrm da_n}{\mathrm dx_1}=ik_n(d)\,a_n+d'(x_1)\sum_mC_{nm}(d)\,a_m,\label{eq:cm}
 \end{equation}
-with the coupling coefficient
+with the coupling coefficient obtained in the projection above (the same form is used in Refs.~\cite{PagneuxMaurel2006,Gupta2026P1}),
 \begin{equation}
 C_{nm}(d)=\frac{\mathcal J\big(\tilde{\bm\Phi}_n,\bm H_1\bm\Phi_m-\partial_d\bm\Phi_m\big)}{\mathcal J\big(\tilde{\bm\Phi}_n,\bm\Phi_n\big)}.\label{eq:C}
 \end{equation}
-The first index of $C_{nm}$ is the receiving mode and the second the source mode. The first term of Eq.~\eqref{eq:cm} is the free propagation of mode $n$. The second term is the coupling. It is proportional to the slope and vanishes where the interface is flat. The coefficient $C_{nm}$ is computed from the mode shapes of the uniform structure alone. No constant is fitted. The backward modes, the modes that are not trapped and the terms of order $d'^2$ are left out. At the operating points the largest value of $d'^2$ is $(4\varepsilon)^2\le(4\times0.0287)^2=0.0132$. This number shows that the slope is small, but it is not an error bound. There is no rigorous error bound for Eq.~\eqref{eq:cm}.
+The first index of $C_{nm}$ is the receiving mode and the second the source mode. The first term of Eq.~\eqref{eq:cm} is the free propagation of mode $n$. The second term is the coupling. It is proportional to the slope and vanishes where the interface is flat. The coefficient $C_{nm}$ is computed from the mode shapes of the uniform structure alone. No constant is fitted. The backward modes, the modes that are not trapped and the terms of order $d'^2$ are left out. The largest value of $d'^2$ is $(4\varepsilon)^2$ (Section~\ref{sec:worked}). It shows that the slope is small, but it is not an error bound. There is no rigorous error bound for Eq.~\eqref{eq:cm}.
 
 \subsection{Local wavenumbers}\label{sec:scale}
 The flat structure has one length, the layer thickness. The trapped modes decay before the cut at $x_2=L_s$, so the other lengths of the computation have a negligible effect on them. In physical variables the dispersion relation of a layer of thickness $H$ has the form $\mathcal F(kH,\omega H)=0$. For a layer of thickness $H+d$ it reads
 \begin{equation*}
 \mathcal F\big(k(H+d),\,\omega(H+d)\big)=0.
 \end{equation*}
-With $k(H+d)=kH(1+d/H)$ and $\omega(H+d)/c_L=\Omega(1+d/H)$, the wavenumber of mode $n$ of the thicker layer at the frequency $\Omega$ is that of the flat structure at the frequency $\Omega(1+d/H)$, divided by $1+d/H$:
+With $k(H+d)=kH(1+d/H)$ and $\omega(H+d)/c_L=\Omega(1+d/H)$, the wavenumber of mode $n$ of the thicker layer at the frequency $\Omega$ is that of the flat structure at the frequency $\Omega(1+d/H)$, divided by $1+d/H$ (derived here):
 \begin{equation}
 k_n(d;\Omega)=\frac{k_n\big(0;\Omega(1+d/H)\big)}{1+d/H}.\label{eq:scale}
 \end{equation}
@@ -211,10 +208,10 @@ The gap of the pair follows in the same way,
 \begin{equation*}
 \Delta k(d;\Omega)=\frac{\Delta k\big(0;\Omega(1+d/H)\big)}{1+d/H},
 \end{equation*}
-with $\Delta k=k_1-k_2$ for the lower pair and $k_3-k_4$ for the upper pair. The local gaps under the dip follow from the flat dispersion curves. The coupled-mode program computes the local modes directly on the mapped cross-section. Equation~\eqref{eq:scale} reproduces its local gaps to $10^{-4}$ (\ref{sec:worked}, Step~3).
+with $\Delta k=k_1-k_2$ for the lower pair and $k_3-k_4$ for the upper pair. The local gaps under the dip follow from the flat dispersion curves. The local modes of the coupled-mode model are computed directly on the mapped cross-section, and Eq.~\eqref{eq:scale} reproduces their local gaps to $10^{-4}$ (Section~\ref{sec:worked}, item~(iii)).
 
 \subsection{Accumulated phase}\label{sec:phase}
-The two modes of a pair collect the phase difference
+The two modes of a pair collect the phase difference (derived here)
 \begin{equation*}
 \Delta\varphi=\int_{-s/2}^{s/2}\Delta k\big(d(x_1)\big)\,\mathrm dx_1.
 \end{equation*}
@@ -223,14 +220,14 @@ The substitution $t=2x_1/s$, with $\mathrm dx_1=(s/2)\,\mathrm dt$ and $d=H_0(1-
 \Delta\varphi=\frac s2\int_{-1}^{1}\Delta k\big(H_0(1-t^2)\big)\,\mathrm dt=\bar\kappa\,s,\qquad
 \bar\kappa=\frac12\int_{-1}^{1}\Delta k\big(H_0(1-t^2)\big)\,\mathrm dt.\label{eq:phase}
 \end{equation}
-The mean mismatch $\bar\kappa$ depends on the frequency and the temperature, but not on the width. The phase is linear in the width. The integral is evaluated with the 200-point Gauss--Legendre rule on $[-1,1]$,
+The mean mismatch $\bar\kappa$ depends on the frequency and the temperature, but not on the width. The phase is linear in the width. The integral is evaluated with the 200-point Gauss--Legendre rule \cite{SuliMayers2003} on $[-1,1]$,
 \begin{equation*}
 \bar\kappa\approx\frac12\sum_{j=1}^{200}w_j\,\Delta k\big(H_0(1-t_j^2)\big),\qquad \sum_{j=1}^{200}w_j=2,
 \end{equation*}
 where $t_j$ are the zeros of the Legendre polynomial of degree 200 and $w_j$ the weights. For the upper pair, $M_3$, $M_4$ and $C_{43}$ take the places of $M_1$, $M_2$ and $C_{21}$ here and below.
 
 \subsection{First-order (Born) estimate}\label{sec:born}
-Equation~\eqref{eq:cm} is first order in the slope. The first Born iteration is a second, separate approximation: it is first order in the coupling. Only the pair is kept. The free phase is removed from each amplitude,
+Equation~\eqref{eq:cm} is first order in the slope. The first Born iteration \cite{SnyderLove1983} is a second, separate approximation: it is first order in the coupling. Only the pair is kept. The free phase is removed from each amplitude,
 \begin{equation}
 b_n(x_1)=a_n(x_1)\,e^{-i\varphi_n(x_1)},\qquad \varphi_n(x_1)=\int_{-s/2}^{x_1}k_n\big(d(x)\big)\,\mathrm dx.\label{eq:envelope}
 \end{equation}
@@ -243,72 +240,72 @@ The incident mode enters with $b_1(-s/2)=1$ and the partner with $b_2(-s/2)=0$. 
 b_2\!\left(\tfrac s2\right)\approx\int_{-s/2}^{s/2}d'(x_1)\,C_{21}\big(d(x_1)\big)\,e^{\,i\varphi(x_1)}\,\mathrm dx_1,\qquad
 P_{\rm Born}=\left|\int_{-s/2}^{s/2}d'\,C_{21}\,e^{\,i\varphi}\,\mathrm dx_1\right|^2,\label{eq:born}
 \end{equation}
-where $\varphi(x_1)=\varphi_1(x_1)-\varphi_2(x_1)=\int_{-s/2}^{x_1}\Delta k\,\mathrm dx$ is the phase difference collected up to $x_1$. The integral is evaluated with the midpoint rule on $20\,000$ intervals, with $\varphi$ accumulated from interval to interval.
+where $\varphi(x_1)=\varphi_1(x_1)-\varphi_2(x_1)=\int_{-s/2}^{x_1}\Delta k\,\mathrm dx$ is the phase difference collected up to $x_1$. The integral is evaluated with the midpoint rule \cite{SuliMayers2003} on $20\,000$ intervals, with $\varphi$ accumulated from interval to interval.
 
-The two halves of the dip have slopes of opposite sign, and $C_{21}(d(x_1))$ is the same on both halves. Without the phase the two halves would cancel. With the phase they can add. For two short conversion zones at the two ends of the dip they add most when $\Delta\varphi$ is an odd multiple of $\pi$. Here the coupling is spread over the dip, so this is only a guide. This is the interference of paper~1.
+The two halves of the dip have slopes of opposite sign, and $C_{21}(d(x_1))$ is the same on both halves. Without the phase the two halves would cancel. With the phase they can add. For two short conversion zones at the two ends of the dip they add most when $\Delta\varphi$ is an odd multiple of $\pi$. Here the coupling is spread over the dip, so this is only a guide. This is the interference found in Ref.~\cite{Gupta2026P1}.
 
 \paragraph{Coupling strength} Since $|e^{i\varphi}|=1$,
 \begin{equation*}
 \sqrt{P_{\rm Born}}\le\int_{-s/2}^{s/2}|d'|\,|C_{21}|\,\mathrm dx_1.
 \end{equation*}
-On each half of the dip, $|d'|\,\mathrm dx_1=\mathrm dd$, and $d$ runs from $0$ to $H_0$. So
+On each half of the dip, $|d'|\,\mathrm dx_1=\mathrm dd$, and $d$ runs from $0$ to $H_0$. This gives the bound (derived here)
 \begin{equation}
 P_{\rm Born}\le\Theta^2,\qquad \Theta=\int_{-s/2}^{s/2}|d'|\,|C_{21}|\,\mathrm dx_1=2\int_0^{H_0}|C_{21}(d)|\,\mathrm dd.\label{eq:theta}
 \end{equation}
-The number $\Theta$ is the coupling strength of the dip. It depends on the depth $H_0$ and on the mode shapes, but not on the width. The width enters only through the phase \eqref{eq:phase}. $\Theta$ is evaluated with the trapezoidal rule on the 61 stored depths between $0$ and $H_0$. If $\Theta$ were below one, $P_{\rm Born}$ would be below one too. For the dips of this paper $\Theta=1.34$--$1.81$, so this guarantee is lost. A value $\Theta>1$ alone does not show that the iteration fails, because contributions of opposite sign can cancel. The failure is shown by the evaluated powers. The first Born iteration gives $P_{\rm Born}=1.48$--$1.62$ for the lower pair and $2.46$--$2.49$ for the upper pair (Table~\ref{tab:cm}). A power above one is impossible, so the first Born iteration fails for both pairs.
+The number $\Theta$ is the coupling strength of the dip. It depends on the depth $H_0$ and on the mode shapes, but not on the width. The width enters only through the phase \eqref{eq:phase}. $\Theta$ is evaluated with the trapezoidal rule \cite{SuliMayers2003} on 61 depths between $0$ and $H_0$. If $\Theta$ were below one, $P_{\rm Born}$ would be below one too. A value $\Theta>1$ alone does not show that the iteration fails, because contributions of opposite sign can cancel. The failure is shown by evaluated powers above one (Section~\ref{sec:res_cm}).
 
 \subsection{Integration of the coupled-mode equations}\label{sec:cmint}
 The equations \eqref{eq:cm} are integrated in full. In the variable $t=2x_1/s$, with $\mathrm d/\mathrm dx_1=(2/s)\,\mathrm d/\mathrm dt$ and $(s/2)\,d'=\mathrm dd/\mathrm dt=-2H_0t$, they read
 \begin{equation*}
 \frac{\mathrm d\bm a}{\mathrm dt}=\bm A(t)\,\bm a,\qquad \bm A(t)=i\,\frac s2\,\bm K\big(d(t)\big)+\frac{\mathrm dd}{\mathrm dt}\,\bm C\big(d(t)\big),\qquad \bm K=\mathrm{diag}(k_n),
 \end{equation*}
-on $-1\le t\le1$. The width enters only through the first term. The interval is divided into $N$ equal steps $h=2/N$, with
+on $-1\le t\le1$. The width enters only through the first term. The interval is divided into $N$ equal subintervals of length $h=2/N$, with
 \begin{equation*}
 N=\max\left\{600,\ 8s\left(\delta k+0.3\right)\right\},
 \end{equation*}
-taken as an integer, where $\delta k$ is the spread of the retained flat wavenumbers. In each step the matrix is frozen at the midpoint $t_{j+1/2}$ and the step is taken exactly,
+taken as an integer, where $\delta k$ is the spread of the retained flat wavenumbers. On each subinterval the matrix is frozen at the midpoint $t_{j+1/2}$ and the solution is advanced exactly, as in the exponential midpoint rule \cite{Iserles2000},
 \begin{equation*}
 \bm a_{j+1}=\exp\!\big(h\,\bm A(t_{j+1/2})\big)\,\bm a_j,\qquad j=0,\dots,N-1.
 \end{equation*}
 The incident mode ($M_1$ or $M_3$) starts with unit amplitude, and every other retained mode starts with zero amplitude. The predicted partner power is $|a_2(1)|^2$ for the lower pair and $|a_4(1)|^2$ for the upper pair. The amplitudes are referred to the plane $x_1=0$ by the factor $e^{-i(k_m+k_n)s/2}$ with the flat wavenumbers, as in the full solution.
 
-The functions $k_n(d)$ and $C_{nm}(d)$ are interpolated by cubic splines through 41 depths $d_j=\tfrac12H_0\left[1-\cos(\pi j/40)\right]$, $j=0,\dots,40$. At each depth the local modes are computed on the mapped cross-section, and $\partial_d\bm\Phi_m$ is formed by central differences with the step $10^{-5}$. The modes are followed from one depth to the next by the MAC of their displacements, and the sign of each mode is kept continuous. Three versions of the model are used:
+The functions $k_n(d)$ and $C_{nm}(d)$ are interpolated by cubic splines \cite{SuliMayers2003} through 41 depths $d_j=\tfrac12H_0\left[1-\cos(\pi j/40)\right]$, $j=0,\dots,40$. At each depth the local modes are computed on the mapped cross-section, and $\partial_d\bm\Phi_m$ is formed by central differences with the increment $10^{-5}$. The modes are followed from one depth to the next by the MAC of their displacements, and the sign of each mode is kept continuous. Three versions of the model are used:
 \begin{itemize}
 \item the two-mode model, with the incident mode and its partner only ($P_2$);
-\item for the upper pair, the model with $M_2$ added ($P_3$), because paper~1 found a local avoided crossing of $M_2$ and $M_3$ inside the dip, which gives a large coupling of $M_3$ to $M_2$;
+\item for the upper pair, the model with $M_2$ added ($P_3$), because Ref.~\cite{Gupta2026P1} found a local avoided crossing of $M_2$ and $M_3$ inside the dip, which gives a large coupling of $M_3$ to $M_2$;
 \item the model with all trapped modes of the flat ports, four for the lower pair and five ($M_0$--$M_4$) for the upper pair ($P_{\rm all}$).
 \end{itemize}
-Inside the upper-pair dip a sixth branch becomes trapped where $d/H$ exceeds about $0.10$, over about four fifths of the dip length. In a separate run it was added from the depth $d_c+0.001H$, where $d_c$ is the depth at which it becomes trapped. Each version is the same equation \eqref{eq:cm} with a different number of modes. With only the pair kept, and with both $C_{nm}$ and $k_n$ evaluated at the flat interface, it becomes the textbook two-mode problem with a constant mismatch.
+Inside the upper-pair dip a sixth branch becomes trapped where $d/H$ exceeds about $0.10$, over about four fifths of the dip length. In a further calculation it is added from the depth $d_c+0.001H$, where $d_c$ is the depth at which it becomes trapped. Each version is the same equation \eqref{eq:cm} with a different number of modes. With only the pair kept, and with both $C_{nm}$ and $k_n$ evaluated at the flat interface, it becomes the textbook two-mode problem with a constant mismatch.
 
-The computation uses the reduced-model program of paper~1 without change. The only new code is a driver that calls it at the best points: the eleven points of the lower pair and the three points of the upper pair. The driver identifies the local modes with the branch labels of the full solution, using the order of the eigenvalues of the uniform structure. The smallest MAC between the local modes and the modes used by the full solution is $0.9990$ for the lower pair and $0.9962$ for the upper pair.
+The coupled-mode model of Ref.~\cite{Gupta2026P1} is used without change at the best points: the eleven points of the lower pair and the three points of the upper pair. The local modes are identified with the branch labels of the full solution by the order of the eigenvalues of the uniform structure. The smallest MAC between the local modes and the modes used by the full solution is $0.9990$ for the lower pair and $0.9962$ for the upper pair.
 
 \subsection{Full numerical solution and re-tuning relations}\label{sec:full}
-\paragraph{Scattering problem} The full two-dimensional problem \eqref{eq:strong} with the conditions \eqref{eq:surf} and \eqref{eq:int} is solved with the program of paper~1 \cite{Gupta2026P1}. It uses spectral elements \cite{Patera1984} of order $p=5$ on a mesh that follows the interface, with the mapping of Section~\ref{sec:cm} in each column, and the absorbing layer in the substrate. At the two ports $x_1=\pm L$, $L=s/2+H$, the field is a combination of the outgoing modes of the flat structure. With $\bm W_f$, $\bm F_f$ the forward modes and $\bm W_b$, $\bm F_b$ the backward modes, collected columnwise, the port operators are
+\paragraph{Scattering problem} The full two-dimensional problem \eqref{eq:strong} with the conditions \eqref{eq:surf} and \eqref{eq:int} is solved by the method of Ref.~\cite{Gupta2026P1}. It uses spectral elements \cite{Patera1984} of order $p=5$ on a mesh that follows the interface, with the mapping of Section~\ref{sec:cm} in each column, and the absorbing layer in the substrate. At the two ports $x_1=\pm L$, $L=s/2+H$, the field is a combination of the outgoing modes of the flat structure, which gives a modal (Dirichlet-to-Neumann) port condition following \cite{PagneuxMaurel2002,Gupta2026P1}. With $\bm W_f$, $\bm F_f$ the forward modes and $\bm W_b$, $\bm F_b$ the backward modes, collected columnwise, the port operators are
 \begin{equation*}
 \bm F_R=\bm F_f\bm W_f^{-1}\bm w_R,\qquad \bm F_L=\bm F_b\bm W_b^{-1}\left(\bm w_L-\bm W_m\right)+\bm F_m,
 \end{equation*}
-where $\bm W_m$, $\bm F_m$ belong to the incident mode. The port traces give the modal amplitudes $\bm a_R=\bm W_f^{-1}\bm w_R$ and $\bm a_L=\bm W_b^{-1}(\bm w_L-\bm W_m)$, and the power-normalised amplitudes of paper~1,
+where $\bm W_m$, $\bm F_m$ belong to the incident mode. The port traces give the modal amplitudes $\bm a_R=\bm W_f^{-1}\bm w_R$ and $\bm a_L=\bm W_b^{-1}(\bm w_L-\bm W_m)$, and the power-normalised amplitudes \cite{Gupta2026P1},
 \begin{equation*}
 t_{mn}=a_{R,n}\sqrt{\frac{P_n}{P_m}}\,e^{-i(k_m+k_n)L},\qquad r_{mn}=a_{L,n}\sqrt{\frac{P_n^{b}}{P_m}},
 \end{equation*}
-where $P_n^b$ is the power of the backward partner of mode $n$. They give $T_{mn}$, $R_{mn}$ and $\mathcal P_{\rm out}$ of Eq.~\eqref{eq:pout}. The program and its mesh (the scan mesh of paper~1) are not changed. In this paper it is used in two ways: to locate the best operating point at each temperature, and to give the reference partner power against which the coupled-mode prediction is judged.
+where $P_n^b$ is the power of the backward partner of mode $n$. They give $T_{mn}$, $R_{mn}$ and $\mathcal P_{\rm out}$ of Eq.~\eqref{eq:pout}. The method and its mesh are those of Ref.~\cite{Gupta2026P1}. In this paper the full solution is used in two ways: to locate the best operating point at each temperature, and to give the reference partner power against which the coupled-mode prediction is judged.
 
-\paragraph{Best point} At each temperature the best point is
+\paragraph{Best point} At each temperature the best point is defined as
 \begin{equation}
 \big(r_{\rm best}(T),\,s_{\rm best}(T)\big)=\arg\max_{(r,\,s/\lambda_0)\in\mathcal G(T)}T_{12}(r,s;T),\label{eq:best}
 \end{equation}
-with $T_{34}$ in place of $T_{12}$ for the upper pair. The grid $\mathcal G(T)$ was built in two stages.
+with $T_{34}$ in place of $T_{12}$ for the upper pair. The grid $\mathcal G(T)$ is built in two stages.
 \begin{itemize}
-\item Anchors. For the lower pair at \SIlist{20;70;120}{\celsius}, a grid $r=1.00$--$1.25$ (step $0.01$) by $s/\lambda_0=5$--$15$ (step $0.5$) was searched first. The best grid point was then refined on multiples of $0.002$ in $r$ and $0.1$ in $s/\lambda_0$.
-\item Moving windows. At the other eight temperatures of the lower pair, a window was centred on the best point of the nearest finished temperature. The window was $\pm0.01$ in $r$ and $\pm0.5$ in $s/\lambda_0$, on the same multiples. It was moved when the best point lay on its edge. For the upper pair the same window search started from the paper-1 point at \SI{20}{\celsius}, and then went to \SI{70}{\celsius} and \SI{120}{\celsius}, each from the previous best point.
+\item Anchors. For the lower pair at \SIlist{20;70;120}{\celsius}, a grid $r=1.00$--$1.25$ (spacing $0.01$) by $s/\lambda_0=5$--$15$ (spacing $0.5$) is searched first. The best grid point is then refined on multiples of $0.002$ in $r$ and $0.1$ in $s/\lambda_0$.
+\item Moving windows. At the other eight temperatures of the lower pair, a window is centred on the best point of the nearest temperature already treated. The window is $\pm0.01$ in $r$ and $\pm0.5$ in $s/\lambda_0$, on the same multiples. It is moved when the best point lies on its edge. For the upper pair the same window search starts from the reference configuration at \SI{20}{\celsius}, and then goes to \SI{70}{\celsius} and \SI{120}{\celsius}, each from the previous best point.
 \end{itemize}
-A frequency is used only if the number of trapped modes and the labels of the incident and partner modes are the same as at the reference point. The best point is a local maximum on this grid. Its resolution is $0.002$ in $r$ and $0.1$ in $s/\lambda_0$. It is not a global optimum. All full-solution numbers in this paper are read from the output files of these earlier runs. No new full solution was made for this paper.
+A frequency is used only if the number of trapped modes and the labels of the incident and partner modes are the same as at the reference point. The best point is a local maximum on this grid. Its resolution is $0.002$ in $r$ and $0.1$ in $s/\lambda_0$. It is not a global optimum.
 
-\paragraph{Re-tuning relations} The frequency shift is measured from the \SI{20}{\celsius} best point,
+\paragraph{Re-tuning relations} The frequency shift is measured from the \SI{20}{\celsius} best point (defined here),
 \begin{equation}
 \eta_{\rm best}(T)=\frac{r_{\rm best}(T)}{r_{\rm best}(\SI{20}{\celsius})}.\label{eq:eta}
 \end{equation}
-A candidate frequency $r_q(T)$ of the flat structure is compared through $\eta_q(T)=r_q(T)/r_q(\SI{20}{\celsius})$. Six candidates are defined by the following rules, with $r_0=r_{\rm best}(\SI{20}{\celsius})$:
+An estimate $r_q(T)$ of the best frequency from the flat structure is compared through $\eta_q(T)=r_q(T)/r_q(\SI{20}{\celsius})$. Six flat-guide estimates are defined by the following rules, with $r_0=r_{\rm best}(\SI{20}{\celsius})$:
 \begin{align*}
 &\text{constant gap:} && \Delta k\big(0;r_{\Delta k}\Omega_0,T\big)=\Delta k\big(0;r_0\Omega_0,\SI{20}{\celsius}\big),\\
 &\text{constant incident wavenumber:} && k_{\rm inc}\big(r_{\rm inc}\Omega_0,T\big)=k_{\rm inc}\big(r_0\Omega_0,\SI{20}{\celsius}\big),\\
@@ -317,10 +314,7 @@ A candidate frequency $r_q(T)$ of the flat structure is compared through $\eta_q
 &\text{cut-off of the partner:} && r_{c,\rm out}(T)=\min\{r:\ \text{partner trapped}\},\\
 &\text{cut-off of the next mode:} && r_{c,\rm next}(T)=\min\{r:\ \text{next higher mode trapped}\}.
 \end{align*}
-The cut-offs were located by a scan in steps of $0.02$ from $r=0.6$ and bisection to $10^{-5}$. For the lower pair the partner is $M_2$ and the next mode $M_3$. For the upper pair they are $M_4$ and $M_5$. A width rule at the fixed paper-1 frequency keeps the product of the width and the flat gap,
+The cut-offs are located by a scan at a spacing of $0.02$ from $r=0.6$ and bisection \cite{SuliMayers2003} to $10^{-5}$. For the lower pair the partner is $M_2$ and the next mode $M_3$. For the upper pair they are $M_4$ and $M_5$. A width rule at the fixed frequency of the reference configuration keeps the product of the width and the flat gap (defined here),
 \begin{equation}
 s(T)\,\Delta k(0;T)=s(\SI{20}{\celsius})\,\Delta k(0;\SI{20}{\celsius}),\qquad\text{that is}\qquad s(T)=s(\SI{20}{\celsius})\,\frac{\Delta k(0;\SI{20}{\celsius})}{\Delta k(0;T)}.\label{eq:srule}
 \end{equation}
-At \SI{120}{\celsius}, for example, the stored gap ratio is $\Delta k(0;\SI{120}{\celsius})/\Delta k(0;\SI{20}{\celsius})=1.1367$, which gives $s/\lambda_0=9.707/1.1367=8.540$.
-
-A worked example for the lower pair at \SIlist{20;120}{\celsius}, with the arithmetic of each step, is given in \ref{sec:worked}.

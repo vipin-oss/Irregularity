@@ -1,21 +1,19 @@
 \section{Verification}\label{sec:verif}
-No new independent computation, benchmark or sweep was run for this paper. All numbers of this section are read from stored output files. Table~\ref{tab:checks} summarises the checks, and the details are given in \ref{app:checks}. The benchmark of the scattering program against published wall-thinning results is described in \ref{app:bench}.
+Table~\ref{tab:checks} summarises the checks of the numerical results, and the details are given in \ref{app:checks}. The scattering method was also compared with published wall-thinning results, as described in \ref{app:bench}.
 
-At \SI{20}{\celsius} the layer constants are those of set~B of paper~1 (Table~\ref{tab:mat}), and the program asserts this constant by constant before every run. The paper-1 points of both pairs reproduce the partner powers of paper~1 to round-off. The coupled-mode driver calls the reduced-model program of paper~1 unchanged, and a control run at a point of paper~1 reproduces the stored value.
-
-The independent finite-element program of paper~1, written separately with the scikit-fem library \cite{Gustafsson2020}, was run on two meshes. For both pairs the difference from the spectral-element partner power is smaller on the fine mesh than on the coarse mesh. The meshes are not self-similar refinements of each other. No order of convergence and no error bound is claimed. For the mirror-symmetric dip, Eq.~\eqref{eq:recip} gives $T_{mn}=T_{nm}$, and the defect of this relation is small at all best points. A separate global solve with a direct flux balance closes the power balance to round-off.
+At \SI{20}{\celsius} the reference configurations of both pairs reproduce the partner powers of the earlier model \cite{Gupta2026P1} to round-off, and the coupled-mode model reproduces the value given there at a point of Ref.~\cite{Gupta2026P1}. An independent finite-element solution of the scattering problem \cite{Gustafsson2020}, computed on two meshes, differs less from the spectral-element partner power on the fine mesh than on the coarse mesh for both pairs. The meshes are not self-similar refinements of each other, and no order of convergence and no error bound is claimed. The defect of the reciprocity relation \eqref{eq:recip} is small at all best points, and a separate global solution with a direct flux balance closes the power balance to round-off.
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{Summary of the numerical checks. The values are read from stored output files; the details are given in \ref{app:checks}.}\label{tab:checks}
+\caption{Summary of the numerical checks; the details are given in \ref{app:checks}.}\label{tab:checks}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}l}\toprule
 Check & What was compared & Size of the difference & Pair\\\midrule
-Reduction to paper~1 & partner power at the paper-1 point, \SI{20}{\celsius}, against paper~1 & $3.1\times10^{-11}$; $4.3\times10^{-11}$ & lower; upper\\
-Coupled-mode control & reduced model at a paper-1 point (set~A, two modes) & $0.4423835758$ against $0.4423835756$ & lower\\
-Independent program & independent minus spectral-element partner power, fine mesh & $+2.64\times10^{-4}$ to $+5.47\times10^{-4}$ & lower\\
-Independent program & spectral-element minus independent partner power, fine mesh; finest paper-1 mesh & $-2.6\times10^{-4}$ to $+2.2\times10^{-4}$; $-1.6\times10^{-4}$ to $+2.8\times10^{-5}$ & upper\\
+Reduction to the earlier model & partner power at the reference configuration, \SI{20}{\celsius}, against Ref.~\cite{Gupta2026P1} & $3.1\times10^{-11}$; $4.3\times10^{-11}$ & lower; upper\\
+Coupled-mode model & two-mode model at a point of Ref.~\cite{Gupta2026P1} (nominal layer constants) & $0.4423835758$ against $0.4423835756$ & lower\\
+Independent solution & independent minus spectral-element partner power, fine mesh & $+2.64\times10^{-4}$ to $+5.47\times10^{-4}$ & lower\\
+Independent solution & spectral-element minus independent partner power, fine mesh; finest mesh of Ref.~\cite{Gupta2026P1} & $-2.6\times10^{-4}$ to $+2.2\times10^{-4}$; $-1.6\times10^{-4}$ to $+2.8\times10^{-5}$ & upper\\
 Reciprocity & largest $|T_{mn}-T_{nm}|$ at the best points & $3.1\times10^{-10}$ to $5.2\times10^{-10}$; $3.2\times10^{-9}$ to $6.8\times10^{-9}$ & lower; upper\\
 Energy closure & power in, power out and power absorbed, direct flux balance & $1.3\times10^{-14}$; $3\times10^{-14}$ & lower; upper\\
-Direct solve & partner power against the spectral-element value & $-7.3\times10^{-6}$ to $-7.8\times10^{-6}$ ($s/\lambda_0=9.7$); at most $2.6\times10^{-11}$ ($s/\lambda_0=9.8$) & lower\\
+Direct solution & partner power against the spectral-element value & $-7.3\times10^{-6}$ to $-7.8\times10^{-6}$ ($s/\lambda_0=9.7$); at most $2.6\times10^{-11}$ ($s/\lambda_0=9.8$) & lower\\
 Benchmark & elastic shear-horizontal part against wall-thinning results \cite{Kubrusly2019a} & \ref{app:bench} & --\\\bottomrule
 \end{tabular}
 \end{table}
@@ -24,6 +22,6 @@ Benchmark & elastic shear-horizontal part against wall-thinning results \cite{Ku
 \begin{itemize}
 \item The upper pair at \SI{70}{\celsius} has no independent finite-element check. The change of the upper partner power from \SI{20}{\celsius} to \SI{120}{\celsius} ($1.4\times10^{-3}$) is smaller than the coarse-mesh difference and is resolved only on the finer meshes.
 \item The substrate constants, the densities and the geometry have no temperature data and are held fixed. Thermal expansion and thermal stress are not in the model.
-\item The benchmark covers only the elastic shear-horizontal part of the scattering program.
+\item The benchmark covers only the elastic shear-horizontal part of the scattering method.
 \item The coupled-mode model has no error bound. Its accuracy is judged only by comparison with the full solution.
 \end{itemize}

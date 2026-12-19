@@ -5,6 +5,7 @@
 \usepackage{amsmath,amssymb,bm,graphicx,booktabs,siunitx}
 \usepackage[section]{placeins}
 \usepackage{xcolor}
+\usepackage{array,multicol}
 \providecommand{\llbracket}{[\![}\providecommand{\rrbracket}{]\!]}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage[hidelinks]{hyperref}
@@ -13,10 +14,8 @@
 \makeatletter\def\ps@pprintTitle{\let\@oddhead\@empty\let\@evenhead\@empty\def\@oddfoot{\centerline{\thepage}}\let\@evenfoot\@oddfoot}\makeatother
 \makeatletter\setlength{\@fptop}{0pt}\setlength{\@fpsep}{14pt plus 1fil}\setlength{\@fpbot}{0pt plus 1fil}\makeatother
 \renewcommand{\topfraction}{0.9}\renewcommand{\floatpagefraction}{0.75}
-\graphicspath{{../figures/}}
+\graphicspath{{../figures/}{figures/}{./}}
 \newcommand{\fig}[2]{\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{#1}\caption{#2}\label{#1}\end{figure}}
-% Author TODO markers: every open point is printed in red and listed in ../README.md.
-\newcommand{\todo}[1]{{\sloppy\color{red}\textbf{[Author TODO: #1]}\par}}
 
 \begin{document}
 \date{}
@@ -25,7 +24,7 @@
 \author{Vipin Gupta}
 \address{Department of Mathematics, Gurugram University, Gurugram, India}
 \begin{abstract}
-A parabolic dip in the interface between a piezoelectric layer and a piezomagnetic half-space converts an incident guided mode into its neighbouring mode. The conversion depends on the phase difference collected by the two modes across the dip. A change of temperature changes the layer constants, so the wavenumbers of the two modes and the coupling between them change. This detunes the conversion. Measured layer constants from \SIrange{20}{120}{\celsius} are used; the substrate, the densities and the geometry are kept fixed, and thermal expansion and thermal stress are not included. The normal modes of the uniform structure are computed at eleven temperatures. A coupled-mode model, first order in the slope of the interface and integrated without further linearisation, predicts the partner power from these mode shapes. A full numerical solution from earlier work locates the operating points and gives the comparison powers. For the lower mode pair at a fixed frequency and width, the wavenumber gap grows by 13.7\% and the partner power falls from 0.909 to 0.789. A joint re-tuning of the frequency (by 6.1\% at \SI{120}{\celsius}) and of the width (by about 1\%) brings it back to 0.874. The coupled-mode model reproduces the lower-pair power within 0.0026. For the upper pair it overestimates the power by up to 0.046, and by up to 0.0304 with all trapped modes. The results are local numerical results for one data set.
+A parabolic dip in the interface between a piezoelectric layer and a piezomagnetic half-space converts an incident guided mode into its neighbouring mode. The conversion depends on the phase difference collected by the two modes across the dip. A change of temperature changes the layer constants, so the wavenumbers of the two modes and the coupling between them change. This detunes the conversion. Measured layer constants from \SIrange{20}{120}{\celsius} are used; the substrate, the densities and the geometry are kept fixed, and thermal expansion and thermal stress are not included. The normal modes of the uniform structure are computed at eleven temperatures. A coupled-mode model, first order in the slope of the interface and integrated without further linearisation, predicts the partner power from these mode shapes. A full numerical solution from earlier work locates the operating points and gives the comparison powers. For the lower mode pair at a fixed frequency and width, the wavenumber gap grows by 13.7\% and the partner power falls from 0.909 to 0.789. A joint re-tuning of the frequency (by 6.1\% at \SI{120}{\celsius}) and of the width (by about 1\%) brings it back to 0.874. The coupled-mode model reproduces the lower-pair power within 0.0026. For the upper pair it overestimates the power by up to 0.046, and by up to 0.0304 with all trapped modes. The results are local numerical results for one set of material data.
 \end{abstract}
 \begin{keyword}
 guided waves \sep mode conversion \sep temperature \sep piezoelectric--piezomagnetic structure \sep interface irregularity \sep coupled-mode theory
@@ -35,10 +34,11 @@ guided waves \sep mode conversion \sep temperature \sep piezoelectric--piezomagn
 \input{sec1_intro}
 \input{sec2_formulation}
 \input{sec3_method}
+\input{sec_data}
 \input{sec4_verification}
 \input{sec5_results}
 \input{sec6_conclusions}
-\renewcommand{\bibfont}{\small}\setlength{\bibsep}{0pt plus 0.3ex}
+\renewcommand{\bibfont}{\footnotesize}\setlength{\bibsep}{0pt plus 0.3ex}
 \bibliographystyle{elsarticle-num}
 \bibliography{refs}
 \end{document}

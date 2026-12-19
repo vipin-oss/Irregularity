@@ -1,11 +1,11 @@
 \section{Conclusions}\label{sec:concl}
-The conversion of a guided mode into its neighbour at a parabolic interface dip was studied between \SI{20}{\celsius} and \SI{120}{\celsius}, for an inclined-poled PZT-4 layer on a CoFe$_2$O$_4$ half-space. Temperature enters only through the measured layer constants. The main text rests on the normal modes of the uniform structure and a coupled-mode argument that is first order in the slope of the interface. The full numerical solution of paper~1 locates the operating points and gives the comparison powers. The following conclusions are drawn from the research:
+The conversion of a guided mode into its neighbour at a parabolic interface dip was studied between \SI{20}{\celsius} and \SI{120}{\celsius}, for an inclined-poled piezoelectric layer on a piezomagnetic half-space. Temperature enters only through the measured layer constants. The analysis rests on the normal modes of the uniform structure and on coupled-mode equations that are first order in the slope of the interface. The full numerical solution of the earlier model \cite{Gupta2026P1} locates the operating points and gives the comparison powers. The following conclusions are drawn from the research:
 \begin{enumerate}
-\item The normal modes become faster with temperature. At the paper-1 frequency the gap of the lower pair grows by $13.7\%$ from \SIrange{20}{120}{\celsius}. Four modes stay trapped.
+\item The normal modes become faster with temperature. At the frequency of the reference configuration the gap of the lower pair grows by $13.7\%$ from \SIrange{20}{120}{\celsius}. Four modes stay trapped.
 \item At fixed frequency and width the partner power of the lower pair falls from $0.909$ to $0.789$ at \SI{120}{\celsius}. The lost power goes predominantly back into the incident mode. A shorter dip, chosen to keep $s\,\Delta k(d{=}0,T)$ fixed at the fixed frequency, makes it worse.
 \item For the lower pair a higher frequency, by $6.1\%$ at \SI{120}{\celsius}, with almost the same width, brings the partner power back to $0.874$.
 \item For the upper pair a rise of the frequency by $6.4\%$ at \SI{120}{\celsius} keeps the partner power almost unchanged.
-\item Among the six flat-guide frequencies tested, a different one comes closest to the best frequency for each pair. For the lower pair it is the closest approach of the branches (largest difference $0.0024$, about $1.3$ grid steps). For the upper pair it is the gap-matched frequency.
+\item Among the six flat-guide estimates of the frequency, a different one comes closest to the best frequency for each pair. For the lower pair it is the closest approach of the branches (largest difference $0.0024$, about $1.3$ grid spacings). For the upper pair it is the gap-matched frequency.
 \item The coupling of the lower pair is concentrated on the two flanks of the dip. The largest coupling coefficient falls by $5.7\%$ from \SIrange{20}{120}{\celsius}.
 \item The coupled-mode model is built from the mode shapes of the uniform structure. With all trapped modes it reproduces the partner power of the lower pair within $0.0009$, and its fall with temperature within $0.0004$.
 \item In the coupled-mode model the re-tuning keeps the accumulated phase almost constant, and the coupling strength falls by $4.3\%$.
@@ -13,9 +13,9 @@ The conversion of a guided mode into its neighbour at a parabolic interface dip 
 \item The first Born iteration gives powers above one for both pairs, so it fails.
 \end{enumerate}
 
-\paragraph{Limits} The results are local numerical results for one data set and one dip depth. They are not global optima and not experimental results. The best points are local maxima on a grid of $0.002$ in $r$ and $0.1$ in $s/\lambda_0$.
+\paragraph{Limits} The results are local numerical results for one set of material data and one dip depth. They are not global optima and not experimental results. The best points are local maxima on a grid of $0.002$ in $r$ and $0.1$ in $s/\lambda_0$.
 
-The substrate constants, the densities and the geometry have no temperature data and are held fixed. Thermal expansion and thermal stress are not included, and Ref.~\cite{Anisimkin2015} shows that thermal expansion can matter for temperature effects in plates. The interface conditions and the electric and magnetic conditions at the top surface are those of paper~1.
+The substrate constants, the densities and the geometry have no temperature data and are held fixed. Thermal expansion and thermal stress are not included, and Ref.~\cite{Anisimkin2015} shows that thermal expansion can matter for temperature effects in plates. The interface conditions and the electric and magnetic conditions at the top surface are those of Ref.~\cite{Gupta2026P1}.
 
 The coupled-mode model is an approximation with no rigorous error bound. The meshes of the independent check are not similar refinements, so no order of convergence and no error bound is given.
 
@@ -29,87 +29,44 @@ For the upper pair the independent check covers \SI{20}{\celsius} and \SI{120}{\
 The author declares no competing interests.
 
 \section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
-During the preparation of this work the author used Claude (Anthropic) in order to assist with the numerical computations, the verification scripts and the drafting and editing of the text. The author reviewed and edited the content and takes full responsibility for the content of the publication.
+During the preparation of this work the author used Claude (Anthropic) in order to assist with the numerical computations, their checks and the drafting and editing of the text. The author reviewed and edited the content and takes full responsibility for the content of the publication.
 
 \section*{Data availability}
-The data supporting the findings of this study are available from the corresponding author upon reasonable request.
+The data supporting the findings of this study are available from the corresponding author on reasonable request.
 
 \appendix
-\section{Notation and switches}\label{app:notation}
-The symbols follow AMM 2026 \cite{Gupta2026AMM} where that paper has them. The axes differ: AMM 2026 has $x$ downward and waves along $y$, and here $x_2$ points into the substrate and waves travel along $x_1$. Table~\ref{tab:notation} gives the correspondence.
-\begin{table}[!htbp]\centering\small
-\caption{Correspondence of symbols and switches. ``Off'' means that the term is absent here, which is its switched-off value in AMM 2026.}\label{tab:notation}
-\begin{tabular}{p{0.27\linewidth}p{0.3\linewidth}p{0.35\linewidth}}\toprule
-This paper & AMM 2026 & Remark\\\midrule
-$x_1$, $x_2$, $x_3$ & $y$, $x$, $z$ & waves along $x_1$; $x_2$ into the substrate\\
-$H$, $H_0$, $s$, $\varepsilon=H_0/s$ & $H$, $H_0$, $s$, $\varepsilon$ & same meaning; paper~1 writes $h$ for $H$\\
-$d(x_1)$ & $\varepsilon h(y)$ & same parabolic profile\\
-$u_3$ in the layer, substrate & $u_z^{(1)}$, $u_z^{(2)}$ & here coupled to $u_1$, $u_2$ and $\phi$ by the inclined poling\\
-Magnetic: $\psi$, magnetic potential ($H_k=-\psi_{,k}$) & $\phi$ ($H_i=\phi_{,i}$) & opposite sign convention\\
-Magnetic: $B_i$, magnetic induction & $B_i$ & \\
-Magnetic: $\mu_{11}$, $\mu_{33}$, permeabilities & $\mu_{11}$ & AMM uses $\mu_{11}$ only\\
-Magnetic: $h_{15}$, piezomagnetic constant of the substrate & $e_{15}$ & AMM writes $e_{15}$ for the piezomagnetic constant\\
-Electric: $\phi$, electric potential of the layer & --- & the AMM layer is not piezoelectric\\
-Electric: $D_i$, electric displacement; $\varepsilon_{11}$, $\varepsilon_{33}$, permittivities & --- & here $\varepsilon_{ij}$ (with indices) is the permittivity and $\varepsilon$ (no index) is $H_0/s$\\
-Electric: $e_{15}$, piezoelectric constant of the layer & --- & not the $e_{15}$ of AMM 2026\\
-Mechanical: $c_{44}$ of the substrate & $c_{44}$ & \\
-$\rho$, density of the layer & $\rho_7$ & no porosity here; $\rho$ is used only for the density\\
-$a_1$, $a_2$ (nonlocal), $f_{41}$ (flexomagnetic), strain gradient & $a_1$, $a_2$, $f_{41}$, $l$ & off ($a_1=a_2=f_{41}=l=0$)\\
-$a_n(x_1)$, modal amplitude, Eq.~\eqref{eq:expand} & --- & unrelated to the parameters $a_1$, $a_2$ of AMM 2026\\
-$\eta=r(T)/r(\SI{20}{\celsius})$, relative frequency shift & --- & \\
-incident guided mode & point source at $d_s$ & no source depth here\\
-$T$ (selects the layer constants) & --- & $T=\SI{20}{\celsius}$ gives paper~1 to about $4\times10^{-11}$\\\bottomrule
-\end{tabular}\end{table}
+\section{Nomenclature and correspondence of symbols}\label{app:notation}
+\begin{multicols}{2}\small\begin{description}\setlength{\itemsep}{0pt}
+\item[$x_1$, $x_2$, $x_3$] axes; waves travel along $x_1$, and $x_2$ points into the substrate
+\item[$H$, $H_0$, $s$, $\varepsilon$] layer thickness, depth and width of the dip, $\varepsilon=H_0/s$
+\item[$d(x_1)$] interface profile, Eq.~\eqref{eq:dip}
+\item[$u_i$, $\phi$, $\psi$] displacement, electric potential, magnetic potential
+\item[$\gamma$, $\bm R$, $\bm M_\gamma$] poling angle, rotation about $x_1$, $6\times6$ Bond matrix
+\item[$c'_{ij}$, $e'_{ij}$, $\varepsilon'_{ij}$] rotated stiffness, piezoelectric and permittivity constants of the layer
+\item[$c_L$, $\Omega=\omega H/c_L$] reference speed, normalised frequency
+\item[$\Omega_0$, $\lambda_0$, $r=\Omega/\Omega_0$] normalising frequency and wavelength of a pair, relative frequency
+\item[$\hat\phi$, $\hat\psi$] scaled electric and magnetic potentials
+\item[$\bm Q_{ab}$, $\bm J_a$] material matrices of the strong form, generalised flux
+\item[$\bm K_{ab}$, $\bm M_h$] cross-section matrices; $\bm K_1$, $\bm K_2$, $\bm K_3$ of Eq.~\eqref{eq:safe}
+\item[$k_n$, $\bm W_n$, $\bm F_n$] wavenumber, nodal field and nodal flux of mode $M_n$
+\item[$\bm\Phi_n$, $\tilde{\bm\Phi}_n$, $\bm S$] state vector of mode $n$, its mirror mode, sign matrix
+\item[$\bm H$, $\bm H_1$, $\bm H_2$, $\bm\Lambda$] state matrix, chain-rule matrices, symplectic matrix
+\item[$\mathcal J$] bilinear form, Eq.~\eqref{eq:Jform}
+\item[$P_n$, $c_n$, $v_n$] power flow, phase speed and group speed of mode $n$
+\item[$a_n(x_1)$, $C_{nm}(d)$] modal amplitude, coupling coefficient, Eq.~\eqref{eq:C}
+\item[$\Delta k$, $\bar\kappa$, $\Delta\varphi$] local gap, its mean over the dip, accumulated phase
+\item[$\Theta$, $P_{\rm Born}$] coupling strength, Eq.~\eqref{eq:theta}, and first Born estimate
+\item[$P_2$, $P_3$, $P_{\rm all}$] coupled-mode partner power with two, three and all trapped modes
+\item[$t_{mn}$, $T_{mn}$, $R_{mn}$] transmission amplitude, transmitted and reflected power
+\item[$\mathcal P_{\rm out}$] power outside the trapped modes, Eq.~\eqref{eq:pout}
+\item[$\eta$, $r_x$, $s(T)$] relative frequency shift, closest approach, width rule, Eq.~\eqref{eq:srule}
+\end{description}\end{multicols}
 
-The only new term of this paper is the temperature $T$. Its switch is $T=\SI{20}{\celsius}$: the layer constants are then those of set~B of paper~1, and the full solution reproduces the paper-1 values to $4\times10^{-11}$. The coupled-mode argument is the model of paper~1 and adds no term. Like AMM 2026, it is first order in $\varepsilon$, but it gives a partner power and not a perturbed dispersion relation.
+The symbols follow Ref.~\cite{Gupta2026AMM} where that paper has them. The axes differ: Ref.~\cite{Gupta2026AMM} has $x$ downward and waves along $y$, which correspond to $x_2$ and $x_1$ here, and $u_3$ of the layer and the substrate is written there as $u_z^{(1)}$ and $u_z^{(2)}$. The magnetic potential $\psi$ is defined with $H_k=-\psi_{,k}$, the opposite sign of the potential of Ref.~\cite{Gupta2026AMM}, and the piezomagnetic constant $h_{15}$ of the substrate is written there as $e_{15}$. Here $e_{15}$ is the piezoelectric constant of the layer, $\varepsilon_{ij}$ (with indices) is the permittivity and $\varepsilon$ (no index) is $H_0/s$. The nonlocal, flexomagnetic and strain-gradient terms of Ref.~\cite{Gupta2026AMM} are absent ($a_1=a_2=f_{41}=l=0$), there is no porosity, and the source is an incident guided mode, not a point source. The modal amplitudes $a_n$ are unrelated to the parameters $a_1$, $a_2$ of Ref.~\cite{Gupta2026AMM}.
 
-The chain to AMM 2026 eq.~(54) is not claimed. Paper~1 and this paper use the classical piezoelectric/piezomagnetic model with inclined poling, not the flexomagnetic model of AMM 2026. A reduction would need at least $\gamma=0$, zero piezoelectric constants of the layer, the magnetically shorted interface of AMM 2026 in place of the conditions \eqref{eq:int}, and a point source in place of the incident mode. The check of this paper is instead the return to paper~1 at $T=\SI{20}{\celsius}$ and the independent finite-element calculation of Section~\ref{sec:verif}.
+The only new term of the present model is the temperature $T$. At $T=\SI{20}{\celsius}$ the layer constants are those of the reference configuration of Ref.~\cite{Gupta2026P1}, and the full solution reproduces the values given there to $4\times10^{-11}$. The coupled-mode model is that of Ref.~\cite{Gupta2026P1} and adds no term. Like Ref.~\cite{Gupta2026AMM}, it is first order in $\varepsilon$, but it gives a partner power and not a perturbed dispersion relation. A reduction to eq.~(54) of Ref.~\cite{Gupta2026AMM} is not claimed: it would need at least $\gamma=0$, zero piezoelectric constants of the layer, the magnetically shorted interface of that paper in place of the conditions \eqref{eq:int}, and a point source in place of the incident mode.
 
-\paragraph{Symbols} Table~\ref{tab:symbols} lists the symbols of the formulation and of the method that are not in Table~\ref{tab:notation}.
-\begin{table}[!htbp]\centering\small
-\caption{Symbols of the formulation and the method.}\label{tab:symbols}
-\begin{tabular}{p{0.2\linewidth}p{0.72\linewidth}}\toprule
-Symbol & Meaning\\\midrule
-$\gamma$, $\bm R$, $\bm M_\gamma$ & poling angle, rotation about $x_1$, $6\times6$ Bond matrix\\
-$c'_{ij}$, $e'_{ij}$, $\varepsilon'_{ij}$ & rotated stiffness, piezoelectric and permittivity constants of the layer\\
-$c_L$, $\Omega=\omega H/c_L$ & reference speed, normalised frequency\\
-$\Omega_0$, $\lambda_0$, $r=\Omega/\Omega_0$ & reference frequency and wavelength of a pair, relative frequency\\
-$\hat\phi$, $\hat\psi$ & scaled electric and magnetic potentials\\
-$\bm Q_{ab}$ & material matrices of the strong form\\
-$\bm K_{ab}$, $\bm M_h$ & cross-section matrices; $\bm K_1$, $\bm K_2$, $\bm K_3$ of Eq.~\eqref{eq:safe}\\
-$k_n$, $\bm W_n$, $\bm F_n$ & wavenumber, nodal field and nodal flux of mode $M_n$\\
-$\bm\Phi_n$, $\tilde{\bm\Phi}_n$, $\bm S$ & state vector of mode $n$, its mirror mode, sign matrix\\
-$\bm H$, $\bm H_1$, $\bm H_2$, $\bm\Lambda$ & state matrix, chain-rule matrices, symplectic matrix\\
-$\mathcal J$ & bilinear form \eqref{eq:Jform}\\
-$P_n$, $c_n$, $v_n$ & power flow, phase speed, group speed of mode $n$\\
-$a_n(x_1)$, $C_{nm}(d)$ & modal amplitude, coupling coefficient \eqref{eq:C}\\
-$\Delta k$, $\bar\kappa$, $\Delta\varphi$ & local gap, its mean over the dip, accumulated phase\\
-$\Theta$, $P_{\rm Born}$ & coupling strength \eqref{eq:theta}, first Born estimate\\
-$P_2$, $P_3$, $P_{\rm all}$ & coupled-mode partner power with two, three and all trapped modes\\
-$t_{mn}$, $T_{mn}$, $R_{mn}$ & transmission amplitude, transmitted and reflected power\\
-$\mathcal P_{\rm out}$ & power outside the trapped modes \eqref{eq:pout}\\
-$\eta$, $r_x$, $s(T)$ & relative frequency shift, closest approach, width rule \eqref{eq:srule}\\\bottomrule
-\end{tabular}\end{table}
+\input{app_checks.tex}
 
-\section{Rotated constants of the layer}\label{app:rot}
-Table~\ref{tab:rot} gives the rotated constants of the layer, Eq.~\eqref{eq:rot}, at \SIlist{20;120}{\celsius} and $\gamma=45^\circ$. They are formed from the rows of the corrected table of Tang and Cao with the rotation routine of the solver. No constant was changed.
-\input{table_rot.tex}
-
-\input{app_details.tex}
-
-\section{Benchmark of the scattering program}\label{app:bench}
-The elastic shear-horizontal part of the scattering program was checked against the wall-thinning results of Kubrusly et al.\ \cite{Kubrusly2019a}. The case is a free aluminium plate with $25\%$ and $75\%$ thinning, with the first shear-horizontal mode incident. The comparator is the finite-element values that the authors tabulate, not their measurements. With the plain eight-cycle tone burst, the probe filter and the time gating of that paper modelled, all eight plotted reflection and transmission quantities agree with these values within $0.046$ (absolute). The agreement depends on the burst window, which the paper does not state: with a Hann window, one quantity is off by up to $0.126$. A single-frequency solution alone is off by up to $0.20$. This benchmark checks only the elastic shear-horizontal part of the program. It does not check the piezoelectric, the piezomagnetic or the inclined-poling terms.
-
-\section{Data and programs}\label{app:files}
-The numbers of this paper are read from the following files of the project repository. Nothing in them was changed. The folder \texttt{temp\_pilot} is \texttt{code/thermo\_inclined/temp\_pilot}.
-\begin{itemize}
-\item \texttt{temp\_pilot/tang\_cao\_tableI\_full\_corrected.csv}: the layer constants at the eleven temperatures (Tables~\ref{tab:mat} and \ref{tab:rot}).
-\item \texttt{temp\_pilot/out/step1\_flat.*}: normal modes at $r=1.0847$ (Table~\ref{tab:modes}).
-\item \texttt{temp\_pilot/out/step2\_*}: detuning at the paper-1 frequency.
-\item \texttt{temp\_pilot/out/step3\_*}: dispersion on $r=1.00$--$1.25$, the maps over frequency and width, the best points at \SIlist{20;70;120}{\celsius} and the independent finite-element check of the lower pair.
-\item \texttt{temp\_pilot/out/step4\_*}: best points at eleven temperatures (lower pair) and three temperatures (upper pair), flat-guide candidates, reciprocity and energy balance.
-\item \texttt{temp\_pilot/out/step5\_*}: the coupled-mode prediction and the local curves (Tables~\ref{tab:cm} and \ref{tab:worked}). Program \texttt{temp\_pilot/step5\_coupled\_mode.py}.
-\item \texttt{temp\_pilot/out/step6\_*}: the gap on $r=1.00$--$1.30$, the coupled-mode run with the sixth branch, and the independent check and energy balance of the upper pair.
-\item \texttt{temp\_pilot/out/step7\_*}: the flat-guide dispersion curves and mode shapes of this paper, from 157 eigenvalue solves of the uniform structure and no scattering solve. Program \texttt{paper2/programs/\allowbreak safe\_extra.py}.
-\end{itemize}
-The programs \texttt{make\_figs.py} and \texttt{make\_tables.py} of the folder \texttt{paper2/programs} make the figures and Tables~\ref{tab:mat}, \ref{tab:modes}, \ref{tab:detune}, \ref{tab:best}, \ref{tab:cand} and \ref{tab:cm}, and \texttt{make\_rotated.py} makes Table~\ref{tab:rot}. These programs only read the files above.
+\section{Benchmark of the scattering method}\label{app:bench}
+The elastic shear-horizontal part of the scattering method was checked against the wall-thinning results of Kubrusly et al.\ \cite{Kubrusly2019a}. The case is a free aluminium plate with $25\%$ and $75\%$ thinning, with the first shear-horizontal mode incident. The comparator is the finite-element values that the authors tabulate, not their measurements. With the plain eight-cycle tone burst, the probe filter and the time gating of that paper modelled, all eight plotted reflection and transmission quantities agree with these values within $0.046$ (absolute). The agreement depends on the burst window, which the paper does not state: with a Hann window, one quantity is off by up to $0.126$. A single-frequency solution alone is off by up to $0.20$. This benchmark checks only the elastic shear-horizontal part of the method. It does not check the piezoelectric, the piezomagnetic or the inclined-poling terms.
