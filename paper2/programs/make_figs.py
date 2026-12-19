@@ -22,6 +22,8 @@ from out/step3_flat.csv (k_b1 H, k_b2 H on r = 1.00-1.25, step 0.01, at 20, 70, 
 Style: Times-like STIX font, one width (6.3 in) for all figures, Okabe-Ito colours (colour-blind safe), the same colour
 and line style for the same temperature in every figure (20 C blue solid, 70 C green dashed, 120 C vermillion dash-dot).
 The old files fig1_modes ... fig4_coupled are not regenerated and are kept as history.
+2026-12-19 (docs/36_final_polish.md): text inside the figures made generic (no material names, no "paper-1");
+the plotted data are unchanged (checked array by array against the previous version).
 Run: python3 paper2/programs/make_figs.py"""
 import os, re, subprocess, sys
 import numpy as np, pandas as pd
@@ -163,8 +165,8 @@ a.annotate("", xy=(0.0, 0.0), xytext=(0.0, 3 * H0), arrowprops=dict(arrowstyle="
 a.text(0.25, 1.5 * H0, "$H_0$", ha="left", va="center", fontsize=8.5)
 a.annotate("", xy=(L + 0.9, 0.0), xytext=(L + 0.9, -1.0), arrowprops=dict(arrowstyle="<->", lw=0.7))
 a.text(L + 1.05, -0.3, "$H$", ha="left", va="center", fontsize=8.5)
-a.text(-3.2, -0.5, "PZT-4 layer", ha="center", va="center", fontsize=8)
-a.text(-3.2, 1.6, "CoFe$_2$O$_4$ substrate", ha="center", va="center", fontsize=8)
+a.text(-3.2, -0.5, "piezoelectric layer", ha="center", va="center", fontsize=8)
+a.text(-3.2, 1.6, "piezomagnetic half-space", ha="center", va="center", fontsize=8)
 a.text(0, 3.6, "absorbing layer", ha="center", va="center", fontsize=7.5, bbox=dict(fc="#E8E8E8", ec="none", pad=0.6))
 a.text(0.4, 0.05, "$x_2=d(x_1)$", ha="left", va="top", fontsize=7.5)
 a.annotate("", xy=(-L + 2.6, -0.62), xytext=(-L + 0.3, -0.62), arrowprops=dict(arrowstyle="-|>", lw=0.9, color=VERM))
@@ -193,11 +195,11 @@ save(f, "fig01_geometry")
 # ---------- Fig. 2: checks of the full solution ----------
 f, ax = grid4()
 a = ax[0]; mesh_pos = {"coarse": 0, "fine": 1, "finest": 2}
-for lab, dd, sty in (("lower, 20 $^\\circ$C, paper-1 point", ind_lo[ind_lo["T"] == 20], dict(color=BLUE, marker="o", ls="-")),
+for lab, dd, sty in (("lower, 20 $^\\circ$C, reference point", ind_lo[ind_lo["T"] == 20], dict(color=BLUE, marker="o", ls="-")),
                      ("lower, 120 $^\\circ$C, best point", ind_lo[ind_lo["T"] == 120], dict(color=VERM, marker="^", ls="-.")),
                      ("upper, 20 $^\\circ$C, best point", ind_up[ind_up.point == "20 C best"], dict(color=BLUE, marker="o", ls="-", mfc="white")),
                      ("upper, 120 $^\\circ$C, best point", ind_up[ind_up.point == "120 C best"], dict(color=VERM, marker="^", ls="-.", mfc="white")),
-                     ("upper, 20 $^\\circ$C, paper-1 point", ind_up[ind_up.point.str.contains("control")], dict(color=GREY, marker="D", ls=":", mfc="white"))):
+                     ("upper, 20 $^\\circ$C, reference point", ind_up[ind_up.point.str.contains("control")], dict(color=GREY, marker="D", ls=":", mfc="white"))):
     xm = [mesh_pos[m] for m in dd.mesh]
     y = -dd["diff"].values if "diff" in dd else dd.sem_minus_fem.values   # lower: diff = indep - SEM
     a.plot(xm, 1e3 * y, label=lab, lw=1.0, **sty)
@@ -285,14 +287,14 @@ ax[0].legend(loc="lower right", fontsize=6.8)
 letters(ax)
 save(f, "fig04_shapes")
 
-# ---------- Fig. 5: detuning at the paper-1 frequency ----------
+# ---------- Fig. 5: detuning at the reference frequency ----------
 f, ax = grid4()
 a = ax[0]
 for T in TT:
     tline(a, w2.s_over_lambda0, w2[f"partner_{T}C"], T, markevery=4, label=tl(T))
 a.axvline(S_P1, color=GREY, ls=":", lw=0.8)
 a.set_xlabel("$s/\\lambda_0$"); a.set_ylabel("$T_{12}$"); a.legend(loc="lower right")
-cases = (("(a) paper-1 width", "paper-1 width", dict(color=BLACK, ls="-", marker="o")),
+cases = (("(a) paper-1 width", "reference width", dict(color=BLACK, ls="-", marker="o")),
          ("(b) s(T) rule", "width rule $s(T)$", dict(color=ORANGE, ls="--", marker="s", mfc="white")),
          ("(c) local best width", "best width", dict(color=SKY, ls=":", marker="D", mfc="white")))
 for a, col, yl in ((ax[1], "partner_T12", "$T_{12}$"), (ax[2], "left_in_b1", "$T_{11}$"),
@@ -344,12 +346,12 @@ a.set_xlabel("$T$ ($^\\circ$C)"); a.set_ylabel("$\\eta=r(T)/r(20\\,^\\circ\\math
 a.legend(loc="upper left", fontsize=6.2, ncol=2, bbox_to_anchor=(0.1, 1.0), columnspacing=0.8)
 a = ax[1]
 a.plot(bl.T_C, bl.s_over_lambda0, **LOWS, label="best width")
-a.axhline(S_P1, color=GREY, ls=":", lw=0.8, label="paper-1 width")
+a.axhline(S_P1, color=GREY, ls=":", lw=0.8, label="reference width")
 a.set_xlabel("$T$ ($^\\circ$C)"); a.set_ylabel("$s/\\lambda_0$"); a.set_ylim(9.5, 10.0); a.legend(loc="lower right")
 a = ax[2]
 a.plot(bl.T_C, bl.partner, **LOWS, label="re-tuned $(r,s)$")
 dd = s2[s2.case == "(a) paper-1 width"].sort_values("T_C")
-a.plot(dd.T_C, dd.partner_T12, color=VERM, ls="--", marker="s", mfc="white", label="paper-1 point fixed")
+a.plot(dd.T_C, dd.partner_T12, color=VERM, ls="--", marker="s", mfc="white", label="fixed reference configuration")
 a.set_xlabel("$T$ ($^\\circ$C)"); a.set_ylabel("$T_{12}$"); a.set_ylim(0.78, 0.925); a.legend(loc="lower left")
 a = ax[3]; tht = [theta("low", T) for T in cl.T_C]
 a.plot(cl.T_C, cl.dphi, **LOWS, label="$\\Delta\\varphi$")

@@ -4,6 +4,8 @@ Branch `paper2-temperature-draft`, from `temp-retune-curve` 8ce1d3e. Draft for t
 
 **2026-12-19, branch `paper2-submission-ready`:** the manuscript was restructured as a journal paper (sections: Introduction, Formulation, Method, Data and calculations, Verification, Results, Conclusions; five tables: `table_mat`, `table_operating`, `table_cand`, `table_cm` and the checks table in `sec4_verification.tex`; appendices in `sec6_conclusions.tex` and `app_checks.tex`). Files no longer used are in `manuscript/superseded/`. The contents list below describes the earlier draft. See `docs/35_paper2_submission_ready.md`.
 
+**2026-12-19, branch `paper2-final-polish`:** generic text inside Figs. 1, 2, 5 and 7 (data unchanged), two-author title page, generic keywords, declarations (competing interest, data availability) and the completed earlier-paper reference. Open author items: e-mails, ORCIDs and the second author's affiliation. See `docs/36_final_polish.md`.
+
 Title: *Temperature detuning and frequency re-tuning of guided-mode conversion at a parabolic interface dip in a
 piezoelectric layer on a piezomagnetic half-space.* Same class, preamble and section order as paper 1
 (`paper/manuscript`, which is not touched).
