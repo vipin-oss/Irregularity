@@ -1,24 +1,24 @@
 \section{Verification}\label{sec:verif}
-No new independent computation, benchmark or sweep was run for this paper. All numbers of this section are read from stored output files. The benchmark of the scattering program against published wall-thinning results is described in \ref{app:bench}.
+No new independent computation, benchmark or sweep was run for this paper. All numbers of this section are read from stored output files. Table~\ref{tab:checks} summarises the checks, and the details are given in \ref{app:checks}. The benchmark of the scattering program against published wall-thinning results is described in \ref{app:bench}.
 
-\subsection{Reduction to paper~1 at \SI{20}{\celsius}}
-At \SI{20}{\celsius} the layer constants are those of set~B of paper~1 (Table~\ref{tab:mat}). The program asserts this constant by constant before every run. The paper-1 point of the lower pair ($r=1.0847315$, $s/\lambda_0=9.707198$) gives the partner power $0.9089145782$, with a difference of $3.1\times10^{-11}$ from paper~1. The paper-1 point of the upper pair ($r=1.0294129$, $s/\lambda_0=17.875152$) gives $0.9538099478$, with a difference of $4.3\times10^{-11}$. The three lower-pair anchor points at \SIlist{20;70;120}{\celsius} were solved again in the moving-window search, with zero difference.
+At \SI{20}{\celsius} the layer constants are those of set~B of paper~1 (Table~\ref{tab:mat}), and the program asserts this constant by constant before every run. The paper-1 points of both pairs reproduce the partner powers of paper~1 to round-off. The coupled-mode driver calls the reduced-model program of paper~1 unchanged, and a control run at a point of paper~1 reproduces the stored value.
 
-The coupled-mode driver calls the reduced-model program of paper~1 unchanged. As a control it was run once at a point of paper~1 (set~A, lower pair, $r=1$, $s/\lambda_0=10$, two modes). It gives $0.4423835758$, against the stored paper-1 value $0.4423835756$.
+The independent finite-element program of paper~1, written separately with the scikit-fem library \cite{Gustafsson2020}, was run on two meshes. For both pairs the difference from the spectral-element partner power is smaller on the fine mesh than on the coarse mesh. The meshes are not self-similar refinements of each other. No order of convergence and no error bound is claimed. For the mirror-symmetric dip, Eq.~\eqref{eq:recip} gives $T_{mn}=T_{nm}$, and the defect of this relation is small at all best points. A separate global solve with a direct flux balance closes the power balance to round-off.
 
-\subsection{Independent finite-element program}
-The independent finite-element program of paper~1, written separately with the scikit-fem library \cite{Gustafsson2020}, was run on two meshes. Fig.~\ref{fig02_checks}(a) shows the difference between the spectral-element and the independent partner power for the lower and the upper pair.
-
-\fig{fig02_checks}{Checks of the full solution: (a) spectral-element minus independent finite-element partner power on the three meshes; (b) largest reciprocity defect; (c) energy-closure residual of the direct flux balance; (d) power outside the trapped modes from the spectral-element solution and from the direct solve.}
-
-For the lower pair at the \SI{20}{\celsius} paper-1 point the spectral-element partner power is $0.908915$. The independent program gives $0.910068$ (coarse mesh) and $0.909462$ (fine mesh). At the \SI{120}{\celsius} best point ($r=1.150$, $s/\lambda_0=9.8$) the spectral-element value is $0.873763$ and the independent values are $0.875376$ and $0.874027$. The differences, independent minus spectral-element value, are $+1.15\times10^{-3}$, $+5.47\times10^{-4}$, $+1.61\times10^{-3}$ and $+2.64\times10^{-4}$. The port wavenumbers of the two programs differ by $6.0\times10^{-4}$ and $6.9\times10^{-4}$ (relative) on the coarse mesh and by $6.8\times10^{-5}$ and $7.9\times10^{-5}$ on the fine mesh.
-
-For the upper pair the program was run at the \SI{20}{\celsius} and \SI{120}{\celsius} best points and at the paper-1 upper point. Spectral-element minus independent value is $+2.9\times10^{-3}$, $+4.4\times10^{-3}$ and $+3.4\times10^{-3}$ on the coarse mesh, $-2.6\times10^{-4}$, $+2.2\times10^{-4}$ and $+7.7\times10^{-5}$ on the fine mesh, and between $-1.6\times10^{-4}$ and $+2.8\times10^{-5}$ on the finest paper-1 mesh. The port wavenumbers differ by about $2\times10^{-3}$ on the coarse mesh. The meshes are not self-similar refinements of each other. No order of convergence and no error bound is claimed.
-
-\subsection{Reciprocity and energy balance}
-For the mirror-symmetric dip, Eq.~\eqref{eq:recip} gives $T_{mn}=T_{nm}$. Fig.~\ref{fig02_checks}(b) shows the largest defect $|T_{mn}-T_{nm}|$. It lies between $3.1\times10^{-10}$ and $5.2\times10^{-10}$ at the eleven best points of the lower pair, and between $3.2\times10^{-9}$ and $6.8\times10^{-9}$ at the three points of the upper pair.
-
-A separate global solve with a direct flux balance was made at the same points. The power entering, the power leaving through the two ends and the power absorbed in the absorbing layer close to within $1.3\times10^{-14}$ (lower pair) and $3\times10^{-14}$ (upper pair), Fig.~\ref{fig02_checks}(c). Panel (d) compares the power outside the trapped modes of the two calculations. It is $0.0022$--$0.0025$ for the lower pair, of which $1.62\times10^{-4}$ to $1.67\times10^{-4}$ is absorbed in the absorbing layer, and $0.027$--$0.031$ for the upper pair, of which about $2\%$ is absorbed. The partner power of the direct solve differs from the spectral-element value by $-7.3\times10^{-6}$ to $-7.8\times10^{-6}$ at $s/\lambda_0=9.7$, where the two meshes have 21 and 22 elements across the dip, and by at most $2.6\times10^{-11}$ at $s/\lambda_0=9.8$.
+\begin{table}[htbp]\centering\footnotesize
+\caption{Summary of the numerical checks. The values are read from stored output files; the details are given in \ref{app:checks}.}\label{tab:checks}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}l}\toprule
+Check & What was compared & Size of the difference & Pair\\\midrule
+Reduction to paper~1 & partner power at the paper-1 point, \SI{20}{\celsius}, against paper~1 & $3.1\times10^{-11}$; $4.3\times10^{-11}$ & lower; upper\\
+Coupled-mode control & reduced model at a paper-1 point (set~A, two modes) & $0.4423835758$ against $0.4423835756$ & lower\\
+Independent program & independent minus spectral-element partner power, fine mesh & $+2.64\times10^{-4}$ to $+5.47\times10^{-4}$ & lower\\
+Independent program & spectral-element minus independent partner power, fine mesh; finest paper-1 mesh & $-2.6\times10^{-4}$ to $+2.2\times10^{-4}$; $-1.6\times10^{-4}$ to $+2.8\times10^{-5}$ & upper\\
+Reciprocity & largest $|T_{mn}-T_{nm}|$ at the best points & $3.1\times10^{-10}$ to $5.2\times10^{-10}$; $3.2\times10^{-9}$ to $6.8\times10^{-9}$ & lower; upper\\
+Energy closure & power in, power out and power absorbed, direct flux balance & $1.3\times10^{-14}$; $3\times10^{-14}$ & lower; upper\\
+Direct solve & partner power against the spectral-element value & $-7.3\times10^{-6}$ to $-7.8\times10^{-6}$ ($s/\lambda_0=9.7$); at most $2.6\times10^{-11}$ ($s/\lambda_0=9.8$) & lower\\
+Benchmark & elastic shear-horizontal part against wall-thinning results \cite{Kubrusly2019a} & \ref{app:bench} & --\\\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{What is not independently checked}
 \begin{itemize}

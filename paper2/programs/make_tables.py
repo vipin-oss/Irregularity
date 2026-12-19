@@ -53,4 +53,71 @@ for _, q in cm.sort_values(["pair", "T_C"]).iterrows():
         L.append(r"\midrule")
 L += [r"\bottomrule\end{tabular}\end{table}"]
 open(os.path.join(MS, "table_cm.tex"), "w").write("\n".join(L) + "\n")
+
+# ---- New tables (branch paper2-refs-style, 2026-12-19): they only gather stored values that the draft
+# gave in the running text; table_modes.tex and table_cm.tex above are unchanged.
+s2 = pd.read_csv(os.path.join(OUT, "step2_sem.csv"))
+bp = pd.read_csv(os.path.join(OUT, "step4_best.csv"))
+rf = pd.read_csv(os.path.join(OUT, "step4_refine.csv"))
+cp = pd.read_csv(os.path.join(OUT, "step4_compare.csv"))
+
+# Table: detuning at the paper-1 frequency (three width choices)
+L = [r"\begin{table}[htbp]\centering\small",
+     r"\caption{Lower pair at the paper-1 frequency $r=1.0847$ for three choices of the width: the paper-1 width, the width rule $s(T)$ of Eq.~\eqref{eq:srule} and the best width at that frequency. $T_{12}$ partner power; $P_{1}$ power left in $M_1$; $P_{\rm refl}$ reflected power; $P_{\rm out}$ power outside the trapped modes.}\label{tab:detune}",
+     r"\begin{tabular}{rlccccc}\toprule",
+     r"$T$ (\si{\celsius}) & width & $s/\lambda_0$ & $T_{12}$ & $P_1$ & $P_{\rm refl}$ & $P_{\rm out}$\\\midrule"]
+names = {"(a) paper-1 width": "paper-1", "(b) s(T) rule": "rule $s(T)$", "(c) local best width": "best"}
+for T in (20, 70, 120):
+    for _, q in s2[s2.T_C == T].iterrows():
+        if T == 20 and q.case.startswith("(b)"):
+            continue
+        L.append(f"{T} & {names[q.case]} & {q.s_over_lambda0:.3f} & {q.partner_T12:.4f} & {q.left_in_b1:.4f} & \\num{{{q.reflected:.1e}}} & {q.outside:.6f}\\\\")
+    if T != 120:
+        L.append(r"\midrule")
+L += [r"\bottomrule\end{tabular}",
+      r"\\[1mm]{\footnotesize At \SI{20}{\celsius} the rule gives the paper-1 width.}",
+      r"\end{table}"]
+open(os.path.join(MS, "table_detune.tex"), "w").write("\n".join(L) + "\n")
+
+# Table: best points along the re-tuning path, with the partner power at the fixed point
+fixed = {("low", 20): s2[(s2.T_C == 20) & s2.case.str.startswith("(a)")].partner_T12.iloc[0],
+         ("low", 70): s2[(s2.T_C == 70) & s2.case.str.startswith("(a)")].partner_T12.iloc[0],
+         ("low", 120): s2[(s2.T_C == 120) & s2.case.str.startswith("(a)")].partner_T12.iloc[0]}
+up20 = bp[(bp.pair == "up") & (bp.T_C == 20)].iloc[0]
+fixed[("up", 20)] = up20.partner
+g = rf[(rf.pair == "up") & (rf.T_C == 70) & np.isclose(rf.r, up20.r_best) & np.isclose(rf.s_over_lambda0, up20.s_over_lambda0)]
+fixed[("up", 70)] = g.partner.iloc[0]
+L = [r"\begin{table}[htbp]\centering\small",
+     r"\caption{Best points of the re-tuning search, Eq.~\eqref{eq:best}. $P_{\rm best}$ partner power at the best point; $P_{\rm fixed}$ partner power at the fixed point (lower pair: paper-1 point; upper pair: \SI{20}{\celsius} best point), given where it was solved; $P_{\rm inc}$ power left in the incident mode; $P_{\rm out}$ power outside the trapped modes; $N$ trapped modes.}\label{tab:best}",
+     r"\begin{tabular}{lrccccccc}\toprule",
+     r"Pair & $T$ (\si{\celsius}) & $r_{\rm best}$ & $s/\lambda_0$ & $P_{\rm best}$ & $P_{\rm fixed}$ & $P_{\rm inc}$ & $P_{\rm out}$ & $N$\\\midrule"]
+for _, q in bp.sort_values(["pair", "T_C"]).iterrows():
+    f = fixed.get((q.pair, int(q.T_C)))
+    fs = f"{f:.4f}" if f is not None else "--"
+    inc = f"{q.left_in_inc:.4f}" if q.pair == "low" else f"\\num{{{q.left_in_inc:.1e}}}"
+    L.append(f"{'lower' if q.pair == 'low' else 'upper'} & {int(q.T_C)} & {q.r_best:.3f} & {q.s_over_lambda0:.1f} & {q.partner:.4f} & {fs} & {inc} & {q.outside:.4f} & {int(q.n_trapped)}\\\\")
+    if q.pair == "low" and q.T_C == 120:
+        L.append(r"\midrule")
+L += [r"\bottomrule\end{tabular}\end{table}"]
+open(os.path.join(MS, "table_best.tex"), "w").write("\n".join(L) + "\n")
+
+# Table: flat-guide candidates for the best frequency
+lab = {"r_x": "closest approach $r_x$", "r_cut_next": "cut-off of the next mode", "r_iso_gap": "constant gap",
+       "r_cut_out": "cut-off of the partner", "r_iso_k_out": "constant partner wavenumber", "r_iso_k_inc": "constant incident wavenumber"}
+L = [r"\begin{table}[htbp]\centering\small",
+     r"\caption{Largest and mean difference $|\eta_q-\eta_{\rm best}|$ of the six flat-guide candidates over the temperatures solved (eleven for the lower pair, three for the upper pair). One grid step of $r$ is $0.0018$ in $\eta$.}\label{tab:cand}",
+     r"\begin{tabular}{lcccc}\toprule",
+     r" & \multicolumn{2}{c}{lower pair} & \multicolumn{2}{c}{upper pair}\\",
+     r"Candidate & largest & mean & largest & mean\\\midrule"]
+for c in ["r_x", "r_cut_next", "r_iso_gap", "r_cut_out", "r_iso_k_out", "r_iso_k_inc"]:
+    a = cp[(cp.pair == "low") & (cp.candidate == c)].iloc[0]; b = cp[(cp.pair == "up") & (cp.candidate == c)].iloc[0]
+    if c == "r_x":
+        L.append(f"{lab[c]} & {a.max_abs_diff:.5f} & {a.mean_abs_diff:.5f} & ({b.max_abs_diff:.5f})$^{{a}}$ & ({b.mean_abs_diff:.5f})$^{{a}}$\\\\")
+    else:
+        L.append(f"{lab[c]} & {a.max_abs_diff:.5f} & {a.mean_abs_diff:.5f} & {b.max_abs_diff:.5f} & {b.mean_abs_diff:.5f}\\\\")
+L += [r"\bottomrule\end{tabular}",
+      r"\\[1mm]{\footnotesize $^{a}$ At \SI{120}{\celsius} the closest approach of the upper pair lies at the end of the range $r=1.3$, not at a minimum, so this candidate is not ranked for the upper pair.}",
+      r"\end{table}"]
+open(os.path.join(MS, "table_cand.tex"), "w").write("\n".join(L) + "\n")
+
 print(open(os.path.join(MS, "table_modes.tex")).read()); print(open(os.path.join(MS, "table_cm.tex")).read())

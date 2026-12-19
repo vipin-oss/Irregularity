@@ -1,13 +1,16 @@
 \section{Conclusions}\label{sec:concl}
-The conversion of a guided mode into its neighbour at a parabolic interface dip was studied between \SI{20}{\celsius} and \SI{120}{\celsius}, for an inclined-poled PZT-4 layer on a CoFe$_2$O$_4$ half-space. Temperature enters only through the measured layer constants. The main text rests on the normal modes of the uniform structure and a coupled-mode argument that is first order in the slope of the interface. The full numerical solution of paper~1 locates the operating points and gives the comparison powers. The findings are:
+The conversion of a guided mode into its neighbour at a parabolic interface dip was studied between \SI{20}{\celsius} and \SI{120}{\celsius}, for an inclined-poled PZT-4 layer on a CoFe$_2$O$_4$ half-space. Temperature enters only through the measured layer constants. The main text rests on the normal modes of the uniform structure and a coupled-mode argument that is first order in the slope of the interface. The full numerical solution of paper~1 locates the operating points and gives the comparison powers. The following conclusions are drawn from the research:
 \begin{enumerate}
 \item The normal modes become faster with temperature. At the paper-1 frequency the gap of the lower pair grows by $13.7\%$ from \SIrange{20}{120}{\celsius}. Four modes stay trapped.
-\item At fixed frequency and width the partner power of the lower pair falls from $0.909$ to $0.870$ (\SI{70}{\celsius}) and $0.789$ (\SI{120}{\celsius}). The lost power goes predominantly back into the incident mode. A shorter dip, chosen to keep $s\,\Delta k(d{=}0,T)$ fixed at the fixed frequency, makes it worse.
-\item A higher frequency, by $2.8\%$ at \SI{70}{\celsius} and $6.1\%$ at \SI{120}{\celsius}, with almost the same width, brings the partner power back to $0.894$ and $0.874$. For the upper pair a rise of $2.9\%$ and $6.4\%$ keeps it at $0.954$--$0.955$.
-\item Among the six flat-guide frequencies tested, a different one comes closest to the best frequency for each pair. For the lower pair it is the closest approach of the branches (largest difference $0.0024$, about $1.3$ grid steps of $0.002$). For the upper pair it is the gap-matched frequency.
+\item At fixed frequency and width the partner power of the lower pair falls from $0.909$ to $0.789$ at \SI{120}{\celsius}. The lost power goes predominantly back into the incident mode. A shorter dip, chosen to keep $s\,\Delta k(d{=}0,T)$ fixed at the fixed frequency, makes it worse.
+\item For the lower pair a higher frequency, by $6.1\%$ at \SI{120}{\celsius}, with almost the same width, brings the partner power back to $0.874$.
+\item For the upper pair a rise of the frequency by $6.4\%$ at \SI{120}{\celsius} keeps the partner power almost unchanged.
+\item Among the six flat-guide frequencies tested, a different one comes closest to the best frequency for each pair. For the lower pair it is the closest approach of the branches (largest difference $0.0024$, about $1.3$ grid steps). For the upper pair it is the gap-matched frequency.
 \item The coupling of the lower pair is concentrated on the two flanks of the dip. The largest coupling coefficient falls by $5.7\%$ from \SIrange{20}{120}{\celsius}.
-\item The coupled-mode model is built from the mode shapes of the uniform structure. It reproduces the partner power of the lower pair within $0.0026$ (two modes) and $0.0009$ (all trapped modes), and its fall with temperature within $0.0004$. In this model the re-tuning keeps the accumulated phase almost constant ($\Delta\varphi\approx3.91$--$3.93$~rad), and the coupling strength falls by $4.3\%$.
-\item For the upper pair the two-mode model overestimates the partner power by up to $0.046$. Adding $M_2$ reduces the error to $0.030$--$0.034$, and keeping all five trapped modes reduces it to $0.025$--$0.0304$. A sixth branch trapped inside the dip lowers it only to $0.023$--$0.029$, and the cause of this difference is not identified. The first Born iteration gives powers above one for both pairs ($1.48$--$1.62$ and $2.46$--$2.49$), so it fails.
+\item The coupled-mode model is built from the mode shapes of the uniform structure. With all trapped modes it reproduces the partner power of the lower pair within $0.0009$, and its fall with temperature within $0.0004$.
+\item In the coupled-mode model the re-tuning keeps the accumulated phase almost constant, and the coupling strength falls by $4.3\%$.
+\item For the upper pair the two-mode model overestimates the partner power. Adding the other trapped modes and a sixth branch trapped inside the dip reduces the difference only to $0.023$--$0.029$, and the cause of this difference is not identified.
+\item The first Born iteration gives powers above one for both pairs, so it fails.
 \end{enumerate}
 
 \paragraph{Limits} The results are local numerical results for one data set and one dip depth. They are not global optima and not experimental results. The best points are local maxima on a grid of $0.002$ in $r$ and $0.1$ in $s/\lambda_0$.
@@ -17,6 +20,10 @@ The substrate constants, the densities and the geometry have no temperature data
 The coupled-mode model is an approximation with no rigorous error bound. The meshes of the independent check are not similar refinements, so no order of convergence and no error bound is given.
 
 For the upper pair the independent check covers \SI{20}{\celsius} and \SI{120}{\celsius} only; \SI{70}{\celsius} has none. It agrees within $3\times10^{-4}$ on the finer mesh only. On the coarser mesh the difference is up to $4.4\times10^{-3}$, larger than the change of the upper partner power from \SIrange{20}{120}{\celsius} ($1.4\times10^{-3}$).
+
+\paragraph{Practical relevance} If a dip is used as a mode converter, the operating frequency has to be tracked when the temperature changes, because the partner power falls at a fixed frequency and width. A change of the width alone recovers only a part of the loss, while a small rise of the frequency recovers most of it. The effect differs between the two pairs: the re-tuned partner power of the upper pair stays almost unchanged, while that of the lower pair keeps a part of the loss. The closest approach of the flat-guide branches gives a first estimate of the re-tuned frequency for the lower pair, but not for the upper pair.
+
+\paragraph{Future scope} Thermal expansion and thermal stress can be added to the model. Substrate constants measured at temperature would remove the assumption that the substrate does not change. Other shapes of the dip can be treated with the same method. An experiment on a layered specimen with a dip would test the predicted re-tuning.
 
 \section*{Declaration of competing interest}
 The author declares no competing interests.
@@ -88,6 +95,8 @@ $\eta$, $r_x$, $s(T)$ & relative frequency shift, closest approach, width rule \
 Table~\ref{tab:rot} gives the rotated constants of the layer, Eq.~\eqref{eq:rot}, at \SIlist{20;120}{\celsius} and $\gamma=45^\circ$. They are formed from the rows of the corrected table of Tang and Cao with the rotation routine of the solver. No constant was changed.
 \input{table_rot.tex}
 
+\input{app_details.tex}
+
 \section{Benchmark of the scattering program}\label{app:bench}
 The elastic shear-horizontal part of the scattering program was checked against the wall-thinning results of Kubrusly et al.\ \cite{Kubrusly2019a}. The case is a free aluminium plate with $25\%$ and $75\%$ thinning, with the first shear-horizontal mode incident. The comparator is the finite-element values that the authors tabulate, not their measurements. With the plain eight-cycle tone burst, the probe filter and the time gating of that paper modelled, all eight plotted reflection and transmission quantities agree with these values within $0.046$ (absolute). The agreement depends on the burst window, which the paper does not state: with a Hann window, one quantity is off by up to $0.126$. A single-frequency solution alone is off by up to $0.20$. This benchmark checks only the elastic shear-horizontal part of the program. It does not check the piezoelectric, the piezomagnetic or the inclined-poling terms.
 
@@ -103,4 +112,4 @@ The numbers of this paper are read from the following files of the project repos
 \item \texttt{temp\_pilot/out/step6\_*}: the gap on $r=1.00$--$1.30$, the coupled-mode run with the sixth branch, and the independent check and energy balance of the upper pair.
 \item \texttt{temp\_pilot/out/step7\_*}: the flat-guide dispersion curves and mode shapes of this paper, from 157 eigenvalue solves of the uniform structure and no scattering solve. Program \texttt{paper2/programs/\allowbreak safe\_extra.py}.
 \end{itemize}
-The figures and Tables~\ref{tab:mat}, \ref{tab:modes} and \ref{tab:cm} are made by the programs \texttt{make\_figs.py} and \texttt{make\_tables.py} of the folder \texttt{paper2/programs}, and Table~\ref{tab:rot} by \texttt{make\_rotated.py}. These programs only read the files above.
+The programs \texttt{make\_figs.py} and \texttt{make\_tables.py} of the folder \texttt{paper2/programs} make the figures and Tables~\ref{tab:mat}, \ref{tab:modes}, \ref{tab:detune}, \ref{tab:best}, \ref{tab:cand} and \ref{tab:cm}, and \texttt{make\_rotated.py} makes Table~\ref{tab:rot}. These programs only read the files above.

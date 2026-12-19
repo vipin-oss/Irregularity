@@ -1,0 +1,112 @@
+\section{Worked example: lower pair at \SI{20}{\celsius} and \SI{120}{\celsius}}\label{sec:worked}
+The best points are $r=1.084$, $s/\lambda_0=9.7$ at \SI{20}{\celsius} and $r=1.150$, $s/\lambda_0=9.8$ at \SI{120}{\celsius}. Table~\ref{tab:worked} lists the stored local gap and coupling coefficient at seven depths. All other numbers below are read from the stored output files, and only the arithmetic is shown.
+\begin{table}[htbp]\centering\small
+\caption{Local gap and coupling coefficient of the lower pair at the best points of \SIlist{20;120}{\celsius}, at seven of the 61 stored depths.}\label{tab:worked}
+\begin{tabular}{ccccc}\toprule
+ & \multicolumn{2}{c}{\SI{20}{\celsius}, $r=1.084$} & \multicolumn{2}{c}{\SI{120}{\celsius}, $r=1.150$}\\
+$d/H$ & $\Delta k\,H$ & $|C_{21}|H$ & $\Delta k\,H$ & $|C_{21}|H$\\\midrule
+0.00 & 0.4518 & 2.1642 & 0.4454 & 2.1430\\
+0.05 & 0.3858 & 2.6176 & 0.3849 & 2.5212\\
+0.10 & 0.3482 & 2.8406 & 0.3506 & 2.6800\\
+0.15 & 0.3378 & 2.6810 & 0.3404 & 2.5208\\
+0.20 & 0.3485 & 2.2526 & 0.3488 & 2.1452\\
+0.25 & 0.3722 & 1.7802 & 0.3690 & 1.7293\\
+0.30 & 0.4024 & 1.3872 & 0.3950 & 1.3746\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Step 1: width and slope} At \SI{20}{\celsius},
+\begin{align*}
+s&=9.7\,\lambda_0=9.7\times1.078167\,H=10.458\,H,\\
+\varepsilon&=H_0/s=0.3/10.458=0.02869,\qquad 4\varepsilon=0.1148,\qquad (4\varepsilon)^2=0.0132.
+\end{align*}
+At \SI{120}{\celsius}, $s=9.8\times1.078167\,H=10.566\,H$ and $\varepsilon=0.3/10.566=0.02839$.
+
+\paragraph{Step 2: gap of the flat interface} The gap at $d=0$ is the flat gap at the best frequency, $\Delta k\,H=0.4518$ at \SI{20}{\celsius} and $0.4454$ at \SI{120}{\celsius}. Their ratio is $0.4454/0.4518=0.986$.
+
+\paragraph{Step 3: local gap from the scaling relation} Equation~\eqref{eq:scale} is checked at $d=0.10H$ and \SI{20}{\celsius}. The flat structure is read at $r'=1.084\times(1+0.10)=1.1924$. The stored flat gaps are $0.3834$ at $r=1.19$ and $0.3822$ at $r=1.20$. Linear interpolation and division by $1+d/H$ give
+\begin{equation*}
+\Delta k\,H(0;r')=0.3834+0.24\times(0.3822-0.3834)=0.3831,\qquad \Delta k\,H(0.10H)=\frac{0.3831}{1.10}=0.3483,
+\end{equation*}
+against the stored $0.3482$. At $d=0.05H$ the same steps give $0.4051/1.05=0.3859$ against $0.3858$, and at $d=0.15H$ they give $0.3886/1.15=0.3379$ against $0.3378$. At \SI{120}{\celsius} and $d=0.10H$, $r'=1.150\times1.10=1.2650$ and $0.3857/1.10=0.3506$ against $0.3506$. The local gap has its minimum $0.3378$ at $d=0.145H$ (\SI{20}{\celsius}) and $0.3404$ at $d=0.15H$ (\SI{120}{\celsius}). At \SI{20}{\celsius} this is $0.3378/0.4518=0.748$ times the flat gap.
+
+\paragraph{Step 4: mean mismatch and phase} The 200-point rule gives $\bar\kappa H=0.3740$ at \SI{20}{\celsius} and $0.3716$ at \SI{120}{\celsius}. Equation~\eqref{eq:phase} gives
+\begin{align*}
+\Delta\varphi(\SI{20}{\celsius})&=\bar\kappa\,s=0.3740\times10.458=3.911\ \text{rad}=1.245\,\pi,\\
+\Delta\varphi(\SI{120}{\celsius})&=0.3716\times10.566=3.926\ \text{rad}=1.250\,\pi.
+\end{align*}
+
+\paragraph{Step 5: coupling strength} Simpson's rule on the seven depths of Table~\ref{tab:worked}, with $h=0.05H$, gives at \SI{20}{\celsius}
+\begin{align*}
+\int_0^{H_0}|C_{21}|\,\mathrm dd&\approx\frac h3\left[C_0+4\left(C_1+C_3+C_5\right)+2\left(C_2+C_4\right)+C_6\right]\\
+&=\frac{0.05}{3}\left[2.1642+4\times7.0788+2\times5.0932+1.3872\right]=\frac{0.05}{3}\times42.053=0.7009,
+\end{align*}
+so that $\Theta\approx2\times0.7009=1.4018$. The trapezoidal rule on the 61 stored depths gives $\Theta=1.402$, and $\Theta^2=1.965$. At \SI{120}{\celsius} the same steps give
+\begin{equation*}
+\frac{0.05}{3}\left[2.1430+4\times6.7713+2\times4.8252+1.3746\right]=\frac{0.05}{3}\times40.253=0.6709,
+\end{equation*}
+and $\Theta\approx1.3418$, against $1.342$ from the 61 depths ($\Theta^2=1.800$). The largest coupling is $|C_{21}|H=2.842$ at $d=0.104H$ (\SI{20}{\celsius}) and $2.680$ at $d=0.100H$ (\SI{120}{\celsius}).
+
+\paragraph{Step 6: first Born iteration} Equation~\eqref{eq:born} gives $P_{\rm Born}=1.621$ at \SI{20}{\celsius} and $1.476$ at \SI{120}{\celsius}. Both lie below $\Theta^2$ ($1.965$ and $1.800$), as Eq.~\eqref{eq:theta} requires, and both exceed one.
+
+\paragraph{Step 7: coupled-mode integration} At \SI{20}{\celsius} the two-mode model gives $P_2=0.91146$ and the model with all four trapped modes gives $P_{\rm all}=0.90971$. The full solution gives $0.90889$. The differences are
+\begin{equation*}
+P_2-P_{\rm full}=0.91146-0.90889=+0.0026,\qquad P_{\rm all}-P_{\rm full}=0.90971-0.90889=+0.0008.
+\end{equation*}
+At \SI{120}{\celsius}, $P_2=0.87593$, $P_{\rm all}=0.87441$ and $P_{\rm full}=0.87376$, so that $P_2-P_{\rm full}=+0.0022$ and $P_{\rm all}-P_{\rm full}=+0.0006$.
+
+\paragraph{Step 8: change between the two temperatures} From \SIrange{20}{120}{\celsius} the full solution falls by $0.90889-0.87376=0.03513$, the two-mode model by $0.91146-0.87593=0.03553$ and the model with all trapped modes by $0.90971-0.87441=0.03530$. The phase changes by $3.926-3.911=0.015$~rad. The largest coupling changes by the factor $2.680/2.842=0.943$ and $\Theta$ by $1.342/1.402=0.957$.
+\section{Details of the numerical checks}\label{app:checks}
+This appendix gives the values behind Table~\ref{tab:checks}. All of them are read from stored output files.
+
+\subsection*{Reduction to paper~1 at \SI{20}{\celsius}}
+At \SI{20}{\celsius} the layer constants are those of set~B of paper~1 (Table~\ref{tab:mat}). The program asserts this constant by constant before every run. The paper-1 point of the lower pair ($r=1.0847315$, $s/\lambda_0=9.707198$) gives the partner power $0.9089145782$, with a difference of $3.1\times10^{-11}$ from paper~1. The paper-1 point of the upper pair ($r=1.0294129$, $s/\lambda_0=17.875152$) gives $0.9538099478$, with a difference of $4.3\times10^{-11}$. The three lower-pair anchor points at \SIlist{20;70;120}{\celsius} were solved again in the moving-window search, with zero difference.
+
+The coupled-mode driver calls the reduced-model program of paper~1 unchanged. As a control it was run once at a point of paper~1 (set~A, lower pair, $r=1$, $s/\lambda_0=10$, two modes). It gives $0.4423835758$, against the stored paper-1 value $0.4423835756$.
+
+\subsection*{Independent finite-element program}
+The independent finite-element program of paper~1, written separately with the scikit-fem library \cite{Gustafsson2020}, was run on two meshes. Fig.~\ref{fig02_checks}(a) shows the difference between the spectral-element and the independent partner power for the lower and the upper pair.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=0.8\linewidth]{fig02_checks}\caption{Checks of the full solution: (a) spectral-element minus independent finite-element partner power on the three meshes; (b) largest reciprocity defect; (c) energy-closure residual of the direct flux balance; (d) power outside the trapped modes from the spectral-element solution and from the direct solve.}\label{fig02_checks}\end{figure}
+
+For the lower pair at the \SI{20}{\celsius} paper-1 point the spectral-element partner power is $0.908915$. The independent program gives $0.910068$ (coarse mesh) and $0.909462$ (fine mesh). At the \SI{120}{\celsius} best point ($r=1.150$, $s/\lambda_0=9.8$) the spectral-element value is $0.873763$ and the independent values are $0.875376$ and $0.874027$. The differences, independent minus spectral-element value, are $+1.15\times10^{-3}$, $+5.47\times10^{-4}$, $+1.61\times10^{-3}$ and $+2.64\times10^{-4}$. The port wavenumbers of the two programs differ by $6.0\times10^{-4}$ and $6.9\times10^{-4}$ (relative) on the coarse mesh and by $6.8\times10^{-5}$ and $7.9\times10^{-5}$ on the fine mesh.
+
+For the upper pair the program was run at the \SI{20}{\celsius} and \SI{120}{\celsius} best points and at the paper-1 upper point. Spectral-element minus independent value is $+2.9\times10^{-3}$, $+4.4\times10^{-3}$ and $+3.4\times10^{-3}$ on the coarse mesh, $-2.6\times10^{-4}$, $+2.2\times10^{-4}$ and $+7.7\times10^{-5}$ on the fine mesh, and between $-1.6\times10^{-4}$ and $+2.8\times10^{-5}$ on the finest paper-1 mesh. The port wavenumbers differ by about $2\times10^{-3}$ on the coarse mesh. The meshes are not self-similar refinements of each other. No order of convergence and no error bound is claimed.
+
+\subsection*{Reciprocity and energy balance}
+For the mirror-symmetric dip, Eq.~\eqref{eq:recip} gives $T_{mn}=T_{nm}$. Fig.~\ref{fig02_checks}(b) shows the largest defect $|T_{mn}-T_{nm}|$. It lies between $3.1\times10^{-10}$ and $5.2\times10^{-10}$ at the eleven best points of the lower pair, and between $3.2\times10^{-9}$ and $6.8\times10^{-9}$ at the three points of the upper pair.
+
+A separate global solve with a direct flux balance was made at the same points. The power entering, the power leaving through the two ends and the power absorbed in the absorbing layer close to within $1.3\times10^{-14}$ (lower pair) and $3\times10^{-14}$ (upper pair), Fig.~\ref{fig02_checks}(c). Panel (d) compares the power outside the trapped modes of the two calculations. It is $0.0022$--$0.0025$ for the lower pair, of which $1.62\times10^{-4}$ to $1.67\times10^{-4}$ is absorbed in the absorbing layer, and $0.027$--$0.031$ for the upper pair, of which about $2\%$ is absorbed. The partner power of the direct solve differs from the spectral-element value by $-7.3\times10^{-6}$ to $-7.8\times10^{-6}$ at $s/\lambda_0=9.7$, where the two meshes have 21 and 22 elements across the dip, and by at most $2.6\times10^{-11}$ at $s/\lambda_0=9.8$.
+
+\section{Values read from the figures}\label{app:values}
+Table~\ref{tab:values} lists the values that are shown in Figs.~\ref{fig03_modes}--\ref{fig10_coupled} and are not given in Tables~\ref{tab:modes}, \ref{tab:detune}, \ref{tab:best}, \ref{tab:cand}, \ref{tab:cm} and \ref{tab:worked}. They are read from the stored output files. Arrows give the change from \SI{20}{\celsius} to \SI{120}{\celsius}.
+\noindent\begin{minipage}{\linewidth}\centering\footnotesize
+\captionof{table}{Values shown in the figures of Section~\ref{sec:results}. Lower pair unless stated; $r=1.0847$ for Figs.~\ref{fig03_modes}(b,d) and \ref{fig04_shapes}.}\label{tab:values}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}}\toprule
+Fig. & Quantity & Values\\\midrule
+\ref{fig03_modes}(a) & $k_nH$ of $M_0$ to $M_3$ at $r=1$ & $7.1741$, $6.0506$, $5.4948$, $4.9638$ $\to$ $6.9648$, $5.9202$, $5.3039$, $4.8848$\\
+\ref{fig03_modes}(b) & growth of $c_{44}$, $e_{15}$, $\varepsilon_{11}$ & $7.6\%$, $10.6\%$, $26.4\%$\\
+ & change of $k_1H$, $k_2H$ & $-2.3\%$, $-3.4\%$\\
+ & gap ratio $0.5127/0.4510$ & $1.137$; $13.670\%$ growth on the finer mesh of paper~1; $10.9\%$ growth at $r=1$\\
+\ref{fig03_modes}(c) & smallest gap & $0.3818\to 0.3848$\\
+\ref{fig03_modes}(d) & phase speed $c_1/c_L$, $c_2/c_L$ & $0.8956\to 0.9165$ ($+2.3\%$); $0.9613\to 0.9956$ ($+3.6\%$)\\
+ & group speed $v_1/c_L$, $v_2/c_L$ & $0.8279\to 0.8644$; $0.7145\to 0.7310$\\\midrule
+\ref{fig04_shapes}(a) & $u_3$ of $M_1$ & \SI{20}{\celsius}: largest $0.256$ at $x_2=-0.5H$, $0.244$ at the surface, $0.085$ at the interface; \SI{120}{\celsius}: largest $0.265$ at the surface\\
+ & $u_3$ of $M_2$ & surface $-0.335\to -0.302$; interface $0.096\to 0.110$\\
+\ref{fig04_shapes}(b) & $\hat\phi$ & $M_1$: largest near $x_2=-0.82H$, $0.077\to 0.069$; $M_2$: surface $-0.041\to -0.030$\\
+\ref{fig04_shapes}(c,d) & $\hat\psi$; $u_2$ of $M_2$ & below $0.002$; $0.258$ near $x_2=-0.32H$\\\midrule
+\ref{fig06_maps}(a--c) & largest $T_{12}$ on the grid, at $(r,s/\lambda_0)$ & $0.9085$ at $(1.09,9.5)$; $0.8931$ at $(1.11,10.0)$; $0.8730$ at $(1.15,10.0)$ (\SIlist{20;70;120}{\celsius})\\
+ & region $T_{12}\ge0.85$ & \SI{20}{\celsius}: $r=1.02$--$1.15$, $s/\lambda_0=8$--$12$, 70 points; \SI{70}{\celsius}: $r=1.06$--$1.17$, $s/\lambda_0=8$--$12$, 59 points; \SI{120}{\celsius}: $r=1.11$--$1.19$, $s/\lambda_0=8.5$--$11$, 31 points\\
+\ref{fig06_maps}(d) & profile at $s/\lambda_0=10.0$ & largest $0.9081$ at $r=1.08$, $0.8931$ at $r=1.11$, $0.8730$ at $r=1.15$; at $r=1.00$: $0.7655\to 0.5536$; at $r=1.25$: $0.2515\to 0.6281$\\\midrule
+\ref{fig07_retune}(c) & \SI{120}{\celsius}: gain over the fixed point; over the best width alone; not recovered & $0.8738-0.7887=0.085$; $0.8738-0.8276=0.046$; $0.9089-0.8738=0.035$\\
+\ref{fig08_upper}(a) & gap $(k_3-k_4)H$ at $r=1$ & $0.5933$, $0.6249$, $0.6541$ (\SIlist{20;70;120}{\celsius})\\
+ & smallest gap & $0.2840$ at $r=1.24$; $0.2775$ at $r=1.27$; $0.2756$ at $r=1.30$, the end of the range\\
+ & five modes trapped up to & $r=1.13$, $1.17$, $1.20$\\
+\ref{fig08_upper}(b) & $T_{34}$ at \SI{120}{\celsius}, 425 points, $r=1.05$--$1.106$, $s/\lambda_0=18.0$--$20.2$ & $0.7700$ to $0.9552$; $T_{34}\ge0.95$ within $r=1.088$--$1.104$, $s/\lambda_0=18.7$--$20.2$\\\midrule
+\ref{fig09_local}(b) & position of the smallest local gap & $x_1=\pm3.75H$\\
+\ref{fig09_local}(d) & largest coupling density & $0.276$ at $x_1=\pm4.63H$; $0.262$ at $x_1=\pm4.75H$\\\midrule
+\ref{fig10_coupled}(c,d) & upper pair, with $M_2$: $P_3$; difference & $0.984$ to $0.989$; $+0.030$ to $+0.034$\\
+ & upper pair, sixth branch trapped in the dip & $0.976606$, $0.980756$, $0.984273$; lower by $0.001$ to $0.002$; difference $+0.023$ to $+0.029$\\
+ & upper pair: largest $|C_{43}|H$; $\Theta$; $\bar\kappa H$ & $4.71$ near $d=0.20H$; $1.80$ to $1.81$; $0.3029$, $0.2966$, $0.2917$\\\bottomrule
+\end{tabular}
+\end{minipage}
